@@ -61,4 +61,23 @@ Value = usefulness to REGAIN (H/M/L). "Tests" = result in our environment.
 | stroke-rehab-system-main | Skeleton project | Python | n/a | none | — | n/a | L |
 
 ## TRSP compensation study (stroke-compensation-transfer-eval on our local TRSP)
-_Result section filled in after the run completes; see below._
+Command (on a build copy with `data/raw/trsp → references/datasets/trsp/data_new`, duplicate `robot/` excluded):
+`python scripts/run_trsp_locked_study.py --dl-epochs 6 --n-boot 300` (authors' defaults are 12 epochs and 1,000 bootstrap
+samples, so our numbers are a faster, slightly noisier rerun). Patient cohort P01–P09, leave-one-subject-out, subject-clustered
+bootstrap 95% CIs. Full log: `docs/benchmark/results/trsp_scte/run.log`.
+
+| Model | ShElev AUC | TrRot AUC | LnFwr AUC (n=2) | **Any compensation AUC** | False-alarm time (NC_Time) |
+|---|---|---|---|---|---|
+| Biomechanical rules, uncalibrated | 0.55 (0.36–0.73) | 0.73 (0.58–0.86) | 0.81 | **0.62 (0.44–0.76)** | 38.9% |
+| Biomechanical rules, 30-frame per-patient calibration | 0.70 (0.53–0.91) | 0.74 (0.56–0.90) | 0.65 | **0.57 (0.42–0.73)** | 28.9% |
+| ST-GCN (skeleton only) | 0.31 (0.19–0.38) | 0.74 (0.60–0.86) | 0.97 | **0.70 (0.51–0.83)** | 11.7% |
+| Dual-stream biomech + ST-GCN | 0.66 (0.40–0.77) | 0.83 (0.70–0.91) | 0.85 | **0.70 (0.57–0.79)** | 10.8% |
+
+**Reading:** on unseen stroke patients, no approach is reliable (best "any compensation" AUC ≈ 0.70 with wide CIs, and
+event-level recall 0.37–0.62). Brief per-patient threshold calibration reduces false-alarm time but does not improve AUC.
+Shoulder elevation is the hardest; trunk rotation the easiest. Forward-lean results rest on only 2 patients.
+**Claim status:** the authors' conclusion ("brief patient-level threshold calibration did not rescue skeleton-based
+compensation detection") is **reproduced** in direction on our machine.
+**Implication for REGAIN:** (1) compensation feedback must be gentle coaching cues, never scores; (2) the M11 personal
+model must beat these numbers using **therapist-labelled reps** (not just a short neutral baseline). This table is
+the BM-PERS-1 baseline. (3) TRSP is Kinect 3D; webcam 2D landmarks will likely be worse; validate on webcam data.

@@ -1,5 +1,11 @@
 # 04 — Catalog of reference repos, datasets, and papers
 
+> **Block 02 update:** verified results (tests run, licences, invalid claims, dataset facts) are in
+> `docs/audit/REPO_AUDIT.md`, `docs/audit/LICENSES.md`, `docs/audit/DATASETS.md`, `docs/audit/HARVEST_MAP.md`. Where this
+> catalog disagrees with them, the audit wins. Key corrections: StrokeCare's 94.6% is evaluated on training data;
+> TORGO copy has 4,316 WAVs from 11 usable speakers; MUSED-I files are `.xlsx`; the exercise-video split is
+> subject-independent; `mediapipe==0.10.14` / `mp.solutions` is no longer installable.
+
 Compiled from a first-pass inventory (READMEs, file types, model files, license files) on 2026-12-04.
 Raw inventory: `appendix/raw_repo_inventory.txt`. **Everything here is a first impression.** Block 02
 must verify licenses, run what can run, and reproduce or refute every claimed metric.

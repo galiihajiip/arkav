@@ -69,6 +69,9 @@ therapy app improved intelligibility in dysarthria; a review of 8 RCTs (392 part
 the upper limb, while game-therapy evidence overall is rated low certainty. Present as "promising approach", not proof.
 
 ## Competitors & state of the art (to beat, not ignore)
+> **Block 01 correction:** "Sync by Coglix Labs" and "Rehab Ranger" could not be found; do not cite them. Use the verified
+> table in `docs/research/COMPETITORS.md` (Rehab AI, HKU SmartRehab, EYAS Dual, Kim et al. speech app, Indonesian studies).
+
 ReminiCare (Hacking Day INCEPTION 2026: Next.js + MediaPipe Pose + Supabase + Gemini, rule-based compensation, only
 2 movements, no speech, accuracy not measured, no therapist/family interviews) · Sync by Coglix Labs (webcam motor, speech,
 cognitive for stroke) · HandRehab AI · neuros-rehab (voice-first hand/face/mouth, 6 Indian languages) · Rehab Ranger
@@ -77,8 +80,8 @@ rules + LLM + dashboard) · Indonesian research on MediaPipe post-stroke apps (K
 So webcam + MediaPipe + voice + local language + LLM + dashboard are **not** differentiators by themselves.
 
 ## Research gaps REGAIN targets
-1. **Generalisation to new patients is poor.** Shoulder-compensation detection in a drinking task: ~0.83–0.95 accuracy
-   within the same patient vs ~0.43–0.63 on new patients *(verify)*. Brief per-patient threshold calibration did not rescue
+1. **Generalisation to new patients is poor.** Verified (Frontiers Med 2025, 20 stroke patients): webcam keypoint models
+   ≈ 50% accuracy across people vs > 90% within person. (The earlier "0.83–0.95 vs 0.43–0.63" figure was not re-found.) Brief per-patient threshold calibration did not rescue
    it (`stroke-compensation-transfer-eval`).
 2. **Game practice may not transfer to daily activities.** A meta-analysis found home exergaming not better than
    conventional therapy for ADL *(verify)*.
@@ -106,7 +109,8 @@ Honest line: volunteers are not stroke patients; clinical trials are on the road
 
 ## Statistics gathered *(verify before use)*
 - Stroke prevalence 8.3 per 1,000 (SKI 2023).
-- Minister of Health (July 2026): stroke is the leading cause of death in Indonesia, ~337,000 deaths/year.
+- Kemenkes (Jul 2026): leading cause of death, ~337,000 deaths/year; officials have cited 300,000–350,000 → write as a range
+  (see `docs/preliminary/PROBLEM_FACTS.md`).
 - ~80% of survivors have one-sided weakness (Singapore source, not Indonesian data).
 - Thrombolysis golden period: 4.5 hours from symptom onset.
 

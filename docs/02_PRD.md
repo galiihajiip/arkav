@@ -172,3 +172,7 @@ therapy is P2 inspiration), diagnosis/triage claims, payments.
 ## Changelog
 - 0.1: initial draft from the setup pack.
 - 0.2: team decided full scope; added M11–M13, target-phrase speech scoring, ideation decisions (doc 10).
+- 0.3 (Block 01): open questions partly answered. Tracking: MediaPipe default, RTMPose-s/m challenger, large RTMW3D rejected
+  for phones. Speech: known-text phoneme/GOP scoring instead of free ASR for target phrases. iOS: no true Fullscreen API and
+  fragile getUserMedia in home-screen PWAs, so emulate fullscreen, keep one long-lived camera view, and evaluate a Capacitor
+  wrapper later. Evidence: `docs/research/STATE_OF_THE_ART.md`.

@@ -3,8 +3,10 @@ FROM python:3.12-slim AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_LINK_MODE=copy UV_COMPILE_BYTECODE=1
 COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /usr/local/bin/uv
 WORKDIR /app
-COPY pyproject.toml ./
-RUN --mount=type=cache,target=/root/.cache/uv uv pip install --system -r pyproject.toml --extra dev
+# Exact, locked versions (regenerate with: uv pip compile pyproject.toml --extra dev --python-version 3.12 \
+#   --python-platform linux -o requirements.lock). Unpinned installs broke the API once (opentelemetry-api 1.46).
+COPY pyproject.toml requirements.lock ./
+RUN --mount=type=cache,target=/root/.cache/uv uv pip install --system -r requirements.lock
 COPY . .
 RUN useradd --uid 10001 --create-home regain && chown -R regain /app
 USER regain

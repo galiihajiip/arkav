@@ -27,7 +27,17 @@ export default defineConfig({
       },
       workbox: {
         navigateFallbackDenylist: [/^\/api\//],
-        runtimeCaching: [{ urlPattern: /^\/api\//, handler: "NetworkOnly" }],
+        // The app shell is precached; the large MediaPipe runtime (~15 MB) and models (5–9 MB) are cached on first use
+        // so exercises keep working offline afterwards without a huge first install.
+        globIgnores: ["mediapipe/**", "models/**"],
+        runtimeCaching: [
+          { urlPattern: /^\/api\//, handler: "NetworkOnly" },
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith("/mediapipe/") || url.pathname.startsWith("/models/"),
+            handler: "CacheFirst",
+            options: { cacheName: "regain-ai-models", expiration: { maxEntries: 20 }, cacheableResponse: { statuses: [0, 200] } },
+          },
+        ],
       },
     }),
   ],

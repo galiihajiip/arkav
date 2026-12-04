@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/api.ts","./src/i18n.ts","./src/main.tsx","./tests/i18n.test.ts","./tests/setup.ts","./vite.config.ts"],"version":"5.9.3"}
+{"root":["./src/app.tsx","./src/api.ts","./src/i18n.ts","./src/main.tsx","./src/screens/exercise.tsx","./src/screens/overlay.ts","./src/vision/protocol.ts","./src/vision/usevision.ts","./src/vision/worker.ts","./tests/i18n.test.ts","./tests/setup.ts","./vite.config.ts"],"version":"5.9.3"}

@@ -116,3 +116,24 @@ cd ml && uv venv --python 3.12 .venv && uv pip install -r pyproject.toml
 .venv/bin/python bench/bm_pers1_trsp.py
 .venv/bin/python bench/bm_speech1_torgo.py --per-speaker 120
 ```
+
+## 6. Browser engine performance (Block 07, 2026-12-05)
+Chromium + fake camera (dataset "opening the hand" video at 15 fps), hand landmarker in a Web Worker, M1 Pro.
+Steady-state medians from `e2e/perf.spec.ts`:
+
+| Setup | tasks-vision | Delegate (actual) | FPS | Inference ms |
+|---|---|---|---|---|
+| Real GPU (Metal/ANGLE) | 1.2.3 | GPU | 15* | 30 |
+| Real GPU (Metal/ANGLE) | 1.3.0 | GPU | 15* | 31 |
+| CPU requested | 1.2.3 | CPU | 10 | 65 |
+| CPU requested | 1.3.0 | CPU | 13 | 54 |
+| Software GPU (headless), no fallback | 1.2.3 | GPU | 2 | ~500 |
+| Software GPU (headless), adaptive fallback | 1.2.3 | → CPU | 12 | 55 |
+\* capped by the 15 fps test camera. Real phones still to be measured by the team (README "Open it on a phone").
+Decisions: ADR-0002 (pin 1.3.0), ADR-0007 (adaptive delegate).
+
+## 7. Engine parity (Block 07)
+`packages/vision` reproduces the benchmark's per-repetition features to 6 decimals on 16 golden clips, and its in-browser
+personal model reproduces scikit-learn `LogisticRegression(C=0.5, class_weight="balanced")` probabilities to 4 decimals
+(4 subjects × 20 reps). `wrist_n_peaks` was removed from scoring: it is numerically unstable under float rounding
+(personal-model AUC change ≤ 0.004).

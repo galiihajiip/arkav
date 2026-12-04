@@ -37,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv venv --python 3.12 && uv pip install -r pyproject.toml --extra dev
+      - run: uv venv --python 3.12 && uv pip install -r requirements.lock
       - run: uv run --no-sync ruff check .
       - run: uv run --no-sync pytest -q
 

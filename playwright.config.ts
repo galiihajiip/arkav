@@ -1,17 +1,36 @@
 import { defineConfig, devices } from "@playwright/test";
+import { FAKE_CAMERA } from "./e2e/global-setup";
 
 // Runs against the Docker stack (`make up`). Caddy uses a local CA, so certificate errors are ignored in tests only.
 export default defineConfig({
   testDir: "./e2e",
+  globalSetup: "./e2e/global-setup.ts",
   timeout: 30_000,
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"], ["html", { open: "never" }]],
   use: { baseURL: process.env.REGAIN_BASE_URL ?? "https://localhost", ignoreHTTPSErrors: true, trace: "retain-on-failure" },
   projects: [
+    {
+      // Same as camera-chromium but with the real GPU (Metal/ANGLE) instead of headless software rendering.
+      name: "camera-chromium-gpu",
+      testMatch: /perf\.spec\.ts/,
+      use: {
+        ...devices["Desktop Chrome"], locale: "id-ID",
+        launchOptions: { args: ["--ignore-certificate-errors", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${FAKE_CAMERA}`, "--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=metal", "--enable-unsafe-webgpu"] },
+      },
+    },
+    {
+      name: "camera-chromium",
+      testMatch: /(exercise|perf)\.spec\.ts/,
+      use: {
+        ...devices["Desktop Chrome"], locale: "id-ID",
+        launchOptions: { args: ["--ignore-certificate-errors", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${FAKE_CAMERA}`, "--autoplay-policy=no-user-gesture-required"] },
+      },
+    },
     // --ignore-certificate-errors also covers the service-worker script fetch (ignoreHTTPSErrors does not), so the PWA's
     // service worker really registers under Caddy's local CA in tests.
-    { name: "desktop-chromium", use: { ...devices["Desktop Chrome"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
-    { name: "phone-webkit", use: { ...devices["iPhone 15"], locale: "en-US" } },
-    { name: "tablet-chromium", use: { ...devices["Galaxy Tab S9"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
+    { name: "desktop-chromium", testIgnore: /(exercise|perf)\.spec\.ts/, use: { ...devices["Desktop Chrome"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
+    { name: "phone-webkit", testIgnore: /(exercise|perf)\.spec\.ts/, use: { ...devices["iPhone 15"], locale: "en-US" } },
+    { name: "tablet-chromium", testIgnore: /(exercise|perf)\.spec\.ts/, use: { ...devices["Galaxy Tab S9"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
   ],
 });

@@ -5,8 +5,11 @@ RUN corepack enable
 WORKDIR /repo
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/web/package.json apps/web/
+COPY packages/vision/package.json packages/vision/
 RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store pnpm install --frozen-lockfile --filter @regain/web...
+COPY packages/vision packages/vision
 COPY apps/web apps/web
+# prepare-assets downloads the official MediaPipe models (SHA-256 verified) during the build.
 RUN pnpm --filter @regain/web build
 
 FROM caddy:2-alpine

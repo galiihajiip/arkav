@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ExerciseScreen } from "./screens/Exercise";
 import { hello } from "./api";
 import { detectLang, t, type Lang } from "./i18n";
 
@@ -24,6 +25,13 @@ export function App() {
     localStorage.setItem("regain.scale", String(scale));
   }, [scale]);
 
+  const [route, setRoute] = useState(() => location.hash.split("?")[0]);
+  useEffect(() => {
+    const on = () => setRoute(location.hash.split("?")[0]);
+    window.addEventListener("hashchange", on);
+    return () => window.removeEventListener("hashchange", on);
+  }, []);
+
   async function check() {
     setState({ kind: "busy" });
     try {
@@ -34,10 +42,14 @@ export function App() {
     }
   }
 
+  if (route === "#/latihan") return <ExerciseScreen lang={lang} onExit={() => (location.hash = "")} />;
+
   return (
     <main>
       <h1>REGAIN</h1>
       <p className="muted">{t(lang, "app.tagline")}</p>
+
+      <a className="primary-link" href="#/latihan">{t(lang, "home.startExercise")}</a>
 
       <section className="card" aria-labelledby="settings-title">
         <h2 id="settings-title" className="sr-only">Settings</h2>

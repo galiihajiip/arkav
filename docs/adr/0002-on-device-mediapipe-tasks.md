@@ -1,6 +1,6 @@
 # ADR-0002: On-device perception with MediaPipe Tasks API
 
-- Status: accepted (version pin pending benchmark, see below)
+- Status: accepted; version decided in Block 07 (see 'Version decision')
 - Date: 2026-12-04
 - Deciders: Claude Code (Block 03), team to review
 
@@ -26,3 +26,14 @@ copied from reference repos.
 ## Consequences
 - Nine reference repos' tracking code must be ported to Tasks before reuse.
 - Browser FPS on real phones must still be measured (Block 07/16).
+
+## Version decision (Block 07, 2026-12-05)
+Measured in Chromium with a fake camera (dataset video, 15 fps) on Apple M1 Pro, hand landmarker in a Web Worker:
+
+| tasks-vision | GPU (Metal) inference | CPU (WASM) inference |
+|---|---|---|
+| 1.2.3 | 30 ms | 65 ms |
+| 1.3.0 | 31 ms | 54 ms |
+
+**Pinned: `@mediapipe/tasks-vision` 1.3.0 (exact)**, matching the Python benchmark (`mediapipe` 1.3.0). CPU is ~17% faster,
+which matters most on low-end phones. Risk: released 2026-12-03; rollback = change one line in `apps/web/package.json`.

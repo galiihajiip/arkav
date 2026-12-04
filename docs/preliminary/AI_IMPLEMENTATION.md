@@ -1,8 +1,7 @@
 # Implementasi AI REGAIN (bahan proposal, bagian "Implementasi AI" & "Rencana Data")
 
 Ditulis untuk juri Hackvidia: menjelaskan **di mana AI dipakai, kenapa AI memang dibutuhkan di sana, dan bagaimana kami
-membuktikan hasilnya**. Angka benchmark diisi dari `docs/benchmark/BENCHMARK_REPORT.md` (Blok 03); bagian yang ditandai
-[ANGKA] diperbarui setelah benchmark selesai.
+membuktikan hasilnya**. Semua angka berasal dari `docs/benchmark/BENCHMARK_REPORT.md` (Blok 03) dan dapat direproduksi.
 
 ## 1. Prinsip: AI hanya di tempat yang tidak bisa digantikan aturan sederhana
 | Kebutuhan pengguna | Kenapa butuh AI | Domain AI | Yang TIDAK pakai AI (cukup aturan) |
@@ -29,11 +28,15 @@ Server hanya menerima angka (bukan video) ─▶ dasbor terapis & keluarga ─�
 
 ## 3. Model yang dipakai (tidak melatih dari nol)
 - **MediaPipe Tasks** (Google, Apache-2.0): Pose Landmarker (lite/full/heavy), Hand Landmarker, Face Landmarker.
-  Versi dipilih dari benchmark (1.2.3 vs 1.3.0). [ANGKA: FPS, latensi, tingkat deteksi]
+  Di CPU laptop (M1 Pro): pose full ≈ 28 FPS (36 ms), pose lite ≈ 62 FPS, tangan ≈ 19 FPS, wajah ≈ 38 FPS. Pada 491 video
+  latihan jarak dekat, tangan terdeteksi di 96–100% frame. Versi dikunci setelah uji di browser (1.2.3 vs 1.3.0).
 - **Model personal M11**: regresi logistik / gradient boosting kecil di atas fitur gerak, dilatih di perangkat dari
-  beberapa repetisi berlabel terapis. [ANGKA: AUC personal vs populasi vs aturan]
+  beberapa repetisi berlabel terapis. Pada 491 video publik (4 latihan, 10 relawan), membedakan repetisi lengkap vs tidak
+  lengkap: **model personal AUC 0,94–1,00** vs ambang umum 0,54–0,77 vs model populasi 0,69–0,97. Pada pasien stroke (TRSP),
+  deteksi kompensasi: personal 0,67 vs populasi 0,57, sehingga kompensasi hanya ditampilkan sebagai saran.
 - **Speech**: fitur akustik bahasa-netral; skor pengucapan berbasis fonem (wav2vec2-XLSR multibahasa); ASR multibahasa
-  (Whisper) untuk latihan kalimat. [ANGKA: baseline deteksi disartria leave-one-speaker-out]
+  (Whisper) untuk latihan kalimat. Baseline deteksi disartria (TORGO, dipisah per pembicara) hanya AUC 0,68, sehingga
+  REGAIN **tidak** menampilkan "skor disartria" ke pasien; yang ditampilkan adalah tren latihan terhadap baseline pribadi.
 - **LLM**: penyedia dapat diganti (provider-agnostic), hanya merangkum & memotivasi, tidak mendiagnosis.
 
 ## 4. Rencana data
@@ -50,3 +53,13 @@ Server hanya menerima angka (bukan video) ─▶ dasbor terapis & keluarga ─�
   latih sendiri); karena itu REGAIN mempublikasikan protokol dan angka yang dapat direproduksi.
 - Metrik: AUC, balanced accuracy, interval kepercayaan 95%, latensi & FPS di perangkat nyata.
 - Keterbatasan dinyatakan di aplikasi: skor = indikator latihan, bukan diagnosis.
+
+## 6. Hasil benchmark ringkas (untuk tabel di proposal)
+| Uji | Data | Hasil | Arti untuk REGAIN |
+|---|---|---|---|
+| Lengkap vs tidak lengkap | 491 video, 4 latihan | Personal 0,94–1,00 · populasi 0,69–0,97 · ambang 0,54–0,77 (AUC) | Kalibrasi personal oleh terapis adalah inti penilaian |
+| Kompensasi pasien stroke | TRSP, 6 pasien | Personal 0,67 · populasi 0,57 · aturan 0,64 | Kompensasi = saran lembut, bukan skor |
+| Deteksi disartria | TORGO, 11 pembicara | AUC 0,68 | Tidak ditampilkan; pakai tren pribadi |
+| Kecepatan | Laptop CPU | Pose 28–62 FPS, tangan 19 FPS | Real-time di perangkat, tanpa kirim video |
+Keterbatasan: relawan sehat mensimulasikan gerakan tidak lengkap; ada bias rekaman (fitur non-gerak saja mencapai AUC ≈0,8);
+validasi pada pasien stroke dengan webcam adalah langkah berikutnya.

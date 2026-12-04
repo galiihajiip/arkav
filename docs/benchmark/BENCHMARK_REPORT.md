@@ -1,0 +1,118 @@
+# REGAIN benchmark report (Block 03, 2026-12-04)
+
+Hardware: Apple M1 Pro, 16 GB, CPU only. Software: Python 3.12, `mediapipe` 1.3.0 (Tasks API), scikit-learn.
+Code: `ml/bench/` (run with `ml/.venv/bin/python bench/<script>.py`). Raw outputs: `docs/benchmark/results/`.
+All evaluations are **group-aware**: no subject, patient, or speaker appears in both training and test data, except
+where a method is explicitly "personal" (trained on the same person's *other* clips/trials, never the test one).
+
+## Summary of decisions
+| Task | Winner | Evidence | ADR |
+|---|---|---|---|
+| Live landmarks | MediaPipe Tasks; pose **full** default, **lite** on low-end devices, heavy not real-time | §1 | 0002 |
+| Camera framing | Two modes: upper-body and close-up (hand/forearm on table) | §1 | 0003 |
+| Rep quality (complete vs incomplete) | **Personal model** (therapist-labelled reps), blended with population model; rules only for counting/safety | §2 | 0004 |
+| Compensation | Gentle cues only; personal model helps modestly but is not reliable | §3 | 0004 |
+| Dysarthria | No detection score shown to patients; acoustic metrics + target-phrase practice + personal trend | §4 | 0005 |
+
+## 1. Landmark models: speed and detection
+Clean single-process CPU timing on 960×540 frames (`results/runtime_python_cpu_m1pro.json`):
+
+| Model | p50 ms | p95 ms | ≈ FPS |
+|---|---|---|---|
+| Pose lite | 16.3 | 34.5 | 62 |
+| Pose full | 36.0 | 51.1 | 28 |
+| Pose heavy | 93.3 | 119.4 | 11 |
+| Hand (2 hands) | 52.9 | 116.7 | 19 |
+| Face + blendshapes | 26.3 | 68.2 | 38 |
+
+Browser numbers with GPU delegate on phones are still to be measured (Block 07/16); these CPU numbers are an upper bound
+on cost.
+
+Detection on the 491 exercise clips (close-up, forearm/hand on a table, portrait): hand detected in **96–100%** of frames,
+pose (body) in only **26–56%**, because shoulders/torso are mostly out of frame. On a 39-clip subset pose lite and full
+detect equally (45.5% vs 45.9%, same wrist jitter); heavy detects 53% at 3× the cost (`results/pose_variant_subset40.json`).
+→ ADR-0003 (close-up mode relying on hand landmarks).
+
+## 2. Exercise quality: complete vs incomplete repetitions (BM-HAND-2 / BM-POSE-2 / BM-PERS-1 webcam)
+Data: 491 clips, 4 exercises, 10 volunteer subjects. Labels come from folders (10 files named `04_02_00_*` exist in both
+Complete and Incomplete folders, so the filename completeness code is wrong for them; fixed in the harness).
+Features: per-clip kinematics (ranges/percentiles of elbow angle, shoulder flexion, wrist rise, hand openness, finger
+spread, thumb-pinky distance, wrist extension, trunk drift, speed). Results (`results/bm_exercise_videos/summary_full.json`):
+
+| Exercise | Clips / subjects | RULE (1 metric + Youden threshold) | POP (LOSO, logistic) | **PERSONAL** (own other clips) | BLEND |
+|---|---|---|---|---|---|
+| Lifting an object | 123 / 6 | 0.60 | 0.81 | **0.94** | 0.94 |
+| Extending the elbow | 127 / 6 | 0.55 | 0.97 | **0.99** | 0.99 |
+| Lifting the wrist | 121 / 6 | 0.54 | 0.87 | **0.99** | 0.98 |
+| Opening the hand | 120 / 7 | 0.77 | 0.69 | **1.00** | 0.98 |
+
+(AUC over pooled out-of-fold predictions. PERSONAL/BLEND coverage 84–100%: a clip is skipped when the subject's other clips
+lack one class.)
+
+**Confound control** (personal model, leave-one-clip-out):
+
+| Exercise | Kinematic features only | Non-movement features only (detection rates, visibility, frame count) | Clip length only |
+|---|---|---|---|
+| Lifting an object | 0.94 | 0.79 | 0.83 |
+| Extending the elbow | 0.99 | 0.80 | 0.59 |
+| Lifting the wrist | 0.99 | 0.76 | 0.78 |
+| Opening the hand | 1.00 | 0.80 | 0.77 |
+
+**Reading.** Personal models built from a person's own labelled repetitions classify their new repetitions almost perfectly,
+and clearly better than one generic threshold (0.54–0.77) or a population model (0.69–0.97). Movement features carry the
+signal (kinematic-only ≈ full model). However, the dataset has a recording bias: non-movement features alone reach ≈ 0.8,
+partly because incomplete attempts are shorter. Subjects are healthy volunteers simulating incomplete movement.
+**Therefore:** REGAIN excludes non-movement features from scoring, and the claim to judges is "personal calibration
+strongly outperforms generic thresholds on public data; validation with interleaved recordings and patients is next".
+
+## 3. Compensation detection on stroke patients (TRSP, Kinect)
+### 3a. Reproduction of stroke-compensation-transfer-eval (Block 02)
+Unseen patients (LOSO): any-compensation AUC rules 0.62, brief 30-frame calibration 0.57, ST-GCN 0.70, dual-stream 0.70.
+### 3b. BM-PERS-1 (our harness, `results/bm_pers1/`)
+Held-out trial of each patient with compensation frames (P02, P03, P04, P05, P08, P09; P01/P06/P07 have none).
+Frame-level any-compensation AUC, mean over patients, patient-bootstrap 95% CI:
+
+| Method | Mean AUC | 95% CI | Per patient (P02 / P03 / P04 / P05 / P08 / P09) |
+|---|---|---|---|
+| RULE (baseline-relative indicators) | 0.64 | 0.46–0.80 | 0.77 / 0.34 / 0.95 / 0.54 / 0.73 / 0.49 |
+| POP (other subjects) | 0.57 | 0.46–0.68 | 0.51 / 0.42 / 0.62 / 0.63 / 0.81 / 0.41 |
+| **PERSONAL** (patient's other trials) | **0.67** | 0.59–0.75 | 0.51 / 0.65 / 0.74 / 0.69 / 0.83 / 0.61 |
+| BLEND | 0.62 | 0.54–0.70 | 0.59 / 0.51 / 0.66 / 0.61 / 0.82 / 0.51 |
+
+**Reading.** Personal training beats the population model for 5 of 6 patients and has the tightest CI, but compensation
+detection stays unreliable (each patient has only 1–4 trials with few compensation frames). Consistent with Frontiers Med 2025
+and the TRSP authors. → compensation = optional coaching cue, never a score; collect more labelled reps per patient during
+the therapist calibration session.
+
+## 4. Dysarthria detection baseline (BM-SPEECH-1, TORGO Kaggle copy)
+1,216 utterances (≤ 120 per speaker), 11 speakers (5 dysarthric, 6 control), leave-one-speaker-out, language-agnostic
+acoustic features (`results/bm_speech1/summary.json`):
+
+| Model | Utterance AUC | Balanced accuracy | Speakers correct |
+|---|---|---|---|
+| Logistic regression | 0.68 | 0.65 | 8/11 |
+| Gradient boosting | 0.68 | 0.64 | 9/11 |
+
+Misses: mild dysarthric speakers (F03, M05 near 0.5) and one control flagged (MC04). With 11 speakers, uncertainty is large.
+**Reading.** A population "dysarthria detector" is not trustworthy enough to show to patients, and TORGO is English.
+REGAIN shows acoustic practice metrics (phonation time, DDK rate, pauses) and target-phrase accuracy as **personal trends**.
+Follow-ups: frozen WavLM/HuBERT features (per dysarthria-main), target-phrase phoneme scoring (BM-PHRASE-1).
+
+## 5. Not done yet (honest list)
+| Benchmark | Status | Blocker / plan |
+|---|---|---|
+| BM-PHRASE-1 (target phrase, "aku sayang kamu") | Not run | Needs a small consented Indonesian recording set (clear vs simulated slurred); method shortlist in `research/CANDIDATES.md` (CTC/GOP with wav2vec2-XLSR phonemes) |
+| BM-FACE-1 (face asymmetry) | Not run | No valid person-labelled face dataset locally (StrokeCare images lack person IDs); request YFP/AFLFP or record consented team simulations |
+| BM-RT-1 in browser/phones | Not run | Block 07 (tasks-vision 1.2.3 vs 1.3.0 in Chromium/WebKit + real phones) |
+| RTMPose challenger | Not run | Block 07 if FPS budget allows |
+| Rep counting (multi-rep streams) | Partially | Dataset clips are single attempts; FSM counting tested in Block 07 golden tests on concatenated clips |
+| SSL speech features (WavLM) | Not run | Heavier; follow-up |
+
+## Reproduce
+```bash
+cd ml && uv venv --python 3.12 .venv && uv pip install -r pyproject.toml
+.venv/bin/python bench/extract_landmarks.py --pose full --stride 2 --workers 6
+.venv/bin/python bench/bm_exercise_videos.py --variant full
+.venv/bin/python bench/bm_pers1_trsp.py
+.venv/bin/python bench/bm_speech1_torgo.py --per-speaker 120
+```

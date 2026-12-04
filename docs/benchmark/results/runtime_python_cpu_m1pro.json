@@ -1,0 +1,30 @@
+{
+ "device": "Apple M1 Pro CPU, Python mediapipe 1.3.0, 960x540 frames, single process",
+ "results": {
+  "pose_lite": {
+   "p50_ms": 16.3,
+   "p95_ms": 34.5,
+   "fps": 61.5
+  },
+  "pose_full": {
+   "p50_ms": 36.0,
+   "p95_ms": 51.1,
+   "fps": 27.8
+  },
+  "pose_heavy": {
+   "p50_ms": 93.3,
+   "p95_ms": 119.4,
+   "fps": 10.7
+  },
+  "hand": {
+   "p50_ms": 52.9,
+   "p95_ms": 116.7,
+   "fps": 18.9
+  },
+  "face": {
+   "p50_ms": 26.3,
+   "p95_ms": 68.2,
+   "fps": 38.0
+  }
+ }
+}

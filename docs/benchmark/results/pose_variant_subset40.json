@@ -1,0 +1,17 @@
+{
+ "lite": {
+  "n": 39,
+  "pose_detect": 0.455,
+  "wrist_jitter_median": 0.019
+ },
+ "full": {
+  "n": 39,
+  "pose_detect": 0.459,
+  "wrist_jitter_median": 0.0188
+ },
+ "heavy": {
+  "n": 39,
+  "pose_detect": 0.532,
+  "wrist_jitter_median": 0.02073
+ }
+}

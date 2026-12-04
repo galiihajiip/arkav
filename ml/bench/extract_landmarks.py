@@ -47,7 +47,10 @@ def _make(pose_variant: str):
 
 
 def process(video: Path, pose_variant: str, stride: int) -> tuple[str, int, float]:
-    out = CACHE / pose_variant / (video.stem + ".npz")
+    # Label comes from the folder (Complete/Incomplete): 10 files named 04_02_00_* sit in both folders, so the filename's
+    # completeness code is unreliable and stems collide. Cache name = <stem>__C|I.
+    lab = "C" if video.parent.parent.name == "Complete" else "I"
+    out = CACHE / pose_variant / f"{video.stem}__{lab}.npz"
     if out.exists():
         return video.name, -1, 0.0
     pose_lm, hand_lm = _make(pose_variant)

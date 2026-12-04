@@ -7,8 +7,10 @@
 - TRSP rerun (Block 02): on unseen stroke patients, best any-compensation AUC ≈ 0.70 (ST-GCN / dual-stream), rules 0.62,
   brief per-patient threshold calibration 0.57.
 - Frontiers Med 2025: webcam keypoint models ≈ 50% across people vs > 90% within person.
-- Block 03 preliminary (exercise videos, partial data): complete-vs-incomplete AUC, rule 0.49–0.60, population model
-  0.81–0.88, **personal model 0.94–0.98** (leave-one-clip-out within subject).
+- Block 03 final (491 exercise clips): complete-vs-incomplete AUC, rule 0.54–0.77, population 0.69–0.97, **personal
+  0.94–1.00**; kinematic-only personal ≈ same, non-movement-only ≈ 0.8 (recording bias noted).
+- BM-PERS-1 on TRSP stroke patients: personal 0.67 (0.59–0.75) vs population 0.57 vs rules 0.64; better than population
+  in 5/6 patients.
 
 ## Decision
 1. Compensation detection is presented as gentle, optional coaching cues, never as a score or failure.

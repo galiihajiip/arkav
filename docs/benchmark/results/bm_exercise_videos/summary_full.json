@@ -31,100 +31,100 @@
     }
   },
   "extend_elbow": {
-    "n_clips": 102,
+    "n_clips": 127,
     "n_subjects": 6,
     "primary_metric": "elbow_rng",
-    "pose_detect_rate": 0.29299867895797216,
-    "hand_detect_rate": 0.9902642819172465,
+    "pose_detect_rate": 0.2604826762419763,
+    "hand_detect_rate": 0.9886819334427638,
     "RULE": {
-      "auc": 0.4919230769230769,
-      "bal_acc": 0.4257692307692308,
-      "per_subject_auc_mean": 0.5636209716209717,
+      "auc": 0.5485074626865671,
+      "bal_acc": 0.5670398009950248,
+      "per_subject_auc_mean": 0.5487957132654103,
       "coverage": 1.0
     },
     "POP": {
-      "auc": 0.8807692307692307,
-      "bal_acc": 0.7834615384615384,
-      "per_subject_auc_mean": 0.9252525252525252,
+      "auc": 0.9736318407960199,
+      "bal_acc": 0.9100746268656716,
+      "per_subject_auc_mean": 0.9742876820149547,
       "coverage": 1.0
     },
     "PERSONAL": {
-      "auc": 0.9814634146341463,
-      "bal_acc": 0.9578048780487805,
-      "per_subject_auc_mean": 0.9540909090909091,
-      "coverage": 0.8921568627450981
+      "auc": 0.986318407960199,
+      "bal_acc": 0.943407960199005,
+      "per_subject_auc_mean": 0.9787603305785124,
+      "coverage": 1.0
     },
     "BLEND": {
-      "auc": 0.9990243902439024,
-      "bal_acc": 0.98,
-      "per_subject_auc_mean": 1.0,
-      "coverage": 0.8921568627450981
+      "auc": 0.9907960199004976,
+      "bal_acc": 0.9692786069651741,
+      "per_subject_auc_mean": 0.9848484848484849,
+      "coverage": 1.0
     }
   },
   "lift_wrist": {
-    "n_clips": 0,
-    "n_subjects": 0,
+    "n_clips": 121,
+    "n_subjects": 6,
     "primary_metric": "wrist_ext_rng",
-    "pose_detect_rate": NaN,
-    "hand_detect_rate": NaN,
+    "pose_detect_rate": 0.444213230417546,
+    "hand_detect_rate": 0.9612977649596404,
     "RULE": {
-      "auc": null,
-      "bal_acc": null,
-      "per_subject_auc_mean": null,
-      "coverage": 0.0
+      "auc": 0.5409836065573771,
+      "bal_acc": 0.48565573770491804,
+      "per_subject_auc_mean": 0.5658585858585858,
+      "coverage": 1.0
     },
     "POP": {
-      "auc": null,
-      "bal_acc": null,
-      "per_subject_auc_mean": null,
-      "coverage": 0.0
+      "auc": 0.873224043715847,
+      "bal_acc": 0.7681693989071039,
+      "per_subject_auc_mean": 0.9305555555555557,
+      "coverage": 1.0
     },
     "PERSONAL": {
-      "auc": null,
-      "bal_acc": null,
-      "per_subject_auc_mean": null,
-      "coverage": 0.0
+      "auc": 0.9879781420765027,
+      "bal_acc": 0.9506830601092896,
+      "per_subject_auc_mean": 0.9801515151515151,
+      "coverage": 1.0
     },
     "BLEND": {
-      "auc": null,
-      "bal_acc": null,
-      "per_subject_auc_mean": null,
-      "coverage": 0.0
+      "auc": 0.9797814207650273,
+      "bal_acc": 0.9422131147540984,
+      "per_subject_auc_mean": 0.9725252525252525,
+      "coverage": 1.0
     }
   },
   "open_hand": {
-    "n_clips": 0,
-    "n_subjects": 0,
+    "n_clips": 120,
+    "n_subjects": 7,
     "primary_metric": "open_rng",
-    "pose_detect_rate": NaN,
-    "hand_detect_rate": NaN,
+    "pose_detect_rate": 0.49304863976615465,
+    "hand_detect_rate": 0.9729738610399242,
     "RULE": {
-      "auc": null,
-      "bal_acc": null,
-      "per_subject_auc_mean": null,
-      "coverage": 0.0
+      "auc": 0.7716666666666666,
+      "bal_acc": 0.75,
+      "per_subject_auc_mean": 0.8480000000000001,
+      "coverage": 1.0
     },
     "POP": {
-      "auc": null,
-      "bal_acc": null,
-      "per_subject_auc_mean": null,
-      "coverage": 0.0
+      "auc": 0.6866666666666666,
+      "bal_acc": 0.6166666666666667,
+      "per_subject_auc_mean": 0.8623728191000918,
+      "coverage": 1.0
     },
     "PERSONAL": {
-      "auc": null,
-      "bal_acc": null,
-      "per_subject_auc_mean": null,
-      "coverage": 0.0
+      "auc": 0.996078431372549,
+      "bal_acc": 0.9703921568627452,
+      "per_subject_auc_mean": 0.994,
+      "coverage": 0.8416666666666667
     },
     "BLEND": {
-      "auc": null,
-      "bal_acc": null,
-      "per_subject_auc_mean": null,
-      "coverage": 0.0
+      "auc": 0.9749019607843137,
+      "bal_acc": 0.9403921568627451,
+      "per_subject_auc_mean": 0.976082644628099,
+      "coverage": 0.8416666666666667
     }
   },
   "runtime_ms_per_frame_cpu": {
-    "pose": 92.79612270263777,
-    "hand": 128.43974739319526
+    "pose": 64.82019532105892,
+    "hand": 95.26330524125748
   }
 }

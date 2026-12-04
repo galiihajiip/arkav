@@ -1,7 +1,7 @@
 """BM-HAND-2 / BM-POSE-2 (+ BM-PERS-1 on webcam data): complete vs incomplete repetition from webcam landmarks.
 
 Input: landmark caches from extract_landmarks.py (ml/cache/landmarks/<variant>/*.npz).
-Clip name SS_EE_CC_RR: subject, exercise (01 lift object, 02 extend elbow, 03 lift wrist, 04 open hand),
+Cache name SS_EE_CC_RR__C|I (label from folder; CC in filenames is wrong for 10 clips): subject, exercise (01 lift object, 02 extend elbow, 03 lift wrist, 04 open hand),
 completeness (01 complete, 00 incomplete), repetition. Each clip is one attempt.
 
 Per clip we compute kinematic signals for the more-moving arm (pose) and the detected hand, then summarise them
@@ -106,9 +106,10 @@ def clip_features(d) -> dict:
 def load(variant: str) -> pd.DataFrame:
     rows = []
     for fp in sorted((CACHE / variant).glob("*.npz")):
-        s, e, c, r = (int(x) for x in fp.stem.split("_"))
+        base, lab = fp.stem.split("__")
+        s, e, _c, r = (int(x) for x in base.split("_"))   # filename completeness code is unreliable; use folder label
         d = np.load(fp)
-        rows.append(dict(clip=fp.stem, subject=s, exercise=e, y=int(c == 1), rep=r, **clip_features(d)))
+        rows.append(dict(clip=fp.stem, subject=s, exercise=e, y=int(lab == "C"), rep=r, **clip_features(d)))
     return pd.DataFrame(rows)
 
 

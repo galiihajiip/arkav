@@ -1,0 +1,1258 @@
+################ AFLFP-main
+size: 2.0M  files:        3
+license: End_User_License_Agreement.pdf  
+ext: pdf:1 md:1 jpg:1 
+models: 
+deps: 
+# AFLFP
+A Database with Annotated Facial Landmarks for Facial Palsy
+## Introduction
+<p align = "justify"> 
+Facial landmark detection is a crucial step for the task of computer-aided facial palsy diagnosis, which enables to focus on the affected facial regions for learning asymmetry, shape, and texture features of facial palsy
+</p>
+<div><img src='images/image1.jpg' alt="sym" width="100%">
+## How to get access to the AFLFP database
+This database is publicly available. Users may only use the database for non‑commercial academic research. 
+Before downloading the database, users are required to send an application email to Prof. Hui Yu (<hui.yu@glasgow.ac.uk>) and cc. to <xiayifan@sdu.edu.cn> through a valid academic or institute email account.
+The email must include the following text with the attachment of the [End User License Agreement](https://github.com/Yifan313/AFLFP/blob/main/End_User_License_Agreement.pdf).
+```
+Subject: Application to download the AFLFP Database
+Name: <your first and last name>
+Institution: <where you work>
+Email: <must be the email at the above mentioned institution>
+I have read and agree to the terms specified in the End User License Agreement.
+This database will only be used for research purposes.
+```
+Once the application email is received and approved, users will receive a link to download the database. 
+## Citation
+To cite the following paper in any publications of yours that makes any use of the AFLFP database:
+```
+@article{xia2023aflfp,
+  title={AFLFP: A database with annotated facial landmarks for facial palsy},
+  author={Xia, Yifan and Nduka, Charles and Kannan, Ruben Yap and Pescarini, Elena and Berner, Juan Enrique and Yu, Hui},
+  journal={IEEE Transactions on Computational Social Systems},
+  volume={10},
+  number={4},
+  pages={1975-1985},
+  year={2023},
+################ AI-Assisted-Computer-Vision-System-for-Hand-Rehabilitation-Monitoring-main
+size: 216K  files:        9
+license:  
+ext: py:5 txt:1 pkl:1 md:1 gitignore:1 
+models: AI-Assisted-Computer-Vision-System-for-Hand-Rehabilitation-Monitoring-main/models/rom_prediction_model.pkl;
+deps: streamlit==1.63.0 streamlit-webrtc==0.77.0 mediapipe==0.10.20 opencv-contrib-python==4.11.0.86 numpy==1.26.4 pandas==3.0.5 scikit-learn==1.9.1 protobuf==4.25.9 joblib==1.6.0 
+# AI-Assisted Computer Vision System for Hand Rehabilitation Monitoring
+## 📌 Overview
+An AI-assisted computer vision system for monitoring index-finger rehabilitation exercises using a standard webcam.
+The system uses MediaPipe and OpenCV to detect hand landmarks and estimate index-finger joint movement. It measures movement range, counts repetitions, evaluates whether the target extension was achieved, records rehabil
+---
+## 🎯 Problem Statement
+Post-stroke hand impairment can reduce finger movement, extension, and motor control. Conventional rehabilitation monitoring often requires direct supervision and manual assessment.
+This project explores a low-cost computer-vision-based approach for monitoring repetitive index-finger rehabilitation exercises using a standard webcam.
+---
+## 💡 Proposed Solution
+The system provides:
+- Real-time hand detection
+- Index-finger joint angle estimation
+- Movement-range estimation
+- Repetition counting
+- Correct/incorrect repetition detection
+- Session recording
+- Progress visualization
+- Machine-learning-based next-session ROM prediction
+---
+## 🧠 System Architecture
+```text
+Webcam
+   ↓
+MediaPipe Hand Landmark Detection
+   ↓
+Index Finger Landmark Extraction
+   ↓
+PIP Joint Angle Estimation
+   ↓
+Movement / ROM Analysis
+################ Dysarthic-Speech-master
+size: 1.0M  files:        5
+license:  
+ext: ipynb:3 pdf:1 md:1 
+models: 
+deps: 
+# Dysarthria / ALS Speech Detection
+This project explores binary dysarthria detection from speech using the TORGO audio dataset. It fine-tunes a small number of parameters on top of Facebook's pretrained HuBERT base model with Low-Rank Adaptation (LoRA), r
+The project accompanies [`DL_Report.pdf`](DL_Report.pdf) and is implemented in Google Colab-oriented Jupyter notebooks.
+## Project Overview
+The classifier predicts one of two labels:
+- `0`: control speech
+- `1`: dysarthric speech
+The dataset loader scans WAV files under folders whose paths contain `con` or `dys`. The current dataset snapshot contains **17,635 recordings**:
+| Class | Recordings |
+|---|---:|
+| Control | 11,456 |
+| Dysarthric | 6,179 |
+To reduce speaker leakage, the notebooks use speaker-independent splits rather than randomly assigning individual recordings:
+| Split | Recordings | Control | Dysarthric |
+|---|---:|---:|---:|
+| Train | 11,588 | 7,100 | 4,488 |
+| Validation | 2,529 | 2,261 | 268 |
+| Test | 3,518 | 2,095 | 1,423 |
+The test speakers are held out from training. The notebooks identify the intended test speakers as M01, M05, FC01, and MC04, with F01 and FC02 used for validation.
+## Approach
+1. Download and unpack the TORGO audio data.
+2. Load WAV files and infer the binary label from the directory name.
+3. Resample audio to **16 kHz** and pad or truncate each example to **3 seconds**.
+4. Extract representations with `facebook/hubert-base-ls960`.
+5. Apply mean-and-standard-deviation temporal pooling to HuBERT's hidden states.
+6. Classify the pooled representation with a small feed-forward head.
+7. Evaluate at both recording and speaker level.
+The HuBERT backbone is mostly frozen. LoRA adapters are injected into the attention `q_proj` and `v_proj` layers, which keeps the trainable parameter count below 1% of the full model while allowing the representation to 
+## Anti-Overfitting Edition
+[`dysarthria_hubert_lora_antioverfitting.ipynb`](dysarthria_hubert_lora_antioverfitting.ipynb) contains the more heavily regularized experiment described in the report. It includes:
+################ FP-codebase-repo-main
+size:  14M  files:       44
+license:  
+ext: png:17 py:13 md:4 jpg:3 bmp:2 txt:1 toml:1 lock:1 json:1 gitignore:1 
+models: 
+deps: torch torchvision torchaudio mediapipe==0.10.21 opencv-python numpy pandas scikit-learn matplotlib pillow tqdm numpy==1.26.4 pandas==2.2.3 matplotlib==3.10.1 seaborn==0.13.2
+# Facial Paralysis Screening via Subject-Independent Deep Learning on MediaPipe Facial Mesh Representations
+A research-grade binary classification system for facial paralysis screening using convolutional neural networks (CNNs) with subject-independent evaluation. This repository implements a Leave-One-Subject-Out (LOSO) proto
+---
+## Overview
+Facial paralysis, commonly caused by conditions such as Bell's palsy, requires accurate clinical assessment for effective treatment planning. This project investigates whether structural facial geometry, captured via Med
+**Key contributions:**
+- Subject-independent LOSO evaluation protocol across 64 subjects (64 folds), eliminating image-level data leakage.
+- MediaPipe facial mesh representation that encodes facial geometry while discarding appearance-specific confounds.
+- ResNet50-based classification pipeline with subject-level prediction aggregation and validation-derived threshold calibration.
+---
+## Sample Data
+The figure below illustrates the two input representations used in this study. Each row shows a sample from one class; each column shows one representation.
+<p align="center">
+  <img src="figures/sample_comparison.png" alt="Sample comparison: RGB vs Mesh for Normal and Palsy subjects" width="700"/>
+</p>
+<p align="center">
+  <em>Figure 1. Sample facial images showing the two input representations. (a) A normal-subject RGB photograph. (b) The corresponding MediaPipe facial mesh rendering (white wireframe on black background). (c) A palsy-su
+</p>
+> **Note:** The full dataset is not included in this repository. Only single representative samples are provided to illustrate the data format and directory structure.
+---
+## Datasets
+Two publicly available facial image datasets were used:
+| Class | Source Dataset | Subjects | Image Format |
+|-------|---------------|----------|--------------|
+| **Normal** | AFLFP (Australian Facial Landmark and Facial Action Parameter) Database | 32 (selected from 113) | JPEG |
+| **Palsy** | YFP (Youtube Facial Palsy) Dataset | 32 (all available) | BMP |
+The balanced experimental subset comprises **64 subjects** (32 normal, 32 palsy) with a maximum of **64 images per subject**, yielding the two primary data representations:
+################ Facial-Stroke-Recognition-main
+size:  74M  files:     7641
+license:  
+ext: jpg:3758 txt:3743 jsx:50 py:40 csv:16 json:7 joblib:6 svg:4 bat:3 mp4:2 md:2 js:2 
+models: Facial-Stroke-Recognition-main/backend/ml_pipeline/saved_models/shap_explainer.joblib;Facial-Stroke-Recognition-main/backend/ml_pipeline/saved_models/logisticregression_model.joblib;Facial-Stroke-Recognition-main/backend/ml_pipeline/saved_models/scaler.joblib;Facial-Stroke-Recognition-main/backend/ml_pipeline/saved_models/xgboost_model.joblib;Facial-Stroke-Recognition-main/backend/ml_pipeline/saved_models/svm_model.joblib;Facial-Stroke-Recognition-main/backend/ml_pipeline/saved_models/randomforest_model.joblib;Facial-Stroke-Recognition-main/backend/app/ml/assets/face_landmarker.task;
+deps: ﻿absl-py==2.5.0 annotated-doc==0.0.5 annotated-types==0.8.0 anyio==4.15.1 bcrypt==5.0.0 certifi==2026.7.22 cffi==2.1.1 charset-normalizer==3.5.1 click==8.5.0 cloudpickle==3.1.2 colorama==0.4.6 contourpy==1.4.0 cryptography==50.0.1 cycler==0.12.1 dnspython==2.8.0 ecdsa==0.19.2 email-validator==2.3.0 fastapi==0.141.1 flatbuffers==25.12.19 fonttools==4.66.0 greenlet==3.5.6 h11==0.16.0 idna==3.20 jo
+# StrokeCare AI — Explainable AI-Based Stroke Screening, Risk Assessment, Monitoring and Recovery Platform
+> **Clinical Disclaimer:** StrokeCare AI is an AI-assisted screening, risk-factor assessment, awareness, and recovery-support platform. It is **NOT** a medical diagnostic device and does not replace evaluation by a quali
+---
+## 🌟 Platform Capabilities
+1. **AI Facial Screening**:
+   - Multi-mode input: Image Upload, Live Camera with oval face guide, and 5-second Guided Video recording.
+   - Pre-screening quality guard: detects blur, poor lighting, multi-face presence, and head pose tilt.
+   - 468-point 3D MediaPipe Face Landmarker with inter-ocular distance (IOD) scale normalization and mid-sagittal alignment.
+   - Detection of oral commissure elevation, palpebral fissure height balance, and frontalis muscle asymmetry.
+2. **Explainable AI (XAI)**:
+   - Powered by SHAP (SHapley Additive exPlanations) to rank anatomical feature contributions.
+   - Visual landmark mesh and asymmetry line overlays directly rendered on the face.
+3. **Cardiovascular Risk Factor Profiler**:
+   - Evidence-based lifestyle and clinical assessment (AHA/ASA guidelines).
+   - Flags attention-needed indicators without unsupported predictive percentages.
+4. **Personal Baseline & Longitudinal Tracking**:
+   - Save your healthy facial symmetry profile as a baseline reference.
+   - Differentiates natural physiological asymmetry from sudden changes.
+5. **Post-Stroke Recovery Support**:
+   - Log daily facial rehabilitation exercises, speech practice minutes, and therapist goals.
+6. **B.E. F.A.S.T. Emergency Protocol & Timeline**:
+   - Instant emergency action buttons (911 / 112) with symptom onset time recorder.
+7. **Doctor-Patient Collaboration Portal**:
+   - Consented patient review roster with clinical measurements and telemetry.
+   - Exportable, medical-grade PDF clinical reports (ReportLab).
+8. **Educational AI Health Assistant**:
+   - Guardrailed medical education Q&A with automatic emergency escalation.
+---
+## 🏗️ System Architecture & Tech Stack
+- **Frontend**: React 19, Tailwind CSS, Lucide Icons, Recharts, Axios.
+- **Backend API**: Python 3.12, FastAPI, SQLAlchemy 2.0, Pydantic v2, JWT Security (bcrypt).
+- **Computer Vision & ML Core**: MediaPipe 1.0 (Tasks FaceLandmarker), OpenCV, Scikit-learn, XGBoost, SHAP.
+- **Reporting**: ReportLab PDF generator.
+- **Database**: SQLite (default local zero-config) / PostgreSQL production compatible.
+---
+################ HTV-main
+size: 178M  files:     1728
+license:  
+ext: webp:492 ts:116 tsx:44 md:16 mov:10 css:10 mp4:9 json:9 png:7 sql:4 map:4 conf:4 
+models: HTV-main/public/models/hand_landmarker.task;HTV-main/public/models/pose_landmarker_full.task;
+deps: 
+pkg: {   "name": "remotion",   "private": true,   "version": "1.0.0",   "type": "module",   "scripts": {     "dev": "vite --host 0.0.0.0",     "build": "tsc -b && vite build",     "preview": "vite preview --host 0.0.0.0",     "test": "vitest run",     "postinstall": "node scripts/copy-mediapipe.mjs",     "dev:echoes": "vite --host 0.0.0.0 --port 5174 --open /src/features/movement-echoes/demo/index.html",     "build:echoes": "tsc -b && vite build --config vite.echoes.config.ts",     "api:dev": "tsx server/main.ts",     "api:demo": "DEMO_MODE=true tsx server/main.ts",     "api:check": "tsc -p server/
+# ReMotion
+A hand-movement visualization MVP with optional, consented clinician sharing. Record **Finger Spread & Close**, calibrate a comfortable reference, and replay estimated 3D landmarks alongside a reference ghost. This is a 
+See [backend setup and synced Progress history](server/README.md) for TigerData, R2/S3, Gemini, offline uploads, and the local synthetic demo. Live cloud verification requires configured credentials.
+## Run
+Node.js 22.12+ (or 20.19+) is required. Developed and checked with Node 24.
+```sh
+npm install
+npm run dev
+```
+Open **http://localhost:5173**. The development server uses port 5173; free that port first if it is occupied. For a production build:
+```sh
+npm run build
+npm run preview
+```
+The production preview is normally http://localhost:4173. Deploy `dist/` to any static HTTPS host. Camera access requires localhost or HTTPS. The camera and movement features need no backend or API key. Voice-led practic
+```sh
+npm test
+```
+## Try it
+- **Explore a sample** opens a clearly labeled, synthetic 24-second session without camera permissions. Orbit the 3D hand, switch layers, scrub the timeline, select amber differences, change replay speed, or inspect the 
+- **Practice** opens an exercise menu. Finger Spread & Close is the only available exercise. Definitions in `src/lib/exercises.ts` supply each listed exercise’s name, instructions, pace, repetitions, phase model, and tar
+- **Start lesson** connects ElevenLabs, then opens the camera. The coach asks for your physical “left hand” or “right hand”; the model’s predicted hand never substitutes for that confirmation.
+- Say **ready** to capture a stable neutral pose, then again at a comfortable spread. Captures require 1.2 seconds of continuously tracked, stable observations. Say **begin** after calibration to start the countdown and 
+- Say **6 seconds**, **8 seconds**, or **10 seconds** to choose your pace before practice. Say **stop** or **pause**, or use the visible Stop control, to end practice with its actual partial data. A voice disconnection a
+- After neutral capture, ask for **reference video** to reveal a local file picker in the coach panel. The browser derives an exemplar target from the clip; it is not a clinical standard. For prescribed adjacent finger-a
+- Captions and a typed-reply field provide access to the same coach-driven flow. Replies are deliberately explicit: ambiguous answers or “not ready” never advance a step. Say **retry camera** to reconnect or repeat, **re
+- **Analyze My Movement** opens the actual recording and saves its landmark data locally. The journal supports replay, export, deletion, and two-session comparisons. Samples remain labeled and only save when explicitly r
+## Measurement model
+MediaPipe Hand Landmarker 1.1.1 estimates 21 image landmarks and 21 world landmarks. The original image/world estimates are retained in recordings along with palm-normalized points. The wrist is the origin; an orthonorma
+Adjacent finger-axis separation uses the 3D MCP-to-tip directions (thumb: landmark 2 to 4). Values are estimated degrees, not clinical joint range of motion. The reference interpolates between the measured neutral and ta
+################ Hand-Rehab-AI-main
+size:  25M  files:      114
+license: LICENSE  MIT License  Copyright (c) 2026 HandRehab-AI Research Team 
+ext: py:39 csv:23 png:13 md:10 txt:7 gitkeep:5 pt:3 js:3 wasm:1 task:1 mjs:1 jsonl:1 
+models: Hand-Rehab-AI-main/results/best_diary_model.pt;Hand-Rehab-AI-main/results/best_trend_model.pt;Hand-Rehab-AI-main/app/frontend/vendor/hand_landmarker.task;Hand-Rehab-AI-main/data/processed/glove_100d_matrix.pt;
+deps: torch numpy<2 pandas scikit-learn nltk gensim mediapipe opencv-python matplotlib seaborn flask werkzeug shap pytest jupyter 
+# HandRehab-AI: Multimodal Post-Surgical Hand Rehabilitation Monitoring
+[![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![MediaPipe](https://img.shields.io/badge/MediaPipe-Tasks%20Vision%20JS-0078D4?style=flat-square)](https://developers.google.com/mediapipe)
+[![Flask](https://img.shields.io/badge/Flask-API%20Backend-000000?style=flat-square&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![Tests](https://img.shields.io/badge/Tests-60%2F60%20Passing-brightgreen?style=flat-square)](tests/)
+[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+[![Deterministic](https://img.shields.io/badge/Seed-42%20Fixed-purple?style=flat-square)](AGENTS.md)
+> **Conference Paper Title:** *HandRehab-AI: Monitoring Hand Recovery Using Patient Diaries and Computer Vision*  
+> **Subtitle:** *Combining Daily Symptom NLP and Real-Time Camera Tracking for Post-Surgical Recovery Monitoring*
+HandRehab-AI is an end-to-end multimodal deep learning and computer vision system designed to bridge the post-operative monitoring gap between infrequent clinical checkups. It couples **subjective free-text patient diari
+---
+## Table of Contents
+- [Clinical Problem & Motivation](#clinical-problem--motivation)
+- [Key Features](#key-features)
+- [System Architecture](#system-architecture)
+- [Empirical Benchmarks & Results](#empirical-benchmarks--results)
+- [User Interface Walkthrough](#user-interface-walkthrough)
+- [Repository Structure](#repository-structure)
+- [Quick Start Guide](#quick-start-guide)
+- [API Reference](#api-reference)
+- [Test Suite](#test-suite)
+- [Clinical & Scientific Disclaimers](#clinical--scientific-disclaimers)
+- [Citation & License](#citation--license)
+---
+## Clinical Problem & Motivation
+Each year, millions of patients undergo complex hand surgeries, including:
+- **Flexor Tendon Repair (Zone II - "No Man's Land")**
+- **Extensor Tendon Repair (Zone IV / VI)**
+- **Distal Radius Fracture Fixation (Colles / Smith)**
+- **Carpal Tunnel Decompression (Median Nerve Release)**
+- **Post-Traumatic General Hand Stiffness**
+Post-operative recovery requires weeks of progressive, controlled tendon gliding and joint motion. However, outpatient follow-up visits are typically scheduled **2 to 4 weeks apart**. During the intervals between visits,
+1. **Adherence and Form Uncertainty:** Patients are unsure if their movement range is adequate or if excessive force is being exerted, risking tendon rupture or scar adhesions.
+2. **Subjective Symptom Obfuscation:** Nuanced symptoms ("dull ache in the palm", "fingers lock up in the morning") are poorly quantified on static 1-to-10 numerical scales.
+################ HandRehab-main
+size: 5.2M  files:      332
+license:  
+ext: meta:160 cs:57 asset:35 png:27 unity:17 mat:17 json:4 uss:3 md:2 fbx:2 wlt:1 vsconfig:1 
+models: 
+deps: 
+# HandRehab
+Hand rehabilitation app made with Unity 6.6 and C#. It tracks the patient's hand with a normal webcam using Google MediaPipe.
+## What it does
+- Shows the live webcam image (mirrored)
+- Tracks one hand with 21 points and draws the skeleton on the video
+- Lets you choose the training hand (Left / Right / Auto)
+- Smooths the tracking to reduce jitter
+- Measures finger flexion (MCP, PIP, DIP): + bent, − overextended
+- Zero calibration with a flat hand (Z = zero, X = clear)
+- Shows pinch distance, hand openness and tracking speed
+## What is in the project
+- `MediaPipeHandSource` – webcam + MediaPipe hand tracking
+- `HandAngleTracker` / `HandMetrics` – angles and measurements
+- `HandSkeletonOverlay` – draws the hand
+- `HandTrackingDebugPanel` – on-screen numbers
+- `HandTrackingSceneBuilder` – menu **HandRehab → Create Hand Tracking Scene**
+## Next
+- Rehabilitation games
+## Credits
+- [MediaPipe](https://github.com/google-ai-edge/mediapipe) (Google) and [MediaPipe Unity Plugin](https://github.com/homuler/MediaPipeUnityPlugin) (homuler)
+################ MotionBridge-main
+size: 7.9M  files:       27
+license:  
+ext: py:15 md:3 yaml:2 mp4:2 txt:1 sh:1 ino:1 gitignore:1 docx:1 
+models: 
+deps: # Core pipeline opencv-python mediapipe numpy pyyaml pyserial  # Rendering (game layer) pygame PyOpenGL PyOpenGL_accelerate  # Not currently required: the LSTM completion path in completion.py imports # `lstm_predictor`, a module that was never implemented (see README). Only # add a torch/etc. dependency here if you build that module out. 
+# MotionBridge — Sensor-Driven Motion Amplification and Gamified Rehabilitation for Post-Stroke Upper-Limb Motor Recovery
+> **Team project** — Bao Do, Anudamodaran Kumarakurup, Tejas Mathur Sriganesh.
+> Advanced Mechatronics (ROB-GY 6103), New York University, Spring 2026.
+>
+> This repository is a copy published under my own account for portfolio purposes.
+> The original upload lives at [baodo0710/MotionBridge](https://github.com/baodo0710/MotionBridge)
+> and remains the canonical source.
+MotionBridge is a **camera-based upper-limb motion sensing and amplification system** integrating monocular pose estimation, per-joint Kalman filtering, and kinematic motion completion to transform partial arm movements 
+**Team:** Bao Do, Anudamodaran Kumarakurup, Tejas Mathur Sriganesh
+---
+## Clinical Motivation and Problem Statement
+Stroke is the leading cause of long-term adult disability in the United States, with 55–75% of survivors exhibiting persistent upper-limb motor impairment. Recovery depends on **high-repetition, goal-directed movement pr
+- **The Accessibility Barrier** — Handheld controllers assume intact grip strength and fine finger dexterity, prerequisites that many hemiparetic stroke survivors do not possess.
+- **The Adherence Barrier** — Unstructured repetitive exercise is cognitively taxing and lacks the reward scheduling necessary to sustain engagement without clinical supervision.
+- **The Economic Barrier** — Clinical-grade motion capture systems (marker-based optical tracking, depth-sensing arrays such as Microsoft Kinect, and commercial platforms such as Pablo or Tyromotion) are prohibitively ex
+MotionBridge addresses these barriers through a **technique-centric design philosophy**: the patient's own arm serves as the controller (eliminating grip requirements), partial movements are kinematically amplified into 
+---
+## System Architecture
+```
+USB Webcam (30 Hz) ──▶ tracker.py (MediaPipe Pose, 33 landmarks → 5 right-arm joints)
+                              │
+                              ▼
+                      estimator.py (per-joint 6-state Kalman filter, Mahalanobis outlier rejection)
+                              │
+                              ▼
+                      completion.py (anchored amplification × velocity lead × per-axis weighting)
+                              │
+                              ▼
+               main.py ──▶ pygame / PyOpenGL window (3D arm avatar + therapeutic game paradigm)
+                              ▲
+                              │
+ESP32 ──UART 115200 baud, 100 Hz──▶ arduino.py (dual MPU6050 IMU + MyoWare EMG → 
+                                                   steadiness metric, EMG burst trigger)
+################ NRC-rehab-main
+size:  60K  files:       12
+license:  
+ext: py:9 txt:2 md:1 
+models: 
+deps: python==3.7.15 pyyaml==6.0  numpy==1.21.6 scikit-learn==0.22.2.post1 torch==1.12.0 scipy==1.7.3 einops==0.6.1 wandb==0.18.7 matplotlib==3.5.3 seaborn==0.12.2 pandas==1.3.5 
+### NRC-rehab
+They can be expanded with Post-Stroke rehabilitation action Recognition [__MMeViT__](https://github.com/ye-Kim/MMeViT),  
+for end-to-end Domiciliary Stroke rehabilitation System.
+<br>
+<br>
+# RAST-G@
+This is an official implementation of arXiv paper: [AI-Based Stroke Rehabilitation Domiciliaty Assessment System with ST-GCN Attention](https://arxiv.org/abs/2510.00049)
+<br>
+## Overview
+<img width="3684" height="1755" alt="fig3" src="https://github.com/user-attachments/assets/c6b82aac-a2df-41d4-bf7d-587c4e06685e" />
+We evaluate in-home rehabilitation movements using XYZ skeleton sequences extracted from RGB-D cameras and annotated with expert therapist scores. RAST-G@ predicts a 50 scale score for each input action using an ST-GCN w
+<br>
+<br>
+## Requirements
+To install libraries, run pip install -r <code>requirements.txt</code>  
+<br>
+## Files
+Please refer only to the RAST-G@ directory. This repository is positioned one level above the core model to enable extension and integration with other models and codebases.
+- <code>train.py</code> : Python script to launch model training
+- <code>data_processing.py</code> : Script that constructs the training set and returns a __torch.utils.data.Dataset__ object.
+- <code>RAST-process.py</code> : Utility functions for per-frame preprocessing
+- <code>caseRecord</code> : In every epoch metrics and training configuration are written to __description.txt__
+- <code>net</code> : Directory containing the model implementation.
+<br>
+## Train
+please run this:
+<pre><code>python RAST-G@/train.py -m this is example log from RAST-G@ training.\
+--ex_train [your_train_data.csv]\
+--ex_test [your_test_data.csv]\
+... #other args ...
+</code></pre>
+<br>
+### Citation
+If you found this repo useful, please consider citing our paper.
+<pre><code>@article{lim2025aibasedstrokerehabilitationdomiciliary,
+################ Stroke_Rehab_System-main
+size:  75M  files:      173
+license:  
+ext: js:75 py:30 json:14 wav:12 m4a:12 png:6 pth:4 md:3 gitignore:2 yaml:1 txt:1 sql:1 
+models: Stroke_Rehab_System-main/backend/models/lstm_sit_to_stand.pth;Stroke_Rehab_System-main/backend/models/lstm_shoulder_flexion.pth;Stroke_Rehab_System-main/backend/models/lstm_knee_extension.pth;Stroke_Rehab_System-main/backend/models/lstm_hand_to_mouth.pth;
+deps: 
+# Stroke Rehab System
+Mobile-Based Computer Vision and Machine Learning application for stroke rehabilitation.
+Forged and run on NVIDIA Blackwell architecture (RTX 5060 Ti) with PyTorch 2.11.0+cu128.
+## Project Goal
+This system acts as a digital physical therapist by combining:
+1. React Native mobile app for guided exercise sessions.
+2. MediaPipe pose extraction for 33-point skeletal tracking.
+3. LSTM-based movement form classification (correct vs incorrect).
+4. Random Forest recommendation engine for adaptive exercise plans.
+## Why This Matters
+Stroke patients often lose supervised feedback after clinic sessions. This project closes that gap with real-time guidance, safer at-home rehabilitation, and progress-aware exercise recommendations.
+## Project Structure
+```text
+Stroke_Rehab_System/
+├── README.md
+├── docker-compose.yaml
+├── datasets/
+│   ├── archive/
+│   ├── Ready_Dataset/
+│   └── processed_data/
+├── backend/
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   ├── main_api.py                 # thin FastAPI entry, mounts routers
+│   ├── cloudflared/
+│   │   └── cloudflared.exe
+│   ├── models/
+│   │   ├── lstm_weights.pth
+│   │   └── rf_recommender.pkl
+│   ├── core/                       # domain logic (pure functions, no FastAPI)
+│   │   ├── auth.py                 # JWT verification + patient-ownership guard
+│   │   ├── exercise_catalog.py     # catalog + difficulty overlays + body-area filter
+│   │   ├── mediapipe_vision.py     # MediaPipe pose extraction
+│   │   ├── neural_network.py       # LSTM form classifier
+│   │   ├── recommender.py          # trajectory-adapted session picker (dual-mode variants)
+################ TRSPD-master
+size: 4.3M  files:        5
+license:  
+ext: yml:1 xlsx:1 py:1 mp4:1 md:1 
+models: 
+deps: 
+# TRSPD
+Toronto Rehab Stroke Posture Detection Dataset
+This notebook describes the dataset accompanying the following papers: 
+**Dataset:**           
+[1] Elham Dolatabadi, Ying Xuan Zhi, Bing Ye, Marge Coahran, Giorgia Lupinacci, Alex Mihailidis, Rosalie Wang and Babak Taati, The Toronto Rehab Stroke Pose Dataset to Detect Compensation during Stroke Rehabilitation The
+**Baseline Results:**
+[2] Y. X. Zhi, M. Lukasik, M. Li, E. Dolatabadi, R. H. Wang, and B. Taati. Automatic Detection of Compensation during Robotic Stroke Rehabilitation Therapy. IEEE Journal of Translational Engineering in Health and Medicin
+The dataset is available here: https://www.kaggle.com/derekdb/toronto-robot-stroke-posture-dataset/data.
+The data includes 25 joint positions extracted from the depth videos captured by Microsoft Kinect v2 of 9 stroke survivors and 10 healthy participants when they were operating on a stroke rehabilitation robot. The demogr
+################ Therapeutic-Hand-Rehab-Game-main
+size: 7.5M  files:       11
+license:  
+ext: py:6 txt:1 task:1 md:1 gitignore:1 csv:1 
+models: Therapeutic-Hand-Rehab-Game-main/hand_landmarker.task;
+deps: opencv-python>=4.8.0 mediapipe>=1.2.0 pygame>=2.5.0 numpy>=1.24.0 
+# 🖐️ Hand Rehab Game — Touchless Hand Physical Therapy
+A computer-vision-powered interactive rehabilitation game designed to assist individuals recovering from hand, wrist, or finger injuries (such as post-fracture cast removal, tendon repair, or mild stroke recovery) in pra
+---
+## 🌟 Key Features
+1. **Touchless Interaction via Laptop Webcam:**
+   - No costly specialized hardware or wearable glove sensors required.
+   - Uses standard laptop webcams with Google MediaPipe's pre-trained deep-learning hand landmark models.
+2. **Tremor Damping (Exponential Moving Average Filter):**
+   - Patients recovering from hand trauma or nerve injuries often experience micro-tremors or shakiness.
+   - An integrated EMA smoothing filter stabilizes the virtual cursor and ball to prevent frustration.
+3. **Intentional Pinch-to-Grab & Persistence Buffer:**
+   - Dual-threshold hysteresis prevents the ball from dropping mid-air if your grip slightly sways while lifting.
+   - Requires an intentional opening motion to release.
+4. **3 Adaptive Therapy Levels:**
+   - **Easy (Gentle):** 3 large balls (Red, Green, Blue) with a generous pinch zone for stiff joints or early post-cast recovery.
+   - **Medium (Standard):** 4 balls (Red, Green, Blue, Yellow) for active physical therapy.
+   - **Hard (Precision):** 6 smaller balls (adds Orange and Purple) requiring fine finger opposition and endurance.
+5. **Quantitative Performance Tracking & Session Reports:**
+   - Tracks total repetitions, grasp accuracy %, movement time, and average hold duration.
+   - Automatically exports anonymized session logs to `sessions/rehab_sessions_log.csv` for personal or therapist review.
+---
+## 🛠️ Architecture & Tech Stack
+```text
+Therapeutic_Hand_Rehab_Game/
+│
+├── main.py              # Main application loop, state machine & camera preview
+├── hand_tracker.py      # OpenCV webcam capture, MediaPipe HandLandmarker, tremor damping
+├── game_engine.py       # Colored balls, target containers, particles & metrics
+├── ui_components.py     # Hand skeleton visualization, grip meter, HUD & summary modals
+├── sound_effects.py     # Procedural audio chime synthesis (zero external audio files needed!)
+├── config.py            # Color palettes, difficulty settings & geometry
+├── requirements.txt     # Dependency specifications
+└── hand_landmarker.task # MediaPipe Tasks vision model file
+```
+################ asr-dysarthria-main
+size: 2.2M  files:       83
+license:  
+ext: pyc:15 py:15 tsx:10 ts:7 log:7 json:6 md:3 png:2 ipynb:2 gitignore:2 cjs:2 yml:1 
+models: 
+deps: # This file may be used to create an environment using: # $ conda create --name <env> --file <this file> # platform: osx-arm64 aiofiles=23.2.1=pyhd8ed1ab_0 aiohttp=3.9.5=py310hd125d64_0 aiosignal=1.3.1=pyhd8ed1ab_0 alembic=1.13.1=pypi_0 altair=5.3.0=pyhd8ed1ab_0 annotated-types=0.6.0=pyhd8ed1ab_0 antlr4-python3-runtime=4.9.3=pypi_0 anyio=3.7.1=pyhd8ed1ab_0 aom=3.9.0=h537b5a7_0 async-timeout=4.0.3=
+# ASR Dysarthria
+Automatic speech recognition for people with dysarthria
+This repo is under heavy research and development and so the README.md is outdated. Sorry!
+I deployed a web page so you can use a model in your browser: https://asr-dysarthria-preliminary.pages.dev/
+## Training
+Use this Jupyter Notebook [wav2vec2-large-xls-r-300m-dysarthria-big-dataset.ipynb](wav2vec2-large-xls-r-300m-dysarthria-big-dataset.ipynb) to train your own model
+## Installation
+Prerequisities:
+- Python >= 3.10
+- Anaconda
+Steps:
+- `conda install --file requirements.txt`
+## Inference
+In directory cli-app:
+Run model.safetensors: `python -m run`
+Run ONNX: `python -m onnx_run`
+Adjust these scripts if needed (by default they translate a `file.wav` file in `cli-app` folder)
+## Deploying
+Download and convert trained model (model.safetensors file)
+```sh
+mkdir models
+python scripts/convert_model.py --url https://huggingface.co/jmaczan/wav2vec2-large-xls-r-300m-dysarthria-big-dataset/resolve/main/model.safetensors --output models
+```
+Serve it
+```
+################ c-programming-games-main
+size:  24K  files:        3
+license:  
+ext: c:2 md:1 
+models: 
+deps: 
+Stroke-Related Cognitive Impairment
+By- Santanu Maity (39)
+Stroke is out when the blood supply to part of the brain is broken off or when a brain’s blood vessel gives out. As the brain controls many functions in the body, stroke can play out in how you move as well as how you th
+Attention problems may make it difficult for a person to concentrate on one activity for a long time. They may become distracted easily or have trouble following instructions with several steps.
+Memory problems are also common. A person may have difficulty remembering names, instructions, appointments, or information they have recently learned. Sometimes they may remember something after being given a small remi
+Visual processing can also be affected. A person may have difficulty noticing objects, understanding where things are located, or following a moving object. This can present a challenge for some every day activities. Aft
+Simple rehabilitation exercises can be made into games so that the activities are easier to practise repeatedly. A game can also record basic results such as accuracy, reaction time, and progress over several attempts.
+The main idea of this project is to create a simple game that focuses on one or more cognitive abilities affected after stroke. It should be easy to understand and should not be treated as a medical test.
+Figuring Out:-
+1. Pattern Memory Game:-
+A short sequence of letters, numbers, or objects appears on the screen for a few seconds.
+For example: A S D F
+The sequence then disappears and the player has to enter or select the same sequence.
+The sequence can become longer in each round.
+Measure:
+Memory
+Accuracy
+Number of mistakes
+Progress between attempts
+This game mainly focuses on memory and attention.
+2. Target Finding Game:-
+Different shapes or objects appear at random positions on the screen.
+The player has to find a particular target, such as a circle or a specific symbol, as quickly as possible.
+The target can change in every round.
+Measure:
+Reaction time
+Accuracy
+Missed targets
+This can be used to practise attention and visual processing.
+3. Visual Tracking Game:-
+A small target moves around the screen.
+The player has to follow the target using a mouse or keyboard.
+The movement can start slowly and become slightly faster in later rounds.
+Measure:
+Tracking accuracy
+################ dysarthria-main
+size:  71M  files:     1795
+license:  
+ext: csv:858 json:544 png:185 pdf:102 py:43 md:41 ipynb:11 txt:9 yml:1 gitignore:1 
+models: 
+deps: # Lightweight synthetic reproducibility tests; no audio or pretrained weights. numpy==2.5.3 pandas==3.0.5 scipy==1.18.1 scikit-learn==1.9.1 # Runtime and notebook dependencies for the local Apple Silicon setup. # These are installed only into this project's .venv. numpy==2.5.3 pandas==3.0.5 scipy==1.18.1 scikit-learn==1.9.1 matplotlib==3.11.2 seaborn==0.13.2 librosa==1.0.0 soundfile==0.14.0 tqdm==
+# Dysarthria detection research
+This repository contains the code, executed notebooks, publication figures, and compact result tables for a sequence of dysarthria detection experiments. The main studies use speech recordings from **TORGO** for training
+**Start here:** Read the [V10.4 results](v10/v10.4/RESULTS.md) for the latest follow-up analyses. The [V10 publication tables and figures](v10/publication/) summarize the frozen reference model and its comparisons. The n
+The [manuscript revision suggestions](MANUSCRIPT_REVISION_SUGGESTIONS.md) supply a revised abstract and conclusion plus shorter Tables 7 and 10, with the original wording and reasons for each change. Compact views of the
+## Reproducibility status
+The V4–V9 folders document historical development. V10 is the frozen publication reference; V10.4 contains secondary, post hoc analyses. The reference uses frozen WavLM Base representations, a speaker-attention head, nes
+| Stage | Command | Required inputs | Verified status |
+| --- | --- | --- | --- |
+| Lightweight checks | `python -m unittest -q tests.test_v10_4_reproducibility` | Python 3.12 and `requirements-ci.txt` | PASS in a fresh local CI environment (10 tests); remote CI NOT TESTED |
+| Local preflight | `.venv/bin/python v10/v10.4/preflight.py` | Pinned environment, frozen V8/V10 inputs, TORGO audio | PASS on the research machine; BLOCKED on a fresh clone |
+| Frozen-input audit | `.venv/bin/python v10/v10.4/run_v10_4.py audit` | 159 manifest entries, including 158 frozen inputs | PASS on the research machine; BLOCKED on a fresh clone |
+| V10 reference training | Run the executed [`v10/dysarthria_10.ipynb`](v10/dysarthria_10.ipynb) | Authorized corpora, frozen V8 cache and weights | NOT TESTED in this audit |
+| V10.4 secondary analyses and report | `.venv/bin/python v10/v10.4/run_v10_4.py all` | Frozen inputs and authorized TORGO audio | PASS on the research machine; BLOCKED on a fresh clone |
+See [REPRODUCIBILITY_AUDIT.md](REPRODUCIBILITY_AUDIT.md) for commands, hashes, remaining limits, and the distinction between a validated local rerun and public-clone reproduction. The dataset-free [GitHub Actions workflo
+## Repository guide
+| Path | Contents |
+| --- | --- |
+| [`v4/`](v4/)–[`v6/`](v6/) | Historical notebook experiments and their small saved figures/results. |
+| [`v7/`](v7/) | Methodology repair, grouped speaker evaluation, external validation code, and selected publication outputs. |
+| [`v8/`](v8/) | Main WavLM speech-only notebook, publication workflow code, figures, and tables. |
+| [`v9/`](v9/) and [`v9/v9_publication/`](v9/v9_publication/) | Active-speech experiment, generated publication products, and feasibility audit. |
+| [`v10/`](v10/) | Frozen V8-preserving reference study, diagnostics, and publication products. |
+| [`v10/v10.4/`](v10/v10.4/) | Latest secondary analyses, Python modules, result summaries, and figures. |
+| [`tests/`](tests/) | Repository-level publication checks; V8-specific tests are under [`v8/tests/`](v8/tests/). |
+The version folders are retained because later analyses refer to frozen inputs and earlier protocols. The large local artifacts were left in place on the research machine but are excluded from Git: raw corpora, downloade
+## Results and figures
+The figures below are included in this repository and display directly on GitHub. ROC-AUC measures how well scores rank speakers across possible thresholds; balanced accuracy averages sensitivity and specificity at a cho
+### V10.4: threshold, duration, and background controls
+![Three V10.4 charts: threshold rule, duration increment, and background-edge control](v10/v10.4/outputs/figures/fig01_v10_4_saved_and_background.png)
+The left panel shows mean balanced accuracy of **0.854** with the original threshold and **0.818** with Youden J; the paired confidence interval for the change includes zero. In the middle, adding V10 scores to a fitted 
+################ freefocusgames-main
+size:  45M  files:      821
+license:  
+ext: tsx:213 mp3:181 png:103 json:87 svg:81 ts:73 md:31 js:10 sql:7 jpg:7 css:7 mjs:5 
+models: 
+deps: 
+pkg: {   "name": "freefocusgames",   "version": "0.1.0",   "private": true,   "engines": {     "node": ">=20.0.0"   },   "scripts": {     "dev": "next dev --turbopack -p 3003",     "generate-i18n": "node scripts/build-i18n-compiled.js",     "check:i18n": "node build-scripts/check-i18n.mjs",     "generate-blog": "node build-scripts/generate-blog-data.js",     "verify:sudoku": "node build-scripts/verify-sudoku-unique.js all 10",     "seo:gsc": "node build-scripts/gsc-keywords.js",     "build": "npm run generate-i18n && npm run check:i18n && npm run generate-blog && next build",     "start": "next sta
+# FreeFocusGames — Brain Training Games & Focus Tools
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL_3.0-blue.svg)](https://www.gnu.org/licenses/agpl-3.0.html)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fwww.freefocusgames.com)](https://www.freefocusgames.com)
+[![Next.js](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
+FreeFocusGames is an open-source collection of browser games and tools for practicing attention, memory, visual search, and reaction speed. Play online, explore the source code, or run the project locally. The site suppo
+**[Play online](https://www.freefocusgames.com) · [Browse all games](https://www.freefocusgames.com/games) · [中文版](https://www.freefocusgames.com/zh)**
+## 🧠 About This Project
+This repository contains the source code for [FreeFocusGames](https://www.freefocusgames.com). It brings together interactive versions of tasks such as Dual N-Back, the Stroop task, and Schulte tables, alongside focus ti
+The source is available for studying how the games generate stimuli, handle input, calculate scores, and display results.
+## 🎮 Included Games & Algorithms
+A selection of the games and tools available on the site. Each name links directly to the playable page.
+| Game or tool | How it works |
+| --- | --- |
+| [Dual N-Back](https://www.freefocusgames.com/games/dual-n-back) | Track visual positions and sounds, then identify matches with the stimuli presented N steps earlier. |
+| [Schulte Table](https://www.freefocusgames.com/games/schulte-table) | Find and select the numbers in a shuffled grid in ascending order while tracking completion time and mistakes. |
+| [Rotating Schulte Table](https://www.freefocusgames.com/games/rotating-schulte-table) | Find numbers 1–42 across three independently rotating rings. Each incorrect click adds two seconds to the final time. |
+| [Stroop Effect Test](https://www.freefocusgames.com/games/stroop-effect-test) | Respond to a word's ink color while ignoring its meaning, then compare response times for matching and conflicting word–color pairs. |
+| [Reaction Time Test](https://www.freefocusgames.com/games/reaction-time) | Wait for the screen to change color, then click or tap. Results show the response time recorded by your browser. |
+| [Digit Span Test](https://www.freefocusgames.com/games/digit-span-test) | Recall visually presented digit sequences in forward or backward order as sequence length increases. |
+| [Sequence Memory Test](https://www.freefocusgames.com/games/sequence-memory-test) | Recall sequences of highlighted blocks in forward or backward order, with adjustable practice and separate challenge leaderboards. |
+| [Pomodoro Timer](https://www.freefocusgames.com/games/pomodoro-timer) | Alternate focused work sessions with breaks using a Pomodoro-style timer. |
+Explore the [full game collection](https://www.freefocusgames.com/games) for more memory games, attention tasks, puzzles, and focus tools.
+## 🎉 For Fun
+- **[SBTI Test](https://www.freefocusgames.com/games/sbti-test)**: A playful, meme-style personality quiz with a shareable result poster.
+- **[10-Second Challenge](https://www.freefocusgames.com/games/challenge-10-seconds)**: Stop the timer as close to 10 seconds as possible, with visible and hidden timer modes.
+## 🛠️ Tech Stack
+- **Framework**: [Next.js 15](https://nextjs.org/) with the App Router and React 19
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **UI components**: [Radix UI](https://www.radix-ui.com/) and [shadcn/ui](https://ui.shadcn.com/)
+################ game-based-rehab-system-main
+size:  32M  files:       85
+license:  
+ext: svg:35 js:31 html:5 mjs:3 md:3 task:2 css:2 woff2:1 wasm:1 gitattributes:1 
+models: game-based-rehab-system-main/vendor/mediapipe/models/hand_landmarker.task;game-based-rehab-system-main/vendor/mediapipe/models/pose_landmarker_full.task;
+deps: 
+# CogniCare: Interactive Game-Based Rehabilitation System
+Browser games for supervised arm, balance, memory and daily-task practice. A webcam tracks the movement games; the others use touch, mouse or keyboard. Everything runs on the device: no account, no server database, and n
+> Research prototype. It is not a medical device, and its measurements have not been validated against clinical instruments. Do not use them alone for treatment decisions.
+## Games
+| Group | Game | What it records |
+|---|---|---|
+| Arm and hand | Reach & Pop (either, left or right hand) | Furthest reach in shoulder widths, time to target, elbow angle, body lean |
+| | Arm Raise | Highest and average raise, time per raise, body lean |
+| | Two-Hand Catch (each bubble accepts only its own hand) | Timing gap between hands, time to target |
+| | Trace the Path (camera or touch) | Accuracy, distance from path, path jitter, time outside |
+| Balance | Lean & Catch (seated or standing) | Lean range left and right, left/right balance, quiet sway |
+| Memory and attention | Find the Colour, Alternate Colours, Basket Sorting, Pattern Repeat | Accuracy, time per choice, longest pattern |
+| Daily tasks | Make tea, Brush teeth, Get ready to go out | Right first time, hints needed |
+Easy, medium and hard, or automatic. Optional practice round. Pause and stop at any time, with the reason saved. Optional pain and tiredness questions. Personal best. Arm Raise and Lean & Catch start by measuring the per
+## For therapists
+1. **Patients**: add a patient. Each gets a code (P01, P02, ...).
+2. **Home**: choose the games in order and press **Start session**. Each game remembers the patient's settings.
+3. **Progress**: one patient and one game at a time. Print, or export all sessions as CSV (codes, no names; free-text notes are left out).
+4. **Settings**: save a backup regularly. Data lives in this browser, unencrypted, and is lost if browser data is cleared.
+Standing balance games need a therapist beside the patient.
+## Run
+ES modules and the webcam need a local server:
+```bash
+git clone https://github.com/Arnav-Shrivastava/game-based-rehab-system.git
+cd game-based-rehab-system
+python -m http.server 8000 --bind 127.0.0.1 --protocol HTTP/1.1
+```
+Open http://localhost:8000 in Chrome or Edge and allow the camera. On another device the site must use https.
+Keep `--protocol HTTP/1.1` (Python 3.11 or newer). Without it, large tracking files can be cut off and the camera games hang while loading.
+## Tests
+################ hand_ai-master
+size: 544K  files:       54
+license:  
+ext: tsx:20 ts:18 svg:3 md:3 json:3 mjs:2 prisma:1 ico:1 gitignore:1 example:1 css:1 
+models: 
+deps: 
+pkg: {   "name": "hand_ai",   "version": "0.1.0",   "private": true,   "scripts": {     "dev": "next dev",     "build": "prisma generate && next build",     "start": "next start",     "lint": "eslint",     "postinstall": "prisma generate"   },   "dependencies": {     "@mediapipe/tasks-vision": "^1.0.1",     "@prisma/client": "6.19.3",     "date-fns": "^4.4.0",     "next": "16.3.6",     "prisma": "6.19.3",     "react": "19.2.8",     "react-dom": "19.2.8",     "recharts": "^3.10.1"   },   "devDependencies": {     "@tailwindcss/postcss": "^4",     "@types/node": "^20",     "@types/react": "^19",     "
+# HandRehab AI
+A computer-vision hand rehabilitation web app — webcam only, no extra
+hardware, no login (role-based profile selection instead).
+## Workflow
+1. **Physician** picks/creates their profile, then demonstrates an exercise in
+   front of the webcam (`Physician → Exercise Library → Calibrate new
+   exercise`). The system tracks the hand with MediaPipe, records the metric
+   over time, and derives thresholds: range of motion, average rep duration,
+   and a smoothness baseline.
+2. The physician assigns the exercise to a patient with a prescribed
+   repetition count (`Physician → Patients → [patient] → Assign from
+   library`).
+3. **Patient** picks their profile (`/patient`), opens an assigned exercise,
+   and performs it in front of the webcam. Live feedback shows a rep counter
+   and a range-of-motion gauge.
+4. On finishing, the system scores the attempt against the physician's
+   calibrated thresholds across four parameters — range of motion, speed,
+   smoothness, and completion — and stores it.
+5. Both the physician (`Patient → Export Report`) and the patient
+   (`My Report`) can open a full report showing every parameter behind the
+   score — target ROM/tempo/smoothness per exercise, every attempt's
+   sub-scores, and a per-repetition breakdown (min/max reached, duration,
+   jerk) — then print it to PDF or download it as CSV (summary or per-rep).
+## Exercise types (v1)
+All three only need one hand's 21 MediaPipe landmarks, no forearm/pose
+tracking:
+- **Fist Open/Close** — average fingertip-to-wrist distance (grip ROM)
+- **Finger Spread** — average distance between adjacent fingertips (abduction)
+- **Thumb Opposition** — thumb-tip to pinky-tip distance
+Rep detection uses a hysteresis state machine over the metric time series
+(`src/lib/handMetrics.ts`), so it's robust to jitter near the midpoint.
+## Stack
+- Next.js (App Router) + TypeScript + Tailwind
+- Prisma + Postgres (Vercel Postgres / Neon / any Postgres works)
+- `@mediapipe/tasks-vision` HandLandmarker — runs entirely client-side in the
+################ intellirehabds-master
+size: 900K  files:        8
+license:  
+ext: py:5 png:1 md:1 ipynb:1 
+models: 
+deps: 
+To use the EDA.ipynb file, please first edit the configs/config_seamer.py file with the correct path to the dataset.
+## Dataset
+You can download the dataset from here: https://zenodo.org/record/4610859 . SkeletonData.zip contains a collection of .csv files, each file representing one gesture repetition and it is the input data used in _EDA.ipynb_
+## Sample Gesture Data Files
+You can find some sample gesture data files in this folder on google drive (the full dataset can be found on Zenodo - link given above): 
+[Sample Gesture Data Files](https://drive.google.com/drive/folders/1Sy7X_XV7g2EYcVnOUyrpYP4QF1d5jpDi?usp=sharing)
+## License and Citation
+The code in this repository is free and can as desired under Creative Commons Attribution 4.0. 
+Please cite the following paper:
+```
+@Article{data6050046,
+AUTHOR = {Miron, Alina and Sadawi, Noureddin and Ismail, Waidah and Hussain, Hafez and Grosan, Crina},
+TITLE = {IntelliRehabDS (IRDS)—A Dataset of Physical Rehabilitation Movements},
+JOURNAL = {Data},
+VOLUME = {6},
+YEAR = {2021},
+NUMBER = {5},
+ARTICLE-NUMBER = {46},
+URL = {https://www.mdpi.com/2306-5729/6/5/46},
+ISSN = {2306-5729},
+DOI = {10.3390/data6050046}
+}
+```
+## Link to the Paper:
+[IntelliRehabDS (IRDS)—A Dataset of Physical Rehabilitation Movements](https://www.mdpi.com/2306-5729/6/5/46)
+## Gesture Details:
+![Gesture Details](https://github.com/nsadawi/intellirehabds/raw/master/GestureDetails.png "Gesture Details")
+################ mirror-hand-main
+size: 884K  files:       48
+license:  
+ext: ts:16 mjs:11 json:6 md:4 jpg:2 glb:2 yaml:1 tsx:1 sh:1 py:1 nvmrc:1 html:1 
+models: 
+deps: 
+pkg: {   "name": "meta-vr",   "version": "0.1.0",   "private": true,   "type": "module",   "scripts": {     "dev": "iwsdk dev restart --open --foreground",     "dev:runtime": "vite",     "dev:down": "iwsdk dev down",     "dev:status": "iwsdk dev status",     "reference:status": "iwsdk reference status",     "reference:warmup": "iwsdk reference warmup",     "typecheck": "tsc --noEmit",     "build": "vite build",     "preview": "vite preview"   },   "dependencies": {     "@iwsdk/core": "1.1.0",     "@pmndrs/uikit": "^1.0.74",     "@pmndrs/uikit-horizon": "^1.0.74",     "@pmndrs/uikit-lucide": "^1.0.7
+# Mirror Hand
+A three-minute daily hand practice for Meta Quest and Meta VR Glasses, inspired
+by mirror therapy. You move the hand that moves more easily; in the headset,
+your other hand follows it like a reflection. At the end the mirror switches
+off, you try the other hand on its own, and the app records how far it opened
+today.
+Hands only. Seated. No controllers, no account, nothing uploaded.
+**Try it in Quest Browser:** https://shiv-aurora.github.io/mirror-hand/
+![Two hands opening over two water lilies; the left one is the reflection](docs/open-close.jpg)
+**Not a medical device.** Mirror Hand has not been tested with patients and is
+not a substitute for care from a clinician. The number it shows is an estimate
+from headset hand tracking, not a clinical measurement.
+## Why
+Mirror therapy is an established technique in stroke rehabilitation: a person
+watches the reflection of their stronger hand in a mirror placed where the
+weaker hand would be, so it looks as if the weaker hand is moving. A 2018
+Cochrane review (Thieme et al., 62 studies, 1,982 participants) found
+moderate-quality evidence that it improves motor function after stroke, as an
+addition to usual rehabilitation.
+A physical mirror box only shows one flat view and needs setting up each time.
+A headset can draw the reflected hand in the place where the real hand should
+be, in three dimensions, and can hide the real one. This is also why Mirror
+Hand is fully virtual and does not use passthrough: the illusion depends on
+not seeing the hand that is not moving.
+## A session
+1. **Choose** — hold up the hand that moves more easily.
+2. **The mirror** — that hand now drives both. Touch your hands together to begin.
+3. **Open and close** — six slow open-and-close movements; two water lilies follow.
+4. **Finger touches** — thumb to each fingertip in turn; each touch rings a lantern.
+5. **Reach** — move both hands out to pairs of fireflies and hold.
+6. **Your turn** — the mirror switches off. Open and close the other hand as far
+   as is comfortable for twenty seconds.
+7. **One question** — "How did that feel?": fine, a bit sore, or painful.
+   Waiting is also an answer.
+8. **Summary** — how far that hand moved, as a share of the stronger hand's own
+################ mirror-therapy-main
+size: 465M  files:     3924
+license:  
+ext: meta:2133 cs:797 prefab:185 wav:150 mat:141 png:94 asset:62 shader:57 unity:48 jpg:47 fbx:44 anim:18 
+models: mirror-therapy-main/MirrorTherapyVR/Assets/Models/brush/Make up brush--9fw1DTONoen/Make-up brush.bin;
+deps: 
+################ mmc-upper-limb-main
+size: 200K  files:       34
+license: LICENSE  MIT License  Copyright (c) 2026 Daniel Amrhein 
+ext: py:27 ipynb:3 toml:1 md:1 gitignore:1 
+models: 
+deps: 
+# How Trustworthy Are Webcam-Based Upper-Limb Movement Quality Measures?
+Self-study computer vision project on **markerless motion capture (MMC) for upper-limb stroke rehabilitation**.
+Kinematic measures of the drinking task — movement time, smoothness (number of movement units),
+trunk displacement, elbow extension, shoulder elevation — separate impairment levels after stroke and
+track recovery ([Alt Murphy et al. 2011](https://doi.org/10.1177/1545968310370748), 2012, 2013). They
+normally need a marker-based lab. Multi-camera MMC with biomechanical fitting already comes close to
+it ([Unger et al., ICORR 2025](https://arxiv.org/abs/2411.14992)). For **home rehabilitation with a single
+webcam**, three questions are still open:
+1. How accurate are current monocular pose models on these *clinical measures*, not just on joint positions?
+2. How strongly do viewpoint, occlusion and image quality affect them?
+3. Can the system say **when a measure is not trustworthy** (calibrated uncertainty from one camera)?
+## Plan
+| Phase | Goal | Status |
+|---|---|---|
+| 0 · Setup | Repo, measures (Alt Murphy definitions) with tests, REHAB24-6 loader | ✅ |
+| 1 · Benchmark | MediaPipe, SAM 3D Body (later RTMW + lifting) vs. mocap: joint angles and measures (Bland-Altman, ICC) — pipeline ✅, runs 🚧 | 🚧 |
+| 2 · Biomechanical fit | Arm + trunk kinematic model (constant bone lengths, joint limits, smoothness) vs. raw keypoints — model + tuning ✅, evaluation 🚧 | 🚧 |
+| 3 · Robustness | Viewpoint (front / half-profile / profile), occlusion, resolution, frame rate, blur | ⏳ |
+| 4 · Method | Calibrated per-measure uncertainty from a single camera (ensembles, TTA, Laplace around the fit) | ⏳ |
+| 5 · Application | Compensation on real stroke data (Toronto Rehab), own webcam drinking-task demo | ⏳ |
+## Data
+| Dataset | Content | Role |
+|---|---|---|
+| [REHAB24-6](https://zenodo.org/records/13305826) | 10 subjects, 2 RGB views + OptiTrack, 6 rehab exercises, viewpoint labels | main ground truth (CC BY-NC 4.0) |
+| Human3.6M | 4 views + Vicon; *Eating / Phoning / Smoking* as hand-to-mouth proxy | drinking-task proxy |
+| [MoVi](https://www.biomotionlab.ca/movi/) | 90 subjects, video + mocap + IMU | cross-subject validation |
+| [TotalCapture](https://cvssp.org/data/totalcapture/) | 8 views, 13 IMUs, Vicon | viewpoint study |
+| [Toronto Rehab Stroke Pose](https://dl.acm.org/doi/10.1145/3154862.3154925) | Kinect skeletons, 9 stroke survivors, expert compensation labels | real patient data |
+No public dataset contains video + optical mocap of stroke survivors performing the drinking task; ground
+truth therefore comes from healthy subjects (see limitations).
+## Repository layout
+```
+src/mmcul/kinematics.py        canonical joints, trunk frame, elbow flexion, shoulder elevation
+src/mmcul/measures.py          Alt Murphy measures: MT, NMU, peak speed, trunk displacement, ...
+src/mmcul/datasets/rehab24.py  REHAB24-6 download (incl. single files from the zips), segmentation, ground truth
+################ neural-hand-main
+size:  72K  files:        7
+license:  
+ext: py:2 ino:2 txt:1 md:1 gitignore:1 
+models: 
+deps: # MirrorHand Dependencies # Compatible with Python 3.9 - 3.12 # # MediaPipe Note: We pin mediapipe to 0.10.14 with opencv-python 4.10.0.84. # This provides the self-contained MediaPipe Solutions API (mp.solutions.hands) # which bundles the hand landmark neural network models directly within the package, # avoiding runtime model bundle downloads and setup friction during hackathons.  opencv-python=
+# MirrorHand: Assistive Hand Rehabilitation & Mirroring Glove
+> **Medical Disclaimer**: MirrorHand is a 24-hour hackathon research prototype designed to explore assistive device concepts and mirror therapy for hemiplegic cerebral palsy. It is **NOT** a medical device and is not cer
+---
+## 🖐️ Project Overview
+MirrorHand tracks the user's dominant hand in real-time using a standard laptop webcam and computer vision (MediaPipe Hands). It computes normalized finger curl metrics (0.0 = open, 1.0 = fully closed) for the **Thumb** 
+---
+## ⚡ Hardware & Wiring Specification
+### Bill of Materials
+- **Microcontroller**: Arduino UNO R4 WiFi (Renesas RA4M1 32-bit ARM Cortex-M4)
+- **Servos**: 2× Tower Pro SG92R Micro Servos (Pin 9 = Index, Pin 10 = Thumb)
+- **Power**: External 5V Power Supply (e.g., USB 5V power bank or 4×AA battery pack)
+- **Safety**: 1× Pushbutton (Momentary NO switch) for emergency kill switch
+- **Glove & Tendons**: Lightweight glove/brace, low-stretch fishing line (tendons), elastic rubber bands (return springs), 3D-printed or spool servo horns.
+### Arduino UNO R4 WiFi Wiring Table
+| Component | Wire Color / Terminal | Arduino UNO R4 Pin | External 5V Power Supply |
+| :--- | :--- | :--- | :--- |
+| **Index Servo** | Signal (Orange / Yellow) | **Digital Pin 9** (PWM) | — |
+| | Power (Red) | — | **+5V (VCC)** |
+| | Ground (Brown / Black) | **GND** | **GND (Common)** |
+| **Thumb Servo** | Signal (Orange / Yellow) | **Digital Pin 10** (PWM) | — |
+| | Power (Red) | — | **+5V (VCC)** |
+| | Ground (Brown / Black) | **GND** | **GND (Common)** |
+| **Kill Switch** | Terminal A | **Digital Pin 2** (`INPUT_PULLUP`)| — |
+| | Terminal B | **GND** | — |
+| **Power Ground**| Ground Reference | **GND** (Power Header) | **GND (Common)** |
+> ⚠️ **CRITICAL: Common Ground & Power Separation**
+> - **NEVER** power the servos directly from the Arduino's 5V or 3.3V header pins. Servo stall/starting currents can exceed 800mA each, causing voltage dips that reset the microcontroller.
+> - Connect the **GND of the external 5V supply directly to an Arduino GND pin** so signal PWM levels share a common reference.
+---
+## 💻 Software Architecture & Protocol
+### Data Protocol (Laptop $\to$ Arduino)
+- **Medium**: USB Serial (CDC) @ `115200` baud.
+################ neuros-rehab-main
+size: 448K  files:       45
+license:  
+ext: ts:18 tsx:13 json:4 yml:1 svg:1 md:1 html:1 gitignore:1 example:1 dockerignore:1 css:1 conf:1 
+models: 
+deps: 
+pkg: {   "name": "neuros-prototype",   "private": true,   "version": "0.1.0",   "type": "module",   "scripts": {     "dev": "vite",     "build": "tsc -b && vite build",     "preview": "vite preview",     "test": "node --experimental-strip-types --no-warnings --test \"tests/*.test.ts\"",     "build:pages": "tsc -b && vite build --mode pages && node -e \"const fs=require('fs');fs.copyFileSync('dist/index.html','dist/404.html');fs.writeFileSync('dist/.nojekyll','')\""   },   "dependencies": {     "@mediapipe/tasks-vision": "0.10.34",     "react": "19.2.5",     "react-dom": "19.2.5",     "react-router-
+# Neuros
+**Your healthy side teaches your recovering side.**
+**Live demo: https://ishaansatapathy.github.io/neuros-rehab/** (Chrome or Edge, allow camera and microphone)
+Neuros is a **voice-first** rehabilitation coach for people recovering from a stroke, for the **hand** and for the
+**face and mouth**. The patient talks to it: sets up their profile by answering spoken questions, and runs the whole
+exercise session with voice commands while the webcam watches.
+- **Hand:** it records the shape of the patient's healthy hand, then guides the affected hand towards that shape,
+  finger by finger.
+- **Face and mouth:** smile, kiss, open-wide and lips-to-the-side exercises; both sides of the mouth are measured and
+  the healthy side sets the target, so a lopsided smile is spotted and coached.
+Live scores and spoken coaching in six languages (English, Hindi, Bengali, Tamil, Telugu, Marathi). Every session
+adapts the next one. No account, no API keys. Tracking runs in the browser and camera video never leaves the device.
+## Why voice-first
+A stroke patient practising hand exercises has one weak hand and the other hand busy or in front of the camera. Many are
+older, some cannot read small text or use a mouse comfortably. Speaking is the one input that is always free:
+| Instead of… | the patient says |
+|---|---|
+| Filling in a form | answers four spoken questions: name, affected hand, stroke type, severity |
+| Clicking Start / Skip / End | “start”, “next”, “stop” |
+| Reading the instruction again | “repeat” |
+| Reading the score | “how am I doing?” → *“Your match is 62 percent. You pass at 65 percent.”* |
+| Finding a menu | “healthy hand”, “progress”, “session” |
+| Changing a setting | “Hindi”, “Tamil”… or “voice off” |
+All of it works in all six languages, and common English words ("start", "next") are understood in every language,
+because that is how many people in India speak.
+### How voice input works
+```mermaid
+flowchart LR
+    MIC[🎤 Microphone] --> SR[Web Speech API<br/>speech recognition<br/>in the chosen language]
+    SR -->|live transcript| DOCK[Voice dock<br/>shows what was heard]
+    SR -->|final text| Q{Waiting for an<br/>answer?}
+    Q -- yes --> OB[Voice setup<br/>parseAnswer: hand / stroke /<br/>severity / yes-no / name]
+    Q -- no --> PC[parseCommand<br/>keyword intents, 6 languages]
+    PC --> PAGE[Current page<br/>start · next · repeat · stop ·<br/>status · record]
+################ reach-and-rise-main
+size: 116K  files:       17
+license: LICENSE  MIT License  Copyright (c) 2026 Reach & Rise contributors 
+ext: mjs:4 js:3 md:2 json:2 svg:1 html:1 gitignore:1 example:1 css:1 
+models: 
+deps: 
+pkg: {"name":"reach-and-rise","version":"0.1.0","private":true,"type":"module","license":"MIT","scripts":{"dev":"node server.mjs","test":"node --test tests/*.test.mjs","build":"node scripts/build.mjs"},"engines":{"node":"22.x"}} 
+# Reach & Rise
+An MIT-licensed demonstration of camera-guided stroke rehabilitation games with therapist-programmed elbow flexion/extension and session reporting. **Sample data only; not validated for clinical use.**
+Live demonstration: https://reach-and-rise.vercel.app
+Source repository: https://github.com/mandasnatch/reach-and-rise
+## Run locally
+Requires Node.js 22 or newer. No package installation is required.
+```sh
+node server.mjs
+```
+Open http://127.0.0.1:4173. Choose the patient or therapist demo. Configure a program in the therapist view, switch to the patient, enable the camera or move the simulation slider, finish a session, then switch back to r
+```sh
+node --test tests/*.test.mjs
+node scripts/build.mjs
+```
+## Camera and MediaPipe
+MediaPipe Tasks Vision 0.10.32 runs in the browser. It downloads its JS/WASM from jsDelivr and the Pose Landmarker Lite model from Google when the camera is enabled. No API key is needed. Browser camera access requires H
+Elbow angles are estimated from 2D shoulder/elbow/wrist landmarks with the image aspect ratio accounted for. The preview is mirrored but anatomical side selection is not swapped. The user must present the working arm sid
+The counter requires a complete start→target→return cycle with a 250ms dwell at each threshold, exponential smoothing, and visible landmarks. Tracking gaps reset the current cycle. Hidden browser tabs pause the game. Set
+## Demo modes and data
+**Device-local mode works immediately:** the sample patient and therapist share browser localStorage. It is deliberately labelled as unauthenticated. Email is a preview and is never represented as sent. Do not enter real
+**Connected demo mode requires configuration:** `api/rehab.js` uses Upstash Redis over HTTPS for shared program and report storage, server-signed HttpOnly SameSite cookies for two role-specific demo access codes, and Res
+Only therapists can update prescriptions; only patients can submit reports. Prescriptions are versioned and reports retain their version. Browser role switching cannot grant connected access. Login attempts are rate-limi
+## Deploy on Vercel
+Import this source repository as a Vercel project. Use framework preset **Other**, build command `npm run build`, output directory `dist`. Vercel discovers the Node function in `api/rehab.js`. Alternatively run `vercel d
+Publishing to Vercel hosts the app; the public GitHub repository makes its source accessible. Keep `.env`, `.vercel`, generated output, credentials and patient data out of commits.
+################ rehab-glove-trainer-main
+size: 7.8M  files:       52
+license:  
+ext: py:44 txt:2 task:1 sh:1 md:1 gitkeep:1 gitignore:1 command:1 
+models: rehab-glove-trainer-main/rehab_app/assets/models/hand_landmarker.task;
+deps: pytest>=8 PySide6>=6.6 numpy>=1.26 pyqtgraph>=0.13.4 opencv-python>=4.9 mediapipe>=0.10 pyserial>=3.5 
+# Rehab Glove Trainer
+Desktop app (Python + PySide6) for the vision-based rehab glove. It is built on the team's
+MediaPipe script (not included in this repo; its logic is ported into `rehab_app/engine/`).
+- **Reference:** guided **4 s** recordings of the **unaffected** hand. 3 takes are averaged
+  into one reference by default (1–5 under **Advanced**).
+- **Live sessions:** the **affected** hand at a speed the clinician picks.
+- **Per-finger error:** distance from the reference, for diagnosis only, in **% of hand
+  size** (wrist crease to middle-finger knuckle, measured by the camera), so no ruler is
+  needed. If the patient's hand size is entered, mm is shown next to it.
+- **Info icons:** every setting or number that may not be obvious has a small **i**. Hover
+  over it or click it for a plain-language explanation. All the texts are in
+  `rehab_app/ui/info_text.py`.
+- **Stall-triggered glove assist:** if a finger stops moving for a time *t* that the
+  physician sets, the glove's motor for that finger drives it to the end position.
+- **Video:** every reference take and session repetition is recorded as MP4 and can be
+  played back in the app.
+- **Storage:** SQLite, with CSV export.
+## Run
+**Desktop icon (macOS):** run `./make_desktop_app.sh` once. It creates **Rehab Glove
+Trainer.app** on the Desktop, which you double-click to start the app without a Terminal.
+Output goes to `data/launcher.log`. Re-run the script if you move the project folder.
+**From a terminal:**
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python main.py                      # MediaPipe + auto-detected camera
+python main.py --camera 1           # a specific camera
+python main.py --video clip.mp4     # analyse a pre-recorded video instead of a live camera
+python main.py --engine mock        # simulated hand (no camera)
+python main.py --landmarks 15       # 15-point set (default 12)
+```
+- **Camera permission (macOS):** the first run asks for permission. If the camera stays
+  black, allow your terminal (or Python) under **System Settings → Privacy & Security →
+  Camera**, then restart the app.
+- **Model:** `rehab_app/assets/models/hand_landmarker.task` is included. To use another
+################ rehabitation-main
+size:  10M  files:      114
+license:  
+ext: py:77 js:16 md:9 html:4 json:2 yaml:1 txt:1 task:1 svg:1 gitignore:1 css:1 
+models: rehabitation-main/assets/pose_landmarker_full.task;
+deps: 
+# Rehabilitation Motion Games
+A markerless motion-tracking rehab system that turns physiotherapy exercises into
+browser games. You move in front of a **Kinect V2** or an ordinary **webcam**; the
+system tracks your skeleton, measures joint angles, counts valid repetitions, and
+drives one of **27 games** with your movement. Every session is saved with a report.
+No markers, no controllers, just your body.
+> **Note:** This is a research and patient-engagement tool, not a certified
+> medical device. Its angle measurements have not been clinically validated.
+---
+## Features
+- **Three motion sources**
+  - **Kinect V2**: full 3D skeleton (25 joints) with real depth.
+  - **Webcam**: any PC or laptop camera, using Google MediaPipe Pose.
+  - **Simulator** (built in): synthetic movement, so you can try everything with no hardware.
+- **12 clinical exercises** with live angle, range of motion, velocity and rep counting:
+  Elbow, Knee, Shoulder and Hip Flexion–Extension, Shoulder and Hip Abduction–Adduction,
+  Hip Internal–External Rotation, Neck Flexion–Extension, Neck Lateral Flexion,
+  Neck Rotation, Trunk Flexion (Sit-Up), and Sit-to-Stand.
+- **Only valid reps score.** The engine checks each repetition for correct form and
+  flags compensation such as leaning or shoulder hiking.
+- **27 games**, each tied to a real movement (see below), with difficulty levels,
+  sound, and a live avatar of your body.
+- **Live Tracking view** with a 3D skeleton, joint coordinates, and CSV export.
+- **Reports** per patient and session: range of motion over time, movement
+  smoothness (SPARC / LDLJ), symmetry, and rep-by-rep detail.
+## Games
+| Game | Movement trained |
+|---|---|
+| Apple Pick & Drop, Curtain Pull, Bucket Pour | Elbow flexion–extension |
+| Pedal Power | Knee flexion–extension |
+| Star Catcher | Shoulder flexion |
+| Wing Flight, Scarecrow Arms | Shoulder abduction |
+| Step Climber, Marching Band | Hip flexion |
+| Tide Pools | Hip abduction |
+| Woodpecker, Yes / No Nod | Neck flexion–extension |
+################ remorehab-main
+size: 2.9M  files:       30
+license: LICENSE  MIT License  Copyright (c) 2026 Aranyo Ray 
+ext: stl:11 png:5 py:4 html:4 nojekyll:1 md:1 js:1 gitignore:1 css:1 
+models: 
+deps: 
+# ReMoRehab
+Guided mirror therapy for stroke recovery, in a browser — plus an open 3D-printable headset that
+turns a phone you already own into the display.
+**Congressional App Challenge entry, Maryland's 1st congressional district.**
+Site: https://www.aranyoing.com/remorehab/ · [Open the app](https://www.aranyoing.com/remorehab/app/)
+---
+## Why
+Salisbury sits in Wicomico County on Maryland's Lower Eastern Shore, where the need for rehab is
+high and the supply of it is thin at the same time. CDC PLACES puts stroke prevalence at **3.4% of
+adults in Wicomico and 4.0% in neighbouring Somerset** — the highest in Maryland — against a state
+county median of 2.9%. Meanwhile nearly the entire Eastern Shore carries federal designation as a
+medically underserved area and a health professional shortage area, and the five Maryland counties
+with the fewest primary care physicians per capita are all on the Shore.
+Nationally, more than **795,000 people have a stroke each year**, stroke is a leading cause of
+serious long-term disability, and more than half of survivors aged 65 and over are left with reduced
+mobility. The therapy that limits that disability is mostly repetition — done often, early, and kept
+up. The barrier is rarely that the exercise is hard. It is getting to a room with a therapist in it
+three times a week for three months.
+Every figure is sourced, with data years and limitations, on the
+[numbers page](https://www.aranyoing.com/remorehab/data/).
+## What this is
+**The app** (`app/`) is a single web page. It opens the camera, mirrors the working limb across the
+centre line so the brain sees two good limbs moving together, paces timed sets with an audible cue,
+counts reps and keeps a session log. It has a stereo mode for the printed headset. The video is
+drawn to a canvas and never leaves the device; the log is `localStorage` only. No build step, no
+dependencies, no backend.
+**The headset** (`stl/`, `headset-source/`) is an eleven-part printable shroud: faceted shell,
+adjustable 56–68 mm lens spacing, a sculpted face rim, a hex cooling grille and a central light
+barrier. It is generated by a parametric Python script rather than hand-modelled, so every dimension
+is a constant you can change and regenerate.
+## Repository layout
+```
+################ rest-hands-main
+size: 4.6M  files:       67
+license:  
+ext: yaml:55 py:7 png:2 md:1 ipynb:1 gitignore:1 
+models: 
+deps: 
+# REST-HANDS: Rehabilitation with Egocentric Vision Using Smartglasses for Treatment of Hands after Surviving Stroke
+<img src="images/overview.png" alt="REST-HANDS Banner" width="1000"/>
+<a href="https://arxiv.org/abs/2409.20116" target="_blank">
+    <img src="https://img.shields.io/badge/arXiv-2409.20116-b31b1b?style=for-the-badge&logo=arXiv&logoColor=white" alt="arXiv Paper">
+</a>
+**Authors:** Wiktor Mucha, Kentaro Tanaka, Martin Kampel  
+---
+## Overview
+**REST-HANDS** is a research project that explores the use of smart glasses to support hand rehabilitation for people recovering from strokes. By using video from RayBan Stories smart glasses, the project aims to help st
+Stroke is one of the leading causes of death and disability worldwide. For survivors, lasting hand difficulties can significantly impact their daily lives and well-being. Conventional rehabilitation often relies on consi
+### Abstract
+In this study, we examine whether smart glasses can be used to assist in hand rehabilitation remotely. Using video captured from RayBan Stories smart glasses, our research focuses on recognizing exercises, assessing form
+- **Exercise Recognition**: Achieved 98.55% accuracy
+- **Form Evaluation**: Achieved 86.98% accuracy
+- **Repetition Counting**: Mean absolute error of 1.33
+These findings suggest that smart glasses may effectively support remote rehabilitation, opening up new possibilities for future research.
+---
+## Contents
+- [Dataset](#dataset)
+- [Usage](#usage)
+- [License](#license)
+- [Citation](#citation)
+---
+## Dataset
+################ seq2seq_hrar-main
+size: 732K  files:       15
+license: LICENSE                      GNU GENERAL PUBLIC LICENSE                        Version 3, 29 June 2007  
+ext: py:8 md:3 txt:1 p:1 ipynb:1 
+models: 
+deps: ﻿absl-py==0.13.0 aiohttp==3.7.4.post0 anyio==3.3.0 argon2-cffi==20.1.0 async-generator==1.10 async-timeout==3.0.1 attrs==21.2.0 babel==2.9.1 backcall==0.2.0 backports.functools-lru-cache==1.6.4 bleach==4.1.0 blinker==1.4 bottleneck==1.3.2 brotlipy==0.7.0 cached-property==1.5.2 cachetools==4.2.2 certifi==2021.5.30 cffi==1.14.6 chardet==4.0.0 charset-normalizer==2.0.0 click==8.0.1 cloudpickle==1.6
+Official Implementation of [Sequence-to-Sequence Modeling for Action Identification at High Temporal Resolution](https://arxiv.org/abs/2111.02521) and [PrimSeq: a deep learning-based pipeline to quantitate rehabilitation
+### Dataset
+The StrokeRehab IMU dataset, including its data splits, are available on https://simtk.org/projects/primseq. For the public dataset such as breakfast and 50salads, please check the the official code from [ASRF](https://g
+For benchmark datasets, we follow the same setting as ASRF for data splits.
+## Quantification of Stroke Rehabilitation
+- Stroke is a leading cause of motor impairment and the numbers for stroke are increasing.
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/32464452/145431460-e4154d68-7c80-4ef3-91aa-35faf45ea5b5.png" width="512"/>
+</p>
+- After stroke, there is some spontaneous recovery that occurs because of brain plasticity, but recovery is often incomplete. However, it is believed that if we intervene early after stroke, therapies like rehabilitation
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/32464452/145431790-366a13c0-9ac7-454d-81b4-49e62c8ac01c.png" width="512"/>
+</p>
+- Rehabilitation training involves repeatedly practicing the activities of daily living -- ADLs. The ADLs are composed of 5 fundamental motions: __reach__, __transport__, __reposition__, __stabilize__ and __idle__. For e
+- A major question is what is the optimal dose of rehab training. In animal studies, we have quantified the doses. For humans, some studies suggest that we might be under-dosing our patients by a factor of ten. But, **th
+- Currently, the best way to quantify rehabilitation is hand tallying. **It takes one hour of manual effort to label one minute of recorded training**. This approach is slow, expensive, and not scalable.
+- Therefore, we attempt to solve this problem by using **machine learning** to identify fundamental motions automatically from wearable-sensor data in real time. Here, we can see an individual performing an activity. We 
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/32464452/144506546-72d62b1f-7ef2-4cc0-8805-9d6d34aa09cb.gif" />
+</p>
+## Seq2seq model predicting extremely fine-grained actions
+Comparison of sequence-to-sequence (seq2seq) and segmentation models. The segmentation model outputs frame-wise action predictions, which can then be converted to a sequence
+estimate by removing the duplicates. The seq2seq model produces a sequence estimate directly.
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/32464452/144508990-195293f4-311b-469d-a2cd-92ff2841122e.png" />
+</p>
+## Segmentation models cannot detect boundaries for extremely fine-grained actions
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/32464452/144508026-c03afa71-b454-484d-bddd-7f990372858e.png" />
+</p>
+Boundary accuracy achieved by the segmentation models vs duration of the actions for several datasets. Boundary-detection accuracy is directly proportional to action duration.
+## Performance Metric
+################ stroke-compensation-transfer-eval-main
+size:  18M  files:       98
+license: LICENSE  MIT License  Copyright (c) 2026 Can Liu, Jinkui Cao, Yu Sheng 
+ext: csv:38 gif:24 py:19 png:9 md:4 json:2 gitignore:1 
+models: 
+deps: 
+# Brief Patient-Level Threshold Calibration Did Not Rescue Skeleton-Based Compensation Detection After Stroke
+This repository contains the complete analysis code, version-controlled statistical analysis plan, locked biomechanical indicator definitions, Deviation D9 patient-level calibration scripts, blinded clinical audit tools,
+> **Brief patient-level threshold calibration did not rescue skeleton-based compensation detection after stroke: healthy-simulation transfer, single-clip calibration, and alarm burden**  
+> Can Liu, Jinkui Cao, and Yu Sheng*
+Zero synthetic data are generated or used anywhere in this study; all results are computed exclusively from three publicly available, de-identified clinical rehabilitation datasets (**TRSP**, **NTU Repetitive Motion Capt
+---
+## 1. Public Datasets & Download Instructions
+Place the extracted public datasets under `data/raw/` (raw data are not redistributed in this repository; please download directly from the original authors):
+1. **TRSP — Toronto Rehab Stroke Pose Dataset** (Primary Cohort; Dolatabadi et al., *PervasiveHealth* 2017, doi:`10.1145/3154862.3154925`; Zhi et al., *IEEE JTEHM* 2018, doi:`10.1109/JTEHM.2017.2780836`)
+   - Extract the unique `data_new/` directory (excluding the byte-identical duplicate `robot/data_new/` directory) into `data/raw/trsp/` (`H01–H10`, `P01–P09`).
+2. **NTU — Extracted Kinematic Features from Repetitive Upper-Limb Movements** (Corroborating Cohort 1; Jatesiktat et al., Zenodo v1.0.0, 2022; DOI: `https://doi.org/10.5281/zenodo.6075092`; NTU IRB-2018-03-036)
+   - Extract `repetitive-mocap-v1.0.0.zip` into `data/raw/ntu/` (analysis uses strictly `02Kinect+IMU`, comparing `unhealthy/` stroke patients vs. `pureNormal/` healthy controls [`normal` & `normalV`] across `COMB`, `REC
+3. **IRDS — IntelliRehabDS** (Corroborating Cohort 2; Miron et al., *Data* 2021; Zenodo DOI: `https://doi.org/10.5281/zenodo.4610859`, CC BY 4.0)
+   - Extract `SkeletonData.zip` into `data/raw/irds/` (analysis uses strictly `Simplified/`, excluding interrupted Subject `217` and ambiguous `CorrectLabel=3`).
+---
+## 2. Repository Structure
+```text
+rehab_assessment/
+├── ANALYSIS_PLAN.md                         # Version-controlled analysis plan (v1.6; lock commits 721707c, c010045, 8e330cd, 43b883b)
+├── D9_DAY5_REVIEW_SUMMARY.md                # Verified Deviation D9 calibration & dose-response summary
+├── configs/
+│   └── skeleton_schema.py                   # Kinect v2 21/25-joint schema & anatomical graph edges
+├── src/
+│   ├── datasets/loaders.py                  # Real dataset loaders (TRSP, IRDS; zero synthetic generators)
+│   ├── features/causal_biomechanics.py      # Strictly causal biomechanical indicators (0–30f / 0–15f baseline)
+│   ├── evaluation/event_metrics.py          # Frame/event metrics, Youden's J tuning, subject-clustered Bootstrap
+│   └── models/                              # Classical ML baselines (RF, GBDT, MLP) & causal ST-GCN / Dual-Stream
+├── scripts/
+│   ├── run_trsp_locked_study.py             # Primary TRSP zero-shot, 9-fold LOSO, leakage audit & locked_trsp_params.json
+│   ├── run_d9_patient_calibration.py        # Locked Deviation D9: patient-level calibration (C0–C3), dose-response & Figs 4–5
+│   ├── run_d10_same_task_calibration.py     # Locked Deviation D10: same-task single-clip calibration sensitivity
+│   ├── run_ntu_external_validation.py       # Corroborating Cohort 1: NTU 02Kinect+IMU known-groups comparison
+│   ├── run_irds_external_validation.py      # Corroborating Cohort 2: IRDS 15 mixed patients + Supplementary internal audit
+│   ├── run_round4_analyses_and_figures.py   # Indicator-specific artifact & ±0.5 s boundary sensitivity, JSON export & Figs 2–3/S1–S4
+│   ├── generate_stard_flowchart.py          # Renders Fig 1 (STARD 2015 three-cohort & D9 split flow diagram)
+################ stroke-detection-main
+size: 128K  files:       10
+license:  
+ext: py:6 txt:1 png:1 md:1 gitignore:1 
+models: 
+deps: mediapipe>=1.0.0 opencv-python>=4.8 numpy>=1.24 pandas>=2.0 scikit-learn>=1.3 joblib>=1.3 matplotlib>=3.7 seaborn>=0.12 tqdm>=4.65  # cnn_train.py only # torch>=2.0 # torchvision>=0.15 
+# Stroke Detection
+Detects facial drooping, a key sign of stroke, using a webcam and ML/DL.
+## How it works
+Uses MediaPipe to extract facial landmark features (mouth asymmetry, eye asymmetry,
+brow asymmetry) and a classifier to predict stroke risk in real time.
+## Setup
+```bash
+pip install -r requirements.txt
+python extract_from_images.py --data_dir ./data   # -> landmarks.csv
+python fix_data.py                                # -> landmarks_face_only.csv
+python train_model.py                             # -> model.pkl, scaler.pkl
+python webcam_demo.py                              # live demo
+```
+`data/` holds one subfolder per class (`data/normal/`, `data/palsy/`). The
+MediaPipe `.task` model files download automatically into `models/` on first run.
+Built on the MediaPipe Tasks API — the legacy `mp.solutions` API this project
+originally used was removed from the pip package in mediapipe 0.10.31+.
+## Based on the FAST method
+- Face drooping -> detected by facial asymmetry features
+- Arm weakness -> pose landmarks
+- Time to call -> model triggers alert above 70% risk
+## Tuning
+- MLP Hyperparameter tuning
+- CNN fine-tuning (ResNet-50), with a person-ID-based train/val split to avoid
+  the same subject appearing in both sets — relies on filenames encoding
+  subject IDs as a leading number (e.g. `123_01.jpg`); verify this holds for
+  your dataset before trusting the split
+## Results
+Earlier numbers (94% accuracy, 0.965 ROC-AUC, 88% palsy recall) were measured
+with a random image-level split. The dataset has many photos per person, so the
+same faces appeared in both train and test and those scores largely reflect the
+model recognising individuals rather than detecting droop. They are not valid
+and are kept here only as a record of what was superseded.
+Training now splits by person (`StratifiedGroupKFold` grouped on the person ID
+parsed from the filename), so no individual spans train and test. Re-run
+################ stroke-rehab-system-main
+size:  12K  files:        5
+license:  
+ext: py:2 txt:1 md:1 gitignore:1 
+models: 
+deps: 
+# AI-Based Stroke Rehabilitation System
+A computer vision–based rehabilitation system that assists stroke patients in performing upper-limb exercises using real-time human pose estimation and movement quality assessment.
+## Project objective
+This project aims to provide objective rehabilitation feedback without requiring wearable sensors or EEG. Using MediaPipe Pose, the system estimates body landmarks, calculates joint angles, detects compensatory movements
+## Current progress
+* [ ] Project structure created
+* [ ] GitHub repository initialized
+* [ ] MediaPipe pose estimation module
+* [ ] Joint angle calculation
+* [ ] Range of motion assessment
+* [ ] Compensation detection
+* [ ] Feedback generation
+## Tech stack
+* Python 3.12
+* MediaPipe
+* OpenCV
+* NumPy
+## Repository structure
+`src/pose_estimation` contains the first completed module for real-time landmark detection using a webcam.
+## Team Members
+- Nandini V C
+- Chaithanya S
+- Chaithranjali Athavar
+################ telerehab-hand-therapy-main
+size:  12M  files:       79
+license: LICENSE  TeleRehab - Hand Therapy EVALUATION AND PRESENTATION LICENSE, version 1.0  
+ext: py:55 png:6 md:6 txt:2 jpg:2 gif:2 yml:1 wav:1 toml:1 gitignore:1 gitattributes:1 
+models: 
+deps: -r requirements.txt  pytest>=7.4 pytest-qt>=4.4 ruff>=0.5 mypy>=1.10 # Runtime dependencies. Requires Python 3.10-3.12. # # MediaPipe removed the `mp.solutions` API this project uses in releases after # 0.10.14, and 0.10.14 is also the last release published with CPython 3.12 # wheels - hence the exact pin rather than a range. All MediaPipe access is # confined to src/telerehab/vision/hand_tracker
+# TeleRehab - Hand Therapy
+[![CI](https://github.com/Alihaatefi/telerehab-hand-therapy/actions/workflows/ci.yml/badge.svg)](https://github.com/Alihaatefi/telerehab-hand-therapy/actions/workflows/ci.yml)
+![Python 3.10-3.12](https://img.shields.io/badge/python-3.10%E2%80%933.12-blue)
+![License: evaluation only](https://img.shields.io/badge/license-evaluation%20only-red)
+**Webcam-based hand rehabilitation exercises with per-patient calibration and
+clinician-facing progress reports.** No wearable hardware: a laptop camera,
+MediaPipe hand tracking, and two exercises designed around what a recovering
+hand can actually do.
+The practical component of a B.Sc. thesis in Biomedical Engineering, Amirkabir
+University of Technology.
+> **License: all rights reserved.** This repository is published for evaluation
+> and presentation only. You may read it and run the unmodified software to
+> evaluate it; you may not copy, redistribute, modify or build on it without
+> written permission. See [License](#license).
+**Time / Score, start to finish** - choose, set up, calibrate, play, save, report:
+<p align="center">
+  <img src="docs/media/demo-time-score.gif" width="92%" alt="A whole Time/Score session: set up, calibrate, steer the butterfly onto the flower to score, then see the saved report">
+</p>
+**Open / Close, start to finish** - the flower shows the posture to hold; the timer pauses on a wobble:
+<p align="center">
+  <img src="docs/media/demo-open-close.gif" width="92%" alt="A whole Open/Close session: set up, capture the open and closed postures, hold each one, then see the saved report">
+</p>
+<p align="center"><sub>Recorded from the running application with its built-in demo camera, which poses a simulated hand the way a patient would.</sub></p>
+> **No webcam? No problem.** `python -m telerehab --demo` replaces the camera with a
+> simulated hand, so the whole application can be tried on any computer.
+---
+## What it does
+Hand openness is measured from the webcam and turned into an exercise the patient
+can see themselves succeeding at, while the numbers a clinician needs are
+recorded in the background.
+**Time / Score - "Butterfly Garden".** Hand openness moves a butterfly across a
+garden. Holding it on the flower for half a second scores a point and the flower

@@ -1,0 +1,548 @@
+ 
+ 
+ 
+ 
+Daftar Isi 
+Daftar Isi...................................................................................... 1 
+Arkavidia 11.0................................................................................ 2 
+Tentang Arkavidia..................................................................................... 2 
+Tentang Hackvidia.................................................................................... 2 
+Penghargaan................................................................................ 4 
+Biaya Pendaftaran..........................................................................4 
+Linimasa Kompetisi.........................................................................5 
+Syarat dan Ketentuan...................................................................... 6 
+Syarat dan Ketentuan Arkavidia 11.0...........................................................6 
+Ketentuan Kepesertaan....................................................................... 6 
+Ketentuan Kompetisi........................................................................... 7 
+Syarat dan Ketentuan Hackvidia................................................................ 7 
+Aturan Umum.......................................................................................7 
+Preliminary Stage................................................................................ 8 
+Ketentuan Lean Canvas................................................................... 8 
+Ketentuan Proposal........................................................................ 9 
+Ketentuan Video........................................................................... 10 
+Format Pengumpulan.................................................................... 10 
+Penilaian........................................................................................ 11 
+Final Stage......................................................................................... 12 
+Ketentuan Umum Babak Final......................................................... 12 
+Ketentuan Hacking Day..................................................................13 
+Ketentuan Pitching Session............................................................ 13 
+Deliverables.................................................................................. 14 
+Penilaian....................................................................................... 14 
+Pendaftaran................................................................................ 16 
+Narahubung.................................................................................16 
+ 
+1 
+ 
+Arkavidia 11.0 
+Tentang Arkavidia 
+Kompetisi merupakan salah satu rangkaian acara utama dalam Arkavidia 
+11.0, sebuah festival teknologi informasi berskala nasional yang 
+diselenggarakan oleh Himpunan Mahasiswa Informatika Institut Teknologi 
+Bandung (HMIF ITB). Rangkaian kompetisi ini bertujuan untuk menguji dan 
+mengembangkan kemampuan berpikir kritis peserta dalam menyelesaikan 
+berbagai persoalan di bidang teknologi informasi. Melalui kompetisi ini, peserta 
+diharapkan dapat memperluas wawasan serta mengembangkan keterampilan 
+penyelesaian masalah yang relevan dalam menghadapi berbagai tantangan 
+nyata di industri digital saat ini. 
+Terdapat tujuh cabang kompetisi yang diselenggarakan dalam Arkavidia 
+11.0, yaitu Arkalogica, Capture The Flag, Competitive Programming, Datavidia, 
+Gamevidia, Hackvidia, dan UXvidia. 
+Tentang Hackvidia 
+Hackvidia adalah kompetisi hackathon inovatif yang diselenggarakan 
+oleh Himpunan Mahasiswa Informatika (HMIF) Institut Teknologi Bandung. 
+Dalam kompetisi ini, para pengembang, desainer, dan inovator ditantang untuk 
+menciptakan solusi inovatif menggunakan teknologi AI, dengan fokus pada 
+penyelesaian masalah dunia nyata melalui teknologi digital. Perkembangan 
+Artiﬁcial Intelligence yang semakin cepat membawa disrupsi besar pada cara 
+produk digital dirancang dan dikembangkan. Namun, tantangan utama di era ini 
+bukan sekadar menulis kode dan menguji fungsinya, melainkan bagaimana 
+memahami masalah secara tepat, merancang sistem yang relevan, dan 
+memastikan solusi yang dibuat benar-benar memberikan dampak positif yang 
+nyata bagi manusia, bukan sekadar menghadirkan AI sebagai ﬁtur tambahan. 
+Melalui Hackvidia, para peserta diharapkan dapat meningkatkan keterampilan 
+mereka dalam pengembangan teknologi AI, manajemen proyek, dan 
+pemecahan masalah, sekaligus berkontribusi dalam menciptakan solusi 
+teknologi yang bermanfaat bagi masyarakat. Kompetisi ini juga menjadi wadah 
+bagi mahasiswa untuk memamerkan inovasi mereka dan membangun jejaring 
+2 
+ 
+dengan sesama pengembang teknologi dari berbagai institusi di seluruh 
+Indonesia. 
+Hackvidia mengusung tema Human-Centered Engineering in the AI Era. 
+Tema ini mengajak para peserta Hackvidia untuk menciptakan inovasi teknologi 
+yang mampu menjawab tantangan nyata manusia dalam kehidupan sehari-hari, 
+dengan membangun solusi yang fungsional, feasible, serta relevan dengan 
+permasalahan yang nyata. 
+Dalam kompetisi ini, peserta dapat mengeksplorasi subtema berikut: 
+● AI for Daily Living: Membangun solusi AI yang mempermudah 
+aktivitas sehari-hari manusia, mulai dari produktivitas pribadi, 
+pengelolaan keuangan, hingga gaya hidup yang lebih eﬁsien. 
+● AI for Health & Wellbeing: Merancang solusi AI yang mendukung 
+kesehatan ﬁsik maupun mental masyarakat, dengan pendekatan 
+yang mudah diakses dan manusiawi. 
+● AI for Inclusive Access: Menghadirkan teknologi AI yang 
+menjangkau kelompok rentan atau terpinggirkan, penyandang 
+disabilitas, lansia, maupun masyarakat di daerah dengan akses 
+terbatas sehingga manfaat teknologi dirasakan secara merata. 
+● AI for Learning & Self-Growth: Mengembangkan solusi AI yang 
+mendukung proses belajar, pengembangan keterampilan, dan 
+pengoptimalan potensi individu sesuai kebutuhannya 
+masing-masing. 
+● AI for Community Impact: Menciptakan solusi berbasis AI yang 
+menjawab tantangan sosial, lingkungan, atau kemasyarakatan di 
+tingkat komunitas maupun masyarakat luas. 
+Peserta tidak hanya diajak untuk menunjukkan kemampuan 
+memanfaatkan teknologi AI, tetapi juga membuktikan kemampuan 
+menentukan kapan, bagaimana, dan sejauh mana AI perlu digunakan dalam 
+merancang sebuah solusi. Hackvidia berupaya membentuk pengembang yang 
+tidak hanya mampu menggunakan AI, tetapi juga berpikir kritis, beradaptasi, 
+serta berorientasi pada kebutuhan manusia. 
+ 
+3 
+ 
+Penghargaan 
+Penghargaan Hadiah 
+Juara 1 Rp7.000.000 + Medali + Merch + Sertiﬁkat + 
+Dewacloud Credits senilai Rp3.000.000/orang 
+Juara 2 Rp5.000.000 + Medali + Merch + Sertiﬁkat + 
+Dewacloud Credits senilai Rp2.000.000/orang 
+Juara 3 Rp2.000.000 + Medali + Merch + Sertiﬁkat + 
+Dewacloud Credits senilai Rp1.000.000/orang 
+Best Presentation Rp1.000.000 + Merch + Sertiﬁkat 
+Keterangan: 
+● Seluruh ﬁnalis akan mendapatkan e-Sertiﬁkat ﬁnalis.  
+● Seluruh peserta yang aktif berpartisipasi (menyelesaikan tugas sesuai 
+ketentuan masing-masing cabang kompetisi) akan mendapatkan 
+e-Sertiﬁkat Partisipasi.  
+Biaya Pendaftaran 
+Periode Tanggal Pendaftaran Biaya 
+Batch  1 1 - 31 Oktober 2026 Rp160.000,00/tim 
+Batch 2 1 - 18 November 2026 Rp200.000,00/tim 
+ 
+4 
+ 
+Linimasa Kompetisi 
+Periode Agenda 
+1 - 31 Oktober 2026 Pendaftaran Batch 1 
+Pendaftaran periode batch 1 dilakukan secara 
+daring melalui situs resmi Arkavidia. 
+1 - 18 November 2026 Pendaftaran Batch 2 
+Pendaftaran periode batch 1 dilakukan secara 
+daring melalui situs resmi Arkavidia. 
+1 - 6 Desember 2026 Pengumpulan Karya 
+Peserta mengumpulkan karya yang dapat 
+dikerjakan setelah melakukan pendaftaran sesuai 
+ketentuan melalui website Arkavidia. 
+14 Desember 2026 - 8 
+Januari 2027 
+Penilaian Karya 
+Penilaian oleh pihak juri dilakukan dengan 
+mengevaluasi karya peserta sesuai komponen 
+penilaian yang tertera pada guidebook. 
+16 Januari 2027 Seminar dan Pengumuman Finalis 
+Seminar berkaitan dengan isu informatika relevan 
+yang dilanjutkan dengan pengumuman ﬁnalis 
+secara online. 
+18 Januari 2027 Technical Meeting  
+Technical Meeting babak ﬁnal secara daring. 
+29 - 31 Januari 2027 Final 
+Babak ﬁnal terdiri atas Hacking Day dan Pitching 
+Day dilakukan secara offline di kawasan Institut 
+Teknologi Bandung. 
+31 Januari 2027 Awarding Night 
+Pengumuman pemenang dan penganugerahan 
+penghargaan dilakukan secara luring.  
+ 
+5 
+ 
+Syarat dan Ketentuan 
+Syarat dan Ketentuan Arkavidia 11.0 
+Ketentuan Kepesertaan 
+1. Peserta Kompetisi Arkavidia 11.0 bukan merupakan anggota biasa 
+Himpunan Mahasiswa Informatika Institut Teknologi Bandung (HMIF ITB).  
+2. Peserta Kompetisi Arkavidia 11.0 hanya dapat terdaftar dalam satu tim 
+pada satu cabang kompetisi . 
+3. Calon Peserta Kompetisi Arkavidia 11.0 melakukan pendaftaran melalui 
+situs resmi Arkavidia 11.0 pada https://arkavidia.com. 
+4. Calon Peserta Kompetisi Arkavidia 11.0 wajib melengkapi seluruh 
+dokumen pendaftaran sebelum periode pendaftaran berakhir untuk 
+memenuhi syarat veriﬁkasi pendaftaran.  
+5. Calon Peserta Kompetisi Arkavidia 11.0 wajib melakukan follow akun 
+media sosial resmi Arkavidia pada Instagram (@arkavidia) dan Tiktok 
+(@arkavidia). 
+6. Calon Peserta Kompetisi Arkavidia 11.0 wajib melakukan post twibbon 
+resmi Arkavidia 11.0 pada feeds Instagram dan poster Arkavidia 11.0 pada 
+story Instagram. Twibbon dan poster dapat diakses pada tautan berikut. 
+7. Calon Peserta Kompetisi Arkavidia 11.0 dinyatakan resmi menjadi Peserta 
+Kompetisi Arkavidia 11.0 setelah veriﬁkasi pendaftaran disetujui oleh 
+Panitia. 
+8. Peserta Kompetisi Arkavidia 11.0 yang telah diveriﬁkasi Panitia tidak 
+dapat melakukan perubahan keanggotaan tim. 
+9. Peserta Kompetisi Arkavidia 11.0 tidak dapat diwakilkan atau digantikan 
+oleh siapa pun selama pelaksanaan kompetisi. 
+10. Peserta Kompetisi Arkavidia 11.0 dilarang untuk bekerja sama dalam 
+bentuk apa pun dengan peserta lain yang tidak terdaftar dalam satu tim 
+yang sama.  
+11. Peserta Kompetisi Arkavidia 11.0 yang telah menjadi ﬁnalis wajib 
+mengikuti Awarding Night untuk menerima penghargaan. Peserta yang 
+tidak mengikuti Awarding Night dapat kehilangan hak untuk 
+mendapatkan penghargaan kecuali dengan alasan yang dapat diterima. 
+6 
+ 
+Ketentuan Kompetisi 
+1. Panitia Arkavidia 11.0 dapat melakukan perubahan syarat dan ketentuan 
+kompetisi pada guidebook ini sewaktu-waktu.  
+2. Panitia Arkavidia 11.0 dapat melakukan diskualiﬁkasi kepesertaan 
+sebagian maupun keseluruhan tim yang tidak mematuhi Syarat dan 
+Ketentuan Kompetisi Arkavidia 11.0. 
+3. Panitia Arkavidia 11.0 berhak mendiskualiﬁkasi dan/atau mencabut gelar 
+juara tim yang melakukan tindak kecurangan maupun pelanggaran 
+terhadap aturan kompetisi. 
+4. Keputusan Juri dan Panitia Arkavidia 11.0 bersifat ﬁnal dan tidak dapat 
+diganggu gugat.  
+Syarat dan Ketentuan Hackvidia 
+Aturan Umum 
+1. Satu tim beranggotakan minimal 2 orang dan  maksimal 4 orang. Anggota 
+tim dapat berasal dari instansi/institusi yang sama maupun berbeda.  
+2. Seluruh anggota tim harus merupakan mahasiswa aktif program 
+D3/D4/S1 dari perguruan tinggi di Indonesia pada saat pendaftaran.  
+3. Seluruh peserta wajib mematuhi ketentuan-ketentuan yang berlaku 
+selama kompetisi, baik ketentuan umum maupun ketentuan setiap 
+tahapan Hackvidia. 
+4. Peserta wajib bergabung pada Grup WhatsApp Hackvidia 11.0 terpusat 
+untuk mendapatkan informasi mengenai keberjalanan kompetisi yang 
+akan diberikan setelah peserta terveriﬁkasi.  
+5. Setiap tim wajib diwakili oleh minimal 1 anggota pada Technical Meeting. 
+Tim yang tidak hadir tetap dianggap menyetujui dan wajib mematuhi 
+seluruh ketentuan yang disampaikan.  
+6. Solusi yang diajukan harus merupakan karya orisinal dan belum pernah 
+diikutsertakan dalam kompetisi lain. Karya tersebut bukan plagiarisme 
+dan belum pernah memenangkan kompetisi sejenis sebelumnya. 
+7. Peserta dilarang bekerja sama dengan tim lain atau menerima bantuan 
+pengerjaan karya dari pihak di luar tim. Konsultasi dengan mentor yang 
+disediakan panitia diperbolehkan sesuai mekanisme yang ditentukan. 
+8. Hak kekayaan intelektual dari karya peserta pada kompetisi akan tetap 
+menjadi hak dari peserta.  
+7 
+ 
+9. Panitia berhak untuk mempublikasikan karya peserta yang diikutsertakan 
+pada kompetisi.  
+10. Panitia tidak bertanggung jawab atas kendala jaringan internet, 
+perangkat yang digunakan masing-masing peserta, serta gangguan 
+teknis yang dialami dari rumah masing-masing peserta selama tahapan 
+dilaksanakan secara daring.  
+11. Peserta dilarang membawa senjata tajam, senjata api, bahan peledak, 
+minuman keras, dan narkoba ketika mengikuti acara maupun perlombaan 
+secara luring. Peralatan tajam yang diperlukan untuk pengembangan 
+karya wajib memperoleh izin panitia.  
+12. Tim yang lolos ke babak ﬁnal wajib mengonﬁrmasi kehadiran Hacking Day 
+secara luring di waktu dan lokasi yang ditentukan panitia melalui ketua 
+tim sesuai mekanisme dan batas waktu yang ditentukan panitia. Tim yang 
+tidak mengonﬁrmasi kehadiran sampai batas waktu tersebut akan 
+didiskualiﬁkasi. 
+Preliminary Stage 
+Pada tahap ini, setiap peserta wajib menyusun proposal solusi yang 
+merupakan kelanjutan langsung dari ide yang diuraikan melalui lean canvas, 
+proposal, dan video. Dalam penyusunan proposal, peserta wajib menyertakan 
+wireframe atau low-ﬁdelity prototype untuk memberikan gambaran awal 
+mengenai alur kerja (workﬂow) dan pengalaman pengguna (user experience) 
+dari solusi yang dikembangkan. Peserta juga diwajibkan mengunggah video 
+sebagai sarana penjelasan proposal secara lebih rinci dan interaktif. Produk 
+yang diajukan harus merupakan solusi baru yang dikembangkan khusus untuk 
+Hackvidia Arkavidia 11.0, serta mampu membuktikan bahwa teknologi AI dapat 
+digunakan sebagai bagian yang relevan dan esensial dari sistem. 
+Setiap tim wajib menyerahkan seluruh deliverables sesuai dengan format 
+dan batas waktu pengumpulan yang telah ditetapkan. Deliverables pada tahap 
+ini adalah Lean Canvas, Proposal, dan Video. Untuk mendapatkan e-Sertiﬁkat 
+Partisipasi, peserta yang terveriﬁkasi wajib mengumpulkan seluruh 
+deliverables pada fase Preliminary Stage. 
+Ketentuan Lean Canvas 
+Lean Canvas digunakan sebagai kerangka awal bagi peserta untuk 
+mendeﬁnisikan kelayakan operasional dan kesesuaian antara solusi dengan 
+8 
+ 
+kebutuhan pengguna. Panitia tidak memberikan batasan bentuk desain untuk 
+lean canvas, peserta dipersilakan menggunakan template standar lean canvas 
+yang beredar secara umum.  
+Format pengerjaan lean canvas dibuat dalam format visual/tabel yang 
+dimuat ke dalam tepat 1 (satu) halaman, dapat dikerjakan dalam bahasa 
+Indonesia maupun bahasa Inggris.  
+Komponen wajib dari lean canvas yang dikumpulkan terdiri dari Problem, 
+Customer Segments, Unique Value Proposition, Solution, Channels, Revenue 
+Streams, Cost Structure, Key Metrics, dan Unfair Advantage. 
+Ketentuan Proposal 
+Proposal digunakan sebagai sarana penguraian solusi yang diusung 
+peserta, sesuai yang sebelumnya telah dibuat dalam bentuk lean canvas. 
+Format proposal dibebaskan sesuai kreativitas peserta, dengan cakupan 
+bagian antara lain: 
+Bagian Deskripsi 
+Ringkasan Eksekutif ● Gambaran singkat mengenai masalah, solusi, 
+serta nilai utama yang ditawarkan 
+Latar Belakang dan 
+Analisis Masalah 
+● Penjelasan mendalam mengenai masalah nyata 
+yang berusaha untuk diselesaikan, beserta 
+target dan data/fakta pendukung.  
+Deskripsi Solusi ● Penjelasan rinci mengenai solusi yang diusulkan 
+bagaimana solusi tersebut menjawab masalah 
+secara human-centered, serta keunikan/nilai 
+pembeda dibanding solusi yang sudah ada 
+Implementasi AI ● Penjelasan domain AI yang digunakan (NLP, 
+Computer Vision, Predictive Learning, dll), 
+beserta alasan pemilihannya 
+Desain UX  dan 
+Wireframe 
+● Wireframe low-ﬁdelity (sketsa/mockup 
+sederhana) yang menunjukkan alur utama 
+penggunaan solusi dan letak ﬁtur-ﬁtur kunci, 
+bukan desain akhir. 
+9 
+ 
+Bagian Deskripsi 
+Rencana Data ● Penjelasan sumber data untuk model AI beserta 
+rencana pengelolaannya 
+Rancangan 
+Implementasi, 
+Dampak, dan 
+Keberlanjutan 
+● Tech stack, arsitektur, roadmap development. 
+● Analisis kelayakan & skalabilitas. 
+● Dampak bagi target pengguna serta 
+kesesuaian dengan tema. 
+● Konsistensi dengan model bisnis di Lean 
+Canvas. 
+ 
+Ketentuan Video 
+Video digunakan sebagai media penjelasan proposal secara lebih rinci dan 
+interaktif, bukan sekadar pembacaan ulang dokumen proposal. Video wajib 
+memuat: 
+● Perkenalan singkat tim dan konteks masalah yang diusung. 
+● Penjelasan solusi yang diusulkan beserta cara kerja teknologi AI di 
+dalamnya. 
+● Walkthrough wireframe/low-ﬁdelity prototype yang menggambarkan 
+alur penggunaan produk. 
+● Penjelasan singkat feasibility dan dampak solusi. 
+Format Pengumpulan 
+1. File lean canvas diekspor ke dalam format dokumen PDF dengan nama 
+ﬁle: <Nama Tim>_LeanCanvas.pdf. 
+2. Format Pengumpulan Proposal 
+a. Dokumen diketik pada kertas berukuran A4, menggunakan font 
+Times New Roman 12pt, line spacing 1.5, margin standar 1 inci di 
+semua sisi. Dokumen pendukung dapat diakses pada tautan 
+berikut: https://s.hmif.dev/DokumenPendukungArkavidia11.0  
+b. Panjang proposal maksimal 10 halaman teks (di luar cover dan 
+lampiran wireframe/prototype). 
+c. Proposal dikumpul dalam format PDF dengan nama ﬁle: <Nama 
+Tim>_Proposal.pdf. 
+10 
+ 
+3. Format Pengumpulan Video 
+a. Durasi maksimal video adalah 5 menit. 
+b. Video diunggah ke Youtube melalui link unlisted dengan format 
+judul: <Nama Tim> - Nama Solusi - Hackvidia 11.0 
+4. Surat Pernyataan Orisinalitas Karya 
+a. Peserta Hackvidia harus mengumpulkan seluruh konten submisi 
+bersamaan dengan surat pernyataan orisinalitas karya yang dapat 
+diakses pada tautan berikut: 
+https://s.hmif.dev/TemplateOrisinalitasHackvidia11.0  
+b. Surat Pernyataan Orisinalitas Karya harus dibuat dan 
+ditandatangani oleh seluruh anggota tim, dengan ketua tim 
+menandatangani secara basah di atas materai, sementara anggota 
+lainnya diperbolehkan menandatangani secara digital. 
+c. Surat dikumpulkan dengan format penamaan berikut: <Nama 
+Tim>_SuratOrisinalitas.pdf. 
+5. Seluruh berkas (lean canvas, proposal, tautan video, surat orisinalitas) 
+dikumpulkan melalui tautan resmi yang akan dibagikan panitia, paling 
+lambat pada 6 Desember 2026, pukul 23.59 WIB. Tidak ada 
+perpanjangan atau toleransi keterlambatan. 
+6. Dokumen yang tidak lengkap atau melewati batas waktu akan dianggap 
+gugur dan tim tidak dapat melanjutkan ke tahap selanjutnya. 
+Penilaian 
+Aspek Penilaian Bobot Deskripsi 
+Pemahaman 
+Masalah & 
+Relevansi Tema 
+20% Kejelasan dan urgensi masalah yang 
+diangkat berdasarkan data/fakta 
+pendukung. 
+ 
+Kedalaman penerapan prinsip 
+Human-Centered yang berpusat pada 
+kebutuhan nyata manusia. 
+Inovasi & Kualitas 
+Solusi 
+20% Nilai pembeda atau keunikan solusi 
+dibandingkan produk yang sudah ada di 
+pasar. 
+ 
+11 
+ 
+Aspek Penilaian Bobot Deskripsi 
+Kualitas wireframe low-ﬁdelity dalam 
+merepresentasikan alur utama 
+penggunaan solusi secara intuitif. 
+Rancangan 
+Implementasi AI 
+20% Penjelasan rasional mengapa domain AI 
+tertentu digunakan dan bagaimana AI 
+menjawab masalah pengguna secara 
+tepat. 
+ 
+Kelogisan rancangan arsitektur AI dan 
+strategi pengelolaan sumber data. 
+Kelayakan Bisnis 15% Kejelasan dan realistisnya rancangan 
+operasional, target pelanggan, struktur 
+biaya, serta aliran pendapatan. 
+Potensi Dampak 15% Besaran manfaat positif yang 
+diproyeksikan bagi target sasaran, 
+industri, atau masyarakat secara luas. 
+Kualitas 
+Penyampaian & 
+Kelengkapan 
+10% Kejelasan narasi proposal dan efektivitas 
+video demonstrasi wireframe. 
+ 
+Kesesuaian seluruh dokumen dengan 
+batasan format dan panduan teknis yang 
+ditetapkan. 
+Total 100% 
+ 
+Final Stage 
+Ketentuan Umum Babak Final 
+1. Tim yang berhak mengikuti babak ﬁnal Hackvidia berjumlah 10 tim yang 
+akan berlangsung secara offline di kawasan Institut Teknologi Bandung. 
+2. Peserta diwajibkan membawa device pribadi (laptop, charger, dan 
+lainnya). Panitia akan menyediakan koneksi internet, ruang kerja, dan 
+kebutuhan lainnya. 
+12 
+ 
+3. Mentor dari pihak panitia akan tersedia untuk sesi konsultasi terbatas 
+dalam jadwal yang ditentukan. 
+4. Babak ﬁnal berlangsung selama 24 jam non-stop. Peserta dilarang 
+meninggalkan area karantina yang telah ditentukan oleh panitia tanpa 
+izin. 
+Ketentuan Hacking Day 
+1. Tim diwajibkan untuk mengembangkan prototipe/wireframe/demo 
+fungsional berbasis teknologi AI, dengan ketentuan sebagai berikut: 
+a. Produk fungsional harus dikembangkan hanya selama sesi hacking 
+day berlangsung (tidak diperkenankan membawa progres yang 
+telah dikembangkan sebelum sesi dimulai).  
+b. Pada awal sesi hacking, ﬁnalis wajib mengundang akun GitHub 
+panitia ke dalam repositori proyek mereka. 
+c. Peserta diperbolehkan menggunakan API/model AI pihak ketiga 
+yang sudah tersedia (contoh: OpenAI API, Google Vision API, 
+Hugging Face model, dsb.), tetapi wajib menggunakan aset 
+berlisensi open source atau public domain untuk menghindari 
+pelanggaran hak cipta.  
+d. Tidak diwajibkan melatih model AI dari awal (from scratch), 
+mengingat kompetisi berbasis pengembangan ide/ideasi 
+pemanfaatan AI, bukan riset model. 
+e. Bentuk keluaran dapat berupa wireframe interaktif (contoh: 
+prototype Figma), mockup high-ﬁdelity, atau aplikasi fungsional 
+sederhana, menyesuaikan dengan kompleksitas solusi yang 
+diajukan. 
+2. Finalis dianjurkan untuk melakukan push pembaruan ke repositori secara 
+berkala. Akan terdapat 4 checkpoint (setiap 6 jam), di mana panitia akan 
+memeriksa perkembangan terbaru pada repositori masing-masing tim 
+melalui riwayat commit. 
+Ketentuan Pitching Session 
+1. Sesi pitching dilakukan di akhir hacking day. 
+2. Pitching dilakukan secara luring di hadapan dewan juri, dengan format 
+presentasi berupa pitch deck dan/atau demo langsung produk. 
+13 
+ 
+3. Urutan tampil dan alokasi waktu untuk setiap tim akan diinformasikan 
+pada saat Technical Meeting ﬁnalis. 
+Deliverables 
+1. Produk ﬁnal: prototipe/wireframe/demo aplikasi yang dapat dijalankan 
+dan memenuhi tujuan utama solusi yang diusulkan.  
+2. Pitch deck: Slide presentasi tidak memiliki batasan jumlah slide, namun 
+peserta diwajibkan untuk mengatur isi presentasi agar sesuai dengan 
+alokasi waktu yang akan diinformasikan. Memuat minimal:  
+a. Latar belakang masalah,  
+b. Solusi,  
+c. Demo/screenshot produk,  
+d. Penerapan AI,  
+e. Rencana Implementasi, 
+f. Aspek Bisnis, 
+g. Dampak serta rencana keberlanjutan ( jika relevan). 
+3. Video demo: Tautan video demo aplikasi yang diunggah ke YouTube 
+(dengan status Unlisted atau Public).  Video memiliki durasi maksimal 5 
+menit, menampilkan alur penggunaan produk serta penerapan AI di 
+dalamnya. 
+4. Informasi lebih detail mengenai teknis hacking day dan teknis pitching 
+akan disampaikan pada Technical Meeting ﬁnalis. 
+Penilaian 
+Aspek Penilaian Bobot Deskripsi 
+Fungsionalitas & 
+Kualitas Prototipe 
+25% Sejauh mana prototipe, wireframe 
+interaktif, atau demo aplikasi fungsional 
+berjalan tanpa kendala saat 
+didemonstrasikan. 
+ 
+Estetika antarmuka dan user journey 
+pada produk akhir yang telah dibangun. 
+Implementasi AI 20% Ketepatan, eﬁsiensi, dan keberhasilan 
+integrasi API/model AI pihak ketiga ke 
+dalam sistem aplikasi. 
+14 
+ 
+Aspek Penilaian Bobot Deskripsi 
+ 
+Bukti konkret bahwa teknologi AI 
+terintegrasi dengan baik dan berfungsi 
+memecahkan masalah. 
+Kesesuaian Tema 
+& Validasi 
+Dampak 
+15% Validasi bahwa prototipe yang dibangun 
+benar-benar menempatkan kebutuhan 
+manusia sebagai pusat rancangan 
+sistem. 
+ 
+Proyeksi dampak positif nyata yang 
+dapat dihasilkan dari penggunaan 
+prototipe tersebut di dunia nyata. 
+Kelayakan Bisnis 
+& Operasional 
+15% Kesiapan solusi untuk 
+diimplementasikan, rasionalitas rencana 
+keberlanjutan produk, dan kemudahan 
+skalabilitas sistem kedepannya. 
+Konsistensi Karya 10% Tingkat konsistensi antara prototipe ﬁnal 
+yang dikembangkan selama Hacking 
+Day dengan rancangan awal pada lean 
+canvas dan proposal di tahap 
+sebelumya. Jika tim melakukan pivot 
+atau perubahan drastis, harus didukung 
+oleh alasan teknis atau bisnis yang 
+tervalidasi. 
+Kualitas Pitching 
+& Sesi Q&A 
+15% Kelancaran penyampaian presentasi dan 
+live demo dalam batas waktu 5 menit. 
+ 
+Ketepatan, kejelasan, dan kedalaman 
+argumen tim dalam merespons 
+pertanyaan dewan juri pada sesi tanya 
+jawab. 
+Total 100% 
+ 
+15 
+ 
+ 
+Pendaftaran 
+ 
+arkavidia.com 
+ 
+Narahubung 
+Apabila terdapat informasi lebih lanjut yang perlu ditanyakan, 
+hubungi kontak berikut: 
+ 
+Abel 
+WhatsApp: +62−813−3334−5625 
+ 
+Levina 
+WhatsApp: +62−81−8729−736 
+16 

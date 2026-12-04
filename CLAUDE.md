@@ -1,0 +1,51 @@
+# CLAUDE.md — REGAIN
+
+> Copy this file to the repository root in Block 00. Keep it short and current; move details into `docs/`.
+
+## Mission
+REGAIN (*Rehabilitation with Exercise Guidance and AI for Neuro-recovery*, tagline "Regain what matters") is an AI-powered, camera-and-microphone-only rehabilitation companion for post-stroke
+survivors in Indonesia, most of them elderly. It covers **face, hand, upper limb/posture, speech,
+cognition**, plus **mirror therapy / action observation**, a **BE-FAST emergency** path, and
+**caregiver and therapist** views. It must run on what families already own: a phone, tablet,
+or laptop webcam. Competition: Hackvidia, Arkavidia 11.0 (theme: *Human-Centered Engineering in
+the AI Era*). Read `docs/01_CONTEXT_LOMBA.md` and `docs/02_PRD.md` before any major decision.
+
+## How to work here
+- **You have latitude.** Goals and quality bars are fixed; implementation choices are yours.
+  Research current best practice, compare options, and pick the best. Record every non-trivial
+  choice as an ADR in `docs/adr/NNNN-title.md` (context, options, decision, evidence).
+- **Evidence over claims.** A repo's README metric is a claim until you reproduce it. Report
+  reproduced numbers with the split method; flag leakage (same subject in train and test).
+- **End-to-end first.** A thin working path through every layer beats a deep, unintegrated
+  module. Never leave the main branch in a state where `docker compose up` fails.
+- **No silent failure.** Every camera/mic/model/network failure has a visible, plain-language,
+  bilingual recovery message for an elderly user.
+- **Reference repos are read-only, but fully reusable.** They live under `references/`; never edit them
+  in place. The team has the owners' permission to use and build on all of them, so copy, port, and adapt
+  code, models, exercise definitions, and assets freely into our own codebase, and credit each source in
+  `CREDITS.md`. Owner permission does not cover third-party datasets/models those repos depend on: record
+  their terms in `docs/audit/LICENSES.md` and flag issues, but do not block prototype work on them.
+- **Build the full vision.** Implement every module in the PRD; do not cut scope to a minimal MVP.
+  Read `docs/10_IDEATION_DECISIONS.md` for the agreed name, narrative, research gaps and differentiator.
+- **Privacy by default.** Video frames are processed on-device where possible; only derived
+  landmarks/metrics go to the backend, and only with consent.
+- **Not a medical device.** Never present output as a diagnosis. See `docs/08_SAFETY_PRIVACY_ETHICS.md`.
+- **Verify before declaring done.** Run the tests, run the stack, exercise the flow (Playwright
+  with a fake camera feed from the dataset videos). Say plainly what passed, what failed, what was skipped.
+
+## Non-negotiable UX bars (details: `docs/05_ACCESSIBILITY_SPEC.md`)
+- Body text ≥ 18 px at the smallest setting (default 20 px); touch targets ≥ 56 px; WCAG 2.2 AA contrast.
+- Auto font scaling (OS/browser preference + in-app control), persisted per user.
+- Bahasa Indonesia ⇄ English: auto-detected from the device, switchable in one tap, every string translated.
+- Light / dark / high-contrast themes; follows the system by default.
+- Installable PWA, works offline for exercises; responsive from 360 px phones to 27" desktops,
+  iOS/iPadOS Safari, Android Chrome, Windows/macOS Chrome/Edge/Safari/Firefox.
+- Camera exercise screens go **fullscreen** (or as large as the platform allows) with large overlay controls.
+- Voice guidance (TTS) and simple voice commands; one-handed operation everywhere.
+
+## Team
+Four people. One teammate owns UI/UX visual design later: keep styling in design tokens and
+presentational components so they can restyle without touching logic. See `docs/07_TEAM_WORKFLOW.md`.
+
+## Commands
+(Fill in during Block 04: `make up`, `make test`, `make e2e`, `make bench`, `make seed`, `make demo`.)

@@ -1,0 +1,27 @@
+# 09 — Traceability: PRD → blocks → evidence
+
+| PRD module / requirement | Priority | Built in | Verified by |
+|---|---|---|---|
+| M0 Onboarding, permissions, device check, baseline | P0 | 06, 05 | Journey 1 (Block 16) |
+| M1 Hand & finger | P0 | 07, 08 | Golden video tests, Journey 1–2 |
+| M2 Upper limb & compensation cues | P0 | 07, 09 | Golden video tests, TRSP LOSO report |
+| M3 Face asymmetry check | P0 | 07, 10 | BM-FACE-1, quality-guard tests, escalation test |
+| M3 Face exercises | P1 | 10 | E2E face exercise |
+| M4 Speech basic (acoustic metrics, read-aloud) | P0 | 11 | Metric unit tests vs Praat, E2E speech |
+| M4 Dysarthria score / ASR intelligibility | P1 | 03, 11 | BM-SPEECH-1/2, model card |
+| M5 Cognition games | P1 | 12 | Unit + E2E smoke |
+| M6 Mirror therapy & action observation | P1 | 12 | FPS + orientation tests |
+| M11 Therapist-calibrated personal models | P0 | 03, 12B | BM-PERS-1, calibration→abstain→review E2E |
+| M12 ADL tasks with real objects | P1 | 12B | Cup-task fake-camera E2E |
+| M13 AAC, reminders, function tests, phone sensor, EMG sim, journal | P1/P2 | 12B | Unit + E2E smoke |
+| M4 Target-phrase speech scoring ("aku sayang kamu") | P0 | 03, 11 | BM-PHRASE-1, E2E speech |
+| M7 Adaptive programme (rules) | P0 | 13 | Decision-table tests |
+| M7 LLM coach & summaries | P1 | 13 | LLM eval set (safety 100%) |
+| M8 Progress, caregiver, therapist, reports, alerts | P0 | 05, 14 | Role-based E2E (Journey 5) |
+| M9 Safety, BE-FAST, consent, privacy | P0 | 15 | Safety E2E (Journey 4), threat model |
+| M10 PWA, offline, a11y, i18n, themes, fullscreen camera | P0 | 06, 16 | Lighthouse/axe, device matrix, Journey 3 |
+| M10 Docker one-command stack | P0 | 04 | Fresh-clone `make up` check |
+| Model choice by evidence | P0 | 01, 02, 03 | BENCHMARK_REPORT, ADRs, model cards |
+| Licence compliance | P0 | 02 | LICENSES.md, CREDITS.md |
+| Competition: preliminary material | P0 | 01, 03, 17 | `docs/preliminary/` |
+| Competition: Hacking Day rebuild | P0 | 17 | HACKING_DAY_PLAYBOOK.md |

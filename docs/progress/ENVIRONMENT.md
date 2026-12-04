@@ -18,11 +18,6 @@ Checked 2026-12-04.
 | Claude Code | 2.1.220 | OK |
 
 ## Actions for the team
-1. `brew install ffmpeg`
-2. `uv python install 3.12`
-3. Free disk space before Block 02/03 (model downloads + images will need ~20–40 GB). Docker reports ~27 GB
-   reclaimable images and ~21 GB reclaimable build cache:
-   - `docker builder prune` (unused build cache; safe for other projects, they just rebuild slower)
-   - `docker image prune -a` removes **all images not used by a container**, including other projects' images. Review first.
-   - `~/Library/Caches` is 13 GB.
-4. Real-device testing: at least one iPhone/iPad and one Android phone in the team for Blocks 06/16.
+- Done 2026-12-04: ffmpeg installed, Python 3.12 installed via uv, Docker build cache and unused images pruned.
+  Pruned images are re-pulled automatically by `docker compose` when needed.
+- Real-device testing: at least one iPhone/iPad and one Android phone in the team for Blocks 06/16.

@@ -159,8 +159,12 @@ def evaluate(df: pd.DataFrame) -> dict:
             ok = np.isfinite(sc)
             per_subj = [roc_auc_score(y[(s == q) & ok], sc[(s == q) & ok]) for q in np.unique(s)
                         if len(np.unique(y[(s == q) & ok])) == 2]
+            if not ok.any():
+                r[m] = dict(auc=None, bal_acc=None, per_subject_auc_mean=None, coverage=0.0)
+                continue
+            pred = (rule_pred[ok] > 0.5) if m == "RULE" else (sc[ok] > 0.5)
             r[m] = dict(auc=float(roc_auc_score(y[ok], sc[ok])) if len(np.unique(y[ok])) == 2 else None,
-                        bal_acc=float(balanced_accuracy_score(y[ok], (rule_pred[ok] if m == "RULE" else sc[ok] > 0.5))),
+                        bal_acc=float(balanced_accuracy_score(y[ok], pred.astype(int))),
                         per_subject_auc_mean=float(np.mean(per_subj)) if per_subj else None, coverage=float(ok.mean()))
         res[name] = r
     return res

@@ -1,0 +1,130 @@
+{
+  "lift_object": {
+    "n_clips": 123,
+    "n_subjects": 6,
+    "primary_metric": "wrist_rise_rng",
+    "pose_detect_rate": 0.5575430413915955,
+    "hand_detect_rate": 1.0,
+    "RULE": {
+      "auc": 0.6041776837652036,
+      "bal_acc": 0.6351136964569011,
+      "per_subject_auc_mean": 0.6705555555555556,
+      "coverage": 1.0
+    },
+    "POP": {
+      "auc": 0.8080380750925437,
+      "bal_acc": 0.748281332628239,
+      "per_subject_auc_mean": 0.842979797979798,
+      "coverage": 1.0
+    },
+    "PERSONAL": {
+      "auc": 0.9383923849814912,
+      "bal_acc": 0.9021681649920676,
+      "per_subject_auc_mean": 0.9081818181818182,
+      "coverage": 1.0
+    },
+    "BLEND": {
+      "auc": 0.9346906398730831,
+      "bal_acc": 0.8861713379164463,
+      "per_subject_auc_mean": 0.9165656565656565,
+      "coverage": 1.0
+    }
+  },
+  "extend_elbow": {
+    "n_clips": 102,
+    "n_subjects": 6,
+    "primary_metric": "elbow_rng",
+    "pose_detect_rate": 0.29299867895797216,
+    "hand_detect_rate": 0.9902642819172465,
+    "RULE": {
+      "auc": 0.4919230769230769,
+      "bal_acc": 0.4257692307692308,
+      "per_subject_auc_mean": 0.5636209716209717,
+      "coverage": 1.0
+    },
+    "POP": {
+      "auc": 0.8807692307692307,
+      "bal_acc": 0.7834615384615384,
+      "per_subject_auc_mean": 0.9252525252525252,
+      "coverage": 1.0
+    },
+    "PERSONAL": {
+      "auc": 0.9814634146341463,
+      "bal_acc": 0.9578048780487805,
+      "per_subject_auc_mean": 0.9540909090909091,
+      "coverage": 0.8921568627450981
+    },
+    "BLEND": {
+      "auc": 0.9990243902439024,
+      "bal_acc": 0.98,
+      "per_subject_auc_mean": 1.0,
+      "coverage": 0.8921568627450981
+    }
+  },
+  "lift_wrist": {
+    "n_clips": 0,
+    "n_subjects": 0,
+    "primary_metric": "wrist_ext_rng",
+    "pose_detect_rate": NaN,
+    "hand_detect_rate": NaN,
+    "RULE": {
+      "auc": null,
+      "bal_acc": null,
+      "per_subject_auc_mean": null,
+      "coverage": 0.0
+    },
+    "POP": {
+      "auc": null,
+      "bal_acc": null,
+      "per_subject_auc_mean": null,
+      "coverage": 0.0
+    },
+    "PERSONAL": {
+      "auc": null,
+      "bal_acc": null,
+      "per_subject_auc_mean": null,
+      "coverage": 0.0
+    },
+    "BLEND": {
+      "auc": null,
+      "bal_acc": null,
+      "per_subject_auc_mean": null,
+      "coverage": 0.0
+    }
+  },
+  "open_hand": {
+    "n_clips": 0,
+    "n_subjects": 0,
+    "primary_metric": "open_rng",
+    "pose_detect_rate": NaN,
+    "hand_detect_rate": NaN,
+    "RULE": {
+      "auc": null,
+      "bal_acc": null,
+      "per_subject_auc_mean": null,
+      "coverage": 0.0
+    },
+    "POP": {
+      "auc": null,
+      "bal_acc": null,
+      "per_subject_auc_mean": null,
+      "coverage": 0.0
+    },
+    "PERSONAL": {
+      "auc": null,
+      "bal_acc": null,
+      "per_subject_auc_mean": null,
+      "coverage": 0.0
+    },
+    "BLEND": {
+      "auc": null,
+      "bal_acc": null,
+      "per_subject_auc_mean": null,
+      "coverage": 0.0
+    }
+  },
+  "runtime_ms_per_frame_cpu": {
+    "pose": 92.79612270263777,
+    "hand": 128.43974739319526
+  }
+}

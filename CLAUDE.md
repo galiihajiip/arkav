@@ -48,4 +48,10 @@ Four people. One teammate owns UI/UX visual design later: keep styling in design
 presentational components so they can restyle without touching logic. See `docs/07_TEAM_WORKFLOW.md`.
 
 ## Commands
-(Fill in during Block 04: `make up`, `make test`, `make e2e`, `make bench`, `make seed`, `make demo`.)
+- `make up` — build + start db, redis, api, worker, web (Caddy HTTPS) and wait until healthy → https://localhost
+- `make test` — API integration tests against real Postgres (`regain_test`) + web unit tests + i18n key check
+- `make e2e` — Playwright (desktop Chromium, iPhone WebKit, Android tablet Chromium) against the running stack
+- `make lint` — ruff + TypeScript typecheck · `make bench` — ML benchmark in a container · `make reset` — wipe volumes
+- `make certs` / `make lan-ip` — test on phones over Wi-Fi (see README)
+- ML harness: `cd ml && .venv/bin/python bench/<script>.py`
+- pnpm 11 blocks dependency install scripts; allow-list lives in `pnpm-workspace.yaml` (`allowBuilds`).

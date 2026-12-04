@@ -1,0 +1,96 @@
+name: regain
+
+x-api-env: &api-env
+  REGAIN_ENV: ${REGAIN_ENV:-dev}
+  REGAIN_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-regain}:${POSTGRES_PASSWORD:-regain}@db:5432/${POSTGRES_DB:-regain}
+  REGAIN_REDIS_URL: redis://redis:6379/0
+  REGAIN_CORS_ORIGINS: '["https://localhost"]'
+  REGAIN_LOG_LEVEL: ${REGAIN_LOG_LEVEL:-INFO}
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-regain}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-regain}
+      POSTGRES_DB: ${POSTGRES_DB:-regain}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./deploy/postgres/init-test-db.sql:/docker-entrypoint-initdb.d/10-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: ./apps/api
+    environment: *api-env
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    restart: unless-stopped
+
+  worker:
+    build: ./apps/api
+    command: ["arq", "app.worker.WorkerSettings"]
+    environment: *api-env
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "arq", "--check", "app.worker.WorkerSettings"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/caddy/Dockerfile
+    environment:
+      REGAIN_SITE_ADDRESS: ${REGAIN_SITE_ADDRESS:-localhost}
+      REGAIN_LAN_ADDRESS: ${REGAIN_LAN_ADDRESS:-127.0.0.1}
+    ports:
+      - "${REGAIN_HTTPS_PORT:-443}:443"
+      - "${REGAIN_HTTP_PORT:-80}:80"
+    volumes:
+      - caddy-data:/data
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "--no-check-certificate", "https://localhost/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  bench:
+    profiles: ["bench"]
+    image: python:3.12-slim
+    working_dir: /repo/ml
+    volumes:
+      - ./ml:/repo/ml
+      - ./references/datasets:/repo/references/datasets:ro
+      - ./docs/benchmark:/repo/docs/benchmark
+    command: ["sh", "-c", "pip install -q uv && uv venv -q /tmp/venv && . /tmp/venv/bin/activate && uv pip install -q -r pyproject.toml && python bench/bm_exercise_videos.py --variant full"]
+
+volumes:
+  db-data:
+  redis-data:
+  caddy-data:

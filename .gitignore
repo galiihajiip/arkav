@@ -53,3 +53,4 @@ storybook-static/
 .vscode/*
 !.vscode/extensions.json
 *.log
+regain-local-root.crt

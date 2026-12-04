@@ -1,0 +1,29 @@
+/* Design tokens. Owned by the UI/UX teammate; logic never hard-codes colours or sizes. */
+:root {
+  --text-scale: 1;
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-body: calc(1.25rem * var(--text-scale));      /* 20px default, never below 18px */
+  --fs-h1: calc(2rem * var(--text-scale));
+  --fs-h2: calc(1.5rem * var(--text-scale));
+  --lh: 1.55;
+  --space-1: 0.5rem; --space-2: 1rem; --space-3: 1.5rem; --space-4: 2.5rem;
+  --radius: 16px;
+  --tap-min: 56px;
+  --bg: #fbfaf7; --surface: #ffffff; --text: #1d1f1e; --muted: #4a514e;
+  --primary: #0f5c4d; --on-primary: #ffffff; --focus: #b35c00; --ok: #1f6f3a; --error: #a3241b; --border: #c9ccc8;
+}
+:root[data-theme="dark"] {
+  --bg: #121614; --surface: #1c221f; --text: #eef1ef; --muted: #b9c2bd;
+  --primary: #6fd1b5; --on-primary: #08261f; --focus: #ffb35c; --ok: #7fd49a; --error: #ff8a80; --border: #3a443f;
+}
+:root[data-theme="contrast"] {
+  --bg: #000000; --surface: #000000; --text: #ffffff; --muted: #ffffff;
+  --primary: #ffff00; --on-primary: #000000; --focus: #00ffff; --ok: #00ff66; --error: #ff6666; --border: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --bg: #121614; --surface: #1c221f; --text: #eef1ef; --muted: #b9c2bd;
+    --primary: #6fd1b5; --on-primary: #08261f; --focus: #ffb35c; --ok: #7fd49a; --error: #ff8a80; --border: #3a443f;
+  }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

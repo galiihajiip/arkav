@@ -1,0 +1,7 @@
+packages:
+  - "apps/web"
+  - "packages/*"
+
+# pnpm blocks dependency install scripts by default; only these are allowed.
+allowBuilds:
+  esbuild: true

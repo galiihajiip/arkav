@@ -1,0 +1,60 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @regain/web typecheck
+      - run: pnpm --filter @regain/web test
+      - run: pnpm --filter @regain/web check:i18n
+      - run: pnpm --filter @regain/web build
+
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: regain, POSTGRES_PASSWORD: regain, POSTGRES_DB: regain_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U regain" --health-interval 5s --health-timeout 3s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      REGAIN_DATABASE_URL: postgresql+asyncpg://regain:regain@localhost:5432/regain_test
+      REGAIN_REDIS_URL: redis://localhost:6379/0
+    defaults: { run: { working-directory: apps/api } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv venv --python 3.12 && uv pip install -r pyproject.toml --extra dev
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync pytest -q
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [web, api]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: cp .env.example .env && docker compose up -d --build --wait
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: pnpm exec playwright test
+      - if: failure()
+        run: docker compose logs --tail=200
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: playwright-report, path: playwright-report, retention-days: 7 }

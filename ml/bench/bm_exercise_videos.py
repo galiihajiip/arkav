@@ -58,7 +58,7 @@ def clip_features(d) -> dict:
     vis = d["pose"][..., 3]
     h = d["hands"][..., :2].astype(np.float64)          # (T,2,21,2)
     T = len(p)
-    f = dict(n_frames=T, pose_det=float(np.mean(np.isfinite(p[:, 0, 0]))),
+    f = dict(n_frames=T, pose_det=float(np.mean(np.isfinite(p[:, SH[0], 0]))),  # pose is detected as a whole
              hand_det=float(np.mean(np.isfinite(h[:, 0, 0, 0]))))
     # scale: shoulder width (median), fallback to torso height
     sw = np.nanmedian(np.linalg.norm(p[:, SH[0]] - p[:, SH[1]], axis=1))

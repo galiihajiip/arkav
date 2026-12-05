@@ -1,40 +1,53 @@
 /**
- * Exercise module (container): setup → framing assistant → calibration → live reps → done (+ how did it feel).
- * The finished session is stored on the device and, for a patient who allowed cloud sync, queued for upload.
+ * Exercise module (container): setup → [healthy-hand reference] → framing assistant → calibration → live reps →
+ * done (summary + how did it feel). The finished session is stored on the device and, for a patient who allowed
+ * cloud sync, queued for upload with per-rep metrics and a downsampled landmark trace for the therapist's replay.
  */
 import {
-  calibrateFromSamples, EXERCISES, ExerciseRunner, exerciseById, signal, checkQuality, type Calibration,
-  type ExerciseDefinition, type Frame, type Framing, type RunnerState, type Side,
+  calibrateFromSamples, checkQuality, EXERCISES, ExerciseRunner, exerciseById, fingerExtension, fingerMatch, overallMatch,
+  pickHand, ReferenceRecorder, signal, type Calibration, type ExerciseDefinition, type Five, type Frame, type Framing,
+  type RunnerState, type Side,
 } from "@regain/vision";
-import { Hand, Mic, Play } from "lucide-react";
+import { Gamepad2, Hand, Mic, Play, RefreshCw } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useAuth, usePrefs, useT } from "../app/context";
-import { navigate, useRoute } from "../app/router";
+import { href, navigate, useRoute } from "../app/router";
 import { tts } from "../audio/tts";
 import { listen, voiceSupported, type Command } from "../audio/voice";
 import { CameraStage } from "../camera/CameraStage";
 import { enterFullscreen, exitFullscreen } from "../camera/fullscreen";
 import { useFraming } from "../camera/framing";
 import { useCamera } from "../camera/useCamera";
-import { Banner, Button, ChoiceGroup, Page } from "../components/ui";
+import { HandDiagram } from "../components/HandDiagram";
+import { Banner, Button, Card, ChoiceGroup, LinkButton, Page, Stat } from "../components/ui";
+import {
+  loadReference, meanFive, otherSide, referenceCalibration, saveCalibration, saveReference, type StoredReference,
+} from "../hand/handStore";
+import { repFeatures, summarise } from "../hand/summary";
+import { TraceRecorder } from "../hand/trace";
 import { addHistory } from "../offline/history";
 import { enqueue } from "../offline/outbox";
 import { useVision } from "../vision/useVision";
 import { buildSyncBody, type RecordedRep } from "./exerciseRecord";
 import { drawOverlay } from "./overlay";
 
-type Phase = "setup" | "framing" | "cal_rest" | "cal_target" | "run" | "done";
+type Phase = "setup" | "ref" | "framing" | "cal_rest" | "cal_target" | "run" | "done";
 const CAL_MS = 3000;
 const AUTOCAL_MS = 8000; // demo mode watches several repetitions before setting the target
+const REF_TAKES = 3, REF_TAKE_MS = 3000, REF_PAUSE_MS = 1500;
+/** Exercises where opening is compared finger by finger with the healthy hand. */
+const REF_EXERCISES = new Set(["open_hand", "finger_spread"]);
+const FINGER_KEYS = ["finger.thumb", "finger.index", "finger.middle", "finger.ring", "finger.pinky"] as const;
 
 export function ExerciseScreen() {
-  const { t, lang } = useT();
+  const { t, lang, fmt } = useT();
   const { prefs, update } = usePrefs();
   const { user, patient, consents } = useAuth();
   const route = useRoute();
   const params = route.query;
   const autocal = params.get("autocal") === "1"; // demo/test mode (labelled on screen)
+  // The exercised side is always confirmed by the person (setup), never taken from the model's handedness label alone.
   const defaultSide: Side = (params.get("side") as Side) ?? (patient?.profile.affected_side === "left" ? "left" : "right");
   const [exId, setExId] = useState(params.get("ex") ?? "open_hand");
   const [side, setSide] = useState<Side>(defaultSide);
@@ -42,6 +55,9 @@ export function ExerciseScreen() {
   const framing: Framing = def.signals.close_up ? "close_up" : "upper_body";
   const models = useMemo(() => (def.needsHand ? (framing === "close_up" ? ["hand"] : ["hand", "pose"]) : ["pose"]) as ("hand" | "pose")[], [def, framing]);
   const L = useCallback((x: { id: string; en: string }) => x[lang], [lang]);
+  const usesRef = REF_EXERCISES.has(def.id);
+  const [reference, setReference] = useState<StoredReference | null>(() => loadReference(otherSide(defaultSide)));
+  useEffect(() => setReference(loadReference(otherSide(side))), [side]);
 
   const [phase, setPhaseState] = useState<Phase>("setup");
   const phaseRef = useRef<Phase>("setup");
@@ -51,13 +67,24 @@ export function ExerciseScreen() {
   const [heard, setHeard] = useState<string | null>(null);
   const [saved, setSaved] = useState<"queued" | "local_only" | null>(null);
   const [feeling, setFeeling] = useState<number | null>(null);
+  const [liveMatch, setLiveMatch] = useState<Five | null>(null);
+  const [refTake, setRefTake] = useState(0);
+  const [thumbTarget, setThumbTarget] = useState<1 | 2 | 3 | 4>(1);
+  const [touched, setTouched] = useState<Five>([0, 0, 0, 0, 0]);
+  const [summary, setSummary] = useState<ReturnType<typeof summarise> & { match: number; matchFive: Five | null } | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const samples = useRef<{ rest: number[]; target: number[]; t0: number }>({ rest: [], target: [], t0: 0 });
   const runner = useRef<ExerciseRunner | null>(null);
   const cal = useRef<Calibration | null>(null);
-  const rec = useRef<{ startedAt: Date; perf0: number; reps: RecordedRep[]; quality: Record<string, number>; calId: string; sessionId: string } | null>(null);
+  const rec = useRef<{
+    startedAt: Date; perf0: number; reps: RecordedRep[]; quality: Record<string, number>; calId: string; sessionId: string;
+    trace: TraceRecorder; peakMatches: Five[]; repBest: Five | null;
+  } | null>(null);
+  const refRec = useRef<{ rec: ReferenceRecorder; takeStart: number; lastT: number; pauseUntil: number; failures: number } | null>(null);
+  const lastMatchAt = useRef(0);
+  const thumbTargetRef = useRef<1 | 2 | 3 | 4>(1);
   const lastSpoken = useRef("");
   const framingAssist = useFraming();
 
@@ -72,9 +99,48 @@ export function ExerciseScreen() {
     say(autocal ? t("ex.autocal") : t("ex.calRest"));
   }, [autocal, say, t]);
 
+  const finishReference = useCallback(() => {
+    const r = refRec.current?.rec.result();
+    refRec.current = null;
+    if (r) {
+      const stored: StoredReference = { ...r, side: otherSide(side), recordedAt: new Date().toISOString() };
+      saveReference(stored);
+      setReference(stored);
+      if (user?.role === "patient" && consents.cloud_sync) void enqueue(user.id, { calibrations: [referenceCalibration(stored, def.id)] });
+      say(t("ref.done"));
+    } else {
+      say(t("ref.failed"));
+    }
+    framingAssist.reset();
+    setPhase("framing");
+  }, [side, user, consents.cloud_sync, def.id, say, t, framingAssist]);
+
   const onFrame = useCallback((f: Frame) => {
     if (canvasRef.current && videoRef.current) drawOverlay(canvasRef.current, videoRef.current, f);
     const ph = phaseRef.current;
+    if (ph === "ref") {
+      // Healthy-hand reference: three takes of the healthy hand opened wide. Each take counts only time with the hand in
+      // view, and restarts after a gap (the AI may restart on another processor when the camera starts).
+      const rr = refRec.current;
+      if (!rr) return;
+      const h = pickHand(f, otherSide(side));
+      if (rr.lastT && f.tMs - rr.lastT > 700) rr.takeStart = 0;
+      rr.lastT = f.tMs;
+      if (f.tMs < rr.pauseUntil) { setCalLeft(0); return; }
+      if (!h) { rr.takeStart = 0; return; }
+      if (!rr.takeStart) rr.takeStart = f.tMs;
+      rr.rec.push(h);
+      const left = REF_TAKE_MS - (f.tMs - rr.takeStart);
+      setCalLeft(Math.max(0, Math.ceil(left / 1000)));
+      if (left <= 0) {
+        if (!rr.rec.endTake()) rr.failures++;
+        rr.takeStart = 0;
+        rr.pauseUntil = f.tMs + REF_PAUSE_MS;
+        if (rr.rec.count >= REF_TAKES || rr.failures > 4) finishReference();
+        else setRefTake(rr.rec.count);
+      }
+      return;
+    }
     if (ph === "framing") {
       const q = checkQuality(f, framing, def.needsHand, def.poseLandmarks[side], side);
       if (framingAssist.push(q.ok, q.issue, f.tMs)) startCalibration();
@@ -92,8 +158,11 @@ export function ExerciseScreen() {
         if (ph === "cal_rest" && !autocal) { setPhase("cal_target"); say(t("ex.calTarget")); return; }
         try {
           cal.current = calibrateFromSamples(autocal ? s.rest : [...s.rest, ...s.target], def.direction);
+          saveCalibration(def.id, side, cal.current);
           runner.current = new ExerciseRunner(def, { side, framing, calibration: cal.current });
-          rec.current = { startedAt: new Date(), perf0: f.tMs, reps: [], quality: {}, calId: crypto.randomUUID(), sessionId: crypto.randomUUID() };
+          rec.current = { startedAt: new Date(), perf0: f.tMs, reps: [], quality: {}, calId: crypto.randomUUID(),
+            sessionId: crypto.randomUUID(), trace: new TraceRecorder(side), peakMatches: [], repBest: null };
+          thumbTargetRef.current = 1; setThumbTarget(1); setTouched([0, 0, 0, 0, 0]);
           setPhase("run");
           say(L(def.cues.start));
         } catch {
@@ -107,20 +176,49 @@ export function ExerciseScreen() {
     if (ph === "run" && runner.current && rec.current) {
       const st = runner.current.push(f);
       const r = rec.current;
+      if (def.needsHand) r.trace.push(f);
       if (!st.quality.ok && st.quality.issue) r.quality[st.quality.issue] = (r.quality[st.quality.issue] ?? 0) + 1;
+      // Live per-finger match against the healthy hand (≈ 6 updates per second is plenty for the picture).
+      let frameMatch: Five | null = null;
+      if (usesRef && reference) {
+        frameMatch = fingerMatch(fingerExtension(pickHand(f, side)), reference);
+        if (f.tMs - lastMatchAt.current > 160) { lastMatchAt.current = f.tMs; setLiveMatch(frameMatch); }
+        // Best opening of each finger during this repetition (the event fires when the hand is back at rest).
+        const fm = frameMatch;
+        r.repBest = r.repBest ? r.repBest.map((v, i) => (Number.isFinite(fm[i]!) ? Math.max(Number.isFinite(v) ? v : 0, fm[i]!) : v)) as Five : fm;
+      }
       const ev = st.event;
       if (ev) {
         const idx = r.reps.length;
         if (ev.type === "aborted") r.reps.push({ idx, outcome: "aborted", startMs: ev.atMs - r.perf0, endMs: ev.atMs - r.perf0, peak: null, score: null });
-        else r.reps.push({ idx, outcome: ev.type, startMs: ev.startMs - r.perf0, endMs: ev.endMs - r.perf0, peak: ev.peak,
-          score: st.verdict ? st.verdict.pComplete : null, abstained: st.verdict?.kind === "abstain" });
+        else {
+          const features = repFeatures(st.metrics, st.touched);
+          if (r.repBest && ev.type === "rep") {
+            r.peakMatches.push(r.repBest);
+            const om = overallMatch(r.repBest);
+            if (Number.isFinite(om)) features.match = Math.round(om * 1000) / 1000;
+          }
+          r.reps.push({ idx, outcome: ev.type, startMs: ev.startMs - r.perf0, endMs: ev.endMs - r.perf0, peak: ev.peak,
+            score: st.verdict ? st.verdict.pComplete : null, abstained: st.verdict?.kind === "abstain", features });
+        }
+        r.repBest = null;
+        // Thumb opposition: walk through index → little finger; a touch on the right finger lights it up.
+        if (def.id === "thumb_opposition" && ev.type === "rep" && st.touched) {
+          setTouched((prev) => { const n = [...prev] as Five; n[st.touched!] = 1; return n; });
+          if (st.touched === thumbTargetRef.current) {
+            const next = (thumbTargetRef.current % 4) + 1 as 1 | 2 | 3 | 4;
+            thumbTargetRef.current = next; setThumbTarget(next);
+            if (next === 1) setTouched([0, 0, 0, 0, 0]);
+            say(t("ex.thumbNext", { finger: t(FINGER_KEYS[next]) }));
+          }
+        }
       }
       setState(st);
-      if (st.cue) say(L(st.cue));
+      if (st.cue && !(def.id === "thumb_opposition" && ev?.type === "rep")) say(L(st.cue));
       if (st.reps >= def.defaultSets.reps) { setPhase("done"); say(t("ex.doneSpeak", { reps: st.reps })); void save(st); }
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [def, framing, side, autocal, lang, startCalibration]);
+  }, [def, framing, side, autocal, lang, startCalibration, reference, usesRef, finishReference]);
 
   const vision = useVision(videoRef, models, onFrame);
 
@@ -128,15 +226,25 @@ export function ExerciseScreen() {
     const r = rec.current;
     if (!r || !cal.current || r.reps.length === 0 || saved) return;
     const endedAt = new Date();
-    const reps = final?.reps ?? r.reps.filter((x) => x.outcome === "rep").length;
+    const sum = summarise(r.reps.map((x) => ({ outcome: x.outcome, endMs: x.endMs, metrics: x.features && "rom" in x.features
+      ? { rom: x.features.rom!, holdMs: x.features.hold_ms ?? 0, durationMs: x.features.duration_ms ?? 0, peakSpeed: x.features.peak_speed ?? NaN,
+        ldlj: x.features.ldlj ?? NaN, tremor: x.features.tremor ?? NaN } : null })), def.id);
+    const matchFive = r.peakMatches.length ? meanFive(r.peakMatches) : null;
+    setSummary({ ...sum, match: matchFive ? overallMatch(matchFive) : NaN, matchFive });
+    const reps = final?.reps ?? sum.reps;
     const canSync = user?.role === "patient" && consents.cloud_sync === true;
     try {
       await addHistory({ id: r.sessionId, startedAt: r.startedAt.toISOString(), endedAt: endedAt.toISOString(), exercise: def.id,
-        side, reps, partials: final?.partials ?? 0, target: def.defaultSets.reps, synced: canSync ? "queued" : "local_only" });
+        side, reps, partials: final?.partials ?? sum.partials, target: def.defaultSets.reps, synced: canSync ? "queued" : "local_only" });
       if (canSync && user) {
+        const round = (x: number, d = 3) => (Number.isFinite(x) ? Math.round(x * 10 ** d) / 10 ** d : undefined);
+        const summaryNumbers = Object.fromEntries(Object.entries({
+          rom_mean: round(sum.rom), hold_ms_mean: round(sum.holdMs, 0), ldlj_mean: round(sum.ldlj), tremor_mean: round(sum.tremor, 4),
+          tap_rate: round(sum.tapRate), tap_cv: round(sum.tapCv), match_mean: round(matchFive ? overallMatch(matchFive) : NaN),
+        }).filter(([, v]) => v !== undefined)) as Record<string, number>;
         await enqueue(user.id, buildSyncBody({ sessionId: r.sessionId, calibrationId: r.calId, def, side, framing,
-          startedAt: r.startedAt, endedAt, calibration: cal.current, reps: r.reps, quality: r.quality,
-          device: { delegate: vision.stats.delegate, fps: vision.stats.fps, inferMs: vision.stats.inferMs } }), r.sessionId);
+          startedAt: r.startedAt, endedAt, calibration: cal.current, reps: r.reps, quality: r.quality, summary: summaryNumbers,
+          trace: r.trace.result(), device: { delegate: vision.stats.delegate, fps: vision.stats.fps, inferMs: vision.stats.inferMs } }), r.sessionId);
       }
       setSaved(canSync ? "queued" : "local_only");
     } catch (e) {
@@ -144,13 +252,15 @@ export function ExerciseScreen() {
     }
   }
 
-  async function begin() {
-    setSaved(null); setFeeling(null); setState(null);
+  async function begin(withReference = false) {
+    setSaved(null); setFeeling(null); setState(null); setSummary(null); setLiveMatch(null);
     framingAssist.reset();
-    flushSync(() => setPhase("framing")); // the stage must be displayed before it can go fullscreen
+    if (withReference) { refRec.current = { rec: new ReferenceRecorder(), takeStart: 0, lastT: 0, pauseUntil: 0, failures: 0 }; setRefTake(0); }
+    flushSync(() => setPhase(withReference ? "ref" : "framing")); // the stage must be displayed before it can go fullscreen
     // Requested inside the tap (browsers require a gesture) but not awaited: some browsers never settle the promise.
     void enterFullscreen(stageRef.current);
-    say(t(framing === "close_up" ? "ex.framing.close" : "ex.framing.body"));
+    say(withReference ? t("ref.instruction", { side: t(`side.${otherSide(side)}`) })
+      : t(framing === "close_up" ? "ex.framing.close" : "ex.framing.body"));
     await camera.start();
   }
   // Start inference once the camera is live (and again after a camera restart).
@@ -185,15 +295,33 @@ export function ExerciseScreen() {
 
   const progress = Math.max(0, Math.min(1, state?.progress ?? 0));
   const onStage = phase !== "setup" && phase !== "done";
+  const gameFor = def.id === "open_hand" || def.id === "finger_spread" ? "bloom" : def.module === "hand" ? "catch" : null;
 
   if (phase === "done") {
-    const reps = state?.reps ?? rec.current?.reps.filter((r) => r.outcome === "rep").length ?? 0;
+    const reps = summary?.reps ?? state?.reps ?? 0;
     return (
       <Page title={t("ex.doneTitle")} lead={t("ex.done", { reps })}
-        primary={<Button variant="primary" block icon={Play} onClick={() => { setPhase("setup"); }}>{t("ex.again")}</Button>}
+        primary={gameFor
+          ? <LinkButton variant="primary" block icon={Gamepad2} href={href("games", {}, { g: gameFor, side })}>{t("ex.playGame")}</LinkButton>
+          : <Button variant="primary" block icon={Play} onClick={() => { setPhase("setup"); }}>{t("ex.again")}</Button>}
         secondary={<Button block onClick={() => navigate("home")}>{t("ex.toHome")}</Button>}>
         {saved === "queued" && <Banner tone="ok" live>{t("ex.savedQueued")}</Banner>}
         {saved === "local_only" && <Banner tone="info" live>{t(user ? "ex.savedLocalNoConsent" : "ex.savedLocalGuest")}</Banner>}
+        {summary && (
+          <Card title={t("sum.title")}>
+            {summary.matchFive && (
+              <HandDiagram fill={summary.matchFive} lang={lang} label={t("sum.match", { pct: fmt.percent(summary.match) })} />
+            )}
+            <div className="stats">
+              <Stat label={t("sum.reps")} value={fmt.number(summary.reps)} hint={summary.partials ? t("sum.partials", { count: summary.partials }) : undefined} />
+              {summary.smooth && <Stat label={t("sum.movement")} value={t(`sum.smooth.${summary.smooth}`)} />}
+              {summary.steady && <Stat label={t("sum.steadiness")} value={t(`sum.steady.${summary.steady}`)} />}
+              {def.id === "pinch_hold" && Number.isFinite(summary.holdMs) && <Stat label={t("sum.hold")} value={t("sum.seconds", { s: fmt.number(summary.holdMs / 1000, 1) })} />}
+              {def.id === "finger_tapping" && Number.isFinite(summary.tapRate) && <Stat label={t("sum.tapRate")} value={t("sum.perSecond", { n: fmt.number(summary.tapRate, 1) })} />}
+            </div>
+            <p className="muted">{t("sum.note")}</p>
+          </Card>
+        )}
         <ChoiceGroup legend={t("ex.feeling")} value={feeling} columns={1} onChange={(v) => {
           setFeeling(v);
           if (v >= 7) say(t("ex.feelingHigh"));
@@ -205,6 +333,7 @@ export function ExerciseScreen() {
           { value: 0, label: t("ex.feeling.none") }, { value: 3, label: t("ex.feeling.some") }, { value: 7, label: t("ex.feeling.high") },
         ]} />
         {feeling !== null && feeling >= 7 && <Banner tone="warning" title={t("ex.feelingHighTitle")}>{t("ex.feelingHigh")}</Banner>}
+        {gameFor && <Button block icon={Play} onClick={() => setPhase("setup")}>{t("ex.again")}</Button>}
       </Page>
     );
   }
@@ -217,8 +346,23 @@ export function ExerciseScreen() {
           secondary={<Button block onClick={() => navigate("home")}>{t("common.back")}</Button>}>
           <ChoiceGroup legend={t("ex.choose")} value={exId} onChange={setExId}
             options={EXERCISES.map((e) => ({ value: e.id, label: L(e.title) }))} />
-          <ChoiceGroup legend={t("ex.side")} value={side} onChange={(v) => setSide(v)}
+          <ChoiceGroup legend={t("ex.side")} hint={t("ex.sideHint")} value={side} onChange={(v) => setSide(v)}
             options={[{ value: "left", label: t("side.left") }, { value: "right", label: t("side.right") }]} />
+          {usesRef && (
+            <Card title={t("ref.title")} tone="soft">
+              {reference ? (
+                <>
+                  <p>{t("ref.have", { side: t(`side.${reference.side}`), date: fmt.date(reference.recordedAt) })}</p>
+                  <Button icon={RefreshCw} onClick={() => void begin(true)}>{t("ref.redo")}</Button>
+                </>
+              ) : (
+                <>
+                  <p>{t("ref.why", { side: t(`side.${otherSide(side)}`) })}</p>
+                  <Button icon={Hand} onClick={() => void begin(true)}>{t("ref.record")}</Button>
+                </>
+              )}
+            </Card>
+          )}
           <Banner tone="warning" title={t("ex.safetyTitle")}>{L(def.safety)}</Banner>
           <Banner tone="info" title={t("ex.setupTitle")}>
             <p><Hand aria-hidden="true" className="inline-icon" /> {t(framing === "close_up" ? "ex.framing.close" : "ex.framing.body")}</p>
@@ -228,12 +372,19 @@ export function ExerciseScreen() {
       )}
 
       <CameraStage stageRef={stageRef} videoRef={videoRef} canvasRef={canvasRef} camera={camera} hidden={!onStage}
-        title={L(def.title)} badge={autocal ? t("ex.demoBadge") : undefined} onExit={finish}
+        title={phase === "ref" ? t("ref.title") : L(def.title)} badge={autocal ? t("ex.demoBadge") : undefined} onExit={finish}
         exitLabel={phase === "run" ? t("ex.stop") : t("common.back")}
         extraError={vision.error === "model_load_failed" ? t("cam.model_load_failed") : null}
         hud={<div className="stage-hud" data-testid="hud" data-fps={vision.stats.fps} data-infer={vision.stats.inferMs}
           data-delegate={vision.stats.delegate ?? ""}>{vision.stats.fps} FPS · {vision.stats.inferMs} ms · {vision.stats.delegate}</div>}>
         {vision.status === "starting" && <div className="stage-center" role="status">{t("ex.loadingAi")}</div>}
+        {phase === "ref" && vision.status === "running" && (
+          <div className="stage-center" aria-live="polite">
+            <p className="stage-big">{t("ref.instruction", { side: t(`side.${otherSide(side)}`) })}</p>
+            <p>{t("ref.take", { n: Math.min(refTake + 1, REF_TAKES), total: REF_TAKES })}</p>
+            <p className="stage-huge">{calLeft}</p>
+          </div>
+        )}
         {phase === "framing" && vision.status === "running" && (
           <div className="stage-framing" aria-live="polite">
             <div className={`stage-silhouette ${framing}`} aria-hidden="true" />
@@ -252,6 +403,13 @@ export function ExerciseScreen() {
             <div className="stage-counter" aria-live="polite" data-testid="rep-count">
               <span className="stage-huge">{state.reps}</span><span>/ {def.defaultSets.reps}</span>
             </div>
+            {usesRef && reference && liveMatch && (
+              <HandDiagram onStage fill={liveMatch} lang={lang} mirrored={side === "left"} label={t("ref.live")} />
+            )}
+            {def.id === "thumb_opposition" && (
+              <HandDiagram onStage fill={touched} goal={0.99} lang={lang} mirrored={side === "left"} highlight={thumbTarget}
+                label={t("ex.thumbTarget", { finger: t(FINGER_KEYS[thumbTarget]) })} />
+            )}
             <div className="stage-bottom">
               <div className="stage-progress" role="progressbar" aria-label={t("ex.progress")} aria-valuemin={0} aria-valuemax={100}
                 aria-valuenow={Math.round(progress * 100)}>

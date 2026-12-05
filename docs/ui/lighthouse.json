@@ -53,6 +53,13 @@
    "failedAudits": []
   },
   {
+   "route": "/#/permainan",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
    "route": "/#/galeri",
    "formFactor": "mobile",
    "accessibility": 100,
@@ -103,6 +110,13 @@
   },
   {
    "route": "/#/latihan",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
+   "route": "/#/permainan",
    "formFactor": "desktop",
    "accessibility": 100,
    "bestPractices": 100,

@@ -27,5 +27,18 @@ navigation, except the fullscreen camera stage.
 App-wide banners: offline; uploads waiting (count, reason, send now; consent missing); a new version is available
 (update or later, never during an exercise).
 
+| 18 | Hand games | `#/permainan` | everyone (guest allowed) | choose game (Bloom / Catch), side, starting level; quick calibration when none is stored; playing (flower opening + hold ring / butterfly, cursor, flower drop zone), level up/down message, caught/dropped/bloomed messages; finished (successes, level change, saved/queued/device only) | `game.*` |
+| 19 | Session detail | `#/sesi/:id` | patient, linked caregiver/therapist | per-attempt counts and summary, landmark replay (play/pause/scrub), per-rep table (ROM, hold, LDLJ, tremor, match/finger, personal score), therapist labels (verified therapist only), not visible/error | `session.*`, `label.*` |
+
+Block 08 additions to existing screens:
+- **Exercise setup**: healthy-hand reference card (record / recorded on date / record again) and side hint.
+- **Camera stage**: reference capture (take n of 3, countdown), live hand diagram (open hand, finger spread), and the
+  thumb-opposition target finger.
+- **Exercise done**: results card (hand picture vs healthy hand, complete/almost, smoothness and steadiness in words,
+  hold time, tapping speed) and "Play a hand game".
+- **Patient home**: hand games card.
+- **Patient detail (therapist)**: sessions link to the detail screen, plus the programme editor (add/remove exercises
+  and games; sets, reps, level, days/week; notes; saved as a new version).
+
 Planned screens (later blocks): hand/arm/face/speech/cognition/mirror modules (Blocks 08–12B), therapist dashboard and
 programme editor, reports (Block 14), symptom check before sessions and red-flag flow (Block 15).

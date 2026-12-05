@@ -1,9 +1,11 @@
 /** Per-frame scalar signals that drive live exercises. NaN = not measurable in this frame (never guessed). */
 import { angleAt, dist, NAN2, type P2 } from "./geometry";
+import { fingerSpread, nearestTouch, pinchCloseness } from "./hand";
 import { HAND, POSE, type Frame } from "./types";
 
 export type Side = "left" | "right";
-export type SignalName = "hand_openness" | "elbow_angle" | "wrist_extension" | "hand_height" | "wrist_rise";
+export type SignalName = "hand_openness" | "elbow_angle" | "wrist_extension" | "hand_height" | "wrist_rise"
+  | "finger_spread" | "pinch" | "thumb_touch";
 
 const VIS = 0.5;
 const posePt = (f: Frame, i: number): P2 => {
@@ -50,6 +52,16 @@ export function signal(name: SignalName, f: Frame, side: Side): number {
     case "hand_height":
       // Close-up mode: 0 = bottom of the frame, 1 = top.
       return h ? 1 - h[HAND.WRIST]![1] : NaN;
+    case "finger_spread":
+      return fingerSpread(h);
+    case "pinch":
+      // Thumb–index closeness (finger tapping, pinch & hold): 0 a palm apart, 1 touching.
+      return pinchCloseness(h);
+    case "thumb_touch": {
+      // Thumb opposition: closeness of the thumb to whichever fingertip it is nearest.
+      const n = nearestTouch(h);
+      return Number.isFinite(n.gap) ? Math.max(0, 1 - n.gap) : NaN;
+    }
     case "wrist_rise": {
       const sh = posePt(f, j.sh), wr = posePt(f, j.wr), osh = posePt(f, j.osh);
       const sw = dist(sh, osh);

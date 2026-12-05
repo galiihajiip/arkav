@@ -12,6 +12,8 @@ export interface Localised { id: string; en: string }
 
 export interface ExerciseDefinition {
   id: string;
+  /** Catalog version this definition corresponds to (apps/api/app/catalog/exercises.json); defaults to 1. */
+  version?: number;
   module: "hand" | "upper_limb";
   title: Localised;
   instruction: Localised;
@@ -61,6 +63,70 @@ export const EXERCISES: ExerciseDefinition[] = [
       slow: { id: "Turunkan perlahan.", en: "Lower it slowly." },
     },
     safety: { id: "Jangan memaksa gerakan yang terasa sakit.", en: "Do not force a painful movement." },
+  },
+  {
+    // Finger abduction (hand_ai FINGER_SPREAD metric, palm-scaled).
+    id: "finger_spread", version: 2, module: "hand",
+    title: { id: "Merenggangkan jari", en: "Spreading the fingers" },
+    instruction: { id: "Rapatkan jari-jari, lalu renggangkan selebar yang nyaman.", en: "Bring your fingers together, then spread them as wide as is comfortable." },
+    signals: { close_up: "finger_spread", upper_body: "finger_spread" }, direction: 1, needsHand: true,
+    poseLandmarks: HAND_ONLY, rep: { enter: 0.8, exit: 0.3, start: 0.2, dwellMs: 300, gapMs: 1000 },
+    defaultSets: { reps: 10, sets: 2, restSec: 30 },
+    cues: {
+      start: { id: "Mulai dengan jari rapat.", en: "Start with your fingers together." },
+      almost: { id: "Hampir! Renggangkan sedikit lagi.", en: "Almost! Spread a little more." },
+      good: { id: "Bagus!", en: "Good!" },
+      slow: { id: "Pelan-pelan saja.", en: "Nice and slow." },
+    },
+    safety: { id: "Berhenti jika terasa nyeri tajam.", en: "Stop if you feel sharp pain." },
+  },
+  {
+    // Thumb to each fingertip in turn; the runner reports which finger was reached (per-finger feedback).
+    id: "thumb_opposition", version: 2, module: "hand",
+    title: { id: "Ibu jari ke ujung jari", en: "Thumb to each fingertip" },
+    instruction: { id: "Sentuhkan ibu jari ke ujung telunjuk, lalu buka. Ulangi ke jari tengah, manis, dan kelingking.", en: "Touch your thumb to your index fingertip, then open. Repeat with the middle, ring and little finger." },
+    signals: { close_up: "thumb_touch", upper_body: "thumb_touch" }, direction: 1, needsHand: true,
+    poseLandmarks: HAND_ONLY, rep: { enter: 0.8, exit: 0.35, start: 0.25, dwellMs: 150, gapMs: 1000 },
+    defaultSets: { reps: 8, sets: 2, restSec: 30 },
+    cues: {
+      start: { id: "Mulai dari telunjuk.", en: "Start with the index finger." },
+      almost: { id: "Hampir menyentuh! Sedikit lagi.", en: "Almost touching! A little more." },
+      good: { id: "Tersentuh, bagus!", en: "Touched, well done!" },
+      slow: { id: "Pelan-pelan, satu jari satu kali.", en: "Slowly, one finger at a time." },
+    },
+    safety: { id: "Berhenti jika terasa nyeri tajam.", en: "Stop if you feel sharp pain." },
+  },
+  {
+    // Pinch & hold: the dwell is the hold time (3 s), so a rep only counts when the pinch is held.
+    id: "pinch_hold", version: 2, module: "hand",
+    title: { id: "Mencubit dan menahan", en: "Pinch and hold" },
+    instruction: { id: "Cubit ibu jari dan telunjuk, tahan sampai hitungan tiga, lalu lepas.", en: "Pinch your thumb and index finger, hold for a count of three, then let go." },
+    signals: { close_up: "pinch", upper_body: "pinch" }, direction: 1, needsHand: true,
+    poseLandmarks: HAND_ONLY, rep: { enter: 0.8, exit: 0.35, start: 0.25, dwellMs: 3000, gapMs: 1000 },
+    defaultSets: { reps: 6, sets: 2, restSec: 30 },
+    cues: {
+      start: { id: "Cubit lalu tahan.", en: "Pinch and hold." },
+      almost: { id: "Tahan sedikit lebih lama.", en: "Hold a little longer." },
+      good: { id: "Kuat sekali, bagus!", en: "Strong, well done!" },
+      slow: { id: "Lepas perlahan.", en: "Let go slowly." },
+    },
+    safety: { id: "Jangan menekan terlalu keras. Berhenti jika nyeri.", en: "Do not press too hard. Stop if it hurts." },
+  },
+  {
+    // Finger tapping: speed and regularity of thumb–index taps (tapRhythm on rep times).
+    id: "finger_tapping", version: 2, module: "hand",
+    title: { id: "Mengetuk jari", en: "Finger tapping" },
+    instruction: { id: "Ketukkan telunjuk ke ibu jari berulang-ulang, secepat yang nyaman.", en: "Tap your index finger to your thumb again and again, as fast as is comfortable." },
+    signals: { close_up: "pinch", upper_body: "pinch" }, direction: 1, needsHand: true,
+    poseLandmarks: HAND_ONLY, rep: { enter: 0.75, exit: 0.4, start: 0.3, dwellMs: 40, gapMs: 800 },
+    defaultSets: { reps: 20, sets: 2, restSec: 30 },
+    cues: {
+      start: { id: "Ketuk, ketuk, ketuk.", en: "Tap, tap, tap." },
+      almost: { id: "Sentuhkan sampai rapat.", en: "Touch all the way." },
+      good: { id: "Ritmenya bagus!", en: "Nice rhythm!" },
+      slow: { id: "Tidak perlu terburu-buru.", en: "No need to rush." },
+    },
+    safety: { id: "Berhenti jika tangan terasa kram.", en: "Stop if your hand cramps." },
   },
   {
     id: "extend_elbow", module: "upper_limb",

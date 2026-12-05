@@ -6,14 +6,15 @@ and develop their work (evidence: `docs/permissions/`). Third-party datasets and
 
 | Source | Author / owner | Licence | Permission | What REGAIN uses |
 |---|---|---|---|---|
-| hand_ai-master (`references/repos/hand_ai-master`) | repo owner (see repo) | see `docs/audit/LICENSES.md` | Owner permission | Idea: therapist-demo calibration → personal thresholds; hysteresis rep state machine (`packages/vision/src/reps.ts`, Block 07); catalog source for open_hand / thumb_opposition |
+| hand_ai-master (`references/repos/hand_ai-master`) | repo owner (see repo) | see `docs/audit/LICENSES.md` | Owner permission | Therapist-demo calibration → personal thresholds; hysteresis rep state machine (`reps.ts`, Block 07); palm-scaled spread/opposition metrics adapted in `packages/vision/src/hand.ts` (Block 08) |
 | reach-and-rise-main | repo owner | see LICENSES.md | Owner permission | 250 ms dwell rep cycle with reset on tracking gaps (Block 07); prescription versioning idea (`programmes`, Block 05) |
 | HTV-main | repo owner | see LICENSES.md | Owner permission | Exercise-definition-as-data schema (`packages/vision/src/exercises.ts`, `apps/api/app/catalog/exercises.json`); finger-spread exercise |
 | Stroke_Rehab_System-main | repo owner | see LICENSES.md | Owner permission | Exercise catalog entries (shoulder_flexion, hand_to_mouth) and difficulty-level idea (catalog `levels`) |
 | rehabitation-main | repo owner | see LICENSES.md | Owner permission | Upper-limb exercise definitions and compensation flags (catalog: shoulder_flexion/abduction) |
-| Therapeutic-Hand-Rehab-Game-main | repo owner | see LICENSES.md | Owner permission | Dual-threshold pinch and EMA tremor damping (catalog: pinch_hold, planned) |
-| telerehab-hand-therapy-main | repo owner | see LICENSES.md | Owner permission | Open/close and Butterfly Garden exercise designs (catalog sources) |
-| neuros-rehab-main | repo owner | see LICENSES.md | Owner permission | Per-finger guidance from the healthy hand; mouth exercises (catalog: thumb_opposition, face_smile) |
+| Therapeutic-Hand-Rehab-Game-main | repo owner | see LICENSES.md | Owner permission | Dual-threshold pinch hysteresis and EMA cursor tremor damping, ported to `CatchGame` (`packages/vision/src/games.ts`) |
+| rehab-glove-trainer-main | repo owner | see LICENSES.md | Owner permission | Healthy-hand reference averaged over takes (`ReferenceRecorder`) |
+| telerehab-hand-therapy-main | repo owner | see LICENSES.md | Owner permission | Open/close and Butterfly Garden designs inspired `BloomGame`/`CatchGame` (original visuals); per-patient range calibration |
+| neuros-rehab-main | repo owner | see LICENSES.md | Owner permission | Finger curl from joint angles (`handMath.ts` adapted in `packages/vision/src/hand.ts`); per-finger guidance from the healthy hand (`reference.ts`, `HandDiagram`) |
 | Facial-Stroke-Recognition-main (StrokeCare AI) | repo owner | see LICENSES.md | Owner permission | Face quality guard and asymmetry features (catalog: face_* exercises, planned Block 10) |
 | FP-codebase-repo-main | repo owner | see LICENSES.md | Owner permission | LOSO evaluation protocol; eyebrow exercise source |
 | freefocusgames-main, CogniCare (game-based-rehab-system-main) | repo owners | see LICENSES.md | Owner permission | Cognition game designs (catalog: cog_pattern_memory, cog_visual_search) |

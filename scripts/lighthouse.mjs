@@ -7,7 +7,7 @@ import lighthouse from "lighthouse";
 import * as chromeLauncher from "chrome-launcher";
 
 const BASE = process.env.REGAIN_BASE_URL ?? "https://localhost";
-const ROUTES = ["/#/selamat-datang", "/#/masuk", "/#/daftar", "/#/bantuan", "/#/darurat", "/#/pengaturan", "/#/latihan", "/#/galeri"];
+const ROUTES = ["/#/selamat-datang", "/#/masuk", "/#/daftar", "/#/bantuan", "/#/darurat", "/#/pengaturan", "/#/latihan", "/#/permainan", "/#/galeri"];
 const chrome = await chromeLauncher.launch({
   chromePath: chromium.executablePath(),
   chromeFlags: ["--headless=new", "--ignore-certificate-errors", "--no-first-run"],

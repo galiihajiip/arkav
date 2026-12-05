@@ -7,6 +7,8 @@ import { PwaProvider } from "./pwa/pwa";
 import { LoginScreen, RegisterScreen, WelcomeScreen } from "./screens/Auth";
 import { ExerciseScreen } from "./screens/Exercise";
 import { GalleryScreen } from "./screens/Gallery";
+import { GamesScreen } from "./screens/Games";
+import { SessionDetailScreen } from "./screens/SessionDetail";
 import { EmergencyScreen, HelpScreen } from "./screens/Help";
 import { LinkCodeScreen, MemberHome, PatientDetailScreen, PatientHome, ProgressScreen } from "./screens/Home";
 import { OnboardingScreen } from "./screens/Onboarding";
@@ -21,7 +23,7 @@ function Screens() {
   // Redirects: anonymous users start at Welcome; a new patient finishes onboarding first.
   useEffect(() => {
     if (status === "loading") return;
-    const needsAuth = ["home", "progress", "onboarding", "link", "patient"].includes(route.name);
+    const needsAuth = ["home", "progress", "onboarding", "link", "patient", "session"].includes(route.name);
     if (status === "anon" && needsAuth) navigate("welcome");
     if (status === "authed" && (route.name === "welcome" || route.name === "login" || route.name === "register")) navigate("home");
     if (status === "authed" && user?.role === "patient" && !onboarded && route.name === "home") navigate("onboarding");
@@ -40,6 +42,8 @@ function Screens() {
     case "help": return <HelpScreen />;
     case "emergency": return <EmergencyScreen />;
     case "link": return <LinkCodeScreen />;
+    case "games": return <GamesScreen />;
+    case "session": return <SessionDetailScreen id={route.params.id!} />;
     case "patient": return <PatientDetailScreen id={route.params.id!} />;
     case "gallery": return <GalleryScreen />;
     default:

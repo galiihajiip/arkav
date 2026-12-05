@@ -9,3 +9,7 @@ export * from "./personal";
 export * from "./clipFeatures";
 export * from "./exercises";
 export * from "./runner";
+export * from "./hand";
+export * from "./metrics";
+export * from "./reference";
+export * from "./games";

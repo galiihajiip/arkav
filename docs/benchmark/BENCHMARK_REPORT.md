@@ -137,3 +137,17 @@ Decisions: ADR-0002 (pin 1.3.0), ADR-0007 (adaptive delegate).
 personal model reproduces scikit-learn `LogisticRegression(C=0.5, class_weight="balanced")` probabilities to 4 decimals
 (4 subjects × 20 reps). `wrist_n_peaks` was removed from scoring: it is numerically unstable under float rounding
 (personal-model AUC change ≤ 0.004).
+
+## 8. Live engine on real recordings (Block 08 golden test)
+`packages/vision/test/golden.test.ts` runs the live `ExerciseRunner` frame by frame on every "Opening the hand" and
+"Lifting the wrist" clip (landmarks from `ml/bench/export_golden_hand.py`).
+- **Calibration:** per clip, from the same subject's other complete clips (p5/p95), with no leakage.
+- **Prediction:** "complete" means the repetition state machine reached the target with dwell.
+
+| Exercise | Evaluated | Accuracy | Balanced acc. | Sens. | Spec. |
+|---|---|---|---|---|---|
+| Opening the hand | 110/120 | 0.864 | 0.850 | 1.000 | 0.700 |
+| Lifting the wrist | 121/121 | 0.868 | 0.867 | 0.783 | 0.951 |
+
+This is a stricter, simpler rule than the per-clip personal model of §2 (AUC 0.99–1.00). It is the live counting rule
+the patient actually sees. Rows: `results/golden_hand_block08.json`. ADR-0011.

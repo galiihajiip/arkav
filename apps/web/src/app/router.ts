@@ -13,6 +13,8 @@ export const ROUTES = {
   help: "/bantuan",
   emergency: "/darurat",
   link: "/tautkan",
+  games: "/permainan",
+  session: "/sesi/:id",
   patient: "/pasien/:id",
   gallery: "/galeri",
 } as const;

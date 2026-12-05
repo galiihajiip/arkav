@@ -3,12 +3,14 @@
  * state machine → (optional) personal-model verdict on each completed repetition → cue.
  */
 import { clipFeatures, FEATURE_NAMES } from "./clipFeatures";
+import { nearestTouch } from "./hand";
+import { repMetrics, type RepMetrics, type Sample } from "./metrics";
 import type { ExerciseDefinition, Localised } from "./exercises";
 import { OneEuro } from "./filters";
 import type { PersonalModel, Verdict } from "./personal";
 import { checkQuality, type Framing, type Quality } from "./quality";
 import { RepCounter, type RepEvent } from "./reps";
-import { signal, type Side } from "./signals";
+import { pickHand, signal, type Side } from "./signals";
 import type { Frame } from "./types";
 
 export interface Calibration { rest: number; target: number }
@@ -24,6 +26,10 @@ export interface RunnerState {
   event: RepEvent | null;
   verdict: Verdict | null;
   cue: Localised | null;
+  /** Movement metrics of the repetition or partial attempt that just ended (with `event`). */
+  metrics: RepMetrics | null;
+  /** Thumb opposition: which fingertip (1 index … 4 pinky) the thumb reached at the peak of this repetition. */
+  touched: 1 | 2 | 3 | 4 | null;
 }
 
 export interface RunnerOptions {
@@ -38,6 +44,8 @@ export class ExerciseRunner {
   private filt = new OneEuro(1.2, 0.03);
   private reps: RepCounter;
   private repFrames: Frame[] = [];
+  private repSamples: Sample[] = [];
+  private peak = { p: -Infinity, touched: null as 1 | 2 | 3 | 4 | null };
   private lastCueAt = -Infinity;
   constructor(private def: ExerciseDefinition, private opt: RunnerOptions) {
     if (!def.signals[opt.framing]) throw new Error(`${def.id} does not support ${opt.framing} framing`);
@@ -56,8 +64,20 @@ export class ExerciseRunner {
     const raw = q.ok ? signal(this.def.signals[this.opt.framing]!, f, this.opt.side) : NaN;
     const smooth = this.filt.filter(raw, f.tMs);
     const progress = this.progressOf(smooth);
-    if (this.reps.phase !== "rest" || (Number.isFinite(progress) && progress >= this.def.rep.start)) this.repFrames.push(f);
+    if (this.reps.phase !== "rest" || (Number.isFinite(progress) && progress >= this.def.rep.start)) {
+      this.repFrames.push(f);
+      this.repSamples.push({ t: f.tMs, raw: this.progressOf(raw), smooth: progress });
+      if (Number.isFinite(progress) && progress > this.peak.p) {
+        this.peak = { p: progress, touched: this.def.signals[this.opt.framing] === "thumb_touch" ? nearestTouch(pickHand(f, this.opt.side)).finger : null };
+      }
+    }
     const event = this.reps.push(progress, f.tMs);
+    let metrics: RepMetrics | null = null;
+    let touched: 1 | 2 | 3 | 4 | null = null;
+    if (event && event.type !== "aborted") {
+      metrics = repMetrics(this.repSamples, this.def.rep.enter);
+      touched = this.peak.touched;
+    }
     let verdict: Verdict | null = null;
     let cue: Localised | null = null;
     if (event?.type === "rep") {
@@ -69,12 +89,12 @@ export class ExerciseRunner {
     } else if (event?.type === "partial") {
       cue = this.def.cues.almost;
     }
-    if (event) this.repFrames = [];
+    if (event) { this.repFrames = []; this.repSamples = []; this.peak = { p: -Infinity, touched: null }; }
     if (cue && f.tMs - this.lastCueAt < (this.opt.cueCooldownMs ?? 2500) && event?.type !== "rep") cue = null;
     if (cue) this.lastCueAt = f.tMs;
     return {
       tMs: f.tMs, quality: q, raw, progress, phase: this.reps.phase, reps: this.reps.count, partials: this.reps.partials,
-      event, verdict, cue,
+      event, verdict, cue, metrics, touched,
     };
   }
 }

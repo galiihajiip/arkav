@@ -269,3 +269,59 @@ audio { width: 100%; min-height: var(--tap-min); }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } *, *::before, *::after { transition: none !important; } }
 .status-ok { color: var(--color-ok); font-weight: var(--fw-bold); margin-top: var(--space-2); }
 .status-error { color: var(--color-error); font-weight: var(--fw-bold); margin-top: var(--space-2); }
+
+/* ---- Hand diagram (per-finger feedback) ---------------------------------------------------------------------- */
+.hand-diagram { margin: 0; display: grid; justify-items: center; gap: var(--space-1); }
+.hand-diagram svg { width: min(16rem, 70vw); height: auto; }
+.hand-diagram figcaption { font-weight: var(--fw-bold); text-align: center; }
+.hd-palm { fill: var(--color-surface2); stroke: var(--color-border-strong); stroke-width: 3; }
+.hd-track { fill: var(--color-surface2); stroke: var(--color-border-strong); stroke-width: 3; }
+.hd-fill { fill: var(--color-primary); transition: y var(--motion-fast), height var(--motion-fast); }
+.hd-finger.done .hd-fill { fill: var(--color-ok); }
+.hd-finger.target .hd-track { stroke: var(--color-focus); stroke-width: 6; }
+.hd-check { fill: var(--color-on-primary); font-size: 22px; font-weight: 800; }
+.hand-diagram.on-stage { position: absolute; left: 1rem; top: calc(max(0.75rem, env(safe-area-inset-top)) + 6.5rem); background: var(--stage-scrim); border-radius: var(--radius-lg); padding: 0.5rem; max-width: 45vw; }
+.hand-diagram.on-stage figcaption { font-size: 1.125rem; }
+[data-hand="left"] .hand-diagram.on-stage { left: auto; right: 1rem; }
+.hand-diagram.on-stage svg { width: min(8rem, 28vw); }
+.hand-diagram.on-stage .hd-palm, .hand-diagram.on-stage .hd-track { fill: rgb(255 255 255 / 0.15); stroke: #fff; }
+.hand-diagram.on-stage .hd-fill { fill: var(--stage-accent); }
+.hand-diagram.on-stage .hd-check { fill: #000; }
+
+/* ---- Hand games (calm, large, original visuals; positions in stage coordinates) ------------------------------ */
+.game-layer { position: absolute; inset: 0; pointer-events: none; }
+.game-layer .stage-counter { display: flex; align-items: center; gap: 0.5rem; }
+.game-layer .stage-counter svg { width: 2.5rem; height: 2.5rem; }
+.game-flower { position: absolute; left: 50%; top: 45%; width: min(60vmin, 26rem); height: auto; transform: translate(-50%, -50%); }
+.game-flower.small { position: static; width: min(30vmin, 11rem); transform: none; }
+.game-petal { fill: #ffb3c7; stroke: #fff; stroke-width: 3; transition: all 120ms linear; }
+.game-center { fill: #ffd54a; stroke: #fff; stroke-width: 3; }
+.game-hold { fill: none; stroke: var(--stage-accent); stroke-width: 10; transform: rotate(-90deg); stroke-linecap: round; }
+.game-drop, .game-butterfly, .game-cursor { position: absolute; transform: translate(-50%, -50%); }
+.game-drop { opacity: 0.95; }
+.game-butterfly { width: min(22vmin, 9rem); transition: left 80ms linear, top 80ms linear; }
+.game-butterfly.carried { filter: drop-shadow(0 0 12px #fff); }
+.game-bfly { width: 100%; height: auto; }
+.game-wing { fill: #7fc8ff; stroke: #fff; stroke-width: 3; }
+.game-wing2 { fill: #b39dff; stroke: #fff; stroke-width: 3; }
+.game-body { fill: #333; }
+.game-cursor { width: 3rem; height: 3rem; border-radius: 50%; border: 5px solid #fff; background: rgb(255 255 255 / 0.25); box-shadow: 0 0 0 3px #000; }
+.game-cursor.grab { background: var(--stage-accent); width: 2.2rem; height: 2.2rem; }
+.game-hint { position: absolute; left: 1rem; right: 1rem; bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--tap-primary) + 1.5rem); text-align: center; }
+.game-message { position: absolute; left: 50%; top: 20%; transform: translateX(-50%); background: var(--stage-scrim); color: #fff; font-size: var(--fs-h2); font-weight: var(--fw-heavy); padding: 0.5rem 1.25rem; border-radius: var(--radius-lg); text-align: center; max-width: 90vw; }
+@media (prefers-reduced-motion: reduce) { .game-petal, .game-butterfly { transition: none; } }
+
+/* ---- Therapist tables, replay, programme editor ------------------------------------------------------------- */
+.table-wrap { overflow-x: auto; margin-top: var(--space-2); border: 2px solid var(--color-border); border-radius: var(--radius-md); }
+.table { border-collapse: collapse; width: 100%; font-size: var(--fs-small); }
+.table th, .table td { padding: 0.5rem 0.75rem; text-align: start; border-bottom: 1px solid var(--color-border); white-space: nowrap; }
+.table thead th { background: var(--color-surface2); position: sticky; top: 0; }
+.input-compact { min-height: var(--tap-min); width: auto; padding: 0 0.5rem; }
+.textarea { min-height: 6rem; padding: var(--space-1) var(--space-2); }
+.replay { display: grid; gap: var(--space-1); margin: var(--space-2) 0; }
+.replay-canvas { width: 100%; max-width: 28rem; aspect-ratio: 3 / 4; border-radius: var(--radius-md); background: #111; }
+.replay-slider input { width: min(16rem, 50vw); min-height: var(--tap-min); }
+.prog-item { gap: var(--space-1); }
+.prog-fields { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.prog-num { display: grid; gap: 2px; font-weight: var(--fw-bold); }
+.prog-num input { width: 5.5em; }

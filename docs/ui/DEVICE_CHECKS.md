@@ -21,6 +21,11 @@ the result and device here (a photo or screen recording in the team drive is ide
 | Airplane mode after one exercise: practise again, then reconnect → "waiting to be sent" disappears | ✅ automated (offline E2E) | ☐ | ☐ | ☐ |
 | FPS / GPU-CPU shown in the stage corner (note the numbers) | 15 FPS CPU (fake camera) | ☐ | ☐ | ☐ |
 
+| Hand module: record the healthy hand (3 takes), then open the affected hand: the small hand picture fills per finger | ✅ automated (fake camera) | ☐ | ☐ | ☐ |
+| Thumb to each fingertip: touching the index lights it and asks for the middle finger | ☐ | ☐ | ☐ | ☐ |
+| Pinch & hold 3 s counts; tapping shows taps per second in the results | ☐ | ☐ | ☐ | ☐ |
+| Catch the Butterfly: pinch over the butterfly, carry, open over the flower | ☐ | ☐ | ☐ | ☐ |
+
 Known platform limits:
 - iPhone Safari has no element fullscreen, so the stage is edge to edge; it is fully clean only when installed to the
   Home Screen.

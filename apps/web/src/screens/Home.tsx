@@ -1,6 +1,6 @@
 import { api, ApiError, unwrap, type Schemas } from "@regain/api-client";
 import { exerciseById } from "@regain/vision";
-import { AlertTriangle, Check, Download, Link2, Play, UserPlus } from "lucide-react";
+import { AlertTriangle, Check, Download, Gamepad2, Link2, Play, UserPlus } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useAuth, useT } from "../app/context";
 import { href, navigate } from "../app/router";
@@ -83,6 +83,9 @@ export function PatientHome() {
         </div>
         <p className="muted">{week.sessions ? t("home.encourage") : t("home.firstOfWeek")}</p>
       </Card>
+      <Card title={t("home.games")} tone="soft" actions={<LinkButton icon={Gamepad2} href={href("games")}>{t("home.playGames")}</LinkButton>}>
+        <p>{t("home.gamesBody")}</p>
+      </Card>
       <InstallCard />
     </Page>
   );
@@ -114,7 +117,7 @@ export function ProgressScreen() {
             <ul className="list">
               {history.slice(0, 30).map((h) => (
                 <li key={h.id} className="list-item">
-                  <span className="list-main">{exerciseById(h.exercise)?.title[lang] ?? h.exercise}</span>
+                  <span className="list-main">{exerciseTitle(h.exercise, lang, t)}</span>
                   <span>{t("progress.reps", { reps: h.reps, target: h.target })}</span>
                   <span className="muted">{fmt.dateTime(h.startedAt)} · {t(h.synced === "queued" ? "progress.synced" : "progress.deviceOnly")}</span>
                 </li>
@@ -155,6 +158,7 @@ export function MemberHome() {
 
 export function PatientDetailScreen({ id }: { id: string }) {
   const { t, tAny, fmt, lang } = useT();
+  const { user } = useAuth();
   const data = useAsync(async () => {
     const path = { params: { path: { patient_id: id } } };
     const [p, s, a] = await Promise.all([
@@ -190,7 +194,7 @@ export function PatientDetailScreen({ id }: { id: string }) {
           <ul className="list">
             {s.items.map((x) => (
               <li key={x.id} className="list-item">
-                <span className="list-main">{(x.exercises ?? []).map((e) => exerciseById(e)?.title[lang] ?? e).join(", ")}</span>
+                <a className="list-main" href={href("session", { id: x.id })}>{(x.exercises ?? []).map((e) => exerciseTitle(e, lang, t)).join(", ")}</a>
                 <span>{t("member.repsDone", { reps: x.reps_completed ?? 0 })}</span>
                 <span className="muted">{fmt.dateTime(x.started_at)}</span>
               </li>
@@ -198,8 +202,95 @@ export function PatientDetailScreen({ id }: { id: string }) {
           </ul>
         )}
       </Card>
+      {user?.role === "therapist" && <ProgrammeEditor patientId={id} />}
       <p className="muted">{t("common.notMedical")}</p>
     </Page>
+  );
+}
+
+/** Exercise or game title for lists (games are not in the engine's exercise list). */
+export function exerciseTitle(slug: string, lang: "id" | "en", t: (k: never) => string): string {
+  const d = exerciseById(slug);
+  if (d) return d.title[lang];
+  if (slug === "game_bloom") return t("game.bloom" as never);
+  if (slug === "game_catch") return t("game.catch" as never);
+  return slug;
+}
+
+type ProgItem = Schemas["ProgrammeItem"];
+
+/** Therapist prescription: exercises (live in the engine), sets, reps, level and days per week. New version on save. */
+function ProgrammeEditor({ patientId }: { patientId: string }) {
+  const { t, tAny, lang } = useT();
+  const [items, setItems] = useState<ProgItem[] | null>(null);
+  const [catalog, setCatalog] = useState<Schemas["ExerciseOut"][]>([]);
+  const [version, setVersion] = useState<number | null>(null);
+  const [notes, setNotes] = useState("");
+  const [msg, setMsg] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
+  useEffect(() => {
+    void (async () => {
+      const [prog, ex] = await Promise.all([
+        api.GET("/api/v1/patients/{patient_id}/programme", { params: { path: { patient_id: patientId } } }).then(unwrap),
+        api.GET("/api/v1/exercises").then(unwrap),
+      ]);
+      setCatalog(ex.filter((e) => e.status === "live"));
+      setItems(prog?.items ?? []);
+      setVersion(prog?.version ?? null);
+      setNotes(prog?.notes ?? "");
+    })().catch((e) => setMsg({ tone: "error", text: tAny(e instanceof ApiError ? e.messageKey : null, "errors.unexpected_response") }));
+  }, [patientId, tAny]);
+  if (!items) return null;
+  const titleOf = (slug: string) => { const c = catalog.find((x) => x.slug === slug); return (c?.data as { title?: { id: string; en: string } })?.title?.[lang] ?? slug; };
+  const setItem = (i: number, patch: Partial<ProgItem>) => setItems(items.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  const num = (label: string, value: number, min: number, max: number, on: (v: number) => void) => (
+    <label className="prog-num">
+      <span>{label}</span>
+      <input className="input input-compact" type="number" inputMode="numeric" min={min} max={max} value={value}
+        onChange={(e) => on(Math.max(min, Math.min(max, Number(e.target.value) || min)))} />
+    </label>
+  );
+  async function save() {
+    try {
+      const out = unwrap(await api.POST("/api/v1/patients/{patient_id}/programmes", { params: { path: { patient_id: patientId } },
+        body: { items: items!, notes: notes || null } }));
+      setVersion(out.version);
+      setMsg({ tone: "ok", text: t("prog.saved", { version: out.version }) });
+    } catch (e) { setMsg({ tone: "error", text: tAny(e instanceof ApiError ? e.messageKey : null, "errors.unexpected_response") }); }
+  }
+  const unused = catalog.filter((c) => !items.some((i) => i.exercise_slug === c.slug));
+  return (
+    <Card title={t("prog.title")}>
+      <p className="muted">{version ? t("prog.version", { version }) : t("prog.none")}</p>
+      {msg && <Banner tone={msg.tone} live>{msg.text}</Banner>}
+      <ul className="list">
+        {items.map((it, i) => (
+          <li key={it.exercise_slug} className="list-item prog-item">
+            <span className="list-main">{titleOf(it.exercise_slug)}</span>
+            <div className="prog-fields">
+              {num(t("prog.sets"), it.sets ?? 2, 1, 10, (v) => setItem(i, { sets: v }))}
+              {num(t("prog.reps"), it.reps ?? 10, 1, 50, (v) => setItem(i, { reps: v }))}
+              {num(t("prog.level"), it.level ?? 2, 1, 3, (v) => setItem(i, { level: v }))}
+              {num(t("prog.days"), it.days_per_week ?? 5, 1, 7, (v) => setItem(i, { days_per_week: v }))}
+            </div>
+            <Button variant="ghost" onClick={() => setItems(items.filter((_, j) => j !== i))}>{t("prog.remove")}</Button>
+          </li>
+        ))}
+      </ul>
+      {unused.length > 0 && (
+        <label className="field">
+          <span className="field-label">{t("prog.add")}</span>
+          <select className="input" value="" onChange={(e) => e.target.value && setItems([...items, { exercise_slug: e.target.value, sets: 2, reps: 10, level: 2, days_per_week: 5 }])}>
+            <option value="">{t("prog.choose")}</option>
+            {unused.map((c) => <option key={c.slug} value={c.slug}>{titleOf(c.slug)}</option>)}
+          </select>
+        </label>
+      )}
+      <label className="field">
+        <span className="field-label">{t("prog.notes")}</span>
+        <textarea className="input textarea" value={notes} maxLength={2000} onChange={(e) => setNotes(e.target.value)} />
+      </label>
+      <Button variant="primary" disabled={items.length === 0} onClick={() => void save()}>{t("prog.save")}</Button>
+    </Card>
   );
 }
 

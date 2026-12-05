@@ -4152,6 +4152,215 @@
     }
    }
   },
+  "/api/v1/patients/{patient_id}/reps": {
+   "get": {
+    "tags": [
+     "training"
+    ],
+    "summary": "List Reps",
+    "description": "Repetitions across sessions, newest first: the therapist's review queue (abstained=true&labelled=false), the\nlabelled set a personal model is trained on, and the recent reps used to check for drift (M11, ADR-0016).",
+    "operationId": "list_reps_api_v1_patients__patient_id__reps_get",
+    "parameters": [
+     {
+      "name": "patient_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Patient Id"
+      }
+     },
+     {
+      "name": "exercise_slug",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Exercise Slug"
+      }
+     },
+     {
+      "name": "side",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "$ref": "#/components/schemas/Side"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Side"
+      }
+     },
+     {
+      "name": "labelled",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "true: labelled only; false: unlabelled only",
+       "title": "Labelled"
+      },
+      "description": "true: labelled only; false: unlabelled only"
+     },
+     {
+      "name": "abstained",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "true: reps the personal model declined to score",
+       "title": "Abstained"
+      },
+      "description": "true: reps the personal model declined to score"
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "minimum": 1,
+       "default": 200,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/RepRow"
+         },
+         "title": "Response List Reps Api V1 Patients  Patient Id  Reps Get"
+        }
+       }
+      }
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Unauthorized"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Request Entity Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Unprocessable Entity"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    }
+   }
+  },
   "/api/v1/patients/{patient_id}/calibrations": {
    "get": {
     "tags": [
@@ -5985,7 +6194,8 @@
      "inactivity",
      "performance_drop",
      "befast",
-     "face_change"
+     "face_change",
+     "low_mood"
     ],
     "title": "AlertKind"
    },
@@ -6109,7 +6319,8 @@
      "face",
      "speech",
      "cognition",
-     "befast"
+     "befast",
+     "weak_hand"
     ],
     "title": "AssessmentKind"
    },
@@ -7519,7 +7730,7 @@
       "additionalProperties": true,
       "type": "object",
       "title": "Model",
-      "description": "PersonalModelJSON from packages/vision (features, median, mean, std, w, b, abstain, n)"
+      "description": "PersonalModelJSON from packages/vision (features, median, mean, std, w, b, abstain, n; optional prior, alpha, oodZ and the standardised training reps)"
      },
      "n_reps": {
       "type": "integer",
@@ -8445,6 +8656,162 @@
     ],
     "title": "RepOut"
    },
+   "RepRow": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "idx": {
+      "type": "integer",
+      "title": "Idx"
+     },
+     "outcome": {
+      "type": "string",
+      "title": "Outcome"
+     },
+     "started_ms": {
+      "type": "integer",
+      "title": "Started Ms"
+     },
+     "ended_ms": {
+      "type": "integer",
+      "title": "Ended Ms"
+     },
+     "peak": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Peak"
+     },
+     "features": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "type": "object",
+      "title": "Features"
+     },
+     "quality_flags": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Quality Flags"
+     },
+     "personal_score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Personal Score"
+     },
+     "abstained": {
+      "type": "boolean",
+      "title": "Abstained"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RepLabel"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "labelled_by": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Labelled By"
+     },
+     "labelled_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Labelled At"
+     },
+     "attempt_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Attempt Id"
+     },
+     "session_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Session Id"
+     },
+     "exercise_slug": {
+      "type": "string",
+      "title": "Exercise Slug"
+     },
+     "side": {
+      "$ref": "#/components/schemas/Side"
+     },
+     "session_started_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Session Started At"
+     },
+     "has_trace": {
+      "type": "boolean",
+      "title": "Has Trace"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "idx",
+     "outcome",
+     "started_ms",
+     "ended_ms",
+     "peak",
+     "features",
+     "quality_flags",
+     "personal_score",
+     "abstained",
+     "label",
+     "labelled_by",
+     "labelled_at",
+     "attempt_id",
+     "session_id",
+     "exercise_slug",
+     "side",
+     "session_started_at",
+     "has_trace"
+    ],
+    "title": "RepRow",
+    "description": "A repetition with its context, for the therapist's review queue and for training personal models."
+   },
    "ReportIn": {
     "properties": {
      "period_start": {
@@ -8827,6 +9194,20 @@
       ],
       "title": "Fatigue"
      },
+     "mood": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 4.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mood",
+      "description": "Journal mood: 0 very low \u2026 4 very good"
+     },
      "red_flags": {
       "items": {
        "type": "string",
@@ -8919,6 +9300,17 @@
       ],
       "title": "Fatigue"
      },
+     "mood": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mood"
+     },
      "red_flags": {
       "items": {
        "type": "string"
@@ -8961,6 +9353,7 @@
      "context",
      "pain",
      "fatigue",
+     "mood",
      "red_flags",
      "note",
      "session_id",
@@ -9108,6 +9501,15 @@
      "side": {
       "$ref": "#/components/schemas/Side"
      },
+     "layout": {
+      "type": "string",
+      "enum": [
+       "hand",
+       "arm"
+      ],
+      "title": "Layout",
+      "default": "hand"
+     },
      "frames": {
       "items": {
        "items": {
@@ -9128,7 +9530,7 @@
      "frames"
     ],
     "title": "TraceIn",
-    "description": "Hand landmarks for replay: each frame is [t_ms, x0, y0, \u2026, x20, y20] with coordinates \u00d7 1000 as integers, or\n[t_ms] when no hand was seen. At most 10 fps and 90 s (900 frames)."
+    "description": "Landmarks for replay: each frame is [t_ms, x0, y0, \u2026] with coordinates \u00d7 1000 as integers, or [t_ms] when nothing\nwas seen. layout \"hand\": the exercised hand's 21 points; \"arm\": 9 pose points (nose, shoulders, elbows, wrists,\nhips). At most 10 fps and 90 s (900 frames)."
    },
    "TraceOut": {
     "properties": {
@@ -9147,6 +9549,15 @@
      },
      "side": {
       "$ref": "#/components/schemas/Side"
+     },
+     "layout": {
+      "type": "string",
+      "enum": [
+       "hand",
+       "arm"
+      ],
+      "title": "Layout",
+      "default": "hand"
      },
      "frames": {
       "items": {

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import uuid
 from datetime import UTC, datetime, timedelta
 
@@ -134,6 +135,13 @@ async def patch_profile(
         raise AppError(404, ErrorCode.patient_not_found)
     changes = body.model_dump(exclude_unset=True)
     for k, v in changes.items():
+        if k == "extra" and v is not None:
+            # Merge, so features owning different keys (onboarding, the AAC board, therapist reminders) do not
+            # overwrite each other; a key set to null is removed.
+            merged = {**(prof.extra or {}), **v}
+            v = {kk: vv for kk, vv in merged.items() if vv is not None}
+            if len(json.dumps(v)) > 16_384:
+                raise AppError(422, ErrorCode.validation_error)
         setattr(prof, k, v)
     record(
         db,

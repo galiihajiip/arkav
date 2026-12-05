@@ -24,6 +24,8 @@ const MODELS = {
   "pose_landmarker_lite.task": ["pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task", "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a"],
   "pose_landmarker_full.task": ["pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task", "4eaa5eb7a98365221087693fcc286334cf0858e2eb6e15b506aa4a7ecdcec4ad"],
   "face_landmarker.task": ["face_landmarker/face_landmarker/float16/latest/face_landmarker.task", "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"],
+  // Block 12B ADL tasks: object detector chosen by BM-OBJ-1 (ml/bench/bm_obj1.py, ADR-0016).
+  "efficientdet_lite2_int8.tflite": ["object_detector/efficientdet_lite2/int8/latest/efficientdet_lite2.tflite", "b3f50554cb0ea559e90328845f7d9ba4d13c8bff372914d24e06bc8bb72fa896"],
 };
 const sha = (buf) => createHash("sha256").update(buf).digest("hex");
 mkdirSync(join(pub, "models"), { recursive: true });

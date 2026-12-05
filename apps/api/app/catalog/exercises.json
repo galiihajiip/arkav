@@ -4951,5 +4951,405 @@
   "sources": [
    "Upper-limb stroke exercise video dataset (landmarks only), clip 02_01_01_08"
   ]
+ },
+ {
+  "slug": "adl_cup_to_mouth",
+  "version": 2,
+  "module": "adl",
+  "status": "live",
+  "kind": "adl",
+  "title": {
+   "id": "Gelas ke mulut",
+   "en": "Cup to the mouth"
+  },
+  "instruction": {
+   "id": "Raih gelas plastik kosong, angkat ke mulut seperti minum, lalu letakkan kembali di meja.",
+   "en": "Reach for the empty plastic cup, lift it to your mouth as if drinking, then put it back on the table."
+  },
+  "adl": {
+   "objects": [
+    "cup",
+    "bottle",
+    "wine glass",
+    "vase"
+   ],
+   "goal": "mouth",
+   "objectMoves": true
+  },
+  "default_sets": {
+   "reps": 5,
+   "sets": 1,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Hanya gelas plastik kosong yang tidak mudah pecah. Duduk di kursi yang stabil. Sesi awal ditemani pendamping.",
+   "en": "Only an empty, unbreakable plastic cup. Sit on a stable chair. Have someone with you for the first sessions."
+  },
+  "seated": true,
+  "framing": [
+   "upper_body"
+  ],
+  "metrics": [
+   "success",
+   "reach_ms",
+   "grasp_ms",
+   "transport_ms",
+   "total_ms",
+   "path_ratio",
+   "peaks",
+   "trunk_shift"
+  ],
+  "sources": [
+   "PRD M12",
+   "VR-AOT (CC BY 4.0) for the test clip",
+   "MediaPipe Object Detector (EfficientDet-Lite2)"
+  ]
+ },
+ {
+  "slug": "adl_spoon_scoop",
+  "version": 1,
+  "module": "adl",
+  "status": "live",
+  "kind": "adl",
+  "title": {
+   "id": "Menyendok dari mangkuk",
+   "en": "Scooping from a bowl"
+  },
+  "instruction": {
+   "id": "Pegang sendok, ambil dari mangkuk, bawa ke mulut, lalu kembali ke mangkuk.",
+   "en": "Hold the spoon, scoop from the bowl, bring it to your mouth, then back to the bowl."
+  },
+  "adl": {
+   "objects": [
+    "bowl",
+    "cup"
+   ],
+   "goal": "mouth",
+   "objectMoves": false
+  },
+  "default_sets": {
+   "reps": 5,
+   "sets": 1,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Mangkuk dan sendok plastik, tanpa makanan atau minuman. Duduk. Jangan menelan apa pun saat latihan.",
+   "en": "Plastic bowl and spoon, with no food or drink. Sit down. Do not swallow anything while practising."
+  },
+  "seated": true,
+  "framing": [
+   "upper_body"
+  ],
+  "metrics": [
+   "success",
+   "reach_ms",
+   "grasp_ms",
+   "transport_ms",
+   "total_ms",
+   "path_ratio",
+   "peaks",
+   "trunk_shift"
+  ],
+  "sources": [
+   "PRD M12",
+   "VR-AOT (CC BY 4.0) for the test clip",
+   "MediaPipe Object Detector (EfficientDet-Lite2)"
+  ]
+ },
+ {
+  "slug": "adl_move_object",
+  "version": 1,
+  "module": "adl",
+  "status": "live",
+  "kind": "adl",
+  "title": {
+   "id": "Memindahkan benda",
+   "en": "Moving an object"
+  },
+  "instruction": {
+   "id": "Angkat benda ke tempat lain di meja, lepaskan, lalu pindahkan kembali.",
+   "en": "Lift the object to another place on the table, let go, then move it back."
+  },
+  "adl": {
+   "objects": [
+    "cup",
+    "bottle",
+    "wine glass",
+    "vase",
+    "bowl",
+    "book",
+    "cell phone",
+    "remote",
+    "apple",
+    "orange"
+   ],
+   "goal": "elsewhere",
+   "objectMoves": true
+  },
+  "default_sets": {
+   "reps": 6,
+   "sets": 1,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Benda ringan dan tidak mudah pecah. Duduk. Jangan memaksa jangkauan yang terasa sakit.",
+   "en": "A light, unbreakable object. Sit down. Do not force a painful reach."
+  },
+  "seated": true,
+  "framing": [
+   "upper_body"
+  ],
+  "metrics": [
+   "success",
+   "reach_ms",
+   "grasp_ms",
+   "transport_ms",
+   "total_ms",
+   "path_ratio",
+   "peaks",
+   "trunk_shift"
+  ],
+  "sources": [
+   "PRD M12",
+   "VR-AOT (CC BY 4.0) for the test clip",
+   "MediaPipe Object Detector (EfficientDet-Lite2)"
+  ]
+ },
+ {
+  "slug": "ft_blocks",
+  "version": 1,
+  "module": "hand",
+  "status": "live",
+  "kind": "function_test",
+  "title": {
+   "id": "Tes fungsi: pindahkan balok",
+   "en": "Function test: move the blocks"
+  },
+  "instruction": {
+   "id": "Pindahkan balok melewati sekat selama 60 detik.",
+   "en": "Move blocks over the divider for 60 seconds."
+  },
+  "function_test": {
+   "kind": "blocks",
+   "duration_ms": 60000,
+   "interval_days": 7,
+   "proxy": true
+  },
+  "default_sets": {
+   "reps": 1,
+   "sets": 1,
+   "rest_sec": 0
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [
+   "close_up"
+  ],
+  "metrics": [
+   "blocks",
+   "per_minute"
+  ],
+  "sources": [
+   "Box and Block Test / Nine-Hole Peg Test (concept only; app-based proxy)"
+  ]
+ },
+ {
+  "slug": "ft_pegs",
+  "version": 1,
+  "module": "hand",
+  "status": "live",
+  "kind": "function_test",
+  "title": {
+   "id": "Tes fungsi: pasang pasak",
+   "en": "Function test: place the pegs"
+  },
+  "instruction": {
+   "id": "Masukkan 9 pasak ke 9 lubang.",
+   "en": "Put 9 pegs into 9 holes."
+  },
+  "function_test": {
+   "kind": "pegs",
+   "duration_ms": 120000,
+   "interval_days": 7,
+   "proxy": true
+  },
+  "default_sets": {
+   "reps": 1,
+   "sets": 1,
+   "rest_sec": 0
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [
+   "close_up"
+  ],
+  "metrics": [
+   "placed",
+   "time_ms",
+   "complete"
+  ],
+  "sources": [
+   "Box and Block Test / Nine-Hole Peg Test (concept only; app-based proxy)"
+  ]
+ },
+ {
+  "slug": "phone_elbow_flex",
+  "version": 1,
+  "module": "upper_limb",
+  "status": "live",
+  "kind": "sensor",
+  "title": {
+   "id": "Ponsel di lengan: menekuk siku",
+   "en": "Phone on the arm: bending the elbow"
+  },
+  "instruction": {
+   "id": "Ikat ponsel di lengan, lalu ulangi gerakan pelan-pelan.",
+   "en": "Strap the phone to your arm, then repeat the movement slowly."
+  },
+  "sensor": {
+   "axis": "pitch",
+   "targetDeg": 90,
+   "placement": "forearm"
+  },
+  "default_sets": {
+   "reps": 10,
+   "sets": 1,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [],
+  "metrics": [
+   "reps",
+   "rom_deg"
+  ],
+  "sources": [
+   "DeviceOrientation (W3C)"
+  ]
+ },
+ {
+  "slug": "phone_shoulder_raise",
+  "version": 1,
+  "module": "upper_limb",
+  "status": "live",
+  "kind": "sensor",
+  "title": {
+   "id": "Ponsel di lengan: mengangkat lengan",
+   "en": "Phone on the arm: raising the arm"
+  },
+  "instruction": {
+   "id": "Ikat ponsel di lengan, lalu ulangi gerakan pelan-pelan.",
+   "en": "Strap the phone to your arm, then repeat the movement slowly."
+  },
+  "sensor": {
+   "axis": "pitch",
+   "targetDeg": 90,
+   "placement": "upper_arm"
+  },
+  "default_sets": {
+   "reps": 10,
+   "sets": 1,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [],
+  "metrics": [
+   "reps",
+   "rom_deg"
+  ],
+  "sources": [
+   "DeviceOrientation (W3C)"
+  ]
+ },
+ {
+  "slug": "phone_forearm_rotation",
+  "version": 1,
+  "module": "upper_limb",
+  "status": "live",
+  "kind": "sensor",
+  "title": {
+   "id": "Ponsel di lengan: memutar lengan bawah",
+   "en": "Phone on the arm: turning the forearm"
+  },
+  "instruction": {
+   "id": "Ikat ponsel di lengan, lalu ulangi gerakan pelan-pelan.",
+   "en": "Strap the phone to your arm, then repeat the movement slowly."
+  },
+  "sensor": {
+   "axis": "roll",
+   "targetDeg": 80,
+   "placement": "forearm"
+  },
+  "default_sets": {
+   "reps": 10,
+   "sets": 1,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [],
+  "metrics": [
+   "reps",
+   "rom_deg"
+  ],
+  "sources": [
+   "DeviceOrientation (W3C)"
+  ]
  }
 ]

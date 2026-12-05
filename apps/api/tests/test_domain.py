@@ -20,7 +20,8 @@ async def test_catalog_lists_live_and_planned_with_sources(client):
     exercises_live = [
         e
         for e in live
-        if e["data"].get("kind") not in ("game", "face", "speech", "cognition", "mirror", "aot")
+        if e["data"].get("kind")
+        not in ("game", "face", "speech", "cognition", "mirror", "aot", "adl", "function_test", "sensor")
     ]
     assert len(exercises_live) == 15 and all(
         "rep" in e["data"] and "cues" in e["data"] for e in exercises_live
@@ -270,7 +271,9 @@ async def test_report_job_and_trend_rules(client):
         json={"sessions": ss, "symptom_checks": [f.symptom(pain=4)]},
     )
     assert r.status_code == 200
-    start, end = (now - timedelta(days=12)).date(), now.date()
+    # Reports count Indonesian (WIB) days: build "today" in WIB, or the test fails between 00:00 and 07:00 WIB.
+    wib_today = (now + timedelta(hours=7)).date()
+    start, end = wib_today - timedelta(days=12), wib_today
     rep = await client.post(
         f"/api/v1/patients/{p.id}/reports",
         headers=th.h,

@@ -5,17 +5,15 @@
  */
 import { api, ApiError, unwrap, type Schemas } from "@regain/api-client";
 import { exerciseById } from "@regain/vision";
-import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth, useT } from "../app/context";
 import { href } from "../app/router";
-import { Banner, Button, Card, LinkButton, Loading, Page } from "../components/ui";
+import { Replay } from "../components/Replay";
+import { Banner, Card, LinkButton, Loading, Page } from "../components/ui";
 import { exerciseTitle } from "./Home";
 
 type Detail = Schemas["SessionDetail"];
 type Rep = Schemas["RepOut"];
-const HAND_EDGES: [number, number][] = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12],
-  [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]];
 
 export function SessionDetailScreen({ id }: { id: string }) {
   const { t, tAny, fmt, lang } = useT();
@@ -57,7 +55,7 @@ export function SessionDetailScreen({ id }: { id: string }) {
               {sx.side_flag === "left" || sx.side_flag === "right" ? ` · ${t(sx.side_flag === "left" ? "session.sideFlag.left" : "session.sideFlag.right", { l: fmt.percent(Number(sx.left_miss_rate)), r: fmt.percent(Number(sx.right_miss_rate)) })}` : ""}
               {typeof sx.comfort === "string" ? ` · ${t("session.comfort", { c: t(`mirror.feel.${sx.comfort === "painful" ? "painful" : sx.comfort === "sore" ? "sore" : "fine"}`) })}` : ""}
               {Number.isFinite(s.best_similarity) ? ` · ${t("session.bestSim", { pct: fmt.percent(s.best_similarity!) })}` : ""}</p>
-            {a.has_trace && <Replay attemptId={a.id} />}
+            {a.has_trace && <Replay attemptId={a.id} marks={a.reps.filter((r) => r.outcome !== "aborted").map((r) => ({ startMs: r.started_ms, endMs: r.ended_ms, label: String(r.idx + 1) }))} />}
             {!def && keys.length > 0 && (
               <div className="table-wrap" tabIndex={0} role="region" aria-label={t("session.repsTable")}>
                 <table className="table" data-testid="features-table">
@@ -98,7 +96,7 @@ export function SessionDetailScreen({ id }: { id: string }) {
                         <td>{num(f.ldlj, 1)}</td>
                         <td>{num(f.tremor, 3)}</td>
                         <td>{f.match != null ? fmt.percent(f.match) : f.touched_finger != null ? t(`finger.${["", "index", "middle", "ring", "pinky"][f.touched_finger]}` as "finger.index") : "—"}</td>
-                        <td>{r.personal_score != null ? fmt.percent(r.personal_score) : "—"}</td>
+                        <td>{r.abstained ? t("pm.abstainShort") : r.personal_score != null ? fmt.percent(r.personal_score) : "—"}</td>
                         <td>
                           {canLabel ? (
                             <select className="input input-compact" aria-label={t("session.labelFor", { n: r.idx + 1 })} value={r.label ?? ""}
@@ -121,49 +119,5 @@ export function SessionDetailScreen({ id }: { id: string }) {
       })}
       <p className="muted">{t("session.note")}</p>
     </Page>
-  );
-}
-
-/** Replay of the recorded hand landmarks (10 fps), drawn mirrored like the patient saw it. */
-function Replay({ attemptId }: { attemptId: string }) {
-  const { t } = useT();
-  const [trace, setTrace] = useState<Schemas["TraceOut"] | null>(null);
-  const [i, setI] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    api.GET("/api/v1/attempts/{attempt_id}/trace", { params: { path: { attempt_id: attemptId } } }).then(unwrap).then(setTrace).catch(() => setTrace(null));
-  }, [attemptId]);
-  useEffect(() => {
-    if (!playing || !trace) return;
-    const h = setInterval(() => setI((x) => (x + 1 >= trace.frames.length ? (setPlaying(false), x) : x + 1)), 1000 / trace.fps);
-    return () => clearInterval(h);
-  }, [playing, trace]);
-  useEffect(() => {
-    const c = canvas.current, fr = trace?.frames[i];
-    if (!c || !fr) return;
-    const ctx = c.getContext("2d")!;
-    const W = (c.width = c.clientWidth * devicePixelRatio), H = (c.height = c.clientHeight * devicePixelRatio);
-    ctx.fillStyle = "#111"; ctx.fillRect(0, 0, W, H);
-    if (fr.length < 43) return;
-    const P = (k: number) => [W - (fr[1 + 2 * k]! / 1000) * W, (fr[2 + 2 * k]! / 1000) * H] as const;
-    ctx.strokeStyle = "#6fd1b5"; ctx.lineWidth = 4 * devicePixelRatio; ctx.lineCap = "round";
-    for (const [a, b] of HAND_EDGES) { ctx.beginPath(); ctx.moveTo(...P(a)); ctx.lineTo(...P(b)); ctx.stroke(); }
-  }, [trace, i]);
-  if (!trace) return null;
-  return (
-    <div className="replay">
-      <canvas ref={canvas} className="replay-canvas" role="img" aria-label={t("session.replay")} />
-      <div className="actions-inline">
-        <Button icon={playing ? Pause : Play} onClick={() => { if (i >= trace.frames.length - 1) setI(0); setPlaying(!playing); }}>
-          {t(playing ? "session.pause" : "session.play")}
-        </Button>
-        <label className="replay-slider">
-          <span className="sr-only">{t("session.position")}</span>
-          <input type="range" min={0} max={trace.frames.length - 1} value={i} onChange={(e) => { setPlaying(false); setI(Number(e.target.value)); }} />
-        </label>
-        <span className="muted">{(trace.frames[i]![0]! / 1000).toFixed(1)} s</span>
-      </div>
-    </div>
   );
 }

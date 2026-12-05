@@ -23,6 +23,7 @@ ml/cache/
 *.mp4
 # Action-observation exemplars (VR-AOT, CC BY 4.0, 360p, credited): small and redistributable, so committed.
 !apps/web/public/aot/*.mp4
+!e2e/fixtures/*.mp4
 # Secrets
 .env
 .env.*

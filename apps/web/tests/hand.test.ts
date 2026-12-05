@@ -9,7 +9,7 @@ const frame = (t: number, h: P2[] | null): Frame => ({ tMs: t, pose: null, hands
 
 describe("landmark trace for replay", () => {
   it("downsamples to 10 fps, quantises to integers ×1000, keeps empty frames and caps the length", () => {
-    const tr = new TraceRecorder("right", 10, 5);
+    const tr = new TraceRecorder("right", "hand", 10, 5);
     for (let i = 0; i < 60; i++) tr.push(frame(1000 + i * 33, i % 7 === 3 ? null : hand()));
     const r = tr.result()!;
     expect(r.frames.length).toBe(5);
@@ -18,6 +18,18 @@ describe("landmark trace for replay", () => {
     expect(r.frames[0]!.length).toBe(43);
     expect(r.frames[0]![1]).toBe(500);
     expect(r.frames.every((f) => f.every(Number.isInteger))).toBe(true);
+  });
+  it("arm layout keeps 9 pose points (nose, shoulders, elbows, wrists, hips) and skips frames without a full body", () => {
+    const tr = new TraceRecorder("left", "arm");
+    const pose = Array.from({ length: 33 }, (_, i) => ({ x: 0.3 + i * 0.01, y: 0.4, visibility: 0.9 }));
+    tr.push({ tMs: 0, pose, hands: [null, null] });
+    tr.push({ tMs: 100, pose: null, hands: [null, null] });
+    const r = tr.result()!;
+    expect(r.layout).toBe("arm");
+    expect(r.frames[0]!.length).toBe(19);
+    expect(r.frames[0]![1]).toBe(300); // nose x
+    expect(r.frames[0]![3]).toBe(410); // left shoulder x (pose 11)
+    expect(r.frames[1]).toEqual([100]);
   });
   it("returns nothing when no hand was ever seen", () => {
     const tr = new TraceRecorder("left");

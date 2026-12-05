@@ -885,6 +885,110 @@ for a in json.loads((PKG / "vision/test/fixtures/aot_library.snapshot.json").rea
         )
     )
 
+# Block 12B (M12 daily activities, M13 function tests and phone-as-sensor): definitions in packages/vision (adl.ts,
+# ftest.ts, motion.ts), read from their snapshots; the contract test enforces catalog = engine. The planned v1
+# adl_cup_to_mouth stays as history; v2 is live.
+for t in json.loads((PKG / "vision/test/fixtures/adl_tasks.snapshot.json").read_text()):
+    EX.append(
+        dict(
+            slug=t["id"],
+            version=t["version"],
+            module="adl",
+            status="live",
+            kind="adl",
+            title=L(t["title"]["id"], t["title"]["en"]),
+            instruction=L(t["instruction"]["id"], t["instruction"]["en"]),
+            adl={k: t[k] for k in ("objects", "goal", "objectMoves")},
+            default_sets={"reps": t["defaultReps"], "sets": 1, "rest_sec": 30},
+            levels=[{"level": 1}],
+            safety=L(t["safety"]["id"], t["safety"]["en"]),
+            seated=True,
+            framing=["upper_body"],
+            metrics=[
+                "success",
+                "reach_ms",
+                "grasp_ms",
+                "transport_ms",
+                "total_ms",
+                "path_ratio",
+                "peaks",
+                "trunk_shift",
+            ],
+            sources=[
+                "PRD M12",
+                "VR-AOT (CC BY 4.0) for the test clip",
+                "MediaPipe Object Detector (EfficientDet-Lite2)",
+            ],
+        )
+    )
+TOOLS = json.loads((PKG / "vision/test/fixtures/tools.snapshot.json").read_text())
+FT_TEXT = {
+    "ft_blocks": (
+        L("Tes fungsi: pindahkan balok", "Function test: move the blocks"),
+        L("Pindahkan balok melewati sekat selama 60 detik.", "Move blocks over the divider for 60 seconds."),
+        ["blocks", "per_minute"],
+    ),
+    "ft_pegs": (
+        L("Tes fungsi: pasang pasak", "Function test: place the pegs"),
+        L("Masukkan 9 pasak ke 9 lubang.", "Put 9 pegs into 9 holes."),
+        ["placed", "time_ms", "complete"],
+    ),
+}
+for f in TOOLS["functionTests"]:
+    title, instruction, metrics = FT_TEXT[f["id"]]
+    EX.append(
+        dict(
+            slug=f["id"],
+            version=f["version"],
+            module="hand",
+            status="live",
+            kind="function_test",
+            title=title,
+            instruction=instruction,
+            function_test={
+                "kind": f["kind"],
+                "duration_ms": f["durationMs"],
+                "interval_days": 7,
+                "proxy": True,
+            },
+            default_sets={"reps": 1, "sets": 1, "rest_sec": 0},
+            levels=[{"level": 1}],
+            safety=STOP_PAIN,
+            seated=True,
+            framing=["close_up"],
+            metrics=metrics,
+            sources=["Box and Block Test / Nine-Hole Peg Test (concept only; app-based proxy)"],
+        )
+    )
+SENSOR_TEXT = {
+    "elbow_flex": L("Ponsel di lengan: menekuk siku", "Phone on the arm: bending the elbow"),
+    "shoulder_raise": L("Ponsel di lengan: mengangkat lengan", "Phone on the arm: raising the arm"),
+    "forearm_rotation": L("Ponsel di lengan: memutar lengan bawah", "Phone on the arm: turning the forearm"),
+}
+for m in TOOLS["motion"]:
+    EX.append(
+        dict(
+            slug=f"phone_{m['id']}",
+            version=m["version"],
+            module="upper_limb",
+            status="live",
+            kind="sensor",
+            title=SENSOR_TEXT[m["id"]],
+            instruction=L(
+                "Ikat ponsel di lengan, lalu ulangi gerakan pelan-pelan.",
+                "Strap the phone to your arm, then repeat the movement slowly.",
+            ),
+            sensor={k: m[k] for k in ("axis", "targetDeg", "placement")},
+            default_sets={"reps": 10, "sets": 1, "rest_sec": 30},
+            levels=[{"level": 1}],
+            safety=STOP_PAIN,
+            seated=True,
+            framing=[],
+            metrics=["reps", "rom_deg"],
+            sources=["DeviceOrientation (W3C)"],
+        )
+    )
+
 if __name__ == "__main__":
     out = Path(__file__).resolve().parents[1] / "app/catalog/exercises.json"
     out.write_text(json.dumps(EX, ensure_ascii=False, indent=1) + "\n")

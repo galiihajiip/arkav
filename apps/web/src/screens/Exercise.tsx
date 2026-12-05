@@ -4,7 +4,8 @@
  * cloud sync, queued for upload with per-rep metrics and a downsampled landmark trace for the therapist's replay.
  */
 import {
-  calibrateFromSamples, checkQuality, CompensationMonitor, EXERCISES, ExerciseRunner, exerciseById, fingerExtension, fingerMatch,
+  calibrateFromSamples, checkQuality, clipRecord, CompensationMonitor, EXERCISES, ExerciseRunner, exerciseById,
+  fingerExtension, fingerMatch, RECOMMENDED_REPS, type PersonalModel, type RepLabel, type TrainMetrics,
   overallMatch, PersonAnchor, torsoPoints, type CompKind,
   pickHand, ReferenceRecorder, signal, type Calibration, type ExerciseDefinition, type Five, type Frame, type Framing,
   type RunnerState, type Side,
@@ -29,7 +30,10 @@ import {
 import { repFeatures, summarise } from "../hand/summary";
 import { TraceRecorder } from "../hand/trace";
 import { addHistory } from "../offline/history";
-import { enqueue } from "../offline/outbox";
+import { enqueue, flush } from "../offline/outbox";
+import { api, ApiError, unwrap } from "@regain/api-client";
+import { loadModel, trainAndSave, type Caution } from "../personal/models";
+import { adviceFor, lighter, loadEntries } from "../tools/journal";
 import { useVision } from "../vision/useVision";
 import { buildSyncBody, type RecordedRep } from "./exerciseRecord";
 import { drawOverlay } from "./overlay";
@@ -51,6 +55,11 @@ export function ExerciseScreen() {
   const route = useRoute();
   const params = route.query;
   const autocal = params.get("autocal") === "1"; // demo/test mode (labelled on screen)
+  // M11 calibration session: a verified therapist records the patient's repetitions (in person, on the therapist's
+  // device) and labels each one as it happens; a personal model is trained from them at the end (ADR-0016).
+  const calibrating = params.get("calibrate") === "1" && user?.role === "therapist";
+  const subjectId = calibrating ? params.get("patient") : user?.role === "patient" ? user.id : null;
+  const caution: Caution = params.get("caution") === "careful" ? "careful" : "normal";
   // The exercised side is always confirmed by the person (setup), never taken from the model's handedness label alone.
   const defaultSide: Side = (params.get("side") as Side) ?? (patient?.profile.affected_side === "left" ? "left" : "right");
   const [exId, setExId] = useState(params.get("ex") ?? "open_hand");
@@ -100,6 +109,15 @@ export function ExerciseScreen() {
     trace: TraceRecorder; peakMatches: Five[]; repBest: Five | null;
   } | null>(null);
   const compMon = useRef<CompensationMonitor | null>(null);
+  const pmodel = useRef<{ model: PersonalModel; version: number } | null>(null);
+  const [modelVersion, setModelVersion] = useState<number | null>(null);
+  const [verdictShown, setVerdictShown] = useState<"good" | "again" | "abstain" | null>(null);
+  const [labels, setLabels] = useState<Record<number, RepLabel | "skip">>({});
+  const [lastRepIdx, setLastRepIdx] = useState<number | null>(null);
+  const [calResult, setCalResult] = useState<{ version: number; metrics: TrainMetrics } | { error: string; labelled: number } | null>(null);
+  // A tiring or painful day in the journal makes the session lighter (never harder); calibration keeps its count.
+  const advice = adviceFor(loadEntries(user?.id ?? "guest"));
+  const target = calibrating ? Math.min(20, Math.max(4, Number(params.get("n")) || RECOMMENDED_REPS)) : lighter(def.defaultSets.reps, advice);
   const anchor = useRef<PersonAnchor | null>(null);
   const armRefRec = useRef<{ values: number[]; t0: number } | null>(null);
   const [compCue, setCompCue] = useState<CompKind | null>(null);
@@ -220,9 +238,10 @@ export function ExerciseScreen() {
           saveCalibration(def.id, side, cal.current);
           const mon = compMon.current && compMon.current.finishBaseline() ? compMon.current : undefined;
           runner.current = new ExerciseRunner(def, { side, framing, calibration: cal.current, compensation: mon,
-            compensationCues: postureCues && Boolean(mon), amplify, anchor: anchor.current?.ready ? anchor.current : undefined });
+            compensationCues: postureCues && Boolean(mon), amplify, anchor: anchor.current?.ready ? anchor.current : undefined,
+            personalModel: calibrating ? undefined : pmodel.current?.model });
           rec.current = { startedAt: new Date(), perf0: f.tMs, reps: [], quality: {}, calId: crypto.randomUUID(),
-            sessionId: crypto.randomUUID(), trace: new TraceRecorder(side), peakMatches: [], repBest: null };
+            sessionId: crypto.randomUUID(), trace: new TraceRecorder(side, def.needsHand ? "hand" : "arm"), peakMatches: [], repBest: null };
           thumbTargetRef.current = 1; setThumbTarget(1); setTouched([0, 0, 0, 0, 0]);
           setPhase("run");
           say(L(def.cues.start));
@@ -237,7 +256,7 @@ export function ExerciseScreen() {
     if (ph === "run" && runner.current && rec.current) {
       const st = runner.current.push(f);
       const r = rec.current;
-      if (def.needsHand) r.trace.push(f);
+      r.trace.push(f);
       if (!st.quality.ok && st.quality.issue) r.quality[st.quality.issue] = (r.quality[st.quality.issue] ?? 0) + 1;
       // Live per-finger match against the healthy hand (≈ 6 updates per second is plenty for the picture).
       let frameMatch: Five | null = null;
@@ -261,8 +280,16 @@ export function ExerciseScreen() {
             const om = overallMatch(r.repBest);
             if (Number.isFinite(om)) features.match = Math.round(om * 1000) / 1000;
           }
+          Object.assign(features, clipRecord(st.clip)); // kinematic features: what a personal model is trained on
           r.reps.push({ idx, outcome: ev.type, startMs: ev.startMs - r.perf0, endMs: ev.endMs - r.perf0, peak: ev.peak,
             score: st.verdict ? st.verdict.pComplete : null, abstained: st.verdict?.kind === "abstain", features });
+          if (calibrating) setLastRepIdx(idx);
+          if (st.verdict) {
+            // Personal model: a score only when it is sure; otherwise a neutral word and the therapist reviews the rep.
+            const v = st.verdict.kind === "abstain" ? "abstain" : st.verdict.pComplete >= 0.5 ? "good" : "again";
+            setVerdictShown(v);
+            if (v === "abstain") say(t("pm.abstainSpoken"));
+          }
         }
         r.repBest = null;
         // Thumb opposition: walk through index → little finger; a touch on the right finger lights it up.
@@ -279,10 +306,14 @@ export function ExerciseScreen() {
       setState(st);
       if (st.compCue) { setCompCue(st.compCue); say(t(`comp.${st.compCue}`)); setTimeout(() => setCompCue(null), 4000); }
       else if (st.cue && !(def.id === "thumb_opposition" && ev?.type === "rep")) say(L(st.cue));
-      if (st.reps >= def.defaultSets.reps) { setPhase("done"); say(t("ex.doneSpeak", { reps: st.reps })); void save(st); }
+      if (st.reps >= target) {
+        setPhase("done"); say(t("ex.doneSpeak", { reps: st.reps }));
+        // Calibration: the therapist labels the last movement(s) on the result page, then saves and trains.
+        if (calibrating) finalState.current = st; else void save(st);
+      }
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [def, framing, side, autocal, lang, startCalibration, reference, usesRef, finishReference, postureCues, amplify]);
+  }, [def, framing, side, autocal, lang, startCalibration, reference, usesRef, finishReference, postureCues, amplify, calibrating, target]);
 
   const vision = useVision(videoRef, models, onFrame);
 
@@ -300,9 +331,9 @@ export function ExerciseScreen() {
     setSymmetryShown(Number.isFinite(symmetry) ? symmetry : null);
     setSummary({ ...sum, match: matchFive ? overallMatch(matchFive) : NaN, matchFive });
     const reps = final?.reps ?? sum.reps;
-    const canSync = user?.role === "patient" && consents.cloud_sync === true;
+    const canSync = (user?.role === "patient" && consents.cloud_sync === true) || (calibrating && Boolean(subjectId));
     try {
-      await addHistory({ id: r.sessionId, startedAt: r.startedAt.toISOString(), endedAt: endedAt.toISOString(), exercise: def.id,
+      if (!calibrating) await addHistory({ id: r.sessionId, startedAt: r.startedAt.toISOString(), endedAt: endedAt.toISOString(), exercise: def.id,
         side, reps, partials: final?.partials ?? sum.partials, target: def.defaultSets.reps, synced: canSync ? "queued" : "local_only" });
       if (canSync && user) {
         const round = (x: number, d = 3) => (Number.isFinite(x) ? Math.round(x * 10 ** d) / 10 ** d : undefined);
@@ -313,9 +344,13 @@ export function ExerciseScreen() {
           posture_measured: measuresPosture ? 1 : undefined, posture_cues: measuresPosture && postureCues ? 1 : undefined,
           depth_partial: def.bestView === "side" && framing === "upper_body" ? 1 : undefined,
         }).filter(([, v]) => v !== undefined)) as Record<string, number>;
-        await enqueue(user.id, buildSyncBody({ sessionId: r.sessionId, calibrationId: r.calId, def, side, framing,
+        if (pmodel.current && !calibrating) summaryNumbers.personal_model_version = pmodel.current.version;
+        if (calibrating) summaryNumbers.calibration_session = 1;
+        const body = buildSyncBody({ sessionId: r.sessionId, calibrationId: r.calId, def, side, framing,
           startedAt: r.startedAt, endedAt, calibration: cal.current, reps: r.reps, quality: r.quality, summary: summaryNumbers,
-          trace: r.trace.result(), device: { delegate: vision.stats.delegate, fps: vision.stats.fps, inferMs: vision.stats.inferMs } }), r.sessionId);
+          trace: r.trace.result(), device: { delegate: vision.stats.delegate, fps: vision.stats.fps, inferMs: vision.stats.inferMs } });
+        await enqueue(subjectId!, body, r.sessionId);
+        if (calibrating) void finishCalibration(body.sessions![0]!.attempts![0]!.reps!.map((x) => x.id));
       }
       setSaved(canSync ? "queued" : "local_only");
     } catch (e) {
@@ -323,8 +358,45 @@ export function ExerciseScreen() {
     }
   }
 
+  /** Calibration: upload now, attach the therapist's labels, then train and store a new personal-model version. */
+  async function finishCalibration(repIds: string[]) {
+    const lab = labelsRef.current;
+    const todo = repIds.map((id, i) => [id, lab[i]] as const).filter((x): x is readonly [string, RepLabel] => Boolean(x[1]) && x[1] !== "skip");
+    try {
+      const fr = await flush();
+      if (fr.error) throw new Error(fr.error);
+      for (const [id, label] of todo) unwrap(await api.PUT("/api/v1/reps/{rep_id}/label", { params: { path: { rep_id: id } }, body: { label } }));
+    } catch (e) {
+      console.warn("calibration upload failed", e);
+      // 403: an unverified therapist account (labels need an admin-verified therapist), or no cloud-sync consent.
+      const forbidden = (e instanceof ApiError && e.status === 403) || /forbidden|consent/.test(String(e));
+      setCalResult({ error: forbidden ? "pm.notAllowed" : "pm.uploadFailed", labelled: todo.length });
+      return;
+    }
+    try {
+      // Trains on every labelled repetition of this exercise and side on the server, including earlier sessions.
+      setCalResult(await trainAndSave(subjectId!, def.id, side, caution));
+    } catch (e) {
+      setCalResult({ error: /need at least/.test(String(e)) ? "pm.needMore" : "pm.trainFailed", labelled: todo.length });
+    }
+  }
+  const finalState = useRef<RunnerState | null>(null);
+  const [calSaving, setCalSaving] = useState(false);
+  const labelsRef = useRef(labels);
+  labelsRef.current = labels;
+  function labelRep(idx: number, l: RepLabel | "skip") {
+    setLabels((cur) => ({ ...cur, [idx]: l }));
+    setLastRepIdx(null);
+  }
+
   async function begin(withReference = false, withArmRef = false) {
     setSaved(null); setFeeling(null); setState(null); setSummary(null); setLiveMatch(null);
+    setVerdictShown(null); setLabels({}); setLastRepIdx(null); setCalResult(null); setCalSaving(false); finalState.current = null;
+    // The patient's personal model for this exercise and side, if the therapist has trained one (cached for offline).
+    pmodel.current = null; setModelVersion(null);
+    if (!calibrating && subjectId) {
+      void loadModel(subjectId, def.id, side).then((m) => { pmodel.current = m; setModelVersion(m?.version ?? null); });
+    }
     anchor.current = null;
     framingAssist.reset();
     if (withArmRef) armRefRec.current = { values: [], t0: 0 };
@@ -345,7 +417,7 @@ export function ExerciseScreen() {
   }, [camera.status, vision, params]);
 
   function finish() {
-    if (phaseRef.current === "run") void save(state);
+    if (phaseRef.current === "run") { if (calibrating) finalState.current = state; else void save(state); }
     vision.stop(); camera.stop(); tts.cancel();
     void exitFullscreen();
     if (phaseRef.current === "done" || phaseRef.current === "run") setPhase("done");
@@ -373,12 +445,44 @@ export function ExerciseScreen() {
   if (phase === "done") {
     const reps = summary?.reps ?? state?.reps ?? 0;
     return (
-      <Page title={t("ex.doneTitle")} lead={t("ex.done", { reps })}
+      <Page title={calibrating ? t("pm.calDone") : t("ex.doneTitle")} lead={t("ex.done", { reps })}
         primary={gameFor
           ? <LinkButton variant="primary" block icon={Gamepad2} href={href("games", {}, { g: gameFor, side })}>{t("ex.playGame")}</LinkButton>
           : <Button variant="primary" block icon={Play} onClick={() => { setPhase("setup"); }}>{t("ex.again")}</Button>}
         secondary={<Button block onClick={() => navigate("home")}>{t("ex.toHome")}</Button>}>
-        {saved === "queued" && <Banner tone="ok" live>{t("ex.savedQueued")}</Banner>}
+        {saved === "queued" && !calibrating && <Banner tone="ok" live>{t("ex.savedQueued")}</Banner>}
+        {calibrating && (
+          <Card title={t("pm.calTitle")} tone="soft">
+            <p>{t("pm.calLabelled", { n: Object.values(labels).filter((l) => l !== "skip").length })}</p>
+            {!calSaving && (rec.current?.reps ?? []).filter((x) => x.outcome !== "aborted" && labels[x.idx] === undefined).map((x) => (
+              <div key={x.idx} className="cal-unlabelled" role="group" aria-label={t("pm.labelThis", { n: x.idx + 1 })} data-testid="cal-unlabelled">
+                <span>{t("pm.labelThis", { n: x.idx + 1 })}</span>
+                <span className="actions-inline">
+                  <Button onClick={() => labelRep(x.idx, "complete")}>{t("label.complete")}</Button>
+                  <Button onClick={() => labelRep(x.idx, "incomplete")}>{t("label.incomplete")}</Button>
+                  <Button onClick={() => labelRep(x.idx, "compensation")}>{t("label.compensation")}</Button>
+                  <Button onClick={() => labelRep(x.idx, "skip")}>{t("pm.skip")}</Button>
+                </span>
+              </div>
+            ))}
+            {!calSaving && (
+              <Button variant="primary" block onClick={() => { setCalSaving(true); void save(finalState.current); }} data-testid="cal-save">{t("pm.saveTrain")}</Button>
+            )}
+            {calSaving && calResult === null && <p role="status">{t("pm.training")}</p>}
+            {calResult && "version" in calResult && (
+              <Banner tone="ok" live title={t("pm.saved", { v: calResult.version })}>
+                <span data-testid="cal-result" data-version={calResult.version}>{t("pm.savedBody", {
+                  n: calResult.metrics.n,
+                  acc: calResult.metrics.loo_accuracy === null ? "—" : fmt.percent(calResult.metrics.loo_accuracy),
+                  abst: calResult.metrics.loo_abstain_rate === null ? "—" : fmt.percent(calResult.metrics.loo_abstain_rate),
+                })}</span>
+              </Banner>
+            )}
+            {calResult && "error" in calResult && <Banner tone={calResult.error === "pm.needMore" ? "info" : "error"} live>{t(calResult.error as "pm.needMore", { n: calResult.labelled })}</Banner>}
+            {subjectId && <LinkButton block href={href("patient", { id: subjectId })}>{t("pm.toPatient")}</LinkButton>}
+          </Card>
+        )}
+        {!calibrating && modelVersion !== null && <p className="muted">{t("pm.usedModel", { v: modelVersion })}</p>}
         {saved === "local_only" && <Banner tone="info" live>{t(user ? "ex.savedLocalNoConsent" : "ex.savedLocalGuest")}</Banner>}
         {summary && (
           <Card title={t("sum.title")}>
@@ -415,9 +519,12 @@ export function ExerciseScreen() {
   return (
     <>
       {phase === "setup" && (
-        <Page title={t("ex.title")} lead={L(def.instruction)}
+        <Page title={calibrating ? t("pm.calTitle") : t("ex.title")} lead={L(def.instruction)}
           primary={<Button variant="primary" block icon={Play} disabled={def.requiresCaregiver && !caregiverOk} onClick={() => void begin()}>{t("ex.start")}</Button>}
           secondary={<Button block onClick={() => navigate("home")}>{t("common.back")}</Button>}>
+          {calibrating && <Banner tone="info" title={t("pm.calTitle")}>{t("pm.calIntro", { n: target })}</Banner>}
+          {!calibrating && advice.light && <Banner tone="info" title={t("journal.lightTitle")}>{t("journal.lighterHere", { n: target, full: def.defaultSets.reps })}</Banner>}
+          {calibrating && !subjectId && <Banner tone="error">{t("pm.noPatient")}</Banner>}
           <ChoiceGroup legend={t("ex.chooseHand")} value={exId} onChange={(v) => { setExId(v); setCaregiverOk(false); }}
             options={EXERCISES.filter((e) => e.module === "hand").map((e) => ({ value: e.id, label: L(e.title) }))} />
           <ChoiceGroup legend={t("ex.chooseArm")} value={exId} onChange={(v) => { setExId(v); setCaregiverOk(false); }}
@@ -514,8 +621,24 @@ export function ExerciseScreen() {
         {phase === "run" && state && (
           <>
             <div className="stage-counter" aria-live="polite" data-testid="rep-count">
-              <span className="stage-huge">{state.reps}</span><span>/ {def.defaultSets.reps}</span>
+              <span className="stage-huge">{state.reps}</span><span>/ {target}</span>
             </div>
+            {calibrating && lastRepIdx !== null && (
+              <div className="stage-labeller" role="group" aria-label={t("pm.labelThis", { n: lastRepIdx + 1 })} data-testid="labeller">
+                <p className="stage-big">{t("pm.labelThis", { n: lastRepIdx + 1 })}</p>
+                <div className="stage-labeller-row">
+                  <button type="button" className="stage-chip stage-chip-big tone-ok" onClick={() => labelRep(lastRepIdx, "complete")}>{t("label.complete")}</button>
+                  <button type="button" className="stage-chip stage-chip-big" onClick={() => labelRep(lastRepIdx, "incomplete")}>{t("label.incomplete")}</button>
+                  <button type="button" className="stage-chip stage-chip-big" onClick={() => labelRep(lastRepIdx, "compensation")}>{t("label.compensation")}</button>
+                  <button type="button" className="stage-chip" onClick={() => labelRep(lastRepIdx, "skip")}>{t("pm.skip")}</button>
+                </div>
+              </div>
+            )}
+            {!calibrating && verdictShown && (
+              <p className={`stage-verdict verdict-${verdictShown}`} aria-live="polite" data-testid="verdict" data-verdict={verdictShown}>
+                {t(`pm.verdict.${verdictShown}`)}
+              </p>
+            )}
             {usesRef && reference && liveMatch && (
               <HandDiagram onStage fill={liveMatch} lang={lang} mirrored={side === "left"} label={t("ref.live")} />
             )}

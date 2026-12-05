@@ -11,3 +11,14 @@
   needs ≥ 2 examples of each class from the patient; not validated on stroke patients' webcam data.
 - **Safeguards:** abstain when predicted probability is within an uncertainty band or quality gate fails; therapist reviews
   abstained reps; retrain on drift.
+
+## Block 12B update (ADR-0016)
+- **In the app:** `packages/vision/src/personalLoop.ts`: training from therapist labels (complete = 1; incomplete and
+  compensation = 0), leave-one-out estimates shown to the therapist, a population prior blended in logit space with
+  α = n/(n + 8) only where the prior generalised (LOSO AUC ≥ 0.75: lift_object, extend_elbow, lift_wrist; not
+  open_hand), abstain bands 0.15 / 0.30 and an "unfamiliar" distance gate (RMS z > 4), nearest-example and feature
+  explanations, drift check (≥ 8 recent reps).
+- **Reproduced in the browser code:** personal AUC 0.947 / 0.993 / 0.970 / 0.995; population 0.802 / 0.970 / 0.902 /
+  0.673; accuracy on scored reps 0.95 / 0.99 / 0.95 / 0.99 vs 0.90 / 0.95 / 0.93 / 0.96 on all (BENCHMARK_REPORT §13a).
+- **Still not validated** on stroke survivors' webcam repetitions labelled by a therapist.
+

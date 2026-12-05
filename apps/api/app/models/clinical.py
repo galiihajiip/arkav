@@ -33,6 +33,7 @@ class SymptomCheck(Base):
     context: Mapped[SymptomContext] = mapped_column(col_enum(SymptomContext, "symptom_context"))
     pain: Mapped[int | None] = mapped_column(Integer)
     fatigue: Mapped[int | None] = mapped_column(Integer)
+    mood: Mapped[int | None] = mapped_column(Integer)  # 0 very low … 4 very good (journal)
     red_flags: Mapped[list[str]] = mapped_column(JSONType, default=list)
     note: Mapped[str | None] = mapped_column(String(500))
     session_id: Mapped[uuid.UUID | None] = mapped_column()

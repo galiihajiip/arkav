@@ -8,7 +8,7 @@ import { nearestTouch } from "./hand";
 import { repMetrics, type RepMetrics, type Sample } from "./metrics";
 import type { ExerciseDefinition, Localised } from "./exercises";
 import { OneEuro } from "./filters";
-import type { PersonalModel, Verdict } from "./personal";
+import type { RepJudge, Verdict } from "./personal";
 import { checkQuality, type Framing, type PersonAnchor, type Quality } from "./quality";
 import { RepCounter, type RepEvent } from "./reps";
 import { pickHand, signal, type Side } from "./signals";
@@ -37,13 +37,16 @@ export interface RunnerState {
   compCue: CompKind | null;
   /** Progress before motion amplification (amplification only changes what is shown and counted, never metrics). */
   progressRaw: number;
+  /** Kinematic features (FEATURE_NAMES) of the repetition or partial attempt that just ended: M11 training data. */
+  clip: Record<string, number> | null;
 }
 
 export interface RunnerOptions {
   side: Side;
   framing: Framing;
   calibration: Calibration;
-  personalModel?: PersonalModel;
+  /** Personal model (M11): judges each completed repetition from its kinematic features, or abstains. */
+  personalModel?: RepJudge;
   cueCooldownMs?: number;
   /** Posture monitor with a finished resting baseline (upper-limb exercises). */
   compensation?: CompensationMonitor;
@@ -111,11 +114,13 @@ export class ExerciseRunner {
     }
     let verdict: Verdict | null = null;
     let cue: Localised | null = null;
+    let clip: Record<string, number> | null = null;
+    if (event && event.type !== "aborted" && this.repFrames.length >= 3) {
+      const feats = clipFeatures(this.repFrames);
+      clip = Object.fromEntries(FEATURE_NAMES.map((k) => [k, feats[k]]));
+    }
     if (event?.type === "rep") {
-      if (this.opt.personalModel) {
-        const feats = clipFeatures(this.repFrames);
-        verdict = this.opt.personalModel.verdict(FEATURE_NAMES.map((k) => feats[k]));
-      }
+      if (this.opt.personalModel && clip) verdict = this.opt.personalModel.verdict(FEATURE_NAMES.map((k) => clip![k]!));
       cue = this.def.cues.good;
     } else if (event?.type === "partial") {
       cue = this.def.cues.almost;
@@ -128,7 +133,7 @@ export class ExerciseRunner {
     if (cue) this.lastCueAt = f.tMs;
     return {
       tMs: f.tMs, quality: q, raw, progress, phase: this.reps.phase, reps: this.reps.count, partials: this.reps.partials,
-      event, verdict, cue, metrics, touched, comp, compCue, progressRaw,
+      event, verdict, cue, metrics, touched, comp, compCue, progressRaw, clip,
     };
   }
 }

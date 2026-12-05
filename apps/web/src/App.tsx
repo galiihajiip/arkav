@@ -12,6 +12,15 @@ import { SpeechScreen } from "./screens/Speech";
 import { CognitionScreen } from "./screens/Cognition";
 import { MirrorScreen } from "./screens/Mirror";
 import { ObserveScreen } from "./screens/Observe";
+import { ReviewScreen } from "./screens/Personal";
+import { AdlScreen } from "./screens/Adl";
+import { AacScreen } from "./screens/Aac";
+import { WeakHandScreen } from "./screens/WeakHand";
+import { FunctionTestScreen } from "./screens/FTest";
+import { SensorScreen } from "./screens/Sensor";
+import { EmgScreen } from "./screens/Emg";
+import { JournalScreen } from "./screens/Journal";
+import { LearnScreen } from "./screens/Learn";
 import { GamesScreen } from "./screens/Games";
 import { SessionDetailScreen } from "./screens/SessionDetail";
 import { EmergencyScreen, HelpScreen } from "./screens/Help";
@@ -28,7 +37,7 @@ function Screens() {
   // Redirects: anonymous users start at Welcome; a new patient finishes onboarding first.
   useEffect(() => {
     if (status === "loading") return;
-    const needsAuth = ["home", "progress", "onboarding", "link", "patient", "session"].includes(route.name);
+    const needsAuth = ["home", "progress", "onboarding", "link", "patient", "session", "review"].includes(route.name);
     if (status === "anon" && needsAuth) navigate("welcome");
     if (status === "authed" && (route.name === "welcome" || route.name === "login" || route.name === "register")) navigate("home");
     if (status === "authed" && user?.role === "patient" && !onboarded && route.name === "home") navigate("onboarding");
@@ -53,6 +62,15 @@ function Screens() {
     case "cognition": return <CognitionScreen />;
     case "mirror": return <MirrorScreen />;
     case "observe": return <ObserveScreen />;
+    case "review": return <ReviewScreen id={route.params.id!} />;
+    case "adl": return <AdlScreen />;
+    case "aac": return <AacScreen />;
+    case "weakhand": return <WeakHandScreen />;
+    case "ftest": return <FunctionTestScreen />;
+    case "sensor": return <SensorScreen />;
+    case "emg": return <EmgScreen />;
+    case "journal": return <JournalScreen />;
+    case "learn": return <LearnScreen />;
     case "session": return <SessionDetailScreen id={route.params.id!} />;
     case "patient": return <PatientDetailScreen id={route.params.id!} />;
     case "gallery": return <GalleryScreen />;

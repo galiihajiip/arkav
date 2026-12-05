@@ -373,3 +373,129 @@ async def test_trace_validation(client, patient, bad):
     s["attempts"][0]["trace"] = bad
     r = await client.post(f"/api/v1/patients/{patient.id}/sync", headers=patient.h, json={"sessions": [s]})
     assert r.status_code == 422
+
+
+async def test_arm_trace_layout(client, patient):
+    s = f.session(n_reps=1)
+    s["attempts"][0]["trace"] = {
+        "fps": 10,
+        "side": "left",
+        "layout": "arm",
+        "frames": [[0, *([400] * 18)], [100]],
+    }
+    await sync(client, patient, {"sessions": [s]})
+    tr = (await client.get(f"/api/v1/attempts/{s['attempts'][0]['id']}/trace", headers=patient.h)).json()
+    assert tr["layout"] == "arm" and len(tr["frames"][0]) == 19
+    bad = f.session()
+    bad["attempts"][0]["trace"] = {"fps": 10, "side": "left", "layout": "arm", "frames": [[0, *([400] * 42)]]}
+    r = await client.post(f"/api/v1/patients/{patient.id}/sync", headers=patient.h, json={"sessions": [bad]})
+    assert r.status_code == 422
+
+
+async def test_reps_listing_review_queue_and_training_set(client, patient):
+    """M11: the therapist's review queue (abstained, unlabelled), the labelled training set, filters and access."""
+    th = await make_actor(client, "therapist", verified=True)
+    await link(client, patient, th, "therapist")
+    s = f.session(n_reps=4)
+    a = s["attempts"][0]
+    for i, r in enumerate(a["reps"]):
+        r["abstained"] = i % 2 == 1
+        r["features"] = {"cf_open_rng": 1.0 + i, "rom": 0.8}
+    a["reps"][3]["outcome"] = "aborted"
+    other = f.session(n_reps=2)
+    other["attempts"][0]["exercise_slug"] = "lift_wrist"
+    await sync(client, patient, {"sessions": [s, other]})
+    url = f"/api/v1/patients/{patient.id}/reps"
+    every = (await client.get(url, headers=th.h)).json()
+    assert len(every) == 5  # aborted attempts are not reps to judge
+    assert {r["exercise_slug"] for r in every} == {"open_hand", "lift_wrist"}
+    queue = (await client.get(url + "?abstained=true&labelled=false", headers=th.h)).json()
+    assert [r["idx"] for r in queue] == [1]
+    assert queue[0]["session_id"] == s["id"] and queue[0]["features"]["cf_open_rng"] == 2.0
+    lab = await client.put(
+        f"/api/v1/reps/{queue[0]['id']}/label", headers=th.h, json={"label": "compensation"}
+    )
+    assert lab.status_code == 200
+    assert (await client.get(url + "?abstained=true&labelled=false", headers=th.h)).json() == []
+    train = (await client.get(url + "?exercise_slug=open_hand&side=right&labelled=true", headers=th.h)).json()
+    assert [(r["idx"], r["label"]) for r in train] == [(1, "compensation")]
+    assert (await client.get(url + "?exercise_slug=Bad-Slug", headers=th.h)).status_code == 422
+    stranger = await make_actor(client, "therapist", verified=True)
+    assert (await client.get(url, headers=stranger.h)).status_code == 404
+
+
+async def test_personal_model_with_training_reps_fits(client, patient):
+    """A model carrying its standardised training reps (200 × 14) and a prior is accepted (LargeJSON)."""
+    m = f.personal_model()
+    feats = m["model"]["features"]
+    m["model"]["train"] = {
+        "z": [[0.123] * len(feats) for _ in range(200)],
+        "y": [i % 2 for i in range(200)],
+        "ids": [str(uuid.uuid4()) for _ in range(200)],
+    }
+    m["model"]["prior"] = {k: m["model"][k] for k in ("median", "mean", "std", "w")} | {"b": 0.0}
+    m["model"]["alpha"] = 0.5
+    r = await client.post(f"/api/v1/patients/{patient.id}/personal-models", headers=patient.h, json=m)
+    assert r.status_code == 201, r.text
+
+
+async def test_journal_mood_and_low_mood_alert(client, patient):
+    """M13: a daily journal entry stores mood; three low-mood days in a row raise one gentle alert."""
+    base = datetime.now(UTC) - timedelta(days=5)
+
+    def entry(day: int, mood: int) -> dict:
+        return {
+            "id": str(uuid.uuid4()),
+            "context": "daily",
+            "mood": mood,
+            "fatigue": 5,
+            "recorded_at": (base + timedelta(days=day)).isoformat(),
+        }
+
+    out = await sync(client, patient, {"symptom_checks": [entry(0, 1), entry(1, 3), entry(2, 0)]})
+    assert out["alerts_created"] == 0  # day 1 was fine
+    out = await sync(client, patient, {"symptom_checks": [entry(3, 1)]})
+    assert out["alerts_created"] == 0  # days 3, 2 low but day 1 fine
+    out = await sync(client, patient, {"symptom_checks": [entry(4, 0)]})
+    assert out["alerts_created"] == 1  # days 4, 3, 2 all low
+    out = await sync(client, patient, {"symptom_checks": [entry(4, 1)]})
+    assert out["alerts_created"] == 0  # one alert per day
+    alerts = (await client.get(f"/api/v1/patients/{patient.id}/alerts", headers=patient.h)).json()
+    assert [a["kind"] for a in alerts] == ["low_mood"]
+    rows = (await client.get(f"/api/v1/patients/{patient.id}/symptoms", headers=patient.h)).json()
+    assert {r["mood"] for r in rows} == {0, 1, 3}
+    bad = {"id": str(uuid.uuid4()), "context": "daily", "mood": 5, "recorded_at": base.isoformat()}
+    r = await client.post(
+        f"/api/v1/patients/{patient.id}/sync", headers=patient.h, json={"symptom_checks": [bad]}
+    )
+    assert r.status_code == 422
+
+
+async def test_weak_hand_assessment(client, patient):
+    a = {
+        "id": str(uuid.uuid4()),
+        "kind": "weak_hand",
+        "data": {"date": "2026-12-06", "chosen": ["cup"], "done": []},
+        "summary_score": 0.5,
+        "recorded_at": datetime.now(UTC).isoformat(),
+    }
+    await sync(client, patient, {"assessments": [a]})
+    got = (
+        await client.get(f"/api/v1/patients/{patient.id}/assessments?kind=weak_hand", headers=patient.h)
+    ).json()
+    assert got[0]["summary_score"] == 0.5
+
+
+async def test_profile_extra_merges_keys(client, patient):
+    """Onboarding, the AAC board and the therapist's reminders own different keys of profile.extra."""
+    url = f"/api/v1/patients/{patient.id}/profile"
+    assert (
+        await client.patch(url, headers=patient.h, json={"extra": {"onboarded": True}})
+    ).status_code == 200
+    aac = {"aac": {"custom": [], "hidden": ["cold"]}}
+    assert (await client.patch(url, headers=patient.h, json={"extra": aac})).status_code == 200
+    extra = (await client.get(f"/api/v1/patients/{patient.id}", headers=patient.h)).json()["profile"]["extra"]
+    assert extra == {"onboarded": True, "aac": {"custom": [], "hidden": ["cold"]}}
+    await client.patch(url, headers=patient.h, json={"extra": {"aac": None}})
+    extra = (await client.get(f"/api/v1/patients/{patient.id}", headers=patient.h)).json()["profile"]["extra"]
+    assert extra == {"onboarded": True}

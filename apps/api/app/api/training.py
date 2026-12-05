@@ -24,7 +24,7 @@ from app.models import (
     SymptomCheck,
     TrainingSession,
 )
-from app.models.enums import AssessmentKind
+from app.models.enums import AssessmentKind, Side
 from app.schemas.training import (
     AssessmentOut,
     AttemptDetail,
@@ -34,6 +34,7 @@ from app.schemas.training import (
     PersonalModelIn,
     PersonalModelOut,
     RepOut,
+    RepRow,
     SessionDetail,
     SessionOut,
     SessionPage,
@@ -279,6 +280,61 @@ async def label_rep(
     await db.commit()
     await db.refresh(rep)
     return RepOut.model_validate(rep)
+
+
+@router.get("/patients/{patient_id}/reps", response_model=list[RepRow])
+async def list_reps(
+    request: Request,
+    db: SessionDep,
+    acc: Access = require(Perm.recordings_read),
+    exercise_slug: str | None = Query(None, pattern=r"^[a-z][a-z0-9_]{1,63}$"),
+    side: Side | None = None,
+    labelled: bool | None = Query(None, description="true: labelled only; false: unlabelled only"),
+    abstained: bool | None = Query(None, description="true: reps the personal model declined to score"),
+    limit: int = Query(200, ge=1, le=500),
+) -> list[RepRow]:
+    """Repetitions across sessions, newest first: the therapist's review queue (abstained=true&labelled=false), the
+    labelled set a personal model is trained on, and the recent reps used to check for drift (M11, ADR-0016)."""
+    q = (
+        select(
+            Rep,
+            ExerciseAttempt.session_id,
+            ExerciseAttempt.exercise_slug,
+            ExerciseAttempt.side,
+            TrainingSession.started_at,
+            ExerciseAttempt.trace.is_not(None).label("has_trace"),
+        )
+        .join(ExerciseAttempt, ExerciseAttempt.id == Rep.attempt_id)
+        .join(TrainingSession, TrainingSession.id == ExerciseAttempt.session_id)
+        .where(TrainingSession.patient_id == acc.patient_id, Rep.outcome != "aborted")
+    )
+    if exercise_slug:
+        q = q.where(ExerciseAttempt.exercise_slug == exercise_slug)
+    if side:
+        q = q.where(ExerciseAttempt.side == side)
+    if labelled is not None:
+        q = q.where(Rep.label.is_not(None) if labelled else Rep.label.is_(None))
+    if abstained is not None:
+        q = q.where(Rep.abstained.is_(abstained))
+    rows = (
+        await db.execute(q.order_by(TrainingSession.started_at.desc(), Rep.attempt_id, Rep.idx).limit(limit))
+    ).all()
+    out = [
+        RepRow(
+            **RepOut.model_validate(r.Rep).model_dump(),
+            attempt_id=r.Rep.attempt_id,
+            session_id=r.session_id,
+            exercise_slug=r.exercise_slug,
+            side=r.side,
+            session_started_at=r.started_at,
+            has_trace=bool(r.has_trace),
+        )
+        for r in rows
+    ]
+    if acc.is_member:
+        record(db, "reps.list", actor=acc.user, patient_id=acc.patient_id, request=request)
+        await db.commit()
+    return out
 
 
 @router.get("/patients/{patient_id}/calibrations", response_model=list[CalibrationOut])

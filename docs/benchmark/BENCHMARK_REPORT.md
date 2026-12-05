@@ -328,3 +328,60 @@ recordings of people (team to-do).
 **Not measured yet:**
 - similarity on stroke survivors;
 - whether higher similarity tracks therapist ratings.
+
+## 13. Personal models in the app, object detection, ADL segmentation (Block 12B)
+
+### 13a. BM-PERS (webcam) reproduced with the app's code
+`packages/vision/test/personalLoop.test.ts` re-runs §2's personal and population models on the 491 exercise clips
+(14 kinematic features, the ones the live engine scores with) using the browser's `PersonalModel`. The scikit-learn
+reference comes from `ml/bench/export_pers_fixture.py`, same imputation and solver settings. Every pair is within
+0.001 AUC.
+
+| Exercise | Personal | Population (LOSO) | App blend (prior if population AUC ≥ 0.75) | Abstained | Accuracy: all → scored only |
+|---|---|---|---|---|---|
+| Lifting an object | 0.947 | 0.802 | 0.953 | 20% | 0.90 → 0.95 |
+| Extending the elbow | 0.993 | 0.970 | 0.993 | 12% | 0.95 → 0.99 |
+| Lifting the wrist | 0.970 | 0.902 | 0.966 | 12% | 0.93 → 0.95 |
+| Opening the hand | 0.995 | 0.673 | 0.995 (no prior) | 9% | 0.96 → 0.99 |
+
+Personal accuracy is leave-one-clip-out within each subject; personal coverage is 84–100%.
+
+**Reading.**
+- Blending with the population model helps only where that model generalises across people. With a prior, opening the
+  hand fell to 0.946; hence the gate.
+- Abstaining removes errors, not only repetitions.
+- The same caveats as §2 apply: healthy volunteers simulated the incomplete movements.
+- The TRSP stroke result (§3b, Kinect) is not re-run in the browser, because the app does not use Kinect features.
+
+### 13b. BM-OBJ-1: household-object detection (`ml/bench/bm_obj1.py`, `results/bm_obj1/summary.json`)
+
+| Detector (MediaPipe Object Detector) | COCO val2017 AP50, cup / spoon / bowl / bottle (160 images, seeded) | CPU time per image (M1 Pro, TFLite) | Held bottle found (real webcams, 160 frames) | Avatar can/glass/bottle found (60 frames) |
+|---|---|---|---|---|
+| EfficientDet-Lite0 int8 | 0.31 / 0.08 / 0.30 / 0.18 | 20 ms | 12% | 18% |
+| EfficientDet-Lite0 float16 | 0.33 / 0.07 / 0.32 / 0.19 | 49 ms | 1% | 13% |
+| **EfficientDet-Lite2 int8** | **0.45 / 0.14 / 0.37 / 0.32** | **53 ms** | **22%** | **60%** |
+| EfficientDet-Lite2 float16 | 0.46 / 0.17 / 0.38 / 0.33 | 157 ms | 24% | 63% |
+| SSD MobileNet v2 | 0.27 / 0.06 / 0.28 / 0.09 | 36 ms | 0% | 2% |
+
+**Reading.**
+- Spoons are rarely found by any model.
+- A held object, partly hidden by the hand, is found in at most a quarter of frames.
+- So the detector only locates the object while it stands still. The phases come from hand and pose landmarks (13c),
+  and the person can mark the object by tapping when it is not found.
+- Lite2 int8 keeps almost all of Lite2's accuracy at a third of the cost.
+
+### 13c. ADL phase segmentation
+- **Data:** the VR-AOT "Move Can" avatar clip (CC BY 4.0) run through the app's pose, hand and object models
+  (`ml/bench/export_adl_fixture.py`).
+- **Object location:** the can was located from the first 3 s of detections (63% of frames had a container).
+- **Movements:** both moves were segmented (table → box, box → table), with no false grasp from the hand resting next
+  to the can.
+
+| Move | Reach | Grasp | Carry | Path ratio |
+|---|---|---|---|---|
+| 1 | 1.6 s | 0.4 s | 1.3 s | 1.58 |
+| 2 | 1.5 s | 0.5 s | 1.4 s | 1.43 |
+
+- **Synthetic cup and spoon movements:** in the unit tests, two drinks are scored as reaching the mouth, and a lift
+  that stops halfway is not.
+- **Not yet measured:** people with real cups and spoons (team recording).

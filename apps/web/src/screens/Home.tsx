@@ -1,6 +1,14 @@
 import { api, ApiError, unwrap, type Schemas } from "@regain/api-client";
-import { exerciseById } from "@regain/vision";
-import { AlertTriangle, Brain, Check, Download, Eye, FlipHorizontal2, Gamepad2, Link2, Mic, Play, ScanFace, UserPlus } from "lucide-react";
+import { adlTaskById, exerciseById, testDue } from "@regain/vision";
+import { PersonalModelsCard } from "./Personal";
+import { FunctionTrendCard } from "./FTest";
+import { remindersOf, TherapistRemindersCard } from "./Learn";
+import { adviceFor, loadEntries, MOODS } from "../tools/journal";
+import { lastSeen, loadMine, markSeen, missed } from "../tools/reminders";
+import {
+  AlertTriangle, BookOpen, Brain, Check, ClipboardCheck, Download, Eye, FlipHorizontal2, Gamepad2, Hand, Link2, MessageSquareText, Mic, Play,
+  ScanFace, Smartphone, SmilePlus, UserPlus, Utensils, Zap,
+} from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useAuth, useT } from "../app/context";
 import { href, navigate } from "../app/router";
@@ -55,11 +63,26 @@ export function PatientHome() {
     query: { ...(i.posture_cues ? { cues: "1" } : {}), ...((i.amplify ?? 1) > 1 ? { amp: String(i.amplify) } : {}) } }))
     ?? [{ slug: "open_hand", reps: 10, sets: 2 }, { slug: "lift_wrist", reps: 10, sets: 2 }];
   const first = items.find((i) => exerciseById(i.slug)) ?? items[0]!;
+  // Today's journal advice (a tiring or painful day → lighter), weekly function test, reminders missed while closed.
+  const owner = user?.id ?? "guest";
+  const advice = adviceFor(loadEntries(owner));
+  const ftDue = testDue(localStorage.getItem(`regain.ft.last.${owner}.ft_blocks`));
+  const { patient } = useAuth();
+  const [missedNow] = useState(() => {
+    const rs = [...loadMine(owner), ...remindersOf(patient?.profile.extra)];
+    const m = missed(rs, lastSeen(owner), new Date());
+    markSeen(owner);
+    return m;
+  });
 
   return (
     <Page title={t("home.greeting", { name: user?.display_name ?? "" })} lead={fmt.weekdayDate(new Date())}
       primary={<LinkButton variant="primary" block icon={Play} href={href("exercise", {}, { ex: first.slug })}>{t("home.start")}</LinkButton>}>
       {offline && <Banner tone="info">{t("home.offlineAccount")}</Banner>}
+      {missedNow.length > 0 && (
+        <Banner tone="info" title={t("rem.missedTitle")}>{missedNow.map((m) => t(`learn.kind.${m.r.kind}` as "learn.kind.swallow") + (m.r.text ? `: ${m.r.text}` : "")).join(" · ")}</Banner>
+      )}
+      {advice.light && <Banner tone="info" title={t("journal.lightTitle")}>{t(advice.reason === "pain" ? "journal.lightPain" : "journal.lightTired")}</Banner>}
       <Card title={t("home.today")}>
         {prog.loading && <Loading label={t("common.loading")} />}
         {!prog.loading && !prog.data && <p className="muted">{t("home.defaultPlan")}</p>}
@@ -77,6 +100,9 @@ export function PatientHome() {
                   : i.slug.startsWith("aot_") ? <LinkButton href={href("observe", {}, { ex: i.slug })} icon={Play}>{t("home.do")}</LinkButton>
                   : i.slug.startsWith("cog_") ? <LinkButton href={href("cognition", {}, { game: i.slug })} icon={Play}>{t("home.play")}</LinkButton>
                   : i.slug.startsWith("face_") ? <LinkButton href={href("face", {}, { mode: "exercise", move: i.slug })} icon={Play}>{t("home.do")}</LinkButton>
+                  : i.slug.startsWith("adl_") ? <LinkButton href={href("adl", {}, { task: i.slug })} icon={Play}>{t("home.do")}</LinkButton>
+                  : i.slug.startsWith("ft_") ? <LinkButton href={href("ftest")} icon={Play}>{t("home.do")}</LinkButton>
+                  : i.slug.startsWith("phone_") ? <LinkButton href={href("sensor")} icon={Play}>{t("home.do")}</LinkButton>
                   : <span className="muted">{t("home.comingSoon")}</span>}
               </li>
             );
@@ -107,6 +133,20 @@ export function PatientHome() {
       </Card>
       <Card title={t("home.games")} tone="soft" actions={<LinkButton icon={Gamepad2} href={href("games")}>{t("home.playGames")}</LinkButton>}>
         <p>{t("home.gamesBody")}</p>
+      </Card>
+      <Card title={t("home.adl")} tone="soft" actions={<LinkButton icon={Utensils} href={href("adl")}>{t("home.adlOpen")}</LinkButton>}>
+        <p>{t("home.adlBody")}</p>
+      </Card>
+      <Card title={t("home.tools")} tone="soft">
+        <div className="tool-links">
+          <LinkButton icon={MessageSquareText} href={href("aac")}>{t("aac.title")}</LinkButton>
+          <LinkButton icon={Hand} href={href("weakhand")}>{t("weak.title")}</LinkButton>
+          <LinkButton icon={SmilePlus} href={href("journal")}>{t("journal.title")}</LinkButton>
+          <LinkButton icon={ClipboardCheck} href={href("ftest")}>{ftDue ? t("home.ftDue") : t("ft.title")}</LinkButton>
+          <LinkButton icon={Smartphone} href={href("sensor")}>{t("sensor.title")}</LinkButton>
+          <LinkButton icon={Zap} href={href("emg")}>{t("emg.title")}</LinkButton>
+          <LinkButton icon={BookOpen} href={href("learn")}>{t("learn.title")}</LinkButton>
+        </div>
       </Card>
       <InstallCard />
     </Page>
@@ -224,9 +264,34 @@ export function PatientDetailScreen({ id }: { id: string }) {
           </ul>
         )}
       </Card>
+      <JournalCard patientId={id} />
+      <FunctionTrendCard patientId={id} />
+      {user?.role === "therapist" && <PersonalModelsCard patientId={id} />}
+      {user?.role === "therapist" && <TherapistRemindersCard patientId={id} extra={p.profile.extra} />}
       {user?.role === "therapist" && <ProgrammeEditor patientId={id} />}
       <p className="muted">{t("common.notMedical")}</p>
     </Page>
+  );
+}
+
+/** Mood & fatigue journal entries for the family and therapist (symptom checks recorded as "daily"). */
+function JournalCard({ patientId }: { patientId: string }) {
+  const { t, fmt } = useT();
+  const data = useAsync(() => api.GET("/api/v1/patients/{patient_id}/symptoms", { params: { path: { patient_id: patientId }, query: { limit: 30 } } }).then(unwrap), [patientId]);
+  const rows = (data.data ?? []).filter((s) => s.context === "daily").slice(0, 7);
+  if (!rows.length) return null;
+  return (
+    <Card title={t("journal.title")}>
+      <ul className="list" data-testid="journal-member">
+        {rows.map((s) => (
+          <li key={s.id} className="list-item">
+            <span className="list-main">{fmt.dateTime(s.recorded_at)}{s.note ? ` · ${s.note}` : ""}</span>
+            <span>{s.mood != null ? `${MOODS[s.mood]} ${t(`journal.mood.${s.mood}` as "journal.mood.0")}` : ""}
+              {s.fatigue != null ? ` · ${t("journal.fatigueShort", { v: s.fatigue })}` : ""}{s.pain != null ? ` · ${t("journal.painShort", { v: s.pain })}` : ""}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
   );
 }
 
@@ -245,6 +310,11 @@ export function exerciseTitle(slug: string, lang: "id" | "en", t: (k: never) => 
   if (slug.startsWith("mirror_")) return t(`mirror.move.${slug}` as never);
   if (slug.startsWith("aot_")) return t(`aot.ex.${slug}` as never);
   if (slug.startsWith("cog_")) return t(`cog.${slug}.title` as never);
+  const adl = adlTaskById(slug);
+  if (adl) return adl.title[lang];
+  if (slug === "ft_blocks") return t("ft.blocks" as never);
+  if (slug === "ft_pegs") return t("ft.pegs" as never);
+  if (slug.startsWith("phone_")) return `${t("sensor.title" as never)}: ${t(`sensor.move.${slug.slice(6)}` as never)}`;
   return slug;
 }
 

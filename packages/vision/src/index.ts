@@ -18,3 +18,8 @@ export * from "./face";
 export * from "./aot";
 export * from "./mirror";
 export * from "./aotPlayer";
+export * from "./personalLoop";
+export * from "./popPriors";
+export * from "./adl";
+export * from "./motion";
+export * from "./ftest";

@@ -1,0 +1,93 @@
+[
+ {
+  "id": "adl_cup_to_mouth",
+  "version": 2,
+  "goal": "mouth",
+  "objectMoves": true,
+  "defaultReps": 5,
+  "objects": [
+   "cup",
+   "bottle",
+   "wine glass",
+   "vase"
+  ],
+  "title": {
+   "id": "Gelas ke mulut",
+   "en": "Cup to the mouth"
+  },
+  "instruction": {
+   "id": "Raih gelas plastik kosong, angkat ke mulut seperti minum, lalu letakkan kembali di meja.",
+   "en": "Reach for the empty plastic cup, lift it to your mouth as if drinking, then put it back on the table."
+  },
+  "setup": {
+   "id": "Letakkan gelas plastik kosong di meja, di depan tangan yang dilatih.",
+   "en": "Put an empty plastic cup on the table in front of the hand you are training."
+  },
+  "safety": {
+   "id": "Hanya gelas plastik kosong yang tidak mudah pecah. Duduk di kursi yang stabil. Sesi awal ditemani pendamping.",
+   "en": "Only an empty, unbreakable plastic cup. Sit on a stable chair. Have someone with you for the first sessions."
+  }
+ },
+ {
+  "id": "adl_spoon_scoop",
+  "version": 1,
+  "goal": "mouth",
+  "objectMoves": false,
+  "defaultReps": 5,
+  "objects": [
+   "bowl",
+   "cup"
+  ],
+  "title": {
+   "id": "Menyendok dari mangkuk",
+   "en": "Scooping from a bowl"
+  },
+  "instruction": {
+   "id": "Pegang sendok, ambil dari mangkuk, bawa ke mulut, lalu kembali ke mangkuk.",
+   "en": "Hold the spoon, scoop from the bowl, bring it to your mouth, then back to the bowl."
+  },
+  "setup": {
+   "id": "Letakkan mangkuk plastik kosong di meja, di depan tangan yang dilatih. Pegang sendok.",
+   "en": "Put an empty plastic bowl on the table in front of the hand you are training. Hold a spoon."
+  },
+  "safety": {
+   "id": "Mangkuk dan sendok plastik, tanpa makanan atau minuman. Duduk. Jangan menelan apa pun saat latihan.",
+   "en": "Plastic bowl and spoon, with no food or drink. Sit down. Do not swallow anything while practising."
+  }
+ },
+ {
+  "id": "adl_move_object",
+  "version": 1,
+  "goal": "elsewhere",
+  "objectMoves": true,
+  "defaultReps": 6,
+  "objects": [
+   "cup",
+   "bottle",
+   "wine glass",
+   "vase",
+   "bowl",
+   "book",
+   "cell phone",
+   "remote",
+   "apple",
+   "orange"
+  ],
+  "title": {
+   "id": "Memindahkan benda",
+   "en": "Moving an object"
+  },
+  "instruction": {
+   "id": "Angkat benda ke tempat lain di meja, lepaskan, lalu pindahkan kembali.",
+   "en": "Lift the object to another place on the table, let go, then move it back."
+  },
+  "setup": {
+   "id": "Letakkan benda ringan yang tidak mudah pecah (gelas plastik, botol kosong) di meja.",
+   "en": "Put a light, unbreakable object (plastic cup, empty bottle) on the table."
+  },
+  "safety": {
+   "id": "Benda ringan dan tidak mudah pecah. Duduk. Jangan memaksa jangkauan yang terasa sakit.",
+   "en": "A light, unbreakable object. Sit down. Do not force a painful reach."
+  }
+ }
+]

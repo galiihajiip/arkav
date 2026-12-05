@@ -121,6 +121,60 @@
    ]
   },
   {
+   "route": "/#/sehari-hari",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/papan",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/tangan-lemah",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/tes-fungsi",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/jurnal",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/belajar",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
    "route": "/#/galeri",
    "formFactor": "mobile",
    "accessibility": 100,
@@ -239,6 +293,60 @@
   },
   {
    "route": "/#/amati",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/sehari-hari",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/papan",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/tangan-lemah",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/tes-fungsi",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/jurnal",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/belajar",
    "formFactor": "desktop",
    "accessibility": 100,
    "bestPractices": 100,

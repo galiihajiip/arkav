@@ -13,6 +13,8 @@ from app.models import Alert
 from app.models.enums import AlertKind, Severity
 
 HIGH_PAIN = 7
+LOW_MOOD = 1  # journal mood 0–4: 0 very low, 1 low
+LOW_MOOD_DAYS = 3
 
 
 async def create_alert(
@@ -41,9 +43,18 @@ async def create_alert(
 
 
 async def for_symptom_check(
-    db: AsyncSession, patient_id: uuid.UUID, sc_id: uuid.UUID, pain: int | None, red_flags: list[str]
+    db: AsyncSession,
+    patient_id: uuid.UUID,
+    sc_id: uuid.UUID,
+    pain: int | None,
+    red_flags: list[str],
+    *,
+    mood: int | None = None,
+    context: str | None = None,
 ) -> int:
     n = 0
+    if mood is not None and mood <= LOW_MOOD and context == "daily":
+        n += await _low_mood(db, patient_id, sc_id)
     if red_flags:
         n += await create_alert(
             db,
@@ -63,6 +74,44 @@ async def for_symptom_check(
             {"pain": pain, "symptom_check_id": str(sc_id)},
         )
     return n
+
+
+async def _low_mood(db: AsyncSession, patient_id: uuid.UUID, sc_id: uuid.UUID) -> int:
+    """Low mood on the last three daily journal entries (on different days): tell the family and therapist gently.
+    Post-stroke depression is common and treatable; this is a nudge to talk, never a diagnosis."""
+    from sqlalchemy import select
+
+    from app.models import SymptomCheck
+
+    await db.flush()
+    rows = (
+        await db.execute(
+            select(SymptomCheck.mood, SymptomCheck.recorded_at)
+            .where(
+                SymptomCheck.patient_id == patient_id,
+                SymptomCheck.context == "daily",
+                SymptomCheck.mood.is_not(None),
+            )
+            .order_by(SymptomCheck.recorded_at.desc())
+            .limit(10)
+        )
+    ).all()
+    days: dict[str, int] = {}
+    for m, at in rows:  # latest entry per day
+        days.setdefault(at.date().isoformat(), m)
+    last = list(days.items())[:LOW_MOOD_DAYS]
+    if len(last) < LOW_MOOD_DAYS or any(m > LOW_MOOD for _, m in last):
+        return 0
+    return int(
+        await create_alert(
+            db,
+            patient_id,
+            AlertKind.low_mood,
+            Severity.warning,
+            f"low_mood:{patient_id}:{last[0][0]}",
+            {"days": [d for d, _ in last], "symptom_check_id": str(sc_id)},
+        )
+    )
 
 
 async def for_assessment(

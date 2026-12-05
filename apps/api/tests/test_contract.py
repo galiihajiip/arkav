@@ -40,7 +40,8 @@ def test_live_catalog_matches_vision_package():
     for ex in bundled():
         if (
             ex["status"] == "live"
-            and ex.get("kind") not in ("game", "face", "speech", "cognition", "mirror", "aot")
+            and ex.get("kind")
+            not in ("game", "face", "speech", "cognition", "mirror", "aot", "adl", "function_test", "sensor")
             and ex["version"] >= latest.get(ex["slug"], {}).get("version", 0)
         ):
             latest[ex["slug"]] = ex
@@ -125,3 +126,24 @@ def test_live_mirror_and_aot_catalog_match_vision_package():
     assert set(aot) == set(lib)
     for slug, ex in aot.items():
         assert ex["aot"] == {k: lib[slug][k] for k in ("kind", "sides", "video", "source", "licence")}, slug
+
+
+def test_live_adl_function_test_and_sensor_catalog_match_vision_package():
+    """Block 12B: ADL tasks = adl.ts, function tests = ftest.ts, phone moves = motion.ts (versions and parameters)."""
+    tasks = {t["id"]: t for t in _snapshot("packages/vision/test/fixtures/adl_tasks.snapshot.json")}
+    adl = {ex["slug"]: ex for ex in bundled() if ex["status"] == "live" and ex.get("kind") == "adl"}
+    assert set(adl) == set(tasks)
+    for slug, ex in adl.items():
+        t = tasks[slug]
+        assert ex["version"] == t["version"] and ex["adl"] == {
+            k: t[k] for k in ("objects", "goal", "objectMoves")
+        }, slug
+    tools = _snapshot("packages/vision/test/fixtures/tools.snapshot.json")
+    ft = {ex["slug"]: ex for ex in bundled() if ex["status"] == "live" and ex.get("kind") == "function_test"}
+    assert {f["id"]: f["version"] for f in tools["functionTests"]} == {
+        s: ex["version"] for s, ex in ft.items()
+    }
+    sensor = {ex["slug"]: ex for ex in bundled() if ex["status"] == "live" and ex.get("kind") == "sensor"}
+    assert {f"phone_{m['id']}": m["version"] for m in tools["motion"]} == {
+        s: ex["version"] for s, ex in sensor.items()
+    }

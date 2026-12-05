@@ -20,4 +20,6 @@ export interface Frame {
   handedness?: [("Left" | "Right") | null, ("Left" | "Right") | null];
   /** Face Landmarker output (face module). */
   face?: import("./face").FaceObs | null;
+  /** Object Detector output (ADL tasks): only on frames where it ran (it runs a few times per second). */
+  objects?: { name: string; score: number; box: [number, number, number, number] }[];
 }

@@ -76,6 +76,7 @@ class AssessmentKind(StrEnum):
     speech = "speech"
     cognition = "cognition"
     befast = "befast"
+    weak_hand = "weak_hand"  # "use your weak hand" daily self-report (M13)
 
 
 class SymptomContext(StrEnum):
@@ -92,6 +93,7 @@ class AlertKind(StrEnum):
     performance_drop = "performance_drop"
     befast = "befast"
     face_change = "face_change"  # face check much different from the personal baseline
+    low_mood = "low_mood"  # three daily journal entries in a row with a low mood (M13)
 
 
 class Severity(StrEnum):

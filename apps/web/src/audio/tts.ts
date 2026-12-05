@@ -6,7 +6,7 @@ import { speechLang, type Lang } from "@regain/i18n";
 
 export interface TtsService {
   readonly supported: boolean;
-  speak(text: string, lang: Lang, opts?: { interrupt?: boolean }): void;
+  speak(text: string, lang: Lang, opts?: { interrupt?: boolean; force?: boolean }): void;
   cancel(): void;
   hasVoice(lang: Lang): boolean;
 }
@@ -14,8 +14,9 @@ export interface TtsService {
 class WebSpeechTts implements TtsService {
   readonly supported = typeof window !== "undefined" && "speechSynthesis" in window;
   enabled = true;
-  speak(text: string, lang: Lang, opts: { interrupt?: boolean } = {}) {
-    if (!this.supported || !this.enabled || !text) return;
+  /** `force`: speak even when voice guidance is off (the communication board is the person's own voice). */
+  speak(text: string, lang: Lang, opts: { interrupt?: boolean; force?: boolean } = {}) {
+    if (!this.supported || (!this.enabled && !opts.force) || !text) return;
     const u = new SpeechSynthesisUtterance(text);
     u.lang = speechLang(lang);
     const v = this.voiceFor(lang);

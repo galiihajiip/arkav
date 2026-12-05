@@ -11,9 +11,9 @@
 | M4 Dysarthria score / ASR intelligibility | P1 | 03, 11 | BM-SPEECH-1/2, model card |
 | M5 Cognition games | P1 | 12 | `packages/cognition` unit tests (scoring, staircase, left/right, daily-task prerequisites, Stroop); `e2e/cognition.spec.ts` (full ID session synced, Stroop EN, largest text on a phone, left-miss anchor) |
 | M6 Mirror therapy & action observation | P1 | 12 | `test/mirror.test.ts` (seam, orientation, cover crop, session), `e2e/mirror.spec.ts` (pixel reflection check both sides, fps ≥ 20 headless), BM-AOT-1, `e2e/observe.spec.ts` |
-| M11 Therapist-calibrated personal models | P0 | 03, 12B | BM-PERS-1, calibration→abstain→review E2E |
-| M12 ADL tasks with real objects | P1 | 12B | Cup-task fake-camera E2E |
-| M13 AAC, reminders, function tests, phone sensor, EMG sim, journal | P1/P2 | 12B | Unit + E2E smoke |
+| M11 Therapist-calibrated personal models | P0 | 03, 07, 12B | BM-PERS-1 + BM-PERS webcam reproduced in `packages/vision/test/personalLoop.test.ts` (app code = scikit-learn ±0.001; blend gate; abstain; explain; drift; review order); `e2e/personal.spec.ts` (therapist calibration with live labels → model v1 → patient scored/abstained → review queue with replay → retrain v2); API `test_reps_listing_review_queue_and_training_set` |
+| M12 ADL tasks with real objects | P1 | 12B | BM-OBJ-1 (detector choice); `packages/vision/test/adl.test.ts` (VR-AOT Move Can golden sequence: 2 moves, phases; synthetic cup and spoon); `e2e/adl.spec.ts` (avatar fake camera: object found or marked, phases, 2 moves synced; cup task gate and run). Team cup recording still to do |
+| M13 AAC, reminders, function tests, phone sensor, EMG sim, journal, swallowing/walking | P1/P2 | 12B | `packages/vision/test/tools.test.ts` (motion reps, blocks/pegs, pinch); `apps/web/tests/tools.test.ts` (AAC, reminders, weak-hand score, journal advice, EMG); API mood / low-mood alert / weak_hand / profile merge tests; `e2e/tools.spec.ts`; a11y on every new route |
 | M4 Target-phrase speech scoring ("aku sayang kamu") | P0 | 03, 11 | BM-PHRASE-1, E2E speech |
 | M7 Adaptive programme (rules) | P0 | 13 | Decision-table tests |
 | M7 LLM coach & summaries | P1 | 13 | LLM eval set (safety 100%) |

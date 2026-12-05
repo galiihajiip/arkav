@@ -40,6 +40,20 @@ function avatarCamera() {
   execFileSync("ffmpeg", ["-v", "error", "-y", "-stream_loop", "3", "-i", src, "-vf", "hflip,scale=640:480,fps=15,setsar=1", "-pix_fmt", "yuv420p", FAKE_AVATAR_CAMERA]);
 }
 
+/**
+ * ADL tasks (Block 12B): the VR-AOT "Move Can" avatar clip (CC BY 4.0; e2e/fixtures, 640×360) as filmed: a seated
+ * avatar moves a can onto a box and back with its RIGHT arm (a camera facing it, like a webcam). Looped 4 times. A
+ * stand-in until the team records a consented cup-to-mouth clip (labelled as simulation).
+ */
+export const FAKE_ADL_CAMERA = join(__dirname, ".cache", "adl_move_can.y4m");
+function adlCamera() {
+  if (existsSync(FAKE_ADL_CAMERA)) return;
+  const src = join(__dirname, "fixtures", "vraot_move_can_right.mp4");
+  if (!existsSync(src)) { console.warn("ADL fixture clip missing; ADL camera E2E will be skipped"); return; }
+  mkdirSync(join(__dirname, ".cache"), { recursive: true });
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-stream_loop", "3", "-i", src, "-vf", "fps=15,setsar=1", "-pix_fmt", "yuv420p", FAKE_ADL_CAMERA]);
+}
+
 /** Fake microphone: the synthetic sustained vowel from the speech fixtures (Praat KlattGrid, no person). */
 export const FAKE_MIC = join(__dirname, "..", "packages", "speech", "test", "fixtures", "vowel_male.wav");
 /** Spoken practice items in Indonesian and English (macOS voices; generated locally, never committed). */
@@ -66,6 +80,7 @@ export default function globalSetup() {
   speechAudio();
   armCamera();
   avatarCamera();
+  adlCamera();
   if (existsSync(FAKE_CAMERA)) return;
   const dir = join(__dirname, "..", "references", "datasets", "upper-limb-exercise-videos", "Exercise", "4_Opening the Hand", "Complete", "Train");
   if (!existsSync(dir)) { console.warn("exercise dataset not found; camera E2E tests will be skipped"); return; }

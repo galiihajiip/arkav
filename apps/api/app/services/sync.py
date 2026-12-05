@@ -250,6 +250,7 @@ async def run(db: AsyncSession, patient_id: uuid.UUID, actor_id: uuid.UUID, body
                 context=sc.context,
                 pain=sc.pain,
                 fatigue=sc.fatigue,
+                mood=sc.mood,
                 red_flags=list(sc.red_flags),
                 note=sc.note,
                 session_id=sc.session_id,
@@ -258,7 +259,9 @@ async def run(db: AsyncSession, patient_id: uuid.UUID, actor_id: uuid.UUID, body
             )
             st = await _insert_event(db, SymptomCheck, row, patient_id)
             n = (
-                await alerts.for_symptom_check(db, patient_id, sc.id, sc.pain, list(sc.red_flags))
+                await alerts.for_symptom_check(
+                    db, patient_id, sc.id, sc.pain, list(sc.red_flags), mood=sc.mood, context=sc.context
+                )
                 if st == "created"
                 else 0
             )

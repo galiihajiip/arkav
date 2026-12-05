@@ -584,6 +584,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/patients/{patient_id}/reps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Reps
+         * @description Repetitions across sessions, newest first: the therapist's review queue (abstained=true&labelled=false), the
+         *     labelled set a personal model is trained on, and the recent reps used to check for drift (M11, ADR-0016).
+         */
+        get: operations["list_reps_api_v1_patients__patient_id__reps_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/patients/{patient_id}/calibrations": {
         parameters: {
             query?: never;
@@ -832,7 +853,7 @@ export interface components {
          * AlertKind
          * @enum {string}
          */
-        AlertKind: "red_flag" | "high_pain" | "inactivity" | "performance_drop" | "befast" | "face_change";
+        AlertKind: "red_flag" | "high_pain" | "inactivity" | "performance_drop" | "befast" | "face_change" | "low_mood";
         /** AlertOut */
         AlertOut: {
             /**
@@ -887,7 +908,7 @@ export interface components {
          * AssessmentKind
          * @enum {string}
          */
-        AssessmentKind: "baseline" | "face" | "speech" | "cognition" | "befast";
+        AssessmentKind: "baseline" | "face" | "speech" | "cognition" | "befast" | "weak_hand";
         /** AssessmentOut */
         AssessmentOut: {
             /**
@@ -1392,7 +1413,7 @@ export interface components {
             side: components["schemas"]["Side"];
             /**
              * Model
-             * @description PersonalModelJSON from packages/vision (features, median, mean, std, w, b, abstain, n)
+             * @description PersonalModelJSON from packages/vision (features, median, mean, std, w, b, abstain, n; optional prior, alpha, oodZ and the standardised training reps)
              */
             model: {
                 [key: string]: unknown;
@@ -1731,6 +1752,62 @@ export interface components {
             /** Labelled At */
             labelled_at: string | null;
         };
+        /**
+         * RepRow
+         * @description A repetition with its context, for the therapist's review queue and for training personal models.
+         */
+        RepRow: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Idx */
+            idx: number;
+            /** Outcome */
+            outcome: string;
+            /** Started Ms */
+            started_ms: number;
+            /** Ended Ms */
+            ended_ms: number;
+            /** Peak */
+            peak: number | null;
+            /** Features */
+            features: {
+                [key: string]: number | null;
+            };
+            /** Quality Flags */
+            quality_flags: string[];
+            /** Personal Score */
+            personal_score: number | null;
+            /** Abstained */
+            abstained: boolean;
+            label: components["schemas"]["RepLabel"] | null;
+            /** Labelled By */
+            labelled_by: string | null;
+            /** Labelled At */
+            labelled_at: string | null;
+            /**
+             * Attempt Id
+             * Format: uuid
+             */
+            attempt_id: string;
+            /**
+             * Session Id
+             * Format: uuid
+             */
+            session_id: string;
+            /** Exercise Slug */
+            exercise_slug: string;
+            side: components["schemas"]["Side"];
+            /**
+             * Session Started At
+             * Format: date-time
+             */
+            session_started_at: string;
+            /** Has Trace */
+            has_trace: boolean;
+        };
         /** ReportIn */
         ReportIn: {
             /**
@@ -1907,6 +1984,11 @@ export interface components {
             /** Fatigue */
             fatigue?: number | null;
             /**
+             * Mood
+             * @description Journal mood: 0 very low … 4 very good
+             */
+            mood?: number | null;
+            /**
              * Red Flags
              * @default []
              */
@@ -1933,6 +2015,8 @@ export interface components {
             pain: number | null;
             /** Fatigue */
             fatigue: number | null;
+            /** Mood */
+            mood: number | null;
             /** Red Flags */
             red_flags: string[];
             /** Note */
@@ -2010,13 +2094,20 @@ export interface components {
         };
         /**
          * TraceIn
-         * @description Hand landmarks for replay: each frame is [t_ms, x0, y0, …, x20, y20] with coordinates × 1000 as integers, or
-         *     [t_ms] when no hand was seen. At most 10 fps and 90 s (900 frames).
+         * @description Landmarks for replay: each frame is [t_ms, x0, y0, …] with coordinates × 1000 as integers, or [t_ms] when nothing
+         *     was seen. layout "hand": the exercised hand's 21 points; "arm": 9 pose points (nose, shoulders, elbows, wrists,
+         *     hips). At most 10 fps and 90 s (900 frames).
          */
         TraceIn: {
             /** Fps */
             fps: number;
             side: components["schemas"]["Side"];
+            /**
+             * Layout
+             * @default hand
+             * @enum {string}
+             */
+            layout?: "hand" | "arm";
             /** Frames */
             frames: number[][];
         };
@@ -2032,6 +2123,12 @@ export interface components {
             /** Fps */
             fps: number;
             side: components["schemas"]["Side"];
+            /**
+             * Layout
+             * @default hand
+             * @enum {string}
+             */
+            layout?: "hand" | "arm";
             /** Frames */
             frames: number[][];
         };
@@ -5450,6 +5547,117 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RepOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    list_reps_api_v1_patients__patient_id__reps_get: {
+        parameters: {
+            query?: {
+                exercise_slug?: string | null;
+                side?: components["schemas"]["Side"] | null;
+                /** @description true: labelled only; false: unlabelled only */
+                labelled?: boolean | null;
+                /** @description true: reps the personal model declined to score */
+                abstained?: boolean | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                patient_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RepRow"][];
                 };
             };
             /** @description Bad Request */

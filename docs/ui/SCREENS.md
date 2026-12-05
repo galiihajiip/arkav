@@ -144,3 +144,45 @@ Block 12 additions:
   - **Do, fullscreen camera:** the example in a corner; "Starting in 3", then "Do the movement · n"; Done.
   - **Result:** "Like the example x%" (very / fairly alike / still different), movement size %, tries; path drawing
     (dashed example, solid you); Try again / Watch again / Finish and save; "encouragement, not a grade".
+- **Personal models, therapist** (Block 12B):
+  - **Patient page card "Personal models (therapist-calibrated)"** (`screens/Personal.tsx`): per exercise and side,
+    model version, labelled count, accuracy on the patient's own movements, "no score" rate, population blend weight,
+    and a drift line ("recent movements differ from calibration, apparently for the better → recalibrate"). Buttons:
+    Train/Retrain (≥ 4 labels), Calibration session, "Review movements (n)". Caution setting (normal / more careful).
+    "Calibrate another exercise" picker.
+  - **Calibration session** (`#/latihan?calibrate=1&patient=…`): the therapist's device runs the exercise for the
+    patient; after each movement a big labelling bar "Movement n: how was it?" (Complete / Incomplete / Compensation /
+    Skip). The end card shows "Model version v saved" with leave-one-out accuracy and the no-score rate, or a plain
+    "not enough labels yet" / "not uploaded yet (offline)".
+  - **Review movements** (`#/tinjau/:id`): unlabelled movements, least certain first; why the model judged it
+    (uncertain / unfamiliar, nearest labelled movements, most influential features ↑↓); "Watch" opens a replay of that
+    one movement (hand or arm landmarks); label buttons; "Retrain with n new labels".
+  - **Patient exercise:** after each movement a neutral line from the personal model: "Like the movement practised with
+    your therapist" / "Try again as practised…" / "Thank you. Your therapist will look at this movement." (no score
+    when unsure). The result page says which model version scored it.
+  - **Session page:** replay timeline marks each movement; arm exercises now have a replay too; score column shows
+    "For review" when the model abstained.
+- **Daily activities** (`#/sehari-hari`, `screens/Adl.tsx`): pick cup to the mouth / scooping from a bowl / moving an
+  object; side; preparation (what to put on the table, where the camera goes); safety: "I am sitting on a stable chair"
+  and "A companion is nearby" (required for the first 3 sessions) before Start. Fullscreen: "Looking for the cup…" with
+  a countdown → found (ring on the object), or "Show where it is myself" (tap the picture, or "My hand is on the cup").
+  Then a big phase line (Ready · Reach · Grasp · Carry · There! Hold · Bring it back and let go), the counter, and
+  "Object position: found by the camera / shown by you". Result: reached the goal n of N, time per movement, carrying
+  time; saved.
+- **More tools** (Home card): communication board, weak hand, journal, weekly function test (shows "due"), phone as a
+  sensor, muscle-sensor game, swallowing & walking.
+  - **Communication board** (`#/papan`): big picture tiles (urgent ones outlined red), "last said" line with "Say it
+    again", "Say a word" (voice), "Edit the board" (remove ×, add words + picture, show built-in pictures again).
+  - **Use your weak hand** (`#/tangan-lemah`): today's score, tasks with "I did it" → which hand / how hard → Save;
+    "Choose tasks"; reminders toggle (10:00, 15:00) and notification permission; previous days.
+  - **Journal** (`#/jurnal`): three emoji scales (mood, tiredness, pain), a note, Save; banners for a lighter session
+    or "it is all right to feel low"; recent entries. The family/therapist patient page shows the entries.
+  - **Function tests** (`#/tes-fungsi`): due / last date; blocks or pegs; touch or camera (pinch); side; proxy warning.
+    Board with timer and count; result; the therapist sees a weekly trend line.
+  - **Phone as a sensor** (`#/sensor`): movement and side, how to attach, Start → "relax" → repetitions, angle now,
+    largest range; plain message on devices without a motion sensor or when iOS permission is refused.
+  - **Muscle-sensor game** (`#/otot`): source (simulator / USB / Bluetooth when supported), relax and tighten
+    calibration, the balloon game with a green band and stars.
+  - **Swallowing & walking** (`#/belajar`): "no automatic scoring" notice, tips and danger signs for each, the
+    therapist's reminders. The therapist sets them on the patient page ("Reminders for the patient").
+

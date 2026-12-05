@@ -17,6 +17,7 @@ from app.models.enums import (
 )
 from app.schemas.common import (
     DeviceTime,
+    LargeJSON,
     MediumJSON,
     Metric,
     MetricDict,
@@ -83,19 +84,25 @@ class RepIn(Strict):
         return self
 
 
+TRACE_POINTS = {"hand": 21, "arm": 9}  # arm: pose 0, 11–16, 23, 24 (nose, shoulders, elbows, wrists, hips)
+
+
 class TraceIn(Strict):
-    """Hand landmarks for replay: each frame is [t_ms, x0, y0, …, x20, y20] with coordinates × 1000 as integers, or
-    [t_ms] when no hand was seen. At most 10 fps and 90 s (900 frames)."""
+    """Landmarks for replay: each frame is [t_ms, x0, y0, …] with coordinates × 1000 as integers, or [t_ms] when nothing
+    was seen. layout "hand": the exercised hand's 21 points; "arm": 9 pose points (nose, shoulders, elbows, wrists,
+    hips). At most 10 fps and 90 s (900 frames)."""
 
     fps: int = Field(ge=1, le=10)
     side: Side
+    layout: Literal["hand", "arm"] = "hand"
     frames: list[list[int]] = Field(max_length=900)
 
     @model_validator(mode="after")
     def _shape(self) -> TraceIn:
+        n = 1 + 2 * TRACE_POINTS[self.layout]
         for fr in self.frames:
-            if len(fr) not in (1, 43):
-                raise ValueError("each frame is [t_ms] or [t_ms, 42 coordinates]")
+            if len(fr) not in (1, n):
+                raise ValueError(f"each frame is [t_ms] or [t_ms, {n - 1} coordinates]")
             if fr[0] < 0 or fr[0] > 86_400_000 or any(v < -1000 or v > 2000 for v in fr[1:]):
                 raise ValueError("trace values out of range")
         return self
@@ -183,6 +190,7 @@ class SymptomCheckIn(Strict):
     context: SymptomContext
     pain: int | None = Field(None, ge=0, le=10)
     fatigue: int | None = Field(None, ge=0, le=10)
+    mood: int | None = Field(None, ge=0, le=4, description="Journal mood: 0 very low … 4 very good")
     red_flags: list[RedFlag] = Field([], max_length=10)
     note: str | None = Field(None, max_length=500)
     session_id: uuid.UUID | None = None
@@ -253,7 +261,19 @@ class TraceOut(Strict):
     exercise_slug: str
     fps: int
     side: Side
+    layout: Literal["hand", "arm"] = "hand"
     frames: list[list[int]]
+
+
+class RepRow(RepOut):
+    """A repetition with its context, for the therapist's review queue and for training personal models."""
+
+    attempt_id: uuid.UUID
+    session_id: uuid.UUID
+    exercise_slug: str
+    side: Side
+    session_started_at: datetime
+    has_trace: bool
 
 
 class SessionOut(Out):
@@ -306,6 +326,7 @@ class SymptomCheckOut(Out):
     context: SymptomContext
     pain: int | None
     fatigue: int | None
+    mood: int | None
     red_flags: list[str]
     note: str | None
     session_id: uuid.UUID | None
@@ -315,8 +336,9 @@ class SymptomCheckOut(Out):
 class PersonalModelIn(Strict):
     exercise_slug: Slug
     side: Side
-    model: MediumJSON = Field(
-        description="PersonalModelJSON from packages/vision (features, median, mean, std, w, b, abstain, n)"
+    model: LargeJSON = Field(
+        description="PersonalModelJSON from packages/vision (features, median, mean, std, w, b, abstain, n; optional "
+        "prior, alpha, oodZ and the standardised training reps)"
     )
     n_reps: int = Field(ge=2, le=10_000)
     metrics: SmallJSON = {}

@@ -50,6 +50,14 @@ the result and device here (a photo or screen recording in the team drive is ide
 | Brain practice at the largest text on a 360 px phone: every square ≥ 56 px, no sideways scroll | ✅ automated (WebKit) | ☐ | ☐ | ☐ |
 | Brain practice, hand pointing: the cursor follows the index finger and a 1.2 s hold presses a square | ☐ | ☐ | ☐ | ☐ |
 | Brain practice with a therapist: a patient with known left neglect gets the left-side note and the red start line | ☐ | ☐ | ☐ | ☐ |
+| Personal model: therapist labels 10 movements live on a tablet; patient then sees "like practised" / "therapist will look" lines on a phone | ✅ automated (fake camera) | ☐ | ☐ | ☐ |
+| ADL cup to the mouth with a real empty plastic cup: the cup is found (or tap fallback), each drink counted, put-down detected | ☐ (avatar can automated) | ☐ | ☐ | ☐ |
+| ADL with the camera at chest height on a 360 px phone: head, hand and table all in view; overlay rings land on the object | ☐ | ☐ | ☐ | ☐ |
+| Communication board on a phone with the sound on: every tile speaks in Indonesian and English; urgent tiles chime | ☐ (speech not audible in CI) | ☐ | ☐ | ☐ |
+| Reminders: allowed notifications appear at the time while the installed app is open; missed ones show on opening | ☐ | ☐ | ☐ | ☐ |
+| Phone strapped to the forearm (Android Chrome, iPhone Safari with motion permission): 10 elbow bends counted, range within ±15° of a goniometer | ☐ | ☐ | ☐ | ☐ |
+| Function test by pinch in the air on a laptop camera: picking up and dropping blocks is reliable | ☐ | ☐ | ☐ | ☐ |
+| EMG over Web Serial / Bluetooth with a battery hobby sensor (if the team has one) | ☐ | ☐ | ☐ | ☐ |
 
 Known platform limits:
 - iPhone Safari has no element fullscreen, so the stage is edge to edge; it is fully clean only when installed to the

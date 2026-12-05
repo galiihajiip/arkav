@@ -1,0 +1,39 @@
+{
+ "motion": [
+  {
+   "id": "elbow_flex",
+   "version": 1,
+   "axis": "pitch",
+   "targetDeg": 90,
+   "placement": "forearm"
+  },
+  {
+   "id": "shoulder_raise",
+   "version": 1,
+   "axis": "pitch",
+   "targetDeg": 90,
+   "placement": "upper_arm"
+  },
+  {
+   "id": "forearm_rotation",
+   "version": 1,
+   "axis": "roll",
+   "targetDeg": 80,
+   "placement": "forearm"
+  }
+ ],
+ "functionTests": [
+  {
+   "id": "ft_blocks",
+   "version": 1,
+   "kind": "blocks",
+   "durationMs": 60000
+  },
+  {
+   "id": "ft_pegs",
+   "version": 1,
+   "kind": "pegs",
+   "durationMs": 120000
+  }
+ ]
+}

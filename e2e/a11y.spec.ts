@@ -82,3 +82,14 @@ test("the chosen theme and text size really apply", async ({ page }) => {
   expect(await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize))).toBeGreaterThanOrEqual(18);
   expect(await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize))).toBeLessThan(18.5);
 });
+
+test("saved theme is applied before the first paint (no flash of the wrong colours)", async ({ page }) => {
+  await applyPrefs(page, { theme: "dark" }, "/#/bantuan");
+  await page.addInitScript(() => {
+    document.addEventListener("DOMContentLoaded", () => {
+      (window as unknown as { __themeAtLoad: string | undefined }).__themeAtLoad = document.documentElement.dataset.theme;
+    });
+  });
+  await page.reload();
+  expect(await page.evaluate(() => (window as unknown as { __themeAtLoad?: string }).__themeAtLoad)).toBe("dark");
+});

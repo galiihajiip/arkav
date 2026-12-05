@@ -7,7 +7,7 @@ import {
   detectLang, formatters, translate, translateAny, type Key, type Lang, type Vars,
 } from "@regain/i18n";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { autoTextScale, effectiveHand, fromServer, loadPrefs, savePrefs, toServer, type Prefs } from "../prefs/prefs";
+import { applyToDocument, autoTextScale, effectiveHand, fromServer, loadPrefs, savePrefs, toServer, type Prefs } from "../prefs/prefs";
 
 // ---- Preferences + i18n -----------------------------------------------------------------------------------------
 
@@ -34,13 +34,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     window.addEventListener("resize", on);
     return () => window.removeEventListener("resize", on);
   }, []);
-  useEffect(() => {
-    const root = document.documentElement;
-    root.lang = lang;
-    root.dataset.theme = prefs.theme;
-    root.dataset.hand = hand;
-    root.style.setProperty("--text-scale", String(prefs.textAuto ? autoScale : prefs.textScale));
-  }, [lang, prefs.theme, prefs.textAuto, prefs.textScale, autoScale, hand]);
+  useEffect(() => applyToDocument(prefs, lang, hand), [lang, prefs, autoScale, hand]);
 
   const update = useCallback((patch: Partial<Prefs>) => setPrefs((p) => ({ ...p, ...patch })), []);
   const value = useMemo(() => ({ prefs, update, replace: setPrefs, lang, hand, setAffectedSide }), [prefs, update, lang, hand]);
@@ -128,7 +122,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const u = unwrap(await api.GET("/api/v1/auth/session")).user ?? null;
       if (!u) { signOutLocal(); return; }
-      await loadAccount(u, !syncReady.current);
+      // An existing session: this device's preferences are the latest (they are pushed to the profile). Server
+      // preferences are pulled only at sign-in, e.g. on a new device.
+      await loadAccount(u, false);
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) { signOutLocal(); return; }
       // Offline or server down: keep working with the cached account (exercises are on-device anyway).

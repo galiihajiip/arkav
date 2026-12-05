@@ -90,7 +90,7 @@ checks remain for the team.
 |---|---|
 | `make test` | API **239 passed**, 2 skipped (need `docs/`/`packages/`; pass with the repo mounted), coverage 96%; vision 32/32; api-client 4/4; ui-tokens 62/62 (contrast); i18n 6/6; i18n check 395 keys × 2; web 52/52 (sync payload, outbox with fake IndexedDB, voice commands, prefs, router, browser detection) |
 | `make lint` | ruff clean; tsc clean for web, service worker, api-client, ui-tokens, i18n |
-| `pnpm exec playwright test` | **65 passed, 8 skipped, 0 failed** (1.7 min) |
+| `pnpm exec playwright test` | **68 passed, 8 skipped, 0 failed**, three consecutive runs on a clean `make up` rebuild |
 | `node scripts/lighthouse.mjs` | Accessibility **100** and best-practices **100** on 8 screens × mobile and desktop (`docs/ui/lighthouse.json`) |
 
 The 8 skipped tests:
@@ -111,10 +111,11 @@ Bugs found and fixed by these tests:
   before trusting the results.
 
 ## Known issues / risks / skipped items
-- **Docker could not rebuild during this block.** Containers had no internet (`ghcr.io`/npm unreachable from Docker;
-  the host could reach npm). The running stack was updated by copying the host build into the Caddy container and the
-  changed API files into the API container. The Dockerfiles were updated (new packages) but **a clean `make up`
-  rebuild has not been verified**. Run `make up` as soon as Docker has internet, then `make e2e`.
+- **Docker had no internet during most of this block.** The stack was updated by copying builds into the running
+  containers. **Update:** once Docker was back online, a clean `make up` rebuilt everything from the Dockerfiles, and
+  `make e2e` passed **68/68 three runs in a row** on the rebuilt stack. That rebuild found and fixed two more issues:
+  - a flash of the wrong theme before React applied preferences; preferences are now applied before the first paint;
+  - server preferences overwriting newer device choices on every app start; they are now pulled only at sign-in.
 - **Real devices not tested.** iPhone and Android fullscreen, wake lock, rotation, real permission prompts,
   installation and voice commands need a teammate's phone: `docs/ui/DEVICE_CHECKS.md`. WebKit was tested only as
   iPhone emulation without a camera.

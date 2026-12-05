@@ -76,3 +76,14 @@ export function fromServer(s: ServerPrefs, local: Prefs): Prefs {
     controlsSide: (s.controls_side as ControlsSide) ?? local.controlsSide,
   };
 }
+
+/**
+ * Put theme, text size, language and hand on <html>. Called once before React renders (main.tsx) so the first paint
+ * already has the right theme and size (no flash of the wrong colours), then on every change.
+ */
+export function applyToDocument(p: Prefs, lang: string, hand: "left" | "right", root: HTMLElement = document.documentElement): void {
+  root.lang = lang;
+  root.dataset.theme = p.theme;
+  root.dataset.hand = hand;
+  root.style.setProperty("--text-scale", String(p.textAuto ? autoTextScale() : p.textScale));
+}

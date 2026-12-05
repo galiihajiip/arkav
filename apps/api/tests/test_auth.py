@@ -81,7 +81,15 @@ async def test_cookie_session_flow(client):
     assert "httponly" in set_cookie and "samesite=lax" in set_cookie
     assert (await client.get("/api/v1/auth/me")).json()["email"] == em
     r = await client.patch("/api/v1/auth/me", json={"preferences": {"theme": "contrast"}})
-    assert r.json()["preferences"] == {"lang": "auto", "text_scale": 1.0, "theme": "contrast", "voice": True}
+    assert r.json()["preferences"] == {
+        "lang": "auto",
+        "text_scale": 1.0,
+        "text_auto": True,
+        "theme": "contrast",
+        "voice": True,
+        "voice_commands": False,
+        "controls_side": "auto",
+    }
     assert (await client.post("/api/v1/auth/logout")).status_code == 204
     client.cookies.clear()
     assert (await client.get("/api/v1/auth/me")).status_code == 401
@@ -195,3 +203,13 @@ async def test_error_body_shape_and_request_id(client):
             "request_id": "rid-1",
         }
     }
+
+
+async def test_session_endpoint_is_200_for_anonymous_and_signed_in(client):
+    r = await client.get("/api/v1/auth/session")
+    assert r.status_code == 200 and r.json() == {"user": None}
+    a = await make_actor(client, "patient")
+    r = await client.get("/api/v1/auth/session", headers=a.h)
+    assert r.json()["user"]["id"] == a.id
+    r = await client.get("/api/v1/auth/session", headers={"Authorization": "Bearer nonsense"})
+    assert r.json() == {"user": None}

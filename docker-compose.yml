@@ -7,6 +7,8 @@ x-api-env: &api-env
   REGAIN_CORS_ORIGINS: '["https://localhost"]'
   REGAIN_LOG_LEVEL: ${REGAIN_LOG_LEVEL:-INFO}
   REGAIN_SEED_DEMO: ${REGAIN_SEED_DEMO:-false}
+  # Local stack: E2E suites create many accounts from one IP. A public deployment should use the API default (20/h).
+  REGAIN_RL_REGISTER_PER_IP: ${REGAIN_RL_REGISTER_PER_IP:-500}
 
 services:
   db:

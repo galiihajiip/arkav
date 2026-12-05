@@ -10,19 +10,26 @@ from app.schemas.common import Out, Strict
 
 
 class Preferences(Strict):
-    """Mirrors the PWA settings (apps/web/src/App.tsx). text_scale 0.9–1.6 ⇒ 18–32 px body text."""
+    """Mirrors the PWA settings (apps/web/src/prefs). text_scale 0.9–1.6 ⇒ 18–32 px body text."""
 
     lang: Literal["auto", "id", "en"] = "auto"
     text_scale: float = Field(1.0, ge=0.9, le=1.6)
+    text_auto: bool = True  # follow the device (OS/browser text size, larger default on small phones)
     theme: Literal["system", "light", "dark", "contrast"] = "system"
-    voice: bool = True
+    voice: bool = True  # spoken instructions (TTS)
+    voice_commands: bool = False  # listen for "mulai/berhenti/lanjut/ulangi/bantuan" during exercises
+    # Where big controls go: toward the unaffected hand. "auto" derives it from the patient's affected side.
+    controls_side: Literal["auto", "left", "right"] = "auto"
 
 
 class PreferencesPatch(Strict):
     lang: Literal["auto", "id", "en"] | None = None
     text_scale: float | None = Field(None, ge=0.9, le=1.6)
+    text_auto: bool | None = None
     theme: Literal["system", "light", "dark", "contrast"] | None = None
     voice: bool | None = None
+    voice_commands: bool | None = None
+    controls_side: Literal["auto", "left", "right"] | None = None
 
 
 Password = Field(
@@ -66,6 +73,10 @@ class UserOut(Out):
 class AuthOut(Strict):
     user: UserOut
     token: str | None = Field(None, description="Only for transport=bearer (scripts, native shells)")
+
+
+class SessionOut(Strict):
+    user: UserOut | None
 
 
 class MePatch(Strict):

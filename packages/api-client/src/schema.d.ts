@@ -118,6 +118,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Session
+         * @description Who is signed in, if anyone. Always 200 (unlike /me), so the PWA can check without a console error.
+         */
+        get: operations["session_api_v1_auth_session_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/me": {
         parameters: {
             query?: never;
@@ -1393,7 +1413,7 @@ export interface components {
         };
         /**
          * Preferences
-         * @description Mirrors the PWA settings (apps/web/src/App.tsx). text_scale 0.9–1.6 ⇒ 18–32 px body text.
+         * @description Mirrors the PWA settings (apps/web/src/prefs). text_scale 0.9–1.6 ⇒ 18–32 px body text.
          */
         Preferences: {
             /**
@@ -1408,6 +1428,11 @@ export interface components {
              */
             text_scale?: number;
             /**
+             * Text Auto
+             * @default true
+             */
+            text_auto?: boolean;
+            /**
              * Theme
              * @default system
              * @enum {string}
@@ -1418,6 +1443,17 @@ export interface components {
              * @default true
              */
             voice?: boolean;
+            /**
+             * Voice Commands
+             * @default false
+             */
+            voice_commands?: boolean;
+            /**
+             * Controls Side
+             * @default auto
+             * @enum {string}
+             */
+            controls_side?: "auto" | "left" | "right";
         };
         /** PreferencesPatch */
         PreferencesPatch: {
@@ -1425,10 +1461,16 @@ export interface components {
             lang?: ("auto" | "id" | "en") | null;
             /** Text Scale */
             text_scale?: number | null;
+            /** Text Auto */
+            text_auto?: boolean | null;
             /** Theme */
             theme?: ("system" | "light" | "dark" | "contrast") | null;
             /** Voice */
             voice?: boolean | null;
+            /** Voice Commands */
+            voice_commands?: boolean | null;
+            /** Controls Side */
+            controls_side?: ("auto" | "left" | "right") | null;
         };
         /** ProfileOut */
         ProfileOut: {
@@ -1560,8 +1602,11 @@ export interface components {
              * @default {
              *       "lang": "auto",
              *       "text_scale": 1,
+             *       "text_auto": true,
              *       "theme": "system",
-             *       "voice": true
+             *       "voice": true,
+             *       "voice_commands": false,
+             *       "controls_side": "auto"
              *     }
              */
             preferences?: components["schemas"]["Preferences"];
@@ -1796,57 +1841,10 @@ export interface components {
              */
             attempts?: components["schemas"]["AttemptIn"][];
         };
-        /** SessionOut */
-        SessionOut: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /**
-             * Patient Id
-             * Format: uuid
-             */
-            patient_id: string;
-            /** Recorded By */
-            recorded_by: string | null;
-            /**
-             * Started At
-             * Format: date-time
-             */
-            started_at: string;
-            /** Ended At */
-            ended_at: string | null;
-            /** Programme Version */
-            programme_version: number | null;
-            /** Device */
-            device: {
-                [key: string]: unknown;
-            };
-            /** Model Versions */
-            model_versions: {
-                [key: string]: unknown;
-            };
-            /**
-             * Client Updated At
-             * Format: date-time
-             */
-            client_updated_at: string;
-            /**
-             * Reps Completed
-             * @default 0
-             */
-            reps_completed?: number;
-            /**
-             * Exercises
-             * @default []
-             */
-            exercises?: string[];
-        };
         /** SessionPage */
         SessionPage: {
             /** Items */
-            items: components["schemas"]["SessionOut"][];
+            items: components["schemas"]["app__schemas__training__SessionOut"][];
             /** Next Cursor */
             next_cursor: string | null;
         };
@@ -2006,6 +2004,57 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** SessionOut */
+        app__schemas__auth__SessionOut: {
+            user: components["schemas"]["UserOut"] | null;
+        };
+        /** SessionOut */
+        app__schemas__training__SessionOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Patient Id
+             * Format: uuid
+             */
+            patient_id: string;
+            /** Recorded By */
+            recorded_by: string | null;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Ended At */
+            ended_at: string | null;
+            /** Programme Version */
+            programme_version: number | null;
+            /** Device */
+            device: {
+                [key: string]: unknown;
+            };
+            /** Model Versions */
+            model_versions: {
+                [key: string]: unknown;
+            };
+            /**
+             * Client Updated At
+             * Format: date-time
+             */
+            client_updated_at: string;
+            /**
+             * Reps Completed
+             * @default 0
+             */
+            reps_completed?: number;
+            /**
+             * Exercises
+             * @default []
+             */
+            exercises?: string[];
         };
     };
     responses: never;
@@ -2314,6 +2363,107 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    session_api_v1_auth_session_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["app__schemas__auth__SessionOut"];
+                };
             };
             /** @description Bad Request */
             400: {

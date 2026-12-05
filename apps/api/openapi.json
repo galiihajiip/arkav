@@ -430,6 +430,118 @@
     }
    }
   },
+  "/api/v1/auth/session": {
+   "get": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Session",
+    "description": "Who is signed in, if anyone. Always 200 (unlike /me), so the PWA can check without a console error.",
+    "operationId": "session_api_v1_auth_session_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/app__schemas__auth__SessionOut"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad Request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not Found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/auth/me": {
    "get": {
     "tags": [
@@ -7373,6 +7485,11 @@
       "title": "Text Scale",
       "default": 1.0
      },
+     "text_auto": {
+      "type": "boolean",
+      "title": "Text Auto",
+      "default": true
+     },
      "theme": {
       "type": "string",
       "enum": [
@@ -7388,12 +7505,27 @@
       "type": "boolean",
       "title": "Voice",
       "default": true
+     },
+     "voice_commands": {
+      "type": "boolean",
+      "title": "Voice Commands",
+      "default": false
+     },
+     "controls_side": {
+      "type": "string",
+      "enum": [
+       "auto",
+       "left",
+       "right"
+      ],
+      "title": "Controls Side",
+      "default": "auto"
      }
     },
     "additionalProperties": false,
     "type": "object",
     "title": "Preferences",
-    "description": "Mirrors the PWA settings (apps/web/src/App.tsx). text_scale 0.9\u20131.6 \u21d2 18\u201332 px body text."
+    "description": "Mirrors the PWA settings (apps/web/src/prefs). text_scale 0.9\u20131.6 \u21d2 18\u201332 px body text."
    },
    "PreferencesPatch": {
     "properties": {
@@ -7426,6 +7558,17 @@
       ],
       "title": "Text Scale"
      },
+     "text_auto": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Text Auto"
+     },
      "theme": {
       "anyOf": [
        {
@@ -7453,6 +7596,33 @@
        }
       ],
       "title": "Voice"
+     },
+     "voice_commands": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Voice Commands"
+     },
+     "controls_side": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "auto",
+         "left",
+         "right"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Controls Side"
      }
     },
     "additionalProperties": false,
@@ -7849,8 +8019,11 @@
       "default": {
        "lang": "auto",
        "text_scale": 1.0,
+       "text_auto": true,
        "theme": "system",
-       "voice": true
+       "voice": true,
+       "voice_commands": false,
+       "controls_side": "auto"
       }
      },
      "transport": {
@@ -8416,106 +8589,11 @@
     ],
     "title": "SessionIn"
    },
-   "SessionOut": {
-    "properties": {
-     "id": {
-      "type": "string",
-      "format": "uuid",
-      "title": "Id"
-     },
-     "patient_id": {
-      "type": "string",
-      "format": "uuid",
-      "title": "Patient Id"
-     },
-     "recorded_by": {
-      "anyOf": [
-       {
-        "type": "string",
-        "format": "uuid"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Recorded By"
-     },
-     "started_at": {
-      "type": "string",
-      "format": "date-time",
-      "title": "Started At"
-     },
-     "ended_at": {
-      "anyOf": [
-       {
-        "type": "string",
-        "format": "date-time"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Ended At"
-     },
-     "programme_version": {
-      "anyOf": [
-       {
-        "type": "integer"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Programme Version"
-     },
-     "device": {
-      "additionalProperties": true,
-      "type": "object",
-      "title": "Device"
-     },
-     "model_versions": {
-      "additionalProperties": true,
-      "type": "object",
-      "title": "Model Versions"
-     },
-     "client_updated_at": {
-      "type": "string",
-      "format": "date-time",
-      "title": "Client Updated At"
-     },
-     "reps_completed": {
-      "type": "integer",
-      "title": "Reps Completed",
-      "default": 0
-     },
-     "exercises": {
-      "items": {
-       "type": "string"
-      },
-      "type": "array",
-      "title": "Exercises",
-      "default": []
-     }
-    },
-    "type": "object",
-    "required": [
-     "id",
-     "patient_id",
-     "recorded_by",
-     "started_at",
-     "ended_at",
-     "programme_version",
-     "device",
-     "model_versions",
-     "client_updated_at"
-    ],
-    "title": "SessionOut"
-   },
    "SessionPage": {
     "properties": {
      "items": {
       "items": {
-       "$ref": "#/components/schemas/SessionOut"
+       "$ref": "#/components/schemas/app__schemas__training__SessionOut"
       },
       "type": "array",
       "title": "Items"
@@ -8965,6 +9043,121 @@
      "type"
     ],
     "title": "ValidationError"
+   },
+   "app__schemas__auth__SessionOut": {
+    "properties": {
+     "user": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/UserOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "user"
+    ],
+    "title": "SessionOut"
+   },
+   "app__schemas__training__SessionOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "patient_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Patient Id"
+     },
+     "recorded_by": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Recorded By"
+     },
+     "started_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Started At"
+     },
+     "ended_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ended At"
+     },
+     "programme_version": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Programme Version"
+     },
+     "device": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Device"
+     },
+     "model_versions": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Model Versions"
+     },
+     "client_updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Client Updated At"
+     },
+     "reps_completed": {
+      "type": "integer",
+      "title": "Reps Completed",
+      "default": 0
+     },
+     "exercises": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Exercises",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "patient_id",
+     "recorded_by",
+     "started_at",
+     "ended_at",
+     "programme_version",
+     "device",
+     "model_versions",
+     "client_updated_at"
+    ],
+    "title": "SessionOut"
    }
   }
  }

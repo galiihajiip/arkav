@@ -1,15 +1,16 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
+from typing import Annotated
 
-from fastapi import APIRouter, Request, Response
+from fastapi import APIRouter, Depends, Request, Response
 from sqlalchemy import or_, select, update
 from sqlalchemy.exc import IntegrityError
 
 from app.config import get_settings
 from app.core import ratelimit
 from app.core.audit import record
-from app.core.deps import CurrentUser, SessionDep
+from app.core.deps import CurrentUser, SessionDep, optional_user
 from app.core.errors import ERROR_RESPONSES, AppError, ErrorCode
 from app.core.security import (
     burn_time,
@@ -30,6 +31,7 @@ from app.schemas.auth import (
     PasswordChangeIn,
     Preferences,
     RegisterIn,
+    SessionOut,
     UserOut,
 )
 
@@ -149,6 +151,12 @@ async def logout(request: Request, response: Response, user: CurrentUser, db: Se
     response = Response(status_code=204)
     response.delete_cookie(get_settings().session_cookie, path="/")
     return response
+
+
+@router.get("/session", response_model=SessionOut)
+async def session(user: Annotated[User | None, Depends(optional_user)]) -> SessionOut:
+    """Who is signed in, if anyone. Always 200 (unlike /me), so the PWA can check without a console error."""
+    return SessionOut(user=UserOut.model_validate(user) if user else None)
 
 
 @router.get("/me", response_model=UserOut)

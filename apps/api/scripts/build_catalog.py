@@ -602,7 +602,10 @@ FACE_TEXT = {
     "face_smile": (
         L("Tersenyum lebar", "Big smile"),
         L("Tersenyum lebar, tahan, lalu santai.", "Smile widely, hold, then relax."),
-        L("Tersenyum lebar, usahakan kedua sisi sama tinggi.", "Smile widely, try to lift both sides evenly."),
+        L(
+            "Tersenyum lebar, usahakan kedua sisi sama tinggi.",
+            "Smile widely, try to lift both sides evenly.",
+        ),
         ["Facial-Stroke-Recognition (asymmetry features, quality guard)", "neuros-rehab (mouth exercises)"],
     ),
     "face_eyebrows": (
@@ -654,13 +657,94 @@ for m in FACE_ENGINE:
             default_sets={"reps": 8, "sets": 2, "rest_sec": 30},
             levels=levels(8),
             cues={"start": cue},
-            safety=L(
-                "Berhenti jika wajah terasa nyeri atau kram.", "Stop if your face hurts or cramps."
-            ),
+            safety=L("Berhenti jika wajah terasa nyeri atau kram.", "Stop if your face hurts or cramps."),
             seated=True,
             framing=["face"],
             metrics=["reps", "symmetry", "duration"],
             sources=sources + ["Block 10 (MediaPipe Face Landmarker blendshapes)"],
+        )
+    )
+
+
+# Block 11 speech tasks (M4): definitions in packages/speech/src/tasks.ts, read from the snapshot
+# packages/speech/test/fixtures/speech_tasks.snapshot.json. Planned v1 vowel/pataka/phrase stay as history; v2 is live.
+SPEECH_TEXT = {
+    "speech_vowel": (
+        L('Mengucap "aaa" panjang', 'Long "aaa"'),
+        L(
+            'Tarik napas, lalu ucapkan "aaa" selama mungkin.',
+            'Take a breath, then say "aaa" for as long as you can.',
+        ),
+        [
+            "Praat/de Jong & Wempe metric definitions (parselmouth-checked)",
+            "BM-SPEECH-1 acoustic features",
+            "dysarthria-main",
+        ],
+    ),
+    "speech_pataka": (
+        L('Mengucap "pa-ta-ka"', 'Saying "pa-ta-ka"'),
+        L(
+            'Ucapkan "pa-ta-ka" berulang secepat dan sejelas mungkin.',
+            'Repeat "pa-ta-ka" as fast and clearly as you can.',
+        ),
+        ["PRD M4 (diadochokinesis)", "asr-dysarthria"],
+    ),
+    "speech_read": (
+        L("Membaca kalimat", "Reading aloud"),
+        L("Bacalah kalimat di layar dengan jelas.", "Read the sentence on the screen clearly."),
+        ["BM-ASR-1 (on-device Whisper)", "asr-dysarthria (browser ASR)"],
+    ),
+    "speech_phrase": (
+        L("Kalimat bermakna", "Meaningful phrase"),
+        L(
+            'Ucapkan kalimat di layar, misalnya "aku sayang kamu".',
+            'Say the phrase on screen, e.g. "I love you".',
+        ),
+        ["10_IDEATION_DECISIONS (target-phrase practice)", "BM-PHRASE-1 (known-text scoring)"],
+    ),
+    "speech_naming": (
+        L("Menyebut nama gambar", "Naming pictures"),
+        L("Sebutkan nama benda di gambar.", "Say the name of the thing in the picture."),
+        ["PRD M4 (aphasia-friendly picture naming)", "neuros-rehab (voice-first interaction)"],
+    ),
+    "speech_melody": (
+        L("Bernyanyi kalimat", "Sing the phrase"),
+        L(
+            "Ucapkan kalimat sambil bernada tinggi-rendah, mengikuti ketukan.",
+            "Say the phrase with high and low notes, on the beat.",
+        ),
+        ["PRD M4 (melodic/rhythmic practice)"],
+    ),
+    "speech_free": (
+        L("Bercerita singkat", "Tell us about today"),
+        L("Ceritakan satu kalimat tentang hari ini.", "Say one sentence about your day."),
+        ["PRD M4 (free speech)"],
+    ),
+}
+SPEECH_ENGINE = json.loads(
+    (
+        Path(__file__).resolve().parents[3] / "packages/speech/test/fixtures/speech_tasks.snapshot.json"
+    ).read_text()
+)
+for t in SPEECH_ENGINE:
+    title, instruction, sources = SPEECH_TEXT[t["id"]]
+    EX.append(
+        dict(
+            slug=t["id"],
+            version=t["version"],
+            module="speech",
+            status="live",
+            kind="speech",
+            title=title,
+            instruction=instruction,
+            speech={k: t[k] for k in ("maxSec", "stopSilenceSec", "items", "asr")},
+            default_sets={"reps": t["items"], "sets": 1, "rest_sec": 10},
+            levels=[{"level": n} for n in (1, 2, 3)],
+            safety=L("Istirahat jika suara serak atau lelah.", "Rest if your voice gets hoarse or tired."),
+            seated=True,
+            framing=["audio"],
+            metrics=t["metrics"],
+            sources=sources,
         )
     )
 

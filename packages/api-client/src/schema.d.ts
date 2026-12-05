@@ -962,7 +962,7 @@ export interface components {
             exercise_version: number;
             side: components["schemas"]["Side"];
             /** Framing */
-            framing?: ("upper_body" | "close_up" | "face") | null;
+            framing?: ("upper_body" | "close_up" | "face" | "audio") | null;
             /**
              * Started At
              * Format: date-time
@@ -1065,7 +1065,7 @@ export interface components {
             /** @default range */
             kind?: components["schemas"]["CalibrationKind"];
             /** Framing */
-            framing?: ("upper_body" | "close_up" | "face") | null;
+            framing?: ("upper_body" | "close_up" | "face" | "audio") | null;
             /** Values */
             values: {
                 [key: string]: number | null;

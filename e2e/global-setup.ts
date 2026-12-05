@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { ITEMS } from "./speech-items";
 
 /**
  * Builds a fake-webcam file for Chromium (`--use-file-for-fake-video-capture`) from the public exercise-video dataset:
@@ -25,7 +26,30 @@ function armCamera() {
   if (clips.length) concat(clips, FAKE_ARM_CAMERA, "640:360");
 }
 
+/** Fake microphone: the synthetic sustained vowel from the speech fixtures (Praat KlattGrid, no person). */
+export const FAKE_MIC = join(__dirname, "..", "packages", "speech", "test", "fixtures", "vowel_male.wav");
+/** Spoken practice items in Indonesian and English (macOS voices; generated locally, never committed). */
+export const SPEECH_AUDIO = join(__dirname, ".cache", "speech");
+const VOICES = { id: "Damayanti", en: "Samantha" } as const;
+
+function speechAudio() {
+  const done = join(SPEECH_AUDIO, "done.json");
+  if (existsSync(done)) return;
+  try { execFileSync("which", ["say"]); } catch { console.warn("no macOS `say`: speech E2E tests will be skipped"); return; }
+  mkdirSync(SPEECH_AUDIO, { recursive: true });
+  // Content keys mirror packages/speech/src/content.ts (the spec checks every key it uses exists).
+  for (const it of ITEMS) {
+    const aiff = join(SPEECH_AUDIO, `${it.lang}_${it.key.replace(":", "__")}.aiff`), wav = join(SPEECH_AUDIO, `${it.lang}_${it.key.replace(":", "__")}.wav`);
+    execFileSync("say", ["-v", VOICES[it.lang], "-r", String(it.rate), "-o", aiff, it.text]);
+    // 2 s of silence after the speech, so the recorder's end-pointing stops on its own as with a person.
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", aiff, "-af", "apad=pad_dur=2", "-ar", "16000", "-ac", "1", wav]);
+    rmSync(aiff);
+  }
+  writeFileSync(done, JSON.stringify({ n: ITEMS.length }));
+}
+
 export default function globalSetup() {
+  speechAudio();
   armCamera();
   if (existsSync(FAKE_CAMERA)) return;
   const dir = join(__dirname, "..", "references", "datasets", "upper-limb-exercise-videos", "Exercise", "4_Opening the Hand", "Complete", "Train");

@@ -6289,7 +6289,8 @@
         "enum": [
          "upper_body",
          "close_up",
-         "face"
+         "face",
+         "audio"
         ]
        },
        {
@@ -6602,7 +6603,8 @@
         "enum": [
          "upper_body",
          "close_up",
-         "face"
+         "face",
+         "audio"
         ]
        },
        {

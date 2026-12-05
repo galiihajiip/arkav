@@ -8,140 +8,198 @@
    "formFactor": "mobile",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/masuk",
    "formFactor": "mobile",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/daftar",
    "formFactor": "mobile",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/bantuan",
    "formFactor": "mobile",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/darurat",
    "formFactor": "mobile",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/pengaturan",
    "formFactor": "mobile",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/latihan",
    "formFactor": "mobile",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/permainan",
    "formFactor": "mobile",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/wajah",
    "formFactor": "mobile",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/bicara",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/galeri",
    "formFactor": "mobile",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/selamat-datang",
    "formFactor": "desktop",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/masuk",
    "formFactor": "desktop",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/daftar",
    "formFactor": "desktop",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/bantuan",
    "formFactor": "desktop",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/darurat",
    "formFactor": "desktop",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/pengaturan",
    "formFactor": "desktop",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/latihan",
    "formFactor": "desktop",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/permainan",
    "formFactor": "desktop",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/wajah",
    "formFactor": "desktop",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/bicara",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   },
   {
    "route": "/#/galeri",
    "formFactor": "desktop",
    "accessibility": 100,
    "bestPractices": 100,
-   "failedAudits": []
+   "failedAudits": [
+    "valid-source-maps"
+   ]
   }
  ]
 }

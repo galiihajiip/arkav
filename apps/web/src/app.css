@@ -337,3 +337,28 @@ audio { width: 100%; min-height: var(--tap-min); }
 .face-meter { display: grid; gap: 0.25rem; margin-bottom: 0.5rem; font-weight: var(--fw-bold); text-shadow: 0 2px 6px #000; }
 .face-meter .meter { border-color: #fff; background: rgb(255 255 255 / 0.2); }
 .face-meter .meter-fill { background: var(--stage-accent); }
+
+/* Speech practice (Block 11). Word status is shown by colour + style + hidden text, never colour alone. */
+.speech-prompt { margin-block: 0.5rem 1rem; }
+.speech-big { font-size: clamp(1.6rem, 4vw + 1rem, 3rem); font-weight: var(--fw-bold); line-height: 1.25; margin: 0; }
+.speech-picture { font-size: clamp(6rem, 25vw, 12rem); line-height: 1; margin: 0; text-align: center; }
+.speech-count { font-size: clamp(4rem, 15vw, 8rem); font-weight: var(--fw-bold); text-align: center; margin: 0.5rem 0; }
+.speech-rec { font-weight: var(--fw-bold); display: flex; align-items: center; gap: 0.5rem; }
+.rec-dot { width: 1rem; height: 1rem; border-radius: 50%; background: var(--color-danger); animation: rec-pulse 1s infinite; }
+@media (prefers-reduced-motion: reduce) { .rec-dot { animation: none; } }
+@keyframes rec-pulse { 50% { opacity: 0.35; } }
+.btn-record { min-height: 72px; font-size: 1.25em; }
+.speech-score { font-size: 1.4em; font-weight: var(--fw-bold); }
+.word-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 1.3em; }
+.chip { padding: 0.25rem 0.75rem; border-radius: 999px; border: 2px solid var(--color-border-strong); background: var(--color-surface); }
+.chip-ok { border-color: var(--color-ok); color: var(--color-ok); }
+.chip-mid { border-style: dashed; border-color: var(--color-warning); color: var(--color-warning); }
+.chip-unclear { border-color: var(--color-error); color: var(--color-error); text-decoration: underline wavy; text-underline-offset: 0.25em; }
+.task-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.melody { list-style: none; padding: 0; margin: 0; display: flex; gap: 0.5rem; align-items: flex-end; min-height: 6rem; flex-wrap: wrap; }
+.melody-syl { min-width: 3.5rem; padding: 0.5rem; border-radius: 0.75rem; border: 2px solid var(--color-border-strong); text-align: center; font-size: 1.4em; font-weight: var(--fw-bold); background: var(--color-surface); }
+.melody-high { margin-bottom: 2.5rem; }
+.melody-low { margin-bottom: 0; }
+.melody-now { background: var(--color-primary-soft); color: var(--color-on-primary-soft); border-color: var(--color-primary); outline: 3px solid var(--color-primary); }
+.melody-result .melody-syl { min-width: 2.5rem; }
+.melody-match { border-color: var(--color-ok); color: var(--color-ok); }

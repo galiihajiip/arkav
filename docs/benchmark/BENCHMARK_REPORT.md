@@ -101,7 +101,7 @@ Follow-ups: frozen WavLM/HuBERT features (per dysarthria-main), target-phrase ph
 ## 5. Not done yet (honest list)
 | Benchmark | Status | Blocker / plan |
 |---|---|---|
-| BM-PHRASE-1 (target phrase, "aku sayang kamu") | Not run | Needs a small consented Indonesian recording set (clear vs simulated slurred); method shortlist in `research/CANDIDATES.md` (CTC/GOP with wav2vec2-XLSR phonemes) |
+| BM-PHRASE-1 (target phrase, "aku sayang kamu") | English (TORGO) and synthetic Indonesian run in Block 11 (§11) | Still needs a consented Indonesian recording set (clear vs slurred, ideally people with dysarthria) |
 | BM-FACE-1 (face asymmetry) | Run in Block 10 (§10) with pseudo-subjects | Still needs person-labelled, longitudinal data (YFP/AFLFP or consented team recordings) |
 | BM-RT-1 in browser/phones | Not run | Block 07 (tasks-vision 1.2.3 vs 1.3.0 in Chromium/WebKit + real phones) |
 | RTMPose challenger | Not run | Block 07 if FPS budget allows |
@@ -219,3 +219,56 @@ consistent change (ADR-0013, `MODEL_CARDS/face_asymmetry.md`).
   only).
 - The E2E replays those landmark numbers through the real app: first check, a similar repeat, `much_different` against
   a seeded baseline (call 119, BE-FAST, urgent alert), and the smile exercise with symmetry 0.7.
+
+## 11. Speech (Block 11): acoustic metrics vs Praat, BM-ASR-1, BM-PHRASE-1
+**Acoustic metrics vs Praat.**
+- Fixtures: 5 synthetic files (Praat KlattGrid vowels and Praat's eSpeak in Indonesian and English;
+  `ml/bench/export_speech_fixtures.py`).
+- Result (`packages/speech/test/acoustics.test.ts`): the TS implementation matches parselmouth on:
+  - median F0 within 1% (actual ≤ 0.3%);
+  - F0 SD within 0.1 st;
+  - voiced fraction within 1 point;
+  - intensity mean/SD within 0.2 dB (frame difference ≤ 0.13 dB);
+  - MPT within 30 ms;
+  - syllable nuclei, pauses and speaking time identical;
+  - HNR within 2 dB on speech, both saturated (> 30 dB) on clean vowels.
+- Found during the port, then fixed:
+  - Praat's physical intensity window is 6.4 / min pitch;
+  - its octave cost is relative to the pitch ceiling.
+
+**BM-ASR-1 / BM-PHRASE-1** (`ml/bench/bm_asr1.ts`, run with the app's own `@regain/speech` code;
+`results/bm_asr1/summary.json`, per-utterance `utterances.csv`):
+- TORGO: 261 utterances, 6 control and 5 dysarthric speakers (the local Kaggle copy lacks FC02, F04, M01, M02).
+- Synthetic Indonesian/English: macOS voices (local only), 2 rates, clean and with noise at 10 dB SNR.
+- "Matched vs wrong" = the known-text score of the utterance's own prompt vs another prompt of the same kind.
+
+| | tiny WER / CER | base WER / CER | tiny AUC matched vs wrong | base AUC matched vs wrong |
+|---|---|---|---|---|
+| TORGO control (n = 144) | 0.39 / 0.27 | **0.21 / 0.15** | 0.92 | **0.96** |
+| TORGO dysarthric (n = 117) | 0.78 / 0.65 | **0.66 / 0.48** | 0.77 | **0.83** |
+| – mild (F03, M03) | 0.53 / 0.39 | 0.38 / 0.22 | 0.91 | 0.95 |
+| – moderate (M05) | 0.91 / 0.82 | 0.76 / 0.56 | 0.70 | 0.79 |
+| – severe (F01, M04) | 0.98 / 0.85 | 0.92 / 0.72 | 0.67 | 0.72 |
+| Indonesian synthetic, clean | 0.43 / 0.24 | 0.45 / **0.16** | 0.91 | **0.97** |
+| Indonesian synthetic, 10 dB SNR | 0.62 / 0.41 | 0.53 / 0.28 | 0.81 | 0.87 |
+| English synthetic, clean / 10 dB | 0.02 / 0.03 · 0.12 / 0.11 | 0.01 / 0.01 · 0.02 / 0.02 | 1.00 | 1.00 |
+| Real-time factor (laptop CPU, Node) | 0.39 | 0.82 | | |
+
+**Speaker level** (no fitted parameters, so no leakage):
+- The mean phrase score separates dysarthric from control speakers with AUC 0.97 (base) or 0.95 (tiny).
+- WER does the same with 0.97 / 0.87.
+- With 11 English speakers this is a research observation, not a validated score. Per ADR-0005 and ADR-0014 it is not
+  shown as a dysarthria score.
+
+**Decision:** whisper-base (ADR-0014).
+- Free-ASR intelligibility is shown as "words heard clearly".
+- Target phrases use known-text scores per word, with provisional thresholds 0.3 / 0.1. The group means are: control
+  0.57, mild 0.51, moderate 0.23, severe 0.12.
+
+**Picture naming (single words).**
+- Free Whisper-base recognises 4 of 10 synthetic Indonesian picture names exactly (e.g. "kucing" → "Buking",
+  "apel" → "Apul").
+- Closed-set known-text scoring picks the right picture name for 10 of 10 in Indonesian and 10 of 10 in English.
+- The app therefore counts a picture as named when its name wins the closed set with ≥ 40% of the total score, or
+  when free recognition heard it (`closedSetPick`).
+- The rule was found when the Indonesian E2E naming check failed. It needs real speakers to confirm.

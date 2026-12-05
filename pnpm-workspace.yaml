@@ -5,6 +5,9 @@ packages:
 # pnpm blocks dependency install scripts by default; only these are allowed.
 allowBuilds:
   esbuild: true
+  # transformers.js (Block 11): the CPU binaries ship in the package; its script only fetches optional GPU builds.
+  onnxruntime-node: false
+  protobufjs: false
 
 minimumReleaseAgeExclude:
   - '@mediapipe/tasks-vision@1.3.0'

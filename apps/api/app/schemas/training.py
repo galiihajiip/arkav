@@ -106,7 +106,7 @@ class AttemptIn(Strict):
     exercise_slug: Slug
     exercise_version: int = Field(ge=1, le=10_000)
     side: Side
-    framing: Literal["upper_body", "close_up", "face"] | None = None
+    framing: Literal["upper_body", "close_up", "face", "audio"] | None = None
     started_at: DeviceTime
     ended_at: DeviceTime | None = None
     calibration_id: uuid.UUID | None = None
@@ -158,7 +158,7 @@ class CalibrationIn(Strict):
     exercise_slug: Slug
     side: Side
     kind: CalibrationKind = CalibrationKind.range
-    framing: Literal["upper_body", "close_up", "face"] | None = None
+    framing: Literal["upper_body", "close_up", "face", "audio"] | None = None
     values: MetricDict
     recorded_at: DeviceTime
 

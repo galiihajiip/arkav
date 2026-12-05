@@ -36,6 +36,12 @@ the result and device here (a photo or screen recording in the team drive is ide
 | Face check in a dim room / with a second person in view: "too dark" / "only you" hints appear and nothing is recorded | ☐ | ☐ | ☐ | ☐ |
 | Consented volunteer: five good-day checks, then one with a simulated one-sided droop → "very different", call 119 shown | ☐ | ☐ | ☐ | ☐ |
 | Face exercise (smile, eyebrows, puff cheeks): reps count; symmetry meter moves when one side is held back | ☐ (smile automated) | ☐ | ☐ | ☐ |
+| Speech: microphone permission prompt appears once; "aaa" recording stops by itself after you stop | ✅ automated (fake mic) | ☐ | ☐ | ☐ |
+| Speech: first word check shows "Preparing word recognition… %" then works offline the next day (airplane mode) | ☐ | ☐ | ☐ | ☐ |
+| Speech: time from "Done speaking" to the result for a read sentence (note the phone model; target ≤ 5 s) | ☐ | ☐ | ☐ | ☐ |
+| Speech: a real Indonesian voice reading "Saya mau minum air putih." shows most words as clear; mumbling shows unclear words | ☐ | ☐ | ☐ | ☐ |
+| Speech: noisy room (TV on) shows "The room is a bit noisy" | ☐ | ☐ | ☐ | ☐ |
+| Speech on iPhone: recording works after tapping Record (Safari audio unlock), and replay plays | ☐ | ☐ | ☐ | ☐ |
 
 Known platform limits:
 - iPhone Safari has no element fullscreen, so the stage is edge to edge; it is fully clean only when installed to the

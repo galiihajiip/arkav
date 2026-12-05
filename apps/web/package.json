@@ -16,6 +16,7 @@
     "@mediapipe/tasks-vision": "1.3.0",
     "@regain/api-client": "workspace:*",
     "@regain/i18n": "workspace:*",
+    "@regain/speech": "workspace:*",
     "@regain/ui-tokens": "workspace:*",
     "@regain/vision": "workspace:*",
     "lucide-react": "^1.87.0",

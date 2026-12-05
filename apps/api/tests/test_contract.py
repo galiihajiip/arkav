@@ -40,7 +40,7 @@ def test_live_catalog_matches_vision_package():
     for ex in bundled():
         if (
             ex["status"] == "live"
-            and ex.get("kind") not in ("game", "face")
+            and ex.get("kind") not in ("game", "face", "speech")
             and ex["version"] >= latest.get(ex["slug"], {}).get("version", 0)
         ):
             latest[ex["slug"]] = ex
@@ -69,3 +69,21 @@ def test_live_face_catalog_matches_vision_package():
         m = engine[slug]
         assert (ex["version"], ex["rep"]) == (m["version"], m["rep"]), slug
         assert ex["blendshapes"] == {"left": m["left"], "right": m["right"]}, slug
+
+
+def test_live_speech_catalog_matches_speech_package():
+    """Block 11: live speech tasks = packages/speech SPEECH_TASKS (version, metrics, limits)."""
+    snap = (
+        ROOT.parents[1] / "packages/speech/test/fixtures/speech_tasks.snapshot.json"
+        if len(ROOT.parents) > 1
+        else Path("/nonexistent")
+    )
+    if not snap.exists():
+        pytest.skip("packages/ not mounted (container run); checked in CI")
+    engine = {t["id"]: t for t in json.loads(snap.read_text())}
+    live = {ex["slug"]: ex for ex in bundled() if ex["status"] == "live" and ex.get("kind") == "speech"}
+    assert set(live) == set(engine)
+    for slug, ex in live.items():
+        t = engine[slug]
+        assert (ex["version"], ex["metrics"]) == (t["version"], t["metrics"]), slug
+        assert ex["speech"] == {k: t[k] for k in ("maxSec", "stopSilenceSec", "items", "asr")}, slug

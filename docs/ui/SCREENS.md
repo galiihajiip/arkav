@@ -75,5 +75,30 @@ Block 10 additions (`#/wajah`, `apps/web/src/screens/Face.tsx`):
 - **Face exercise stage**: calibration then reps, rep counter, and a symmetry meter (weaker ÷ stronger side).
 - **Face exercise done**: reps, left–right evenness, and saved status.
 
-Planned screens (later blocks): speech/cognition/mirror modules (Blocks 11–12B), therapist dashboard and
+Block 11 additions (`#/bicara`, `apps/web/src/screens/Speech.tsx`):
+- **Home**: a "Speech" card; speech items in a therapist's programme open that task.
+- **Speech menu**: start a full session (about 5 minutes); or one task (long "aaa", "pa-ta-ka", reading aloud,
+  meaningful phrase, naming pictures, sing the phrase, tell us about today). It also shows the privacy note (audio stays
+  on the device) and "not a diagnosis; sudden slurred speech → call 119".
+- **Task page** ("Part n of N"):
+  - large prompt: sentence, phrase, emoji picture, or high/low syllable boxes;
+  - "Listen to an example" (TTS);
+  - a large Record button;
+  - 3-2-1 countdown;
+  - recording with a level meter and "Done speaking"; it also stops by itself;
+  - "Preparing word recognition (once only) n%" while Whisper loads;
+  - plain microphone errors.
+- **Task result**:
+  - vowel: seconds held, best so far, steadiness;
+  - pa-ta-ka: syllables, speed, rhythm;
+  - reading: "Words heard clearly: n of N" with word chips;
+  - phrase: clarity % with clear / not-yet-clear words and "practise these words";
+  - naming: correct, or a gentle hint with the answer;
+  - melody: notes matched and on the beat;
+  - free speech: rate and pauses, with what was heard (shown only);
+  - "Play my recording", "Play the example", "Try again" (no penalty);
+  - noise, too-loud and no-voice messages.
+- **Session finished**: a summary per task and the saved status.
+
+Planned screens (later blocks): cognition/mirror modules (Blocks 12–12B), therapist dashboard and
 programme editor, reports (Block 14), symptom check before sessions and red-flag flow (Block 15).

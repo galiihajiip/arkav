@@ -1,5 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-import { FAKE_ARM_CAMERA, FAKE_CAMERA } from "./e2e/global-setup";
+import { FAKE_ARM_CAMERA, FAKE_CAMERA, FAKE_MIC } from "./e2e/global-setup";
 
 // Runs against the Docker stack (`make up`). Caddy uses a local CA, so certificate errors are ignored in tests only.
 export default defineConfig({
@@ -38,8 +38,18 @@ export default defineConfig({
         launchOptions: { args: ["--ignore-certificate-errors", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${FAKE_ARM_CAMERA}`, "--autoplay-policy=no-user-gesture-required"] },
       },
     },
-    { name: "desktop-chromium", testIgnore: /(exercise|perf|journey|hand|arm|face)\.spec\.ts/, use: { ...devices["Desktop Chrome"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
-    { name: "phone-webkit", testIgnore: /(exercise|perf|journey|layout|camera-denied|hand|arm|face)\.spec\.ts/, use: { ...devices["iPhone 15"], locale: "en-US" } },
-    { name: "tablet-chromium", testIgnore: /(exercise|perf|journey|layout|camera-denied|hand|arm|face)\.spec\.ts/, use: { ...devices["Galaxy Tab S9"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
+    {
+      // Speech (Block 11): a synthetic sustained vowel as the microphone; other content is replayed through the same
+      // audio graph by the page's test hook.
+      name: "speech-chromium",
+      testMatch: /speech\.spec\.ts/,
+      use: {
+        ...devices["Desktop Chrome"], locale: "id-ID",
+        launchOptions: { args: ["--ignore-certificate-errors", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-audio-capture=${FAKE_MIC}`, "--autoplay-policy=no-user-gesture-required"] },
+      },
+    },
+    { name: "desktop-chromium", testIgnore: /(exercise|perf|journey|hand|arm|face|speech)\.spec\.ts/, use: { ...devices["Desktop Chrome"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
+    { name: "phone-webkit", testIgnore: /(exercise|perf|journey|layout|camera-denied|hand|arm|face|speech)\.spec\.ts/, use: { ...devices["iPhone 15"], locale: "en-US" } },
+    { name: "tablet-chromium", testIgnore: /(exercise|perf|journey|layout|camera-denied|hand|arm|face|speech)\.spec\.ts/, use: { ...devices["Galaxy Tab S9"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
   ],
 });

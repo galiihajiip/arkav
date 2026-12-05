@@ -1,0 +1,100 @@
+[
+ {
+  "id": "speech_vowel",
+  "version": 2,
+  "maxSec": 30,
+  "stopSilenceSec": 0.8,
+  "items": 2,
+  "metrics": [
+   "mpt",
+   "f0_median",
+   "f0_sd_st",
+   "intensity_sd",
+   "hnr"
+  ],
+  "asr": false
+ },
+ {
+  "id": "speech_pataka",
+  "version": 2,
+  "maxSec": 12,
+  "stopSilenceSec": 1.2,
+  "items": 2,
+  "metrics": [
+   "ddk_rate",
+   "ddk_cv",
+   "syllables"
+  ],
+  "asr": false
+ },
+ {
+  "id": "speech_read",
+  "version": 1,
+  "maxSec": 15,
+  "stopSilenceSec": 1.5,
+  "items": 3,
+  "metrics": [
+   "words_clear",
+   "words_total",
+   "wer",
+   "speech_rate",
+   "pause_ratio",
+   "f0_sd_st",
+   "intensity_sd"
+  ],
+  "asr": true
+ },
+ {
+  "id": "speech_phrase",
+  "version": 2,
+  "maxSec": 10,
+  "stopSilenceSec": 1.2,
+  "items": 2,
+  "metrics": [
+   "phrase_score",
+   "words_unclear",
+   "words_total"
+  ],
+  "asr": true
+ },
+ {
+  "id": "speech_naming",
+  "version": 1,
+  "maxSec": 8,
+  "stopSilenceSec": 1.2,
+  "items": 3,
+  "metrics": [
+   "named",
+   "name_share",
+   "latency_s"
+  ],
+  "asr": true
+ },
+ {
+  "id": "speech_melody",
+  "version": 1,
+  "maxSec": 10,
+  "stopSilenceSec": 1.5,
+  "items": 1,
+  "metrics": [
+   "pitch_match",
+   "on_beat"
+  ],
+  "asr": false
+ },
+ {
+  "id": "speech_free",
+  "version": 1,
+  "maxSec": 30,
+  "stopSilenceSec": 2.5,
+  "items": 1,
+  "metrics": [
+   "speech_rate",
+   "articulation_rate",
+   "pause_ratio",
+   "f0_sd_st",
+   "words_heard"
+  ],
+  "asr": true
+ }
+]

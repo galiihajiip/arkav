@@ -49,7 +49,7 @@ presentational components so they can restyle without touching logic. See `docs/
 
 ## Commands
 - `make up` — build + start db, redis, api, worker, web (Caddy HTTPS) and wait until healthy → https://localhost
-- `make test` — API integration tests against real Postgres (`regain_test`, with coverage) + vision/api-client/web unit tests + i18n check
+- `make test` — API integration tests against real Postgres (`regain_test`, with coverage) + vision/speech/api-client/web unit tests + i18n check
 - `make api-client` — after any API change: refresh `apps/api/openapi.json` + generated TS client (tests fail if stale)
 - `make authz-doc` — after changing `apps/api/app/core/authz.py`: regenerate `docs/api/AUTHZ.md`
 - `make seed-demo` — synthetic demo accounts (password in `apps/api/app/seed.py`) · `make load` — concurrent sync load sanity
@@ -57,10 +57,11 @@ presentational components so they can restyle without touching logic. See `docs/
   with a fake camera, offline outbox, media errors · `make lighthouse` · `make screenshots` (docs/ui/screenshots) · `make exemplars` (local example videos)
 - `make lint` — ruff + TypeScript typecheck · `make bench` — ML benchmark in a container · `make reset` — wipe volumes
 - `make certs` / `make lan-ip` — test on phones over Wi-Fi (see README)
-- ML harness: `cd ml && .venv/bin/python bench/<script>.py`
+- ML harness: `cd ml && .venv/bin/python bench/<script>.py`; speech ASR benchmark (same code as the app): `pnpm --filter @regain/speech exec tsx ../../ml/bench/bm_asr1.ts`
 - pnpm 11 blocks dependency install scripts; allow-list lives in `pnpm-workspace.yaml` (`allowBuilds`).
 - Exercises: edit `packages/vision/src/exercises.ts`, then `REGAIN_UPDATE_SNAPSHOT=1 pnpm --filter @regain/vision test` and
   `python apps/api/scripts/build_catalog.py` (changed definitions need a new `version`; the contract test enforces catalog = engine).
+  Face moves (`packages/vision/src/face.ts`) and speech tasks (`packages/speech/src/tasks.ts`) follow the same snapshot rule.
 - UI conventions: visual values only in `packages/ui-tokens` (+ `apps/web/src/app.css`); every string in
   `packages/i18n/src/{id,en}.ts` (en is type-checked against id); presentational components in `apps/web/src/components/ui.tsx`,
   shown in `#/galeri`; screens in `docs/ui/SCREENS.md`. Consent is never pre-ticked.

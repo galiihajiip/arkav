@@ -2,7 +2,7 @@
 /**
  * REGAIN service worker (vite-plugin-pwa injectManifest).
  * - Precaches the app shell; navigations fall back to it offline.
- * - MediaPipe runtime + models: cache-first after first use (exercises work offline afterwards).
+ * - MediaPipe runtime + models, Whisper + ONNX Runtime (speech): cache-first after first use (works offline afterwards).
  * - API: network only (never serve stale health data).
  * - Background Sync: delivers the offline outbox when connectivity returns, even if the app is closed (Chromium).
  * - Updates wait for the user ("Perbarui"): never interrupt an exercise.
@@ -25,7 +25,7 @@ registerRoute(new NavigationRoute(createHandlerBoundToURL("/index.html"), {
 registerRoute(({ url }) => url.pathname.startsWith("/api/") || url.pathname === "/health" || url.pathname === "/ready",
   new NetworkOnly());
 registerRoute(
-  ({ url }) => url.pathname.startsWith("/mediapipe/") || url.pathname.startsWith("/models/"),
+  ({ url }) => url.pathname.startsWith("/mediapipe/") || url.pathname.startsWith("/models/") || url.pathname.startsWith("/ort/"),
   new CacheFirst({
     cacheName: "regain-ai-models",
     plugins: [new CacheableResponsePlugin({ statuses: [0, 200] }), new ExpirationPlugin({ maxEntries: 20 })],

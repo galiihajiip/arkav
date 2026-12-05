@@ -1,0 +1,787 @@
+model,set,speaker,group,severity,kind,variant,target,heard,wer,cer,matched,mismatched
+tiny,torgo,F01,dysarthric,severe,word,clean,"car","Bye.",1,1,0,0
+tiny,torgo,F01,dysarthric,severe,word,clean,"storm","So...",1,0.6,0,0
+tiny,torgo,F01,dysarthric,severe,word,clean,"feet","F***",1,0.75,0.02,0
+tiny,torgo,F01,dysarthric,severe,word,clean,"weed","Wait",1,0.75,0.006,0.012
+tiny,torgo,F01,dysarthric,severe,word,clean,"feed","Please.",1,1,0,0
+tiny,torgo,F01,dysarthric,severe,word,clean,"sticks","Good.",1,1,0,0
+tiny,torgo,F01,dysarthric,severe,word,clean,"chair","Yeah.",1,0.8,0,0
+tiny,torgo,F01,dysarthric,severe,word,clean,"beat","Me.",1,0.75,0,0
+tiny,torgo,F01,dysarthric,severe,word,clean,"raid","Wait.",1,0.5,0,0
+tiny,torgo,F01,dysarthric,severe,word,clean,"swarm","For...",1,0.8,0.024,0
+tiny,torgo,F01,dysarthric,severe,word,clean,"alpha","Oh, fuck.",2,1,0,0
+tiny,torgo,F01,dysarthric,severe,word,clean,"rain","Thanks!",1,1,0,0
+tiny,torgo,F01,dysarthric,severe,sentence,clean,"yet he still thinks as swiftly as ever.","Yeah, he's got a good thing in his career now.",1.25,0.774,0.252,0.021
+tiny,torgo,F01,dysarthric,severe,sentence,clean,"lead [as in I will lead you]","Wait.",1,0.9,0.016,0.102
+tiny,torgo,F01,dysarthric,severe,sentence,clean,"tear [as in tear up that paper]","Okay.",1,0.957,0.002,0.143
+tiny,torgo,F01,dysarthric,severe,sentence,clean,"We have often urged him to walk more and smoke less,","I'm so happy to be here.",0.909,0.829,0.22,0.04
+tiny,torgo,F01,dysarthric,severe,sentence,clean,"Usually minus several buttons.","My son, oh, but...",1,0.808,0.115,0.044
+tiny,torgo,F01,dysarthric,severe,sentence,clean,"A long, flowing beard clings to his chin,","I'm falling in pain.",1,0.719,0.114,0.015
+tiny,torgo,F01,dysarthric,severe,sentence,clean,"The quick brown fox jumps over the lazy dog.","I'm gonna be the reason why I'm so happy.",1,0.914,0.3,0.001
+tiny,torgo,F01,dysarthric,severe,sentence,clean,"Well, he is nearly ninety three years old","Well, you're doing nothing new.",0.875,0.697,0.411,0.038
+tiny,torgo,F01,dysarthric,severe,sentence,clean,"but he always answers, Banana oil!","But you're always acting around.",0.667,0.667,0.12,0.009
+tiny,torgo,F01,dysarthric,severe,sentence,clean,"he slowly takes a short walk in the open air each day.","I'm so happy.",1,0.857,0.048,0.055
+tiny,torgo,F01,dysarthric,severe,sentence,clean,"read [as in I can read]","Mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",1,1,0.021,0.096
+tiny,torgo,F01,dysarthric,severe,sentence,clean,"When he speaks, his voice is just a bit cracked and quivers a trifle.","When you're being very good at this, you can say, you're just like, you're just like, you're just like, you're just like, you're just like, you're just like, you're just like, you're just like, you're just like, you're just like, you",2.786,1,0.216,0.003
+tiny,torgo,F03,dysarthric,mild,word,clean,"rich","rich",0,0,0.163,0
+tiny,torgo,F03,dysarthric,mild,word,clean,"three","3",1,1,0.202,0
+tiny,torgo,F03,dysarthric,mild,word,clean,"seed","See you!",2,0.75,0.046,0
+tiny,torgo,F03,dysarthric,mild,word,clean,"charlie","Charlie",0,0,0.579,0
+tiny,torgo,F03,dysarthric,mild,word,clean,"write","Right.",1,0.8,0.003,0
+tiny,torgo,F03,dysarthric,mild,word,clean,"reek","Rick!",1,0.5,0.073,0.001
+tiny,torgo,F03,dysarthric,mild,word,clean,"court","Cool.",1,0.6,0.003,0
+tiny,torgo,F03,dysarthric,mild,word,clean,"no","Yeah, he still thinks that's what he has ever. Usually you're the only one who is the only one who is the only one who is the only one who is the only one who is the only one who is the only one who is the only one who is the only one who is the only one who",60,1,0.013,0
+tiny,torgo,F03,dysarthric,mild,word,clean,"six","Thanks.",1,1,0.022,0.002
+tiny,torgo,F03,dysarthric,mild,word,clean,"pit","Good.",1,1,0,0
+tiny,torgo,F03,dysarthric,mild,word,clean,"dress","Yes.",1,0.6,0.029,0
+tiny,torgo,F03,dysarthric,mild,word,clean,"left","Left.",0,0,0.134,0
+tiny,torgo,F03,dysarthric,mild,sentence,clean,"but he always answers, Banana oil!","But he always answers, but now I'll...",0.5,0.222,0.677,0.101
+tiny,torgo,F03,dysarthric,mild,sentence,clean,"The humidity is overwhelming there.","But humanity is overwhelming.",0.6,0.333,0.393,0.012
+tiny,torgo,F03,dysarthric,mild,sentence,clean,"Etiquette mandates compliance with existing regulations.","I think my audience is very happy.",1.167,0.78,0.291,0.002
+tiny,torgo,F03,dysarthric,mild,sentence,clean,"Students watched as he got out.","I still don't want anything to go like.",1.333,0.84,0.165,0.001
+tiny,torgo,F03,dysarthric,mild,sentence,clean,"Bright sunshine shimmers on the ocean.","Right, sometimes she may have some other options.",1.333,0.719,0.368,0.04
+tiny,torgo,F03,dysarthric,mild,sentence,clean,"I'm willing to experiment for the first time.","I'm going to be a little different this time.",0.75,0.611,0.707,0.188
+tiny,torgo,F03,dysarthric,mild,sentence,clean,"It was only","I don't think so.",1.333,1,0.237,0.042
+tiny,torgo,F03,dysarthric,mild,sentence,clean,"You'd be better off taking a cold shower.","You'll be better off taking a closer look.",0.375,0.313,0.676,0.037
+tiny,torgo,F03,dysarthric,mild,sentence,clean,"Each one volunteered to jump first.","It will volunteer to jump first.",0.5,0.31,0.428,0
+tiny,torgo,F03,dysarthric,mild,sentence,clean,"My sister made the flowered curtains.","My sister made a lot of crucial things.",0.833,0.452,0.46,0.041
+tiny,torgo,F03,dysarthric,mild,sentence,clean,"Travel is about the only leisure we have.","I'm sure it's probably the only thing that we have.",0.75,0.667,0.633,0.002
+tiny,torgo,F03,dysarthric,mild,sentence,clean,"Twice each day he plays skillfully and with zest upon our small organ.","twice each day, he plays skillfully. And with this upon our small organ.",0.077,0.07,0.512,0.018
+tiny,torgo,FC01,control,control,word,clean,"write","Right.",1,0.8,0,0
+tiny,torgo,FC01,control,control,word,clean,"feet","feet",0,0,0.37,0
+tiny,torgo,FC01,control,control,word,clean,"beat","Beat.",0,0,0.265,0
+tiny,torgo,FC01,control,control,word,clean,"the","Yeah.",1,1,0.009,0
+tiny,torgo,FC01,control,control,word,clean,"ate","8",1,1,0.01,0.001
+tiny,torgo,FC01,control,control,word,clean,"rake","Great.",1,1,0.057,0
+tiny,torgo,FC01,control,control,word,clean,"trouble","treble",1,0.286,0.08,0
+tiny,torgo,FC01,control,control,word,clean,"swarm","Swarm.",0,0,0.376,0
+tiny,torgo,FC01,control,control,word,clean,"jungle","jungle",0,0,0.211,0
+tiny,torgo,FC01,control,control,word,clean,"jacket","Jacket.",0,0,0.332,0.001
+tiny,torgo,FC01,control,control,word,clean,"bubble","Bye bye.",2,0.5,0.058,0
+tiny,torgo,FC01,control,control,word,clean,"slip","Slip.",0,0,0.231,0
+tiny,torgo,FC01,control,control,sentence,clean,"You wished to know all about my grandfather.","You wish to know all about my grandfather.",0.125,0.056,0.811,0.111
+tiny,torgo,FC01,control,control,sentence,clean,"he dresses himself in an ancient black frock coat,","He dresses himself in an ancient black frog coat.",0.111,0.049,0.826,0.016
+tiny,torgo,FC01,control,control,sentence,clean,"giving those who observe him a pronounced feeling of the utmost respect.","Giving those who observe him a pronounced feeling of the utmost respect.",0,0,0.817,0.092
+tiny,torgo,FC01,control,control,sentence,clean,"We have often urged him to walk more and smoke less,","We have often urged him to walk more and smoke less.",0,0,0.806,0
+tiny,torgo,FC01,control,control,sentence,clean,"The quick brown fox jumps over the lazy dog.","The quick brown fox jumps over the lazy dog.",0,0,0.84,0.004
+tiny,torgo,FC01,control,control,sentence,clean,"yet he still thinks as swiftly as ever.","Yet he still thinks as swiftly as ever.",0,0,0.803,0.174
+tiny,torgo,FC01,control,control,sentence,clean,"Nothing is as offensive as innocence.","Nothing is as offensive as anything.",0.167,0.226,0.666,0.021
+tiny,torgo,FC01,control,control,sentence,clean,"but he always answers, \"\"Banana oil!\"\"","But he always answers banana oil.",0,0,0.571,0.19
+tiny,torgo,FC01,control,control,sentence,clean,"Twice each day he plays skillfully and with zest upon our small organ.","Twice each day, he plays skillfully and with that, that's how our small organ.",0.231,0.175,0.681,0.174
+tiny,torgo,FC01,control,control,sentence,clean,"Two other cases also were under advisement.","Two other cases, also were under advisement.",0,0,0.812,0.064
+tiny,torgo,FC01,control,control,sentence,clean,"Grandfather likes to be modern in his language.","grandfather likes to be modern in his language.",0,0,0.788,0.01
+tiny,torgo,FC01,control,control,sentence,clean,"We gathered shells on the beach.","We gather shells on the beach.",0.167,0.077,0.78,0.04
+tiny,torgo,FC03,control,control,word,clean,"pit","Hit!",1,0.333,0.011,0
+tiny,torgo,FC03,control,control,word,clean,"thorn","So, I'm...",2,0.8,0.01,0
+tiny,torgo,FC03,control,control,word,clean,"bubble","That's all.",2,1,0.012,0
+tiny,torgo,FC03,control,control,word,clean,"lair","There.",1,1,0.067,0
+tiny,torgo,FC03,control,control,word,clean,"fold","Ford.",1,0.25,0.035,0
+tiny,torgo,FC03,control,control,word,clean,"pretty","Pretty.",0,0,0.626,0
+tiny,torgo,FC03,control,control,word,clean,"mike","Mike",0,0,0.484,0
+tiny,torgo,FC03,control,control,word,clean,"sleep","Sleep.",0,0,0.252,0
+tiny,torgo,FC03,control,control,word,clean,"hat","Hat!",0,0,0.176,0
+tiny,torgo,FC03,control,control,word,clean,"sigh","Sorry.",1,1,0.021,0
+tiny,torgo,FC03,control,control,word,clean,"fruit","F***",1,0.8,0.021,0
+tiny,torgo,FC03,control,control,word,clean,"fate","Fate.",0,0,0.31,0
+tiny,torgo,FC03,control,control,sentence,clean,"The family requests that flowers be omitted.","The family requests that flowers be omitted.",0,0,0.917,0.221
+tiny,torgo,FC03,control,control,sentence,clean,"Swing your arm as high as you can.","Swing your arm as high as you can.",0,0,0.724,0.037
+tiny,torgo,FC03,control,control,sentence,clean,"He wrapped the package hastily.","He routes package hastily.",0.4,0.308,0.47,0.038
+tiny,torgo,FC03,control,control,sentence,clean,"She wore warm, fleecy, woolen overalls.","She won't be able to see any problems.",1.167,0.677,0.284,0.015
+tiny,torgo,FC03,control,control,sentence,clean,"Where were you while we were away?","Where were you when we were away?",0.143,0.111,0.69,0.009
+tiny,torgo,FC03,control,control,sentence,clean,"We know we can score.","We know we can score.",0,0,0.901,0.093
+tiny,torgo,FC03,control,control,sentence,clean,"All the big baseball players get traded.","Also, big basic option is get traded.",0.714,0.424,0.558,0.007
+tiny,torgo,FC03,control,control,sentence,clean,"We've done it in the past.","We've done it in the past.",0,0,0.946,0.002
+tiny,torgo,FC03,control,control,sentence,clean,"It also provides for funds to clear slums and help colleges build dormitories.","It also provides for fun to clear the lungs and health colleges build dormitories.",0.308,0.154,0.716,0.024
+tiny,torgo,FC03,control,control,sentence,clean,"A long, flowing beard clings to his chin,","Along flowing beard, clings to his chin.",0.25,0,0.809,0.015
+tiny,torgo,FC03,control,control,sentence,clean,"Both figures would go higher in later years.","Both figures would go higher and later years.",0.125,0.056,0.871,0.033
+tiny,torgo,FC03,control,control,sentence,clean,"We are the largest of the four states.","We are the largest of the four states.",0,0,0.891,0.055
+tiny,torgo,M03,dysarthric,mild,word,clean,"through","through",0,0,0.395,0.003
+tiny,torgo,M03,dysarthric,mild,word,clean,"knot","Not.",1,0.25,0.001,0
+tiny,torgo,M03,dysarthric,mild,word,clean,"bread","Bread.",0,0,0.122,0
+tiny,torgo,M03,dysarthric,mild,word,clean,"brawn","Run.",1,0.6,0.063,0
+tiny,torgo,M03,dysarthric,mild,word,clean,"sell","So",1,0.75,0.022,0
+tiny,torgo,M03,dysarthric,mild,word,clean,"uniform","uniform",0,0,0.273,0
+tiny,torgo,M03,dysarthric,mild,word,clean,"vat","That",1,0.667,0.055,0
+tiny,torgo,M03,dysarthric,mild,word,clean,"boot","boot",0,0,0.203,0
+tiny,torgo,M03,dysarthric,mild,word,clean,"hat","That",1,0.333,0.034,0.004
+tiny,torgo,M03,dysarthric,mild,word,clean,"fitting","Good evening.",2,1,0.007,0
+tiny,torgo,M03,dysarthric,mild,word,clean,"mere","Meer.",1,0.5,0.03,0
+tiny,torgo,M03,dysarthric,mild,word,clean,"jungle","jungle",0,0,0.106,0
+tiny,torgo,M03,dysarthric,mild,sentence,clean,"I feel I can play this weekend.","I feel like I can play this weekend.",0.143,0.167,0.886,0.021
+tiny,torgo,M03,dysarthric,mild,sentence,clean,"Beg that guard for one gallon of gas.","Big that guy for one gallon of gas.",0.25,0.138,0.643,0.042
+tiny,torgo,M03,dysarthric,mild,sentence,clean,"The museum hires musicians every evening.","The museum higher musicians every evening.",0.167,0.086,0.741,0.001
+tiny,torgo,M03,dysarthric,mild,sentence,clean,"Their house is grey and white.","Their house is grey and white.",0,0,0.699,0.105
+tiny,torgo,M03,dysarthric,mild,sentence,clean,"When all else fails, use force.","When all else fails use force.",0,0,0.653,0.069
+tiny,torgo,M03,dysarthric,mild,sentence,clean,"Both figures would go higher in later years.","Both figures would go higher in later years.",0,0,0.883,0.051
+tiny,torgo,M03,dysarthric,mild,sentence,clean,"The job provides many benefits.","The job provides many benefits.",0,0,0.954,0.019
+tiny,torgo,M03,dysarthric,mild,sentence,clean,"It eventually became a rather proud claim.","It eventually became a rather proud claim.",0,0,0.889,0.029
+tiny,torgo,M03,dysarthric,mild,sentence,clean,"The books are very expensive.","The books are very expensive.",0,0,0.949,0.15
+tiny,torgo,M03,dysarthric,mild,sentence,clean,"I expect we'll bounce back this week.","I expect we'll bounce back this week.",0,0,0.887,0.013
+tiny,torgo,M03,dysarthric,mild,sentence,clean,"Why yell or worry over silly items?","Why are you all over your silly items?",0.571,0.429,0.384,0.01
+tiny,torgo,M03,dysarthric,mild,sentence,clean,"Nothing is as offensive as innocence.","Nothing is as offensive as innocence.",0,0,0.811,0.02
+tiny,torgo,M04,dysarthric,severe,word,clean,"park","I hope.",2,1,0.001,0
+tiny,torgo,M04,dysarthric,severe,word,clean,"kitten","You didn't.",2,1,0.011,0
+tiny,torgo,M04,dysarthric,severe,word,clean,"pitting","Good thing.",2,0.714,0.005,0
+tiny,torgo,M04,dysarthric,severe,word,clean,"hat","What?",1,0.333,0.001,0
+tiny,torgo,M04,dysarthric,severe,word,clean,"loyal","Yeah.",1,0.8,0.002,0
+tiny,torgo,M04,dysarthric,severe,word,clean,"vat","That's it.",2,1,0.001,0
+tiny,torgo,M04,dysarthric,severe,word,clean,"spit","Good.",1,1,0,0
+tiny,torgo,M04,dysarthric,severe,word,clean,"juliet","one, two, three, stop.",4,1,0,0
+tiny,torgo,M04,dysarthric,severe,word,clean,"fat","That's it.",2,1,0.001,0
+tiny,torgo,M04,dysarthric,severe,word,clean,"bit","Yeah.",1,1,0.001,0
+tiny,torgo,M04,dysarthric,severe,word,clean,"brawn","one",1,1,0.001,0
+tiny,torgo,M04,dysarthric,severe,word,clean,"forward","Paul!",1,0.857,0.004,0
+tiny,torgo,M04,dysarthric,severe,sentence,clean,"There is a treehouse up above.","I'm not sure if I can get it.",1.333,0.875,0.217,0.121
+tiny,torgo,M04,dysarthric,severe,sentence,clean,"Aluminum silverware can often be flimsy.","I love him.",1,0.824,0.142,0.03
+tiny,torgo,M04,dysarthric,severe,sentence,clean,"I expect we'll bounce back this week.","I don't know what to do with this.",1,0.828,0.057,0.001
+tiny,torgo,M04,dysarthric,severe,sentence,clean,"It was a good win for us.","Oh, what that's good.",0.857,0.833,0.098,0.02
+tiny,torgo,M04,dysarthric,severe,sentence,clean,"It also provides for funds to clear slums and help colleges build dormitories.","I don't think I can do anything.",1,0.831,0.053,0.023
+tiny,torgo,M04,dysarthric,severe,sentence,clean,"She wore warm, fleecy, woolen overalls.","If you were one of the ones who were all",1.667,0.71,0.017,0.002
+tiny,torgo,M04,dysarthric,severe,sentence,clean,"This is not a program of socialized medicine.","But when I'm doing this, I'm not doing this.",1.125,0.865,0.14,0.17
+tiny,torgo,M04,dysarthric,severe,sentence,clean,"Nothing has been done yet to take advantage of the enabling legislation.","Nothing.",0.917,0.883,0.189,0.003
+tiny,torgo,M04,dysarthric,severe,sentence,clean,"Both injuries were to the same leg.","But in doing...",1,0.786,0.028,0.07
+tiny,torgo,M05,dysarthric,moderate,word,clean,"echo","Eccles.",1,1,0.02,0
+tiny,torgo,M05,dysarthric,moderate,word,clean,"chop","Yeah.",1,1,0,0
+tiny,torgo,M05,dysarthric,moderate,word,clean,"fitting","15",1,1,0.001,0
+tiny,torgo,M05,dysarthric,moderate,word,clean,"whisky","You",1,1,0,0
+tiny,torgo,M05,dysarthric,moderate,word,clean,"dark","Do it!",2,0.75,0.002,0
+tiny,torgo,M05,dysarthric,moderate,word,clean,"jacket","Yeah, good.",2,1,0.006,0
+tiny,torgo,M05,dysarthric,moderate,word,clean,"pit","Pfft",1,0.667,0.002,0
+tiny,torgo,M05,dysarthric,moderate,word,clean,"heart","Oh",1,1,0.007,0
+tiny,torgo,M05,dysarthric,moderate,word,clean,"lock","you",1,0.75,0,0
+tiny,torgo,M05,dysarthric,moderate,word,clean,"fat","That's it.",2,1,0.007,0
+tiny,torgo,M05,dysarthric,moderate,word,clean,"air","And...",1,0.667,0,0
+tiny,torgo,M05,dysarthric,moderate,word,clean,"five","Bye",1,0.75,0.112,0
+tiny,torgo,M05,dysarthric,moderate,sentence,clean,"Alfalfa is healthy for you.","I'll see you later.",1,0.773,0.075,0.065
+tiny,torgo,M05,dysarthric,moderate,sentence,clean,"People who value themselves are life's winners.","you",1,0.949,0.018,0.009
+tiny,torgo,M05,dysarthric,moderate,sentence,clean,"Most young rise early every morning.","you",1,0.9,0.004,0.036
+tiny,torgo,M05,dysarthric,moderate,sentence,clean,"We have an excellent team.","We have 18th team.",0.4,0.524,0.431,0.005
+tiny,torgo,M05,dysarthric,moderate,sentence,clean,"Being able to dance can help too.","Being able to dance can help too.",0,0,0.697,0.226
+tiny,torgo,M05,dysarthric,moderate,sentence,clean,"Well, he is nearly ninety-three years old;","Well, he is maybe 30, maybe 30, maybe 30, maybe 30, maybe 30, maybe 30, maybe 30, maybe 30, maybe 30, maybe 30, maybe 30, maybe 30, maybe 30, maybe 30, maybe 30, maybe 30, maybe 30, maybe 30, maybe 30, maybe 30,",5,1,0.245,0.056
+tiny,torgo,M05,dysarthric,moderate,sentence,clean,"The quick brown fox jumps over the lazy dog.","That's the big thing.",0.889,0.829,0.07,0.023
+tiny,torgo,M05,dysarthric,moderate,sentence,clean,"Only lawyers love millionaires.","Oh, this is so good.",1.25,0.852,0.006,0.024
+tiny,torgo,M05,dysarthric,moderate,sentence,clean,"lead [as in \"\"I will lead you\"\"]","Yeah.",1,0.9,0.034,0.034
+tiny,torgo,M05,dysarthric,moderate,sentence,clean,"Swing your arm as high as you can.","So, thank you.",0.875,0.769,0.397,0.036
+tiny,torgo,M05,dysarthric,moderate,sentence,clean,"I expect we'll bounce back this week.","I think we're about back with this weight.",0.714,0.69,0.284,0.014
+tiny,torgo,M05,dysarthric,moderate,sentence,clean,"he slowly takes a short walk in the open air each day.","It's really... really... really... really... really... really... really... really... really... really... really... really... really... really... really... really... really... really... really... really... really... really... really... really... really... really... really... really... really... really... really...",2.667,1,0.345,0.044
+tiny,torgo,MC01,control,control,word,clean,"end","And...",1,0.333,0.027,0
+tiny,torgo,MC01,control,control,word,clean,"wise","Why?",1,0.75,0.028,0
+tiny,torgo,MC01,control,control,word,clean,"preach","Please.",1,0.5,0.124,0
+tiny,torgo,MC01,control,control,word,clean,"sway","Wait",1,0.75,0.13,0
+tiny,torgo,MC01,control,control,word,clean,"bill","Bill.",0,0,0.866,0
+tiny,torgo,MC01,control,control,word,clean,"tile","Hi",1,0.75,0.006,0
+tiny,torgo,MC01,control,control,word,clean,"weep","Weep.",0,0,0.67,0
+tiny,torgo,MC01,control,control,word,clean,"ease","Hmm",1,1,0,0
+tiny,torgo,MC01,control,control,word,clean,"heart","Hard.",1,0.4,0.163,0
+tiny,torgo,MC01,control,control,word,clean,"beat","beat",0,0,0.379,0.003
+tiny,torgo,MC01,control,control,word,clean,"are","Oh",1,1,0.034,0
+tiny,torgo,MC01,control,control,word,clean,"slicker","Slicker.",0,0,0.573,0.001
+tiny,torgo,MC01,control,control,sentence,clean,"That pickpocket was caught red-handed.","That pick pocket was cut red handed.",0.5,0.094,0.619,0.014
+tiny,torgo,MC01,control,control,sentence,clean,"He really crucified him; he nailed it for a yard loss.","He really crucified him. He nailed it for a yard loss.",0,0,0.881,0.033
+tiny,torgo,MC01,control,control,sentence,clean,"bow [as in \"\"bow and arrow\"\"]","Oh.",1,0.944,0.003,0.004
+tiny,torgo,MC01,control,control,sentence,clean,"Do they make any money?","Do they make any money?",0,0,0.873,0.045
+tiny,torgo,MC01,control,control,sentence,clean,"He asked you for a loan.","He asked you for a loan.",0,0,0.801,0.138
+tiny,torgo,MC01,control,control,sentence,clean,"All the big baseball players get traded.","All the big baseball players got treated.",0.286,0.091,0.617,0.054
+tiny,torgo,MC01,control,control,sentence,clean,"Who knows what you'll discover about yourself.","Who knows what you'll discover about yourself?",0,0,0.916,0.004
+tiny,torgo,MC01,control,control,sentence,clean,"Those people are much quicker than I am.","Those people are much quicker than I am.",0,0,0.928,0.038
+tiny,torgo,MC01,control,control,sentence,clean,"We know we can score.","We know we can score.",0,0,0.838,0
+tiny,torgo,MC01,control,control,sentence,clean,"She doesn't like to have it hanging around.","She doesn't like to have it hanging around.",0,0,0.945,0.018
+tiny,torgo,MC01,control,control,sentence,clean,"The books are very expensive.","The books are very expensive.",0,0,0.936,0.033
+tiny,torgo,MC01,control,control,sentence,clean,"A roll of wire lay near the wall.","A rule of fire laying near the wall.",0.375,0.24,0.516,0.04
+tiny,torgo,MC02,control,control,word,clean,"sip","sip",0,0,0.187,0
+tiny,torgo,MC02,control,control,word,clean,"loop","Luke.",1,0.75,0.07,0
+tiny,torgo,MC02,control,control,word,clean,"hill","Help.",1,0.5,0.006,0
+tiny,torgo,MC02,control,control,word,clean,"explore","Explore.",0,0,0.644,0
+tiny,torgo,MC02,control,control,word,clean,"seed","See",1,0.25,0.097,0
+tiny,torgo,MC02,control,control,word,clean,"three","Three.",0,0,0.683,0
+tiny,torgo,MC02,control,control,word,clean,"spit","Speed.",1,0.75,0.092,0
+tiny,torgo,MC02,control,control,word,clean,"fruit","through",1,1,0.047,0
+tiny,torgo,MC02,control,control,word,clean,"darn","Don't.",1,0.75,0.081,0
+tiny,torgo,MC02,control,control,word,clean,"zero","Zero.",0,0,0.357,0
+tiny,torgo,MC02,control,control,word,clean,"dark","Dark.",0,0,0.531,0
+tiny,torgo,MC02,control,control,word,clean,"five","Five.",0,0,0.614,0
+tiny,torgo,MC02,control,control,sentence,clean,"Travel is about the only leisure we have.","Travel is about the only leisure we have.",0,0,0.678,0.115
+tiny,torgo,MC02,control,control,sentence,clean,"This was easy for us.","It was easy for us.",0.2,0.188,0.78,0.004
+tiny,torgo,MC02,control,control,sentence,clean,"I just try to do my best.","I just tried to do my best.",0.143,0.167,0.764,0.013
+tiny,torgo,MC02,control,control,sentence,clean,"He wrapped the package hastily.","You wrap the package hastily.",0.4,0.231,0.608,0.02
+tiny,torgo,MC02,control,control,sentence,clean,"This is not a program of socialized medicine.","This is not a program of socialized medicine.",0,0,0.793,0.093
+tiny,torgo,MC02,control,control,sentence,clean,"It was a good win for us.","It was a good win for us.",0,0,0.842,0.009
+tiny,torgo,MC02,control,control,sentence,clean,"Students watched as he got out.","Students watched as you got out.",0.167,0.12,0.553,0.049
+tiny,torgo,MC02,control,control,sentence,clean,"It also provides for funds to clear slums and help colleges build dormitories.","It also provides reference to clear slums and how colleges build dormitories.",0.231,0.154,0.688,0.087
+tiny,torgo,MC02,control,control,sentence,clean,"Nothing is as offensive as innocence.","Nothing is offensive as any sentence.",0.5,0.258,0.451,0.031
+tiny,torgo,MC02,control,control,sentence,clean,"He further proposed grants of an unspecified sum for experimental hospitals.","If you are able to propose the grant of the next one, ok.",1.182,0.769,0.219,0.014
+tiny,torgo,MC02,control,control,sentence,clean,"It eventually became a rather proud claim.","It eventually became a rather poor product claim.",0.286,0.2,0.66,0.078
+tiny,torgo,MC02,control,control,sentence,clean,"She wore warm, fleecy, woolen overalls.","She will want 3 people overalls.",0.667,0.419,0.244,0.05
+tiny,torgo,MC03,control,control,word,clean,"said","Same.",1,0.5,0.041,0
+tiny,torgo,MC03,control,control,word,clean,"eight","8.",1,1,0.266,0
+tiny,torgo,MC03,control,control,word,clean,"sand","Thank you.",2,1,0,0
+tiny,torgo,MC03,control,control,word,clean,"sake","sick",1,0.75,0.218,0
+tiny,torgo,MC03,control,control,word,clean,"steak","steak.",0,0,0.15,0
+tiny,torgo,MC03,control,control,word,clean,"four","Oh",1,0.75,0.081,0
+tiny,torgo,MC03,control,control,word,clean,"zero","zero.",0,0,0.356,0
+tiny,torgo,MC03,control,control,word,clean,"member","Remember.",1,0.333,0.125,0
+tiny,torgo,MC03,control,control,word,clean,"at","At.",0,0,0.174,0
+tiny,torgo,MC03,control,control,word,clean,"hand","Yeah.",1,1,0,0.001
+tiny,torgo,MC03,control,control,word,clean,"fit","fit.",0,0,0.234,0.001
+tiny,torgo,MC03,control,control,word,clean,"neat","You",1,1,0.005,0
+tiny,torgo,MC03,control,control,sentence,clean,"You'd be better off taking a cold shower.","You'd be better off taking a close shower.",0.125,0.094,0.779,0.037
+tiny,torgo,MC03,control,control,sentence,clean,"A roll of wire lay near the wall.","I really admire you all.",1,0.68,0.46,0.007
+tiny,torgo,MC03,control,control,sentence,clean,"So, if anybody solicits by phone, make sure you mail the dough to the above.","So if anybody solicits by phone, make sure you mail the dough to the above.",0,0,0.834,0.06
+tiny,torgo,MC03,control,control,sentence,clean,"This is a good place, though small.","This is a good place.",0.286,0.407,0.589,0.098
+tiny,torgo,MC03,control,control,sentence,clean,"Just one side got wet.","Just one side got wet.",0,0,0.724,0.002
+tiny,torgo,MC03,control,control,sentence,clean,"Both injuries were to the same leg.","both injuries were for it.",0.571,0.393,0.291,0.005
+tiny,torgo,MC03,control,control,sentence,clean,"Both figures would go higher in later years.","Both the figures would go higher in later years.",0.125,0.083,0.835,0.003
+tiny,torgo,MC03,control,control,sentence,clean,"Those people are much quicker than I am.","Those people are much quicker than I am.",0,0,0.95,0.001
+tiny,torgo,MC03,control,control,sentence,clean,"Young people participate in athletic activities.","I hope people are participating in that project too.",1.167,0.595,0.405,0.002
+tiny,torgo,MC03,control,control,sentence,clean,"Only the most accomplished artists obtain popularity.","Only the most accomplished artists have obtained popularity.",0.286,0.13,0.814,0
+tiny,torgo,MC03,control,control,sentence,clean,"We experience distress and frustration obtaining our degrees.","We experience distress and frustration obtaining our degrees.",0,0,0.782,0.075
+tiny,torgo,MC03,control,control,sentence,clean,"Then we'd really have someplace to go.","I think you really have something to go.",0.571,0.367,0.525,0.08
+tiny,torgo,MC04,control,control,word,clean,"chip","Shit.",1,0.5,0,0
+tiny,torgo,MC04,control,control,word,clean,"nice","Nice",0,0,0.617,0
+tiny,torgo,MC04,control,control,word,clean,"write","Right.",1,0.8,0.004,0
+tiny,torgo,MC04,control,control,word,clean,"hitting","hitting",0,0,0.254,0
+tiny,torgo,MC04,control,control,word,clean,"rise","rise",0,0,0.095,0
+tiny,torgo,MC04,control,control,word,clean,"sigh","Sorry.",1,1,0.002,0
+tiny,torgo,MC04,control,control,word,clean,"bill","Bill.",0,0,0.617,0
+tiny,torgo,MC04,control,control,word,clean,"written","written",0,0,0.574,0
+tiny,torgo,MC04,control,control,word,clean,"tie","Time!",1,0.333,0.002,0
+tiny,torgo,MC04,control,control,word,clean,"geese","Please",1,0.6,0.013,0.001
+tiny,torgo,MC04,control,control,word,clean,"november","November",0,0,0.758,0
+tiny,torgo,MC04,control,control,word,clean,"mike","Mike",0,0,0.25,0
+tiny,torgo,MC04,control,control,sentence,clean,"Biblical scholars argue history.","The biblical scholars argue history.",0.25,0.107,0.693,0
+tiny,torgo,MC04,control,control,sentence,clean,"I just try to do my best.","I just tried to do my best.",0.143,0.167,0.891,0.168
+tiny,torgo,MC04,control,control,sentence,clean,"Travel is about the only leisure we have.","Travel is about the only leisure we have.",0,0,0.896,0.01
+tiny,torgo,MC04,control,control,sentence,clean,"The wait for work can be very long.","The wait for work can be very long.",0,0,0.909,0.012
+tiny,torgo,MC04,control,control,sentence,clean,"Barb's gold bracelet was a graduation present.","Bob's Gold bracelet was a graduation present.",0.143,0.053,0.722,0.05
+tiny,torgo,MC04,control,control,sentence,clean,"The dolphins swam around our boat.","The dolphin swim around our boat.",0.333,0.071,0.58,0.077
+tiny,torgo,MC04,control,control,sentence,clean,"He asked you for a loan.","He asked you for a long",0.167,0.111,0.612,0.034
+tiny,torgo,MC04,control,control,sentence,clean,"In fact our whole defensive unit did a good job.","In fact, I'll hold the fence if you need to do a good job.",0.9,0.447,0.711,0.005
+tiny,torgo,MC04,control,control,sentence,clean,"Help Greg to pick a peck of potatoes.","Help Greg to pick a pack of potatoes.",0.125,0.034,0.683,0.184
+tiny,torgo,MC04,control,control,sentence,clean,"One validated acts of school districts.","One validated ax of school districts.",0.167,0.091,0.678,0.082
+tiny,torgo,MC04,control,control,sentence,clean,"He further proposed grants of an unspecified sum for experimental hospitals.","The further proposed grants have not specified some for experimental hospitals.",0.455,0.138,0.763,0.051
+tiny,torgo,MC04,control,control,sentence,clean,"Everything went real smooth, the sheriff said.","Everything we'll smooth the sheer said.",0.429,0.237,0.615,0
+tiny,tts,tts_id,tts_id,,sentence,rate130,"Saya mau minum air putih.","saya mau minum air poti.",0.2,0.1,0.531,0.266
+tiny,tts,tts_id,tts_id,,sentence,rate130_snr10,"Saya mau minum air putih.","Saya mau memilin saya kecil.",0.6,0.6,0.164,0.069
+tiny,tts,tts_id,tts_id,,sentence,rate190,"Saya mau minum air putih.","saya mau minum air poti.",0.2,0.1,0.482,0.015
+tiny,tts,tts_id,tts_id,,sentence,rate190_snr10,"Saya mau minum air putih.","Saya mau meninanya air-pathy.",0.4,0.45,0.196,0.009
+tiny,tts,tts_en,tts_en,,sentence,rate130,"I would like a glass of water.","I would like a glass of water.",0,0,0.97,0.014
+tiny,tts,tts_en,tts_en,,sentence,rate130_snr10,"I would like a glass of water.","I would like a glass of water.",0,0,0.87,0.015
+tiny,tts,tts_en,tts_en,,sentence,rate190,"I would like a glass of water.","I would like a glass of water.",0,0,0.971,0.391
+tiny,tts,tts_en,tts_en,,sentence,rate190_snr10,"I would like a glass of water.","I would like to clap the water.",0.429,0.304,0.78,0.396
+tiny,tts,tts_id,tts_id,,sentence,rate130,"Hari ini cuacanya cerah.","hari ini juga banyak cerah",0.5,0.2,0.613,0.005
+tiny,tts,tts_id,tts_id,,sentence,rate130_snr10,"Hari ini cuacanya cerah.","Haru ini juga kayak kira.",1,0.45,0.289,0.004
+tiny,tts,tts_id,tts_id,,sentence,rate190,"Hari ini cuacanya cerah.","hari ini juga nyacara",0.5,0.25,0.564,0.006
+tiny,tts,tts_id,tts_id,,sentence,rate190_snr10,"Hari ini cuacanya cerah.","Haru ini juga nyacara.",0.75,0.3,0.317,0.012
+tiny,tts,tts_en,tts_en,,sentence,rate130,"The weather is nice today.","weather is nice today.",0.2,0.143,0.84,0.018
+tiny,tts,tts_en,tts_en,,sentence,rate130_snr10,"The weather is nice today.","The weather is nice today.",0,0,0.842,0.062
+tiny,tts,tts_en,tts_en,,sentence,rate190,"The weather is nice today.","the weather is nice today.",0,0,0.851,0.012
+tiny,tts,tts_en,tts_en,,sentence,rate190_snr10,"The weather is nice today.","The weather is nice today.",0,0,0.822,0.021
+tiny,tts,tts_id,tts_id,,sentence,rate130,"Tolong ambilkan kacamata saya.","Tornong, ambilkan kecematasaya.",0.75,0.154,0.385,0.016
+tiny,tts,tts_id,tts_id,,sentence,rate130_snr10,"Tolong ambilkan kacamata saya.","Tolong, ambilkan kecematasaya.",0.5,0.077,0.361,0.009
+tiny,tts,tts_id,tts_id,,sentence,rate190,"Tolong ambilkan kacamata saya.","Tornong ambilkan kecematasaya.",0.75,0.154,0.365,0.003
+tiny,tts,tts_id,tts_id,,sentence,rate190_snr10,"Tolong ambilkan kacamata saya.","Tidak, selalu, ambilkan kejamat asa ya.",1.25,0.423,0.313,0.004
+tiny,tts,tts_en,tts_en,,sentence,rate130,"Please pass me my glasses.","Please pass me my glasses.",0,0,0.937,0.077
+tiny,tts,tts_en,tts_en,,sentence,rate130_snr10,"Please pass me my glasses.","Please, help me my glasses.",0.2,0.19,0.684,0.082
+tiny,tts,tts_en,tts_en,,sentence,rate190,"Please pass me my glasses.","Please pass me my glasses.",0,0,0.855,0.079
+tiny,tts,tts_en,tts_en,,sentence,rate190_snr10,"Please pass me my glasses.","Please, have me my glasses.",0.2,0.143,0.672,0.104
+tiny,tts,tts_id,tts_id,,sentence,rate130,"Saya sudah makan pagi.","saya sudah makan pagi.",0,0,0.731,0.035
+tiny,tts,tts_id,tts_id,,sentence,rate130_snr10,"Saya sudah makan pagi.","Saya sudah makan pada.",0.25,0.111,0.369,0.011
+tiny,tts,tts_id,tts_id,,sentence,rate190,"Saya sudah makan pagi.","Saya sudah makan pagi.",0,0,0.735,0.251
+tiny,tts,tts_id,tts_id,,sentence,rate190_snr10,"Saya sudah makan pagi.","Kaya sudah makan pagi.",0.25,0.056,0.401,0.274
+tiny,tts,tts_en,tts_en,,sentence,rate130,"I have already had breakfast.","I have already had breakfast.",0,0,0.944,0.019
+tiny,tts,tts_en,tts_en,,sentence,rate130_snr10,"I have already had breakfast.","I have already had breakfast.",0,0,0.737,0.022
+tiny,tts,tts_en,tts_en,,sentence,rate190,"I have already had breakfast.","I have already had breakfast.",0,0,0.934,0.045
+tiny,tts,tts_en,tts_en,,sentence,rate190_snr10,"I have already had breakfast.","I have already had breakfast.",0,0,0.688,0.087
+tiny,tts,tts_id,tts_id,,sentence,rate130,"Cucu saya datang hari Minggu.","Jukuju saya datang hari menggun.",0.4,0.25,0.567,0.004
+tiny,tts,tts_id,tts_id,,sentence,rate130_snr10,"Cucu saya datang hari Minggu.","Kaya gantang hari ini",0.8,0.458,0.31,0.028
+tiny,tts,tts_id,tts_id,,sentence,rate190,"Cucu saya datang hari Minggu.","Jukuju saya datang hari Minggu.",0.2,0.167,0.474,0.016
+tiny,tts,tts_id,tts_id,,sentence,rate190_snr10,"Cucu saya datang hari Minggu.","Kaya datang hari ini.",0.6,0.375,0.265,0.012
+tiny,tts,tts_en,tts_en,,sentence,rate130,"My grandchildren visit on Sunday.","My grandchildren visit on Sunday.",0,0,0.905,0.005
+tiny,tts,tts_en,tts_en,,sentence,rate130_snr10,"My grandchildren visit on Sunday.","My grandchildren visit on Sunday.",0,0,0.728,0.012
+tiny,tts,tts_en,tts_en,,sentence,rate190,"My grandchildren visit on Sunday.","My grandchildren visit on Sunday.",0,0,0.901,0.055
+tiny,tts,tts_en,tts_en,,sentence,rate190_snr10,"My grandchildren visit on Sunday.","My grandchildren did it on Sunday.",0.4,0.071,0.573,0.032
+tiny,tts,tts_id,tts_id,,sentence,rate130,"Terima kasih banyak, Dokter.","Terima kasih banyak, Dr.",0.25,0.174,0.724,0.048
+tiny,tts,tts_id,tts_id,,sentence,rate130_snr10,"Terima kasih banyak, Dokter.","Terima kasih banyak, Dr.",0.25,0.174,0.642,0.04
+tiny,tts,tts_id,tts_id,,sentence,rate190,"Terima kasih banyak, Dokter.","Terima kasih banyak, Dr.",0.25,0.174,0.708,0.044
+tiny,tts,tts_id,tts_id,,sentence,rate190_snr10,"Terima kasih banyak, Dokter.","Terima kasih banyak, Doctor.",0.25,0.087,0.662,0.048
+tiny,tts,tts_en,tts_en,,sentence,rate130,"Thank you very much, doctor.","Thank you very much.",0.2,0.273,0.794,0.008
+tiny,tts,tts_en,tts_en,,sentence,rate130_snr10,"Thank you very much, doctor.","Thank you very much.",0.2,0.273,0.749,0.021
+tiny,tts,tts_en,tts_en,,sentence,rate190,"Thank you very much, doctor.","Thank you very much.",0.2,0.273,0.797,0.133
+tiny,tts,tts_en,tts_en,,sentence,rate190_snr10,"Thank you very much, doctor.","Thank you very much.",0.2,0.273,0.759,0.136
+tiny,tts,tts_id,tts_id,,sentence,rate130,"Saya ingin jalan-jalan ke taman.","Saya ingin jalan jalan ketaman.",0.333,0,0.483,0.003
+tiny,tts,tts_id,tts_id,,sentence,rate130_snr10,"Saya ingin jalan-jalan ke taman.","Saya ingin jalan jalan ketaman.",0.333,0,0.369,0.002
+tiny,tts,tts_id,tts_id,,sentence,rate190,"Saya ingin jalan-jalan ke taman.","Saya ingin jalan jalan ketaman.",0.333,0,0.49,0.011
+tiny,tts,tts_id,tts_id,,sentence,rate190_snr10,"Saya ingin jalan-jalan ke taman.","Saya ingin jalan-jalan ke kamer.",0.167,0.115,0.453,0.01
+tiny,tts,tts_en,tts_en,,sentence,rate130,"I want to walk in the garden.","I want to walk in the garden.",0,0,0.92,0.088
+tiny,tts,tts_en,tts_en,,sentence,rate130_snr10,"I want to walk in the garden.","I want to walk in the garden.",0,0,0.826,0.072
+tiny,tts,tts_en,tts_en,,sentence,rate190,"I want to walk in the garden.","I want to walk in the garden.",0,0,0.9,0.32
+tiny,tts,tts_en,tts_en,,sentence,rate190_snr10,"I want to walk in the garden.","I want to walk in the garden.",0,0,0.829,0.383
+tiny,tts,tts_id,tts_id,,sentence,rate130,"Ibu sedang memasak nasi goreng.","ibu sedang memasak nasi goreng.",0,0,0.651,0.003
+tiny,tts,tts_id,tts_id,,sentence,rate130_snr10,"Ibu sedang memasak nasi goreng.","Bagaimana kita memasak nasi burang?",0.6,0.538,0.378,0.002
+tiny,tts,tts_id,tts_id,,sentence,rate190,"Ibu sedang memasak nasi goreng.","ibu sedang memasak nasi goreng.",0,0,0.603,0.013
+tiny,tts,tts_id,tts_id,,sentence,rate190_snr10,"Ibu sedang memasak nasi goreng.","Jadi, sedang memasak nasi guren.",0.4,0.231,0.441,0.004
+tiny,tts,tts_en,tts_en,,sentence,rate130,"Mother is cooking fried rice.","Mother is cooking fried rice.",0,0,0.906,0.169
+tiny,tts,tts_en,tts_en,,sentence,rate130_snr10,"Mother is cooking fried rice.","mother is cooking fried rice.",0,0,0.718,0.049
+tiny,tts,tts_en,tts_en,,sentence,rate190,"Mother is cooking fried rice.","Mother is cooking fried rice.",0,0,0.92,0.006
+tiny,tts,tts_en,tts_en,,sentence,rate190_snr10,"Mother is cooking fried rice.","Mother is cooking fried rice.",0,0,0.567,0.013
+tiny,tts,tts_id,tts_id,,sentence,rate130,"Aku sayang kamu.","aku sayang kamu",0,0,0.674,0.073
+tiny,tts,tts_id,tts_id,,sentence,rate130_snr10,"Aku sayang kamu.","Aksian yang kami.",1,0.308,0.131,0.092
+tiny,tts,tts_id,tts_id,,sentence,rate190,"Aku sayang kamu.","aku sayang kamu",0,0,0.615,0.03
+tiny,tts,tts_id,tts_id,,sentence,rate190_snr10,"Aku sayang kamu.","Akin sayang kami.",0.667,0.231,0.124,0.005
+tiny,tts,tts_en,tts_en,,sentence,rate130,"I love you.","I love you.",0,0,0.932,0.476
+tiny,tts,tts_en,tts_en,,sentence,rate130_snr10,"I love you.","I love you.",0,0,0.781,0.49
+tiny,tts,tts_en,tts_en,,sentence,rate190,"I love you.","I love you.",0,0,0.939,0.228
+tiny,tts,tts_en,tts_en,,sentence,rate190_snr10,"I love you.","I'm up here.",1,0.875,0.62,0.171
+tiny,tts,tts_id,tts_id,,sentence,rate130,"Saya mau minum.","saya mau minum",0,0,0.612,0.404
+tiny,tts,tts_id,tts_id,,sentence,rate130_snr10,"Saya mau minum.","Saya mau ini.",0.333,0.25,0.373,0.205
+tiny,tts,tts_id,tts_id,,sentence,rate190,"Saya mau minum.","saya mau minum",0,0,0.623,0.106
+tiny,tts,tts_id,tts_id,,sentence,rate190_snr10,"Saya mau minum.","Saya mau dulu.",0.333,0.333,0.308,0.028
+tiny,tts,tts_en,tts_en,,sentence,rate130,"I want a drink.","I want a drink.",0,0,0.786,0.3
+tiny,tts,tts_en,tts_en,,sentence,rate130_snr10,"I want a drink.","I want the dream.",0.5,0.545,0.504,0.285
+tiny,tts,tts_en,tts_en,,sentence,rate190,"I want a drink.","I want a drink.",0,0,0.805,0.023
+tiny,tts,tts_en,tts_en,,sentence,rate190_snr10,"I want a drink.","I want a dream.",0.25,0.273,0.613,0.016
+tiny,tts,tts_id,tts_id,,sentence,rate130,"Terima kasih.","Terima kasih.",0,0,0.902,0.009
+tiny,tts,tts_id,tts_id,,sentence,rate130_snr10,"Terima kasih.","Terima kasih.",0,0,0.751,0.007
+tiny,tts,tts_id,tts_id,,sentence,rate190,"Terima kasih.","Terima kasih.",0,0,0.956,0.058
+tiny,tts,tts_id,tts_id,,sentence,rate190_snr10,"Terima kasih.","Terima kasih.",0,0,0.821,0.056
+tiny,tts,tts_en,tts_en,,sentence,rate130,"Thank you.","Thank you.",0,0,0.944,0.011
+tiny,tts,tts_en,tts_en,,sentence,rate130_snr10,"Thank you.","Thank you.",0,0,0.949,0.01
+tiny,tts,tts_en,tts_en,,sentence,rate190,"Thank you.","Thank you.",0,0,0.936,0.003
+tiny,tts,tts_en,tts_en,,sentence,rate190_snr10,"Thank you.","Thank you.",0,0,0.913,0.005
+tiny,tts,tts_id,tts_id,,sentence,rate130,"Tolong bantu saya.","Tullong bentus saya.",0.667,0.267,0.43,0.019
+tiny,tts,tts_id,tts_id,,sentence,rate130_snr10,"Tolong bantu saya.","Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak,",5.333,1,0.27,0.022
+tiny,tts,tts_id,tts_id,,sentence,rate190,"Tolong bantu saya.","Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak,",5.333,1,0.406,0.021
+tiny,tts,tts_id,tts_id,,sentence,rate190_snr10,"Tolong bantu saya.","Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak, Tidak,",5.333,1,0.177,0.031
+tiny,tts,tts_en,tts_en,,sentence,rate130,"Please help me.","Please help me.",0,0,0.96,0.432
+tiny,tts,tts_en,tts_en,,sentence,rate130_snr10,"Please help me.","Please help me.",0,0,0.897,0.479
+tiny,tts,tts_en,tts_en,,sentence,rate190,"Please help me.","Please help me.",0,0,0.948,0.034
+tiny,tts,tts_en,tts_en,,sentence,rate190_snr10,"Please help me.","Please help me.",0,0,0.913,0.03
+tiny,tts,tts_id,tts_id,,sentence,rate130,"Selamat pagi.","Selamat pagi.",0,0,0.833,0.158
+tiny,tts,tts_id,tts_id,,sentence,rate130_snr10,"Selamat pagi.","Selamat pagi!",0,0,0.369,0.198
+tiny,tts,tts_id,tts_id,,sentence,rate190,"Selamat pagi.","Selamat pagi!",0,0,0.892,0.397
+tiny,tts,tts_id,tts_id,,sentence,rate190_snr10,"Selamat pagi.","Selamat pagi!",0,0,0.356,0.526
+tiny,tts,tts_en,tts_en,,sentence,rate130,"Good morning.","Good morning.",0,0,0.831,0.031
+tiny,tts,tts_en,tts_en,,sentence,rate130_snr10,"Good morning.","Good morning.",0,0,0.877,0.037
+tiny,tts,tts_en,tts_en,,sentence,rate190,"Good morning.","Good morning.",0,0,0.74,0.092
+tiny,tts,tts_en,tts_en,,sentence,rate190_snr10,"Good morning.","Good morning.",0,0,0.848,0.113
+tiny,tts,tts_id,tts_id,,sentence,rate130,"Saya lapar.","Saya lapan.",0.5,0.111,0.237,0.097
+tiny,tts,tts_id,tts_id,,sentence,rate130_snr10,"Saya lapar.","Saya lapan.",0.5,0.111,0.153,0.039
+tiny,tts,tts_id,tts_id,,sentence,rate190,"Saya lapar.","Saya lapan.",0.5,0.111,0.27,0.015
+tiny,tts,tts_id,tts_id,,sentence,rate190_snr10,"Saya lapar.","Saya nampak.",0.5,0.333,0.124,0.015
+tiny,tts,tts_en,tts_en,,sentence,rate130,"I am hungry.","I am hungry.",0,0,0.871,0.023
+tiny,tts,tts_en,tts_en,,sentence,rate130_snr10,"I am hungry.","I am hungry.",0,0,0.843,0.023
+tiny,tts,tts_en,tts_en,,sentence,rate190,"I am hungry.","I am hungry.",0,0,0.791,0.403
+tiny,tts,tts_en,tts_en,,sentence,rate190_snr10,"I am hungry.","I am hungry.",0,0,0.726,0.409
+tiny,tts,tts_id,tts_id,,word,rate150,"apel","Apa?",1,0.5,0.033,0
+tiny,tts,tts_id,tts_id,,word,rate150_snr10,"apel","Apa?",1,0.5,0.015,0
+tiny,tts,tts_id,tts_id,,word,rate150,"rumah","Rumah.",0,0,0.043,0
+tiny,tts,tts_id,tts_id,,word,rate150_snr10,"rumah","Bukan.",1,0.6,0.004,0
+tiny,tts,tts_id,tts_id,,word,rate150,"kucing","Thank you.",2,1,0.046,0.005
+tiny,tts,tts_id,tts_id,,word,rate150_snr10,"kucing","Terima kasih.",2,1,0.017,0.003
+tiny,tts,tts_id,tts_id,,word,rate150,"kunci","G-G.",2,1,0.033,0.003
+tiny,tts,tts_id,tts_id,,word,rate150_snr10,"kunci","Terima kasih.",2,1,0.002,0.003
+tiny,tts,tts_id,tts_id,,word,rate150,"jam","Jamb.",1,0.333,0.171,0
+tiny,tts,tts_id,tts_id,,word,rate150_snr10,"jam","Jangan!",1,1,0.012,0.001
+tiny,tts,tts_id,tts_id,,word,rate150,"sendok","Sendung.",1,0.5,0.116,0.001
+tiny,tts,tts_id,tts_id,,word,rate150_snr10,"sendok","Dan gue.",2,0.833,0.004,0.002
+tiny,tts,tts_id,tts_id,,word,rate150,"buku","Bukul.",1,0.25,0.079,0
+tiny,tts,tts_id,tts_id,,word,rate150_snr10,"buku","Bukul.",1,0.25,0.011,0
+tiny,tts,tts_id,tts_id,,word,rate150,"mobil","Mubil.",1,0.2,0.021,0
+tiny,tts,tts_id,tts_id,,word,rate150_snr10,"mobil","Mungkin",1,1,0.003,0
+tiny,tts,tts_id,tts_id,,word,rate150,"pisang","Peace out.",2,1,0.022,0
+tiny,tts,tts_id,tts_id,,word,rate150_snr10,"pisang","disini.",1,0.5,0.004,0
+tiny,tts,tts_id,tts_id,,word,rate150,"payung","Biar awak.",2,1,0.004,0.001
+tiny,tts,tts_id,tts_id,,word,rate150_snr10,"payung","Biar saya.",2,1,0.001,0
+base,torgo,F01,dysarthric,severe,word,clean,"car","Huh?",1,1,0.005,0
+base,torgo,F01,dysarthric,severe,word,clean,"storm","No.",1,0.8,0,0
+base,torgo,F01,dysarthric,severe,word,clean,"feet","Bye.",1,0.75,0,0
+base,torgo,F01,dysarthric,severe,word,clean,"weed","We",1,0.5,0.008,0
+base,torgo,F01,dysarthric,severe,word,clean,"feed","Feeeyyyyye",1,1,0.001,0
+base,torgo,F01,dysarthric,severe,word,clean,"sticks","Skrrk.",1,0.667,0,0
+base,torgo,F01,dysarthric,severe,word,clean,"chair","Okay",1,0.8,0,0
+base,torgo,F01,dysarthric,severe,word,clean,"beat","me",1,0.75,0,0
+base,torgo,F01,dysarthric,severe,word,clean,"raid","Weigh.",1,1,0.002,0
+base,torgo,F01,dysarthric,severe,word,clean,"swarm","form",1,0.6,0.019,0.001
+base,torgo,F01,dysarthric,severe,word,clean,"alpha","Oop!",1,0.8,0.002,0
+base,torgo,F01,dysarthric,severe,word,clean,"rain","Wink!",1,0.75,0.002,0
+base,torgo,F01,dysarthric,severe,sentence,clean,"yet he still thinks as swiftly as ever.","Yeah, he killed me and broke my arm.",0.875,0.742,0.144,0.04
+base,torgo,F01,dysarthric,severe,sentence,clean,"lead [as in I will lead you]","Wee",1,0.9,0.051,0.029
+base,torgo,F01,dysarthric,severe,sentence,clean,"tear [as in tear up that paper]","Okay.",1,0.957,0.001,0.103
+base,torgo,F01,dysarthric,severe,sentence,clean,"We have often urged him to walk more and smoke less,","We have a lot to do, we can do a lot more slowly and slowly.",1.091,0.683,0.428,0.088
+base,torgo,F01,dysarthric,severe,sentence,clean,"Usually minus several buttons.","really my soul buttons",0.75,0.462,0.152,0.002
+base,torgo,F01,dysarthric,severe,sentence,clean,"A long, flowing beard clings to his chin,","Along for a mere clink, clink, clink.",1,0.531,0.239,0.091
+base,torgo,F01,dysarthric,severe,sentence,clean,"The quick brown fox jumps over the lazy dog.","The quick burn fuck comes over the lady now.",0.556,0.343,0.369,0.165
+base,torgo,F01,dysarthric,severe,sentence,clean,"Well, he is nearly ninety three years old","Well, he's new to you.",0.875,0.636,0.436,0.016
+base,torgo,F01,dysarthric,severe,sentence,clean,"but he always answers, Banana oil!","But he always ends up in hell.",0.667,0.444,0.451,0.046
+base,torgo,F01,dysarthric,severe,sentence,clean,"he slowly takes a short walk in the open air each day.","He slowly kicks us like one and it'll be a very good game.",0.917,0.69,0.415,0.038
+base,torgo,F01,dysarthric,severe,sentence,clean,"read [as in I can read]","Wee",1,0.875,0.01,0.042
+base,torgo,F01,dysarthric,severe,sentence,clean,"When he speaks, his voice is just a bit cracked and quivers a trifle.","when he speaks his voice, he gets a bit hurt and we must listen to him.",0.571,0.519,0.269,0.046
+base,torgo,F03,dysarthric,mild,word,clean,"rich","Rich.",0,0,0.717,0
+base,torgo,F03,dysarthric,mild,word,clean,"three","Three.",0,0,0.209,0
+base,torgo,F03,dysarthric,mild,word,clean,"seed","See",1,0.25,0,0
+base,torgo,F03,dysarthric,mild,word,clean,"charlie","Charlie",0,0,0.787,0
+base,torgo,F03,dysarthric,mild,word,clean,"write","Right.",1,0.8,0.009,0
+base,torgo,F03,dysarthric,mild,word,clean,"reek","Rick",1,0.5,0.219,0
+base,torgo,F03,dysarthric,mild,word,clean,"court","Quart.",1,0.6,0.071,0.004
+base,torgo,F03,dysarthric,mild,word,clean,"no","new new yet he still thinks as swiftly as ever usually minus several buttons chair chair",16,1,0.055,0
+base,torgo,F03,dysarthric,mild,word,clean,"six","six.",0,0,0.117,0.002
+base,torgo,F03,dysarthric,mild,word,clean,"pit","Pfft.",1,0.667,0.007,0
+base,torgo,F03,dysarthric,mild,word,clean,"dress","dress",0,0,0.643,0
+base,torgo,F03,dysarthric,mild,word,clean,"left","Lark.",1,0.75,0.076,0
+base,torgo,F03,dysarthric,mild,sentence,clean,"but he always answers, Banana oil!","But he always answers banana oil.",0,0,0.775,0.042
+base,torgo,F03,dysarthric,mild,sentence,clean,"The humidity is overwhelming there.","for humanity's overwhelming death.",0.8,0.367,0.495,0.072
+base,torgo,F03,dysarthric,mild,sentence,clean,"Etiquette mandates compliance with existing regulations.","and a quick mandate compliance with existing regulations.",0.667,0.18,0.386,0.044
+base,torgo,F03,dysarthric,mild,sentence,clean,"Students watched as he got out.","students want as he got married.",0.333,0.48,0.38,0.002
+base,torgo,F03,dysarthric,mild,sentence,clean,"Bright sunshine shimmers on the ocean.","Right sunshine shimmers under the ocean.",0.333,0.156,0.613,0.036
+base,torgo,F03,dysarthric,mild,sentence,clean,"I'm willing to experiment for the first time.","I'm willing to experiment for the first time.",0,0,0.942,0.162
+base,torgo,F03,dysarthric,mild,sentence,clean,"It was only","It was only...",0,0,0.856,0.03
+base,torgo,F03,dysarthric,mild,sentence,clean,"You'd be better off taking a cold shower.","You'll be better off taking a cold shower.",0.125,0.063,0.817,0.033
+base,torgo,F03,dysarthric,mild,sentence,clean,"Each one volunteered to jump first.","each will volunteer to jump first.",0.333,0.207,0.618,0.114
+base,torgo,F03,dysarthric,mild,sentence,clean,"My sister made the flowered curtains.","my sister made the fire of Christians.",0.5,0.355,0.602,0.045
+base,torgo,F03,dysarthric,mild,sentence,clean,"Travel is about the only leisure we have.","travel is about the only leader we have.",0.125,0.121,0.787,0.204
+base,torgo,F03,dysarthric,mild,sentence,clean,"Twice each day he plays skillfully and with zest upon our small organ.","Twice each day he plays skillfully and was zest upon our small organ.",0.077,0.053,0.687,0.013
+base,torgo,FC01,control,control,word,clean,"write","Right.",1,0.8,0.003,0
+base,torgo,FC01,control,control,word,clean,"feet","feet",0,0,0.423,0
+base,torgo,FC01,control,control,word,clean,"beat","Beat?",0,0,0.352,0
+base,torgo,FC01,control,control,word,clean,"the","Yeah",1,1,0.007,0
+base,torgo,FC01,control,control,word,clean,"ate","8",1,1,0,0
+base,torgo,FC01,control,control,word,clean,"rake","Rake?",0,0,0.398,0.002
+base,torgo,FC01,control,control,word,clean,"trouble","Trouble?",0,0,0.517,0
+base,torgo,FC01,control,control,word,clean,"swarm","Swarm.",0,0,0.621,0
+base,torgo,FC01,control,control,word,clean,"jungle","Jungle",0,0,0.386,0
+base,torgo,FC01,control,control,word,clean,"jacket","Jacket.",0,0,0.576,0
+base,torgo,FC01,control,control,word,clean,"bubble","Bubble?",0,0,0.207,0
+base,torgo,FC01,control,control,word,clean,"slip","Slip.",0,0,0.324,0.002
+base,torgo,FC01,control,control,sentence,clean,"You wished to know all about my grandfather.","You wish to know all about my grandfather.",0.125,0.056,0.825,0.109
+base,torgo,FC01,control,control,sentence,clean,"he dresses himself in an ancient black frock coat,","He dresses himself in an ancient black frock coat.",0,0,0.894,0.031
+base,torgo,FC01,control,control,sentence,clean,"giving those who observe him a pronounced feeling of the utmost respect.","giving those who observe him a pronounced feeling of the utmost respect.",0,0,0.93,0.045
+base,torgo,FC01,control,control,sentence,clean,"We have often urged him to walk more and smoke less,","We have often urged him to walk more and smoke less.",0,0,0.949,0.012
+base,torgo,FC01,control,control,sentence,clean,"The quick brown fox jumps over the lazy dog.","The quick brown fox jumps over the lazy dog.",0,0,0.933,0.044
+base,torgo,FC01,control,control,sentence,clean,"yet he still thinks as swiftly as ever.","Yet he still thinks as swiftly as ever.",0,0,0.834,0.047
+base,torgo,FC01,control,control,sentence,clean,"Nothing is as offensive as innocence.","Nothing is as offensive as innocence.",0,0,0.794,0.053
+base,torgo,FC01,control,control,sentence,clean,"but he always answers, \"\"Banana oil!\"\"","But he always answers banana oil.",0,0,0.704,0.019
+base,torgo,FC01,control,control,sentence,clean,"Twice each day he plays skillfully and with zest upon our small organ.","Twice each day he plays skillfully and with zest upon our small organ.",0,0,0.891,0
+base,torgo,FC01,control,control,sentence,clean,"Two other cases also were under advisement.","Two other cases also were under advisement.",0,0,0.864,0.029
+base,torgo,FC01,control,control,sentence,clean,"Grandfather likes to be modern in his language.","grandfather likes to be modern in his language.",0,0,0.851,0.151
+base,torgo,FC01,control,control,sentence,clean,"We gathered shells on the beach.","We gathered shells on the beach.",0,0,0.923,0.105
+base,torgo,FC03,control,control,word,clean,"pit","Pit",0,0,0.214,0
+base,torgo,FC03,control,control,word,clean,"thorn","So, Ann?",2,0.8,0.143,0
+base,torgo,FC03,control,control,word,clean,"bubble","Bubble.",0,0,0.119,0
+base,torgo,FC03,control,control,word,clean,"lair","There.",1,1,0.188,0
+base,torgo,FC03,control,control,word,clean,"fold","Fold.",0,0,0.135,0.003
+base,torgo,FC03,control,control,word,clean,"pretty","Pretty.",0,0,0.723,0
+base,torgo,FC03,control,control,word,clean,"mike","Mike",0,0,0.818,0
+base,torgo,FC03,control,control,word,clean,"sleep","Sleep.",0,0,0.307,0
+base,torgo,FC03,control,control,word,clean,"hat","Hat.",0,0,0.537,0
+base,torgo,FC03,control,control,word,clean,"sigh","Sai",1,0.75,0.059,0
+base,torgo,FC03,control,control,word,clean,"fruit","FOOT!",1,0.6,0.057,0
+base,torgo,FC03,control,control,word,clean,"fate","Fate",0,0,0.635,0
+base,torgo,FC03,control,control,sentence,clean,"The family requests that flowers be omitted.","The family requests that flowers be omitted.",0,0,0.916,0.126
+base,torgo,FC03,control,control,sentence,clean,"Swing your arm as high as you can.","Swing your arm as high as you can.",0,0,0.888,0.163
+base,torgo,FC03,control,control,sentence,clean,"He wrapped the package hastily.","He raps package Hesley.",0.6,0.423,0.44,0.003
+base,torgo,FC03,control,control,sentence,clean,"She wore warm, fleecy, woolen overalls.","She wore warm sleazy woolen overalls.",0.167,0.097,0.557,0.048
+base,torgo,FC03,control,control,sentence,clean,"Where were you while we were away?","Where were you while we were away?",0,0,0.903,0.025
+base,torgo,FC03,control,control,sentence,clean,"We know we can score.","We know we can score.",0,0,0.943,0.006
+base,torgo,FC03,control,control,sentence,clean,"All the big baseball players get traded.","Also, big baseball players get traded.",0.286,0.121,0.754,0.068
+base,torgo,FC03,control,control,sentence,clean,"We've done it in the past.","We've done it in the past.",0,0,0.962,0.005
+base,torgo,FC03,control,control,sentence,clean,"It also provides for funds to clear slums and help colleges build dormitories.","College. It also provides for funds to clear the lungs and help colleges build dormitories.",0.231,0.185,0.83,0.074
+base,torgo,FC03,control,control,sentence,clean,"A long, flowing beard clings to his chin,","A long flowing beard clings to his chin.",0,0,0.883,0.04
+base,torgo,FC03,control,control,sentence,clean,"Both figures would go higher in later years.","Both figures would go higher in later years.",0,0,0.787,0.051
+base,torgo,FC03,control,control,sentence,clean,"We are the largest of the four states.","We are the largest of the four states.",0,0,0.951,0.077
+base,torgo,M03,dysarthric,mild,word,clean,"through","Through.",0,0,0.423,0
+base,torgo,M03,dysarthric,mild,word,clean,"knot","not.",1,0.25,0.049,0
+base,torgo,M03,dysarthric,mild,word,clean,"bread","Bread",0,0,0.554,0
+base,torgo,M03,dysarthric,mild,word,clean,"brawn","Braun.",1,0.2,0.175,0
+base,torgo,M03,dysarthric,mild,word,clean,"sell","Cell",1,0.25,0.14,0
+base,torgo,M03,dysarthric,mild,word,clean,"uniform","uniform",0,0,0.554,0
+base,torgo,M03,dysarthric,mild,word,clean,"vat","That.",1,0.667,0.224,0
+base,torgo,M03,dysarthric,mild,word,clean,"boot","Boot",0,0,0.401,0
+base,torgo,M03,dysarthric,mild,word,clean,"hat","Hot.",1,0.333,0.153,0
+base,torgo,M03,dysarthric,mild,word,clean,"fitting","15.",1,1,0.354,0
+base,torgo,M03,dysarthric,mild,word,clean,"mere","Mirror",1,1,0.043,0
+base,torgo,M03,dysarthric,mild,word,clean,"jungle","Jungle",0,0,0.28,0.001
+base,torgo,M03,dysarthric,mild,sentence,clean,"I feel I can play this weekend.","I feel I can play this weekend.",0,0,0.866,0
+base,torgo,M03,dysarthric,mild,sentence,clean,"Beg that guard for one gallon of gas.","Big that guard for one gallon of gas.",0.125,0.034,0.85,0.006
+base,torgo,M03,dysarthric,mild,sentence,clean,"The museum hires musicians every evening.","The museum hires musicians every evening.",0,0,0.857,0.031
+base,torgo,M03,dysarthric,mild,sentence,clean,"Their house is grey and white.","Their house is grey and white.",0,0,0.818,0.019
+base,torgo,M03,dysarthric,mild,sentence,clean,"When all else fails, use force.","When all else fails, use force.",0,0,0.834,0.197
+base,torgo,M03,dysarthric,mild,sentence,clean,"Both figures would go higher in later years.","Both figures would go higher in later years.",0,0,0.96,0.052
+base,torgo,M03,dysarthric,mild,sentence,clean,"The job provides many benefits.","The job provides many benefits.",0,0,0.957,0.046
+base,torgo,M03,dysarthric,mild,sentence,clean,"It eventually became a rather proud claim.","It eventually became a rather proud claim.",0,0,0.849,0.002
+base,torgo,M03,dysarthric,mild,sentence,clean,"The books are very expensive.","The books are very expensive.",0,0,0.951,0.001
+base,torgo,M03,dysarthric,mild,sentence,clean,"I expect we'll bounce back this week.","I expect we'll bounce back this week.",0,0,0.902,0.037
+base,torgo,M03,dysarthric,mild,sentence,clean,"Why yell or worry over silly items?","Why ye all over your silly items?",0.571,0.25,0.522,0.003
+base,torgo,M03,dysarthric,mild,sentence,clean,"Nothing is as offensive as innocence.","Nothing is as offensive as innocence.",0,0,0.808,0.108
+base,torgo,M04,dysarthric,severe,word,clean,"park","Pog!",1,0.75,0.009,0
+base,torgo,M04,dysarthric,severe,word,clean,"kitten","He didn't.",2,1,0.033,0
+base,torgo,M04,dysarthric,severe,word,clean,"pitting","Bidding. Bidding.",2,1,0.022,0
+base,torgo,M04,dysarthric,severe,word,clean,"hat","Huuuut!",1,1,0.006,0
+base,torgo,M04,dysarthric,severe,word,clean,"loyal","No",1,0.8,0.011,0
+base,torgo,M04,dysarthric,severe,word,clean,"vat","that",1,0.667,0.001,0
+base,torgo,M04,dysarthric,severe,word,clean,"spit","B-t-t.",3,0.75,0.002,0
+base,torgo,M04,dysarthric,severe,word,clean,"juliet","one two three stop",4,1,0,0
+base,torgo,M04,dysarthric,severe,word,clean,"fat","That",1,0.667,0.002,0
+base,torgo,M04,dysarthric,severe,word,clean,"bit","Bit.",0,0,0.189,0.001
+base,torgo,M04,dysarthric,severe,word,clean,"brawn","BUN!",1,0.6,0.013,0
+base,torgo,M04,dysarthric,severe,word,clean,"forward","Pauline",1,1,0.005,0
+base,torgo,M04,dysarthric,severe,sentence,clean,"There is a treehouse up above.","They are......dreams about us.",1,0.708,0.285,0.081
+base,torgo,M04,dysarthric,severe,sentence,clean,"Aluminum silverware can often be flimsy.","I love him so much. I love him so much.",1.667,0.853,0.17,0.042
+base,torgo,M04,dysarthric,severe,sentence,clean,"I expect we'll bounce back this week.","I had done that in the next week.",0.857,0.724,0.094,0.07
+base,torgo,M04,dysarthric,severe,sentence,clean,"It was a good win for us.","it will be winter.",0.857,0.611,0.307,0.01
+base,torgo,M04,dysarthric,severe,sentence,clean,"It also provides for funds to clear slums and help colleges build dormitories.","I also find fun to do real fun and I'm writing the things that don't need them.",1.154,0.785,0.192,0.036
+base,torgo,M04,dysarthric,severe,sentence,clean,"She wore warm, fleecy, woolen overalls.","She were one of the ones around.",1,0.645,0.092,0.046
+base,torgo,M04,dysarthric,severe,sentence,clean,"This is not a program of socialized medicine.","This is not a problem of totaling the mind, the melding.",0.75,0.541,0.261,0.093
+base,torgo,M04,dysarthric,severe,sentence,clean,"Nothing has been done yet to take advantage of the enabling legislation.","nothing. And I've been done doing it today. And then I'm done doing it. Little bone.",1.083,0.633,0.317,0.175
+base,torgo,M04,dysarthric,severe,sentence,clean,"Both injuries were to the same leg.","but in doing to the ten,",0.714,0.607,0.191,0.022
+base,torgo,M05,dysarthric,moderate,word,clean,"echo","Echo",0,0,0.628,0
+base,torgo,M05,dysarthric,moderate,word,clean,"chop","Help",1,0.75,0.015,0
+base,torgo,M05,dysarthric,moderate,word,clean,"fitting","waiting",1,0.429,0.046,0
+base,torgo,M05,dysarthric,moderate,word,clean,"whisky","Oh",1,0.833,0.001,0.002
+base,torgo,M05,dysarthric,moderate,word,clean,"dark","Duh",1,0.75,0.013,0
+base,torgo,M05,dysarthric,moderate,word,clean,"jacket","Did I get it?",4,1,0.037,0
+base,torgo,M05,dysarthric,moderate,word,clean,"pit","PIT!",0,0,0.049,0
+base,torgo,M05,dysarthric,moderate,word,clean,"heart","heard",1,0.2,0.006,0.002
+base,torgo,M05,dysarthric,moderate,word,clean,"lock","you",1,0.75,0,0
+base,torgo,M05,dysarthric,moderate,word,clean,"fat","That",1,0.667,0.031,0
+base,torgo,M05,dysarthric,moderate,word,clean,"air","and",1,0.667,0.002,0
+base,torgo,M05,dysarthric,moderate,word,clean,"five","Bye!",1,0.75,0.138,0
+base,torgo,M05,dysarthric,moderate,sentence,clean,"Alfalfa is healthy for you.","I'll find what it is for you.",1,0.545,0.468,0.016
+base,torgo,M05,dysarthric,moderate,sentence,clean,"People who value themselves are life's winners.","you",1,0.949,0.033,0.005
+base,torgo,M05,dysarthric,moderate,sentence,clean,"Most young rise early every morning.","you",1,0.9,0.003,0.073
+base,torgo,M05,dysarthric,moderate,sentence,clean,"We have an excellent team.","We have an 18th team.",0.2,0.429,0.608,0.148
+base,torgo,M05,dysarthric,moderate,sentence,clean,"Being able to dance can help too.","Being able to dance can help too.",0,0,0.835,0.032
+base,torgo,M05,dysarthric,moderate,sentence,clean,"Well, he is nearly ninety-three years old;","Well, well, he is maybe a pretty many three-year old.",0.75,0.515,0.414,0.028
+base,torgo,M05,dysarthric,moderate,sentence,clean,"The quick brown fox jumps over the lazy dog.","that quick burn fucked them over that baby dog.",0.667,0.514,0.43,0.009
+base,torgo,M05,dysarthric,moderate,sentence,clean,"Only lawyers love millionaires.","many lawyers that murdered me",1,0.63,0.07,0.006
+base,torgo,M05,dysarthric,moderate,sentence,clean,"lead [as in \"\"I will lead you\"\"]","3D",1,0.95,0.029,0.021
+base,torgo,M05,dysarthric,moderate,sentence,clean,"Swing your arm as high as you can.","doing your own size you can",0.625,0.423,0.58,0.065
+base,torgo,M05,dysarthric,moderate,sentence,clean,"I expect we'll bounce back this week.","I hit back with bounce back with this width.",0.714,0.586,0.413,0.036
+base,torgo,M05,dysarthric,moderate,sentence,clean,"he slowly takes a short walk in the open air each day.","He surely takes a walk in the open air each day.",0.167,0.19,0.653,0.147
+base,torgo,MC01,control,control,word,clean,"end","and",1,0.333,0.202,0
+base,torgo,MC01,control,control,word,clean,"wise","wise",0,0,0.313,0
+base,torgo,MC01,control,control,word,clean,"preach","Preach.",0,0,0.259,0
+base,torgo,MC01,control,control,word,clean,"sway","sway",0,0,0.138,0
+base,torgo,MC01,control,control,word,clean,"bill","Bill",0,0,0.898,0
+base,torgo,MC01,control,control,word,clean,"tile","Tile",0,0,0.358,0.001
+base,torgo,MC01,control,control,word,clean,"weep","Weep.",0,0,0.718,0
+base,torgo,MC01,control,control,word,clean,"ease","Yes",1,0.75,0,0
+base,torgo,MC01,control,control,word,clean,"heart","Heart.",0,0,0.371,0
+base,torgo,MC01,control,control,word,clean,"beat","beat",0,0,0.359,0
+base,torgo,MC01,control,control,word,clean,"are","R",1,0.667,0.1,0
+base,torgo,MC01,control,control,word,clean,"slicker","Slicker.",0,0,0.931,0
+base,torgo,MC01,control,control,sentence,clean,"That pickpocket was caught red-handed.","that pickpocket was caught red handed.",0,0,0.786,0.02
+base,torgo,MC01,control,control,sentence,clean,"He really crucified him; he nailed it for a yard loss.","He really crucified him, nailed it for a yard loss.",0.091,0.048,0.799,0.044
+base,torgo,MC01,control,control,sentence,clean,"bow [as in \"\"bow and arrow\"\"]","Oh.",1,0.944,0.009,0.007
+base,torgo,MC01,control,control,sentence,clean,"Do they make any money?","Do they make any money?",0,0,0.927,0.052
+base,torgo,MC01,control,control,sentence,clean,"He asked you for a loan.","He asked you for a loan.",0,0,0.845,0.021
+base,torgo,MC01,control,control,sentence,clean,"All the big baseball players get traded.","All the big baseball players got treated.",0.286,0.091,0.542,0.04
+base,torgo,MC01,control,control,sentence,clean,"Who knows what you'll discover about yourself.","Who knows what you'll discover about yourself?",0,0,0.945,0.007
+base,torgo,MC01,control,control,sentence,clean,"Those people are much quicker than I am.","Those people are much quicker than I am.",0,0,0.959,0.003
+base,torgo,MC01,control,control,sentence,clean,"We know we can score.","We know we can score.",0,0,0.927,0.05
+base,torgo,MC01,control,control,sentence,clean,"She doesn't like to have it hanging around.","She doesn't like to have it hanging around.",0,0,0.961,0.002
+base,torgo,MC01,control,control,sentence,clean,"The books are very expensive.","The books are very expensive.",0,0,0.935,0.031
+base,torgo,MC01,control,control,sentence,clean,"A roll of wire lay near the wall.","a roll of wire laying near the wall",0.125,0.12,0.741,0.044
+base,torgo,MC02,control,control,word,clean,"sip","sip",0,0,0.199,0
+base,torgo,MC02,control,control,word,clean,"loop","loop",0,0,0.307,0.002
+base,torgo,MC02,control,control,word,clean,"hill","Help.",1,0.5,0.073,0
+base,torgo,MC02,control,control,word,clean,"explore","Explore",0,0,0.784,0
+base,torgo,MC02,control,control,word,clean,"seed","Seed",0,0,0.62,0
+base,torgo,MC02,control,control,word,clean,"three","Three.",0,0,0.375,0
+base,torgo,MC02,control,control,word,clean,"spit","Spit",0,0,0.253,0
+base,torgo,MC02,control,control,word,clean,"fruit","Fruit",0,0,0.412,0
+base,torgo,MC02,control,control,word,clean,"darn","Darn.",0,0,0.632,0
+base,torgo,MC02,control,control,word,clean,"zero","0",1,1,0.258,0
+base,torgo,MC02,control,control,word,clean,"dark","Dark",0,0,0.699,0
+base,torgo,MC02,control,control,word,clean,"five","5",1,1,0.299,0
+base,torgo,MC02,control,control,sentence,clean,"Travel is about the only leisure we have.","Travel is about the only leisure we have.",0,0,0.811,0.001
+base,torgo,MC02,control,control,sentence,clean,"This was easy for us.","This was easy for us.",0,0,0.932,0
+base,torgo,MC02,control,control,sentence,clean,"I just try to do my best.","I just tried to do my best.",0.143,0.167,0.848,0.007
+base,torgo,MC02,control,control,sentence,clean,"He wrapped the package hastily.","You route the package hastily.",0.4,0.269,0.593,0.035
+base,torgo,MC02,control,control,sentence,clean,"This is not a program of socialized medicine.","This is not a program of socialized medicine.",0,0,0.895,0.042
+base,torgo,MC02,control,control,sentence,clean,"It was a good win for us.","It was a good win for us.",0,0,0.927,0.002
+base,torgo,MC02,control,control,sentence,clean,"Students watched as he got out.","Students watched as he got out.",0,0,0.852,0.008
+base,torgo,MC02,control,control,sentence,clean,"It also provides for funds to clear slums and help colleges build dormitories.","It also provides for funds to clear slums and help colleges build dormitories.",0,0,0.941,0.036
+base,torgo,MC02,control,control,sentence,clean,"Nothing is as offensive as innocence.","Nothing is offensive as innocent.",0.333,0.129,0.605,0.049
+base,torgo,MC02,control,control,sentence,clean,"He further proposed grants of an unspecified sum for experimental hospitals.","He further proposed grants of a non- Okay, sorry",0.545,0.508,0.41,0.021
+base,torgo,MC02,control,control,sentence,clean,"It eventually became a rather proud claim.","It eventually became a rather proud claim.",0,0,0.891,0.012
+base,torgo,MC02,control,control,sentence,clean,"She wore warm, fleecy, woolen overalls.","She wore one fleecey worn overalls.",0.5,0.258,0.397,0.058
+base,torgo,MC03,control,control,word,clean,"said","said",0,0,0.177,0
+base,torgo,MC03,control,control,word,clean,"eight","8.",1,1,0.276,0
+base,torgo,MC03,control,control,word,clean,"sand","same",1,0.5,0.005,0
+base,torgo,MC03,control,control,word,clean,"sake","Shake",1,0.25,0.114,0
+base,torgo,MC03,control,control,word,clean,"steak","stake.",1,0.4,0.124,0.001
+base,torgo,MC03,control,control,word,clean,"four","4",1,1,0.146,0
+base,torgo,MC03,control,control,word,clean,"zero","Zero.",0,0,0.307,0
+base,torgo,MC03,control,control,word,clean,"member","member.",0,0,0.294,0
+base,torgo,MC03,control,control,word,clean,"at","at",0,0,0.455,0
+base,torgo,MC03,control,control,word,clean,"hand","And",1,0.25,0.002,0.005
+base,torgo,MC03,control,control,word,clean,"fit","fit.",0,0,0.417,0
+base,torgo,MC03,control,control,word,clean,"neat","neat",0,0,0.232,0
+base,torgo,MC03,control,control,sentence,clean,"You'd be better off taking a cold shower.","You'd be better off taking a cold shower.",0,0,0.909,0.018
+base,torgo,MC03,control,control,sentence,clean,"A roll of wire lay near the wall.","A role of wireland knew the wall.",0.5,0.24,0.554,0.009
+base,torgo,MC03,control,control,sentence,clean,"So, if anybody solicits by phone, make sure you mail the dough to the above.","So if anybody solicits by phone, make sure you mail the dough to the above.",0,0,0.915,0.071
+base,torgo,MC03,control,control,sentence,clean,"This is a good place, though small.","This is a good place, of course.",0.286,0.333,0.666,0.002
+base,torgo,MC03,control,control,sentence,clean,"Just one side got wet.","just one side got wet.",0,0,0.849,0.095
+base,torgo,MC03,control,control,sentence,clean,"Both injuries were to the same leg.","both injuries were for",0.571,0.393,0.32,0.015
+base,torgo,MC03,control,control,sentence,clean,"Both figures would go higher in later years.","Both figures would go higher in later years.",0,0,0.901,0.09
+base,torgo,MC03,control,control,sentence,clean,"Those people are much quicker than I am.","Those people are much quicker than I am.",0,0,0.945,0.076
+base,torgo,MC03,control,control,sentence,clean,"Young people participate in athletic activities.","Young people participate in athletic activities.",0,0,0.747,0.048
+base,torgo,MC03,control,control,sentence,clean,"Only the most accomplished artists obtain popularity.","only the most accomplished artists obtain popularity.",0,0,0.817,0.144
+base,torgo,MC03,control,control,sentence,clean,"We experience distress and frustration obtaining our degrees.","We experience distress and frustration obtaining our degrees.",0,0,0.859,0.018
+base,torgo,MC03,control,control,sentence,clean,"Then we'd really have someplace to go.","Then we really have some place to go.",0.429,0.033,0.692,0.137
+base,torgo,MC04,control,control,word,clean,"chip","Shit.",1,0.5,0.004,0
+base,torgo,MC04,control,control,word,clean,"nice","Nice",0,0,0.608,0
+base,torgo,MC04,control,control,word,clean,"write","Right",1,0.8,0.007,0
+base,torgo,MC04,control,control,word,clean,"hitting","hitting",0,0,0.281,0
+base,torgo,MC04,control,control,word,clean,"rise","Rise",0,0,0.688,0
+base,torgo,MC04,control,control,word,clean,"sigh","Sorry.",1,1,0.043,0
+base,torgo,MC04,control,control,word,clean,"bill","Bill",0,0,0.735,0
+base,torgo,MC04,control,control,word,clean,"written","written",0,0,0.564,0
+base,torgo,MC04,control,control,word,clean,"tie","tie",0,0,0.294,0
+base,torgo,MC04,control,control,word,clean,"geese","Peace!",1,0.6,0.004,0
+base,torgo,MC04,control,control,word,clean,"november","November",0,0,0.904,0
+base,torgo,MC04,control,control,word,clean,"mike","Mike",0,0,0.735,0
+base,torgo,MC04,control,control,sentence,clean,"Biblical scholars argue history.","biblical scholars argue history.",0,0,0.885,0
+base,torgo,MC04,control,control,sentence,clean,"I just try to do my best.","I just try to do my best.",0,0,0.891,0.05
+base,torgo,MC04,control,control,sentence,clean,"Travel is about the only leisure we have.","Travel is about the only leisure we have.",0,0,0.911,0.056
+base,torgo,MC04,control,control,sentence,clean,"The wait for work can be very long.","The wait for work can be very long.",0,0,0.934,0.003
+base,torgo,MC04,control,control,sentence,clean,"Barb's gold bracelet was a graduation present.","Barb's Gold bracelet was a graduation present.",0,0,0.869,0.034
+base,torgo,MC04,control,control,sentence,clean,"The dolphins swam around our boat.","The dolphins swim around our boat.",0.167,0.036,0.749,0.02
+base,torgo,MC04,control,control,sentence,clean,"He asked you for a loan.","He asked to for a loan.",0.167,0.111,0.701,0.171
+base,torgo,MC04,control,control,sentence,clean,"In fact our whole defensive unit did a good job.","In fact, our whole defensive unit did a good job.",0,0,0.813,0.046
+base,torgo,MC04,control,control,sentence,clean,"Help Greg to pick a peck of potatoes.","Help Greg to pick a pack of potatoes.",0.125,0.034,0.767,0.048
+base,torgo,MC04,control,control,sentence,clean,"One validated acts of school districts.","One validated acts of school districts.",0,0,0.768,0.028
+base,torgo,MC04,control,control,sentence,clean,"He further proposed grants of an unspecified sum for experimental hospitals.","He further proposed grants of unspecified sum for experimental hospitals.",0.091,0.031,0.84,0.15
+base,torgo,MC04,control,control,sentence,clean,"Everything went real smooth, the sheriff said.","Everything went real smooth, the sheriff said.",0,0,0.878,0.016
+base,tts,tts_id,tts_id,,sentence,rate130,"Saya mau minum air putih.","Saya mahu minum air butih.",0.4,0.1,0.557,0.069
+base,tts,tts_id,tts_id,,sentence,rate130_snr10,"Saya mau minum air putih.","Saya mahu minum air petit.",0.4,0.15,0.377,0.06
+base,tts,tts_id,tts_id,,sentence,rate190,"Saya mau minum air putih.","Saya mahu minum air butih.",0.4,0.1,0.609,0.08
+base,tts,tts_id,tts_id,,sentence,rate190_snr10,"Saya mau minum air putih.","Saya mau minum air kecil",0.2,0.2,0.392,0.073
+base,tts,tts_en,tts_en,,sentence,rate130,"I would like a glass of water.","I would like a glass of water.",0,0,0.985,0.082
+base,tts,tts_en,tts_en,,sentence,rate130_snr10,"I would like a glass of water.","I would like a glass of water.",0,0,0.959,0.182
+base,tts,tts_en,tts_en,,sentence,rate190,"I would like a glass of water.","I would like a glass of water.",0,0,0.979,0.293
+base,tts,tts_en,tts_en,,sentence,rate190_snr10,"I would like a glass of water.","I would like a glass of water.",0,0,0.954,0.286
+base,tts,tts_id,tts_id,,sentence,rate130,"Hari ini cuacanya cerah.","hari ini cuaca nya cerah.",0.5,0,0.618,0.008
+base,tts,tts_id,tts_id,,sentence,rate130_snr10,"Hari ini cuacanya cerah.","Hari ini cuaca yang cera",0.75,0.2,0.506,0.009
+base,tts,tts_id,tts_id,,sentence,rate190,"Hari ini cuacanya cerah.","Hari ini cuacanya cerah.",0,0,0.573,0.005
+base,tts,tts_id,tts_id,,sentence,rate190_snr10,"Hari ini cuacanya cerah.","hari ini kewacanya",0.5,0.4,0.398,0.006
+base,tts,tts_en,tts_en,,sentence,rate130,"The weather is nice today.","weather is nice today.",0.2,0.143,0.863,0.117
+base,tts,tts_en,tts_en,,sentence,rate130_snr10,"The weather is nice today.","The weather is nice today.",0,0,0.856,0.015
+base,tts,tts_en,tts_en,,sentence,rate190,"The weather is nice today.","The weather is nice today.",0,0,0.908,0.002
+base,tts,tts_en,tts_en,,sentence,rate190_snr10,"The weather is nice today.","the weather is nice today.",0,0,0.79,0.004
+base,tts,tts_id,tts_id,,sentence,rate130,"Tolong ambilkan kacamata saya.","telong ambilkan kacama tersedia.",0.75,0.231,0.6,0.04
+base,tts,tts_id,tts_id,,sentence,rate130_snr10,"Tolong ambilkan kacamata saya.","selalu ambilkan kacama kaya",0.75,0.308,0.305,0.058
+base,tts,tts_id,tts_id,,sentence,rate190,"Tolong ambilkan kacamata saya.","telong ambilkan kacama tersedia.",0.75,0.231,0.596,0.092
+base,tts,tts_id,tts_id,,sentence,rate190_snr10,"Tolong ambilkan kacamata saya.","Tolong ambil kancang sama tak saya",1,0.192,0.43,0.109
+base,tts,tts_en,tts_en,,sentence,rate130,"Please pass me my glasses.","Please pass me my glasses.",0,0,0.907,0.005
+base,tts,tts_en,tts_en,,sentence,rate130_snr10,"Please pass me my glasses.","Please pass me my glasses.",0,0,0.826,0.006
+base,tts,tts_en,tts_en,,sentence,rate190,"Please pass me my glasses.","Please pass me my glasses.",0,0,0.905,0.46
+base,tts,tts_en,tts_en,,sentence,rate190_snr10,"Please pass me my glasses.","Please pass me my glasses.",0,0,0.848,0.469
+base,tts,tts_id,tts_id,,sentence,rate130,"Saya sudah makan pagi.","Saya sudah makan pagi.",0,0,0.838,0.001
+base,tts,tts_id,tts_id,,sentence,rate130_snr10,"Saya sudah makan pagi.","Saya sudah makan pada",0.25,0.111,0.475,0.001
+base,tts,tts_id,tts_id,,sentence,rate190,"Saya sudah makan pagi.","Saya sudah makan pagi.",0,0,0.832,0.158
+base,tts,tts_id,tts_id,,sentence,rate190_snr10,"Saya sudah makan pagi.","Saya sudah matang pagi.",0.25,0.111,0.414,0.102
+base,tts,tts_en,tts_en,,sentence,rate130,"I have already had breakfast.","I have already had breakfast.",0,0,0.954,0.001
+base,tts,tts_en,tts_en,,sentence,rate130_snr10,"I have already had breakfast.","I have already had breakfast.",0,0,0.926,0.002
+base,tts,tts_en,tts_en,,sentence,rate190,"I have already had breakfast.","I have already had breakfast.",0,0,0.966,0.393
+base,tts,tts_en,tts_en,,sentence,rate190_snr10,"I have already had breakfast.","I have already had breakfast.",0,0,0.894,0.372
+base,tts,tts_id,tts_id,,sentence,rate130,"Cucu saya datang hari Minggu.","Chuk Chuk saya datang hari minggu.",0.4,0.167,0.689,0.007
+base,tts,tts_id,tts_id,,sentence,rate130_snr10,"Cucu saya datang hari Minggu.","Kucu saya datang hari mimpi",0.4,0.208,0.579,0.022
+base,tts,tts_id,tts_id,,sentence,rate190,"Cucu saya datang hari Minggu.","Cuk-cuk saya datang hari minggu.",0.4,0.083,0.713,0.017
+base,tts,tts_id,tts_id,,sentence,rate190_snr10,"Cucu saya datang hari Minggu.","Kucu saya datang hari ini",0.4,0.208,0.567,0.125
+base,tts,tts_en,tts_en,,sentence,rate130,"My grandchildren visit on Sunday.","my grandchildren visit on Sunday.",0,0,0.859,0.004
+base,tts,tts_en,tts_en,,sentence,rate130_snr10,"My grandchildren visit on Sunday.","my grandchildren visit on Sunday.",0,0,0.804,0.007
+base,tts,tts_en,tts_en,,sentence,rate190,"My grandchildren visit on Sunday.","My grandchildren visit on Sunday.",0,0,0.903,0.477
+base,tts,tts_en,tts_en,,sentence,rate190_snr10,"My grandchildren visit on Sunday.","my grandchildren visit on Sunday.",0,0,0.823,0.441
+base,tts,tts_id,tts_id,,sentence,rate130,"Terima kasih banyak, Dokter.","terima kasih banyak, Dr.",0.25,0.174,0.76,0.014
+base,tts,tts_id,tts_id,,sentence,rate130_snr10,"Terima kasih banyak, Dokter.","Terima kasih banyak doktor",0.25,0.043,0.698,0.012
+base,tts,tts_id,tts_id,,sentence,rate190,"Terima kasih banyak, Dokter.","terima kasih banyak, Dr.",0.25,0.174,0.756,0.015
+base,tts,tts_id,tts_id,,sentence,rate190_snr10,"Terima kasih banyak, Dokter.","Terima kasih banyak, Dr.",0.25,0.174,0.768,0.011
+base,tts,tts_en,tts_en,,sentence,rate130,"Thank you very much, doctor.","Thank you very much, Doctor.",0,0,0.867,0.031
+base,tts,tts_en,tts_en,,sentence,rate130_snr10,"Thank you very much, doctor.","Thank you very much, Doctor.",0,0,0.85,0.053
+base,tts,tts_en,tts_en,,sentence,rate190,"Thank you very much, doctor.","Thank you very much, Doctor.",0,0,0.871,0.034
+base,tts,tts_en,tts_en,,sentence,rate190_snr10,"Thank you very much, doctor.","Thank you very much. Doctor.",0,0,0.822,0.047
+base,tts,tts_id,tts_id,,sentence,rate130,"Saya ingin jalan-jalan ke taman.","Saya ingin jalan-jalan ketaman.",0.333,0,0.577,0.079
+base,tts,tts_id,tts_id,,sentence,rate130_snr10,"Saya ingin jalan-jalan ke taman.","Kayak ini jalan-jalan ketamanya.",0.667,0.231,0.273,0.075
+base,tts,tts_id,tts_id,,sentence,rate190,"Saya ingin jalan-jalan ke taman.","Saya ingin jalan-jalan ketaman",0.333,0,0.612,0.017
+base,tts,tts_id,tts_id,,sentence,rate190_snr10,"Saya ingin jalan-jalan ke taman.","Saya ini jalan-jalan ketamai.",0.5,0.115,0.341,0.012
+base,tts,tts_en,tts_en,,sentence,rate130,"I want to walk in the garden.","I want to walk in the garden.",0,0,0.946,0.252
+base,tts,tts_en,tts_en,,sentence,rate130_snr10,"I want to walk in the garden.","I want to walk in the garden.",0,0,0.907,0.292
+base,tts,tts_en,tts_en,,sentence,rate190,"I want to walk in the garden.","I want to walk in the garden.",0,0,0.962,0.017
+base,tts,tts_en,tts_en,,sentence,rate190_snr10,"I want to walk in the garden.","I want to walk in the garden.",0,0,0.922,0.059
+base,tts,tts_id,tts_id,,sentence,rate130,"Ibu sedang memasak nasi goreng.","ibu sedang memasak nasi gorang",0.2,0.038,0.737,0.017
+base,tts,tts_id,tts_id,,sentence,rate130_snr10,"Ibu sedang memasak nasi goreng.","sedang bermasak nasiburin",0.8,0.346,0.377,0.032
+base,tts,tts_id,tts_id,,sentence,rate190,"Ibu sedang memasak nasi goreng.","ibu sedang memasak nasi goren",0.2,0.038,0.653,0.061
+base,tts,tts_id,tts_id,,sentence,rate190_snr10,"Ibu sedang memasak nasi goreng.","sedang bermasak nasiburin",0.8,0.346,0.359,0.07
+base,tts,tts_en,tts_en,,sentence,rate130,"Mother is cooking fried rice.","Mother is cooking fried rice.",0,0,0.895,0.152
+base,tts,tts_en,tts_en,,sentence,rate130_snr10,"Mother is cooking fried rice.","Mother is cooking fried rice.",0,0,0.875,0.199
+base,tts,tts_en,tts_en,,sentence,rate190,"Mother is cooking fried rice.","Mother is cooking fried rice.",0,0,0.927,0.174
+base,tts,tts_en,tts_en,,sentence,rate190_snr10,"Mother is cooking fried rice.","Mother is cooking fried rice.",0,0,0.881,0.023
+base,tts,tts_id,tts_id,,sentence,rate130,"Aku sayang kamu.","Aku sayang kamu.",0,0,0.843,0.003
+base,tts,tts_id,tts_id,,sentence,rate130_snr10,"Aku sayang kamu.","Aku sayang kamu",0,0,0.635,0.004
+base,tts,tts_id,tts_id,,sentence,rate190,"Aku sayang kamu.","Aku sayang kamu",0,0,0.88,0.08
+base,tts,tts_id,tts_id,,sentence,rate190_snr10,"Aku sayang kamu.","Aku sayang kami",0.333,0.077,0.511,0.052
+base,tts,tts_en,tts_en,,sentence,rate130,"I love you.","I love you.",0,0,0.91,0.166
+base,tts,tts_en,tts_en,,sentence,rate130_snr10,"I love you.","I love you.",0,0,0.893,0.171
+base,tts,tts_en,tts_en,,sentence,rate190,"I love you.","I love you.",0,0,0.891,0.006
+base,tts,tts_en,tts_en,,sentence,rate190_snr10,"I love you.","I love you.",0,0,0.9,0.009
+base,tts,tts_id,tts_id,,sentence,rate130,"Saya mau minum.","Sayama umurnum",1,0.167,0.376,0.027
+base,tts,tts_id,tts_id,,sentence,rate130_snr10,"Saya mau minum.","Saya mau minum",0,0,0.491,0.013
+base,tts,tts_id,tts_id,,sentence,rate190,"Saya mau minum.","Sayama umurnya",1,0.333,0.422,0.003
+base,tts,tts_id,tts_id,,sentence,rate190_snr10,"Saya mau minum.","Saya mau minum",0,0,0.476,0.008
+base,tts,tts_en,tts_en,,sentence,rate130,"I want a drink.","I want a drink.",0,0,0.782,0.389
+base,tts,tts_en,tts_en,,sentence,rate130_snr10,"I want a drink.","I want a dream.",0.25,0.273,0.548,0.38
+base,tts,tts_en,tts_en,,sentence,rate190,"I want a drink.","I want a drink.",0,0,0.803,0.337
+base,tts,tts_en,tts_en,,sentence,rate190_snr10,"I want a drink.","I want a dream.",0.25,0.273,0.563,0.292
+base,tts,tts_id,tts_id,,sentence,rate130,"Terima kasih.","terima kasih.",0,0,0.683,0.008
+base,tts,tts_id,tts_id,,sentence,rate130_snr10,"Terima kasih.","Terima kasih",0,0,0.357,0.01
+base,tts,tts_id,tts_id,,sentence,rate190,"Terima kasih.","Terima kasih.",0,0,0.673,0.008
+base,tts,tts_id,tts_id,,sentence,rate190_snr10,"Terima kasih.","terima kasih",0,0,0.541,0.007
+base,tts,tts_en,tts_en,,sentence,rate130,"Thank you.","Thank you.",0,0,0.94,0.237
+base,tts,tts_en,tts_en,,sentence,rate130_snr10,"Thank you.","Thank you.",0,0,0.868,0.203
+base,tts,tts_en,tts_en,,sentence,rate190,"Thank you.","Thank you.",0,0,0.946,0.012
+base,tts,tts_en,tts_en,,sentence,rate190_snr10,"Thank you.","Thank you.",0,0,0.864,0.003
+base,tts,tts_id,tts_id,,sentence,rate130,"Tolong bantu saya.","Tolong ben Tu Sayah",1,0.133,0.376,0.014
+base,tts,tts_id,tts_id,,sentence,rate130_snr10,"Tolong bantu saya.","Kalo yang berbantu kayak",1.333,0.6,0.161,0.017
+base,tts,tts_id,tts_id,,sentence,rate190,"Tolong bantu saya.","Tolong ben Tu Sayah",1,0.133,0.275,0.172
+base,tts,tts_id,tts_id,,sentence,rate190_snr10,"Tolong bantu saya.","So Long Bantu Sayang",1,0.2,0.181,0.109
+base,tts,tts_en,tts_en,,sentence,rate130,"Please help me.","Please help me",0,0,0.895,0.474
+base,tts,tts_en,tts_en,,sentence,rate130_snr10,"Please help me.","please help me.",0,0,0.817,0.471
+base,tts,tts_en,tts_en,,sentence,rate190,"Please help me.","Please help me",0,0,0.883,0.001
+base,tts,tts_en,tts_en,,sentence,rate190_snr10,"Please help me.","please help me.",0,0,0.798,0.001
+base,tts,tts_id,tts_id,,sentence,rate130,"Selamat pagi.","Selamat pagi",0,0,0.941,0.008
+base,tts,tts_id,tts_id,,sentence,rate130_snr10,"Selamat pagi.","Selamat pagi",0,0,0.587,0.01
+base,tts,tts_id,tts_id,,sentence,rate190,"Selamat pagi.","Selamat pagi",0,0,0.939,0.029
+base,tts,tts_id,tts_id,,sentence,rate190_snr10,"Selamat pagi.","Selamat pagi",0,0,0.622,0.034
+base,tts,tts_en,tts_en,,sentence,rate130,"Good morning.","Good Morning.",0,0,0.661,0.006
+base,tts,tts_en,tts_en,,sentence,rate130_snr10,"Good morning.","Good morning.",0,0,0.633,0.004
+base,tts,tts_en,tts_en,,sentence,rate190,"Good morning.","Good Morning.",0,0,0.622,0.325
+base,tts,tts_en,tts_en,,sentence,rate190_snr10,"Good morning.","Good morning.",0,0,0.73,0.269
+base,tts,tts_id,tts_id,,sentence,rate130,"Saya lapar.","Sayalah para",1,0.222,0.35,0.055
+base,tts,tts_id,tts_id,,sentence,rate130_snr10,"Saya lapar.","Saya lafa",0.5,0.222,0.105,0.049
+base,tts,tts_id,tts_id,,sentence,rate190,"Saya lapar.","Sayalah para",1,0.222,0.328,0.009
+base,tts,tts_id,tts_id,,sentence,rate190_snr10,"Saya lapar.","Saya lapar",0,0,0.247,0.009
+base,tts,tts_en,tts_en,,sentence,rate130,"I am hungry.","I am hungry.",0,0,0.928,0.482
+base,tts,tts_en,tts_en,,sentence,rate130_snr10,"I am hungry.","I am hungry.",0,0,0.875,0.467
+base,tts,tts_en,tts_en,,sentence,rate190,"I am hungry.","I am hungry.",0,0,0.852,0.097
+base,tts,tts_en,tts_en,,sentence,rate190_snr10,"I am hungry.","I am hungry.",0,0,0.917,0.086
+base,tts,tts_id,tts_id,,word,rate150,"apel","apal",1,0.25,0.112,0.001
+base,tts,tts_id,tts_id,,word,rate150_snr10,"apel","Afel",1,0.25,0.047,0.001
+base,tts,tts_id,tts_id,,word,rate150,"rumah","Rumah",0,0,0.276,0
+base,tts,tts_id,tts_id,,word,rate150_snr10,"rumah","Bumai",1,0.4,0.002,0
+base,tts,tts_id,tts_id,,word,rate150,"kucing","Thank you.",2,1,0.06,0
+base,tts,tts_id,tts_id,,word,rate150_snr10,"kucing","Hukin",1,0.5,0.036,0
+base,tts,tts_id,tts_id,,word,rate150,"kunci","gunji",1,0.4,0.163,0
+base,tts,tts_id,tts_id,,word,rate150_snr10,"kunci","yang ini",2,1,0.014,0
+base,tts,tts_id,tts_id,,word,rate150,"jam","jam",0,0,0.411,0
+base,tts,tts_id,tts_id,,word,rate150_snr10,"jam","ya",1,0.667,0.002,0
+base,tts,tts_id,tts_id,,word,rate150,"sendok","Sendok",0,0,0.253,0.005
+base,tts,tts_id,tts_id,,word,rate150_snr10,"sendok","dan",1,0.833,0.051,0.002
+base,tts,tts_id,tts_id,,word,rate150,"buku","buku",0,0,0.585,0.005
+base,tts,tts_id,tts_id,,word,rate150_snr10,"buku","Buku",0,0,0.17,0.014
+base,tts,tts_id,tts_id,,word,rate150,"mobil","Mobile",1,0.2,0.151,0.001
+base,tts,tts_id,tts_id,,word,rate150_snr10,"mobil","yang terjadi",2,1,0.002,0.008
+base,tts,tts_id,tts_id,,word,rate150,"pisang","biasa",1,0.667,0.043,0
+base,tts,tts_id,tts_id,,word,rate150_snr10,"pisang","yang terjadi",2,1,0.003,0
+base,tts,tts_id,tts_id,,word,rate150,"payung","Bye you!",2,1,0.013,0.002
+base,tts,tts_id,tts_id,,word,rate150_snr10,"payung","...pawu",1,0.5,0.016,0.001

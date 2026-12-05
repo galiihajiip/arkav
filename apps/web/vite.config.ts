@@ -17,8 +17,8 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ["icons/icon.svg"],
       injectManifest: {
-        // The large MediaPipe runtime (~15 MB) and models (5–9 MB) are cached on first use instead.
-        globIgnores: ["mediapipe/**", "models/**"],
+        // The large MediaPipe runtime (~15 MB), models (5–40 MB) and ONNX Runtime are cached on first use instead.
+        globIgnores: ["mediapipe/**", "models/**", "ort/**"],
         globPatterns: ["**/*.{js,css,html,svg,png,woff2,webmanifest}"],
       },
       manifest: {
@@ -48,6 +48,8 @@ export default defineConfig({
       devOptions: { enabled: false },
     }),
   ],
+  // Module workers (vision, speech); the speech worker lazy-loads transformers.js, which needs code splitting.
+  worker: { format: "es" },
   server: { proxy: { "/api": "http://localhost:8000" } },
   test: { environment: "jsdom", globals: false, setupFiles: ["./tests/setup.ts"], exclude: ["**/node_modules/**", "e2e/**"] },
 });

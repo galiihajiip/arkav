@@ -3197,5 +3197,389 @@
    "neuros-rehab (mouth exercises)",
    "Block 10 (MediaPipe Face Landmarker blendshapes)"
   ]
+ },
+ {
+  "slug": "speech_vowel",
+  "version": 2,
+  "module": "speech",
+  "status": "live",
+  "kind": "speech",
+  "title": {
+   "id": "Mengucap \"aaa\" panjang",
+   "en": "Long \"aaa\""
+  },
+  "instruction": {
+   "id": "Tarik napas, lalu ucapkan \"aaa\" selama mungkin.",
+   "en": "Take a breath, then say \"aaa\" for as long as you can."
+  },
+  "speech": {
+   "maxSec": 30,
+   "stopSilenceSec": 0.8,
+   "items": 2,
+   "asr": false
+  },
+  "default_sets": {
+   "reps": 2,
+   "sets": 1,
+   "rest_sec": 10
+  },
+  "levels": [
+   {
+    "level": 1
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3
+   }
+  ],
+  "safety": {
+   "id": "Istirahat jika suara serak atau lelah.",
+   "en": "Rest if your voice gets hoarse or tired."
+  },
+  "seated": true,
+  "framing": [
+   "audio"
+  ],
+  "metrics": [
+   "mpt",
+   "f0_median",
+   "f0_sd_st",
+   "intensity_sd",
+   "hnr"
+  ],
+  "sources": [
+   "Praat/de Jong & Wempe metric definitions (parselmouth-checked)",
+   "BM-SPEECH-1 acoustic features",
+   "dysarthria-main"
+  ]
+ },
+ {
+  "slug": "speech_pataka",
+  "version": 2,
+  "module": "speech",
+  "status": "live",
+  "kind": "speech",
+  "title": {
+   "id": "Mengucap \"pa-ta-ka\"",
+   "en": "Saying \"pa-ta-ka\""
+  },
+  "instruction": {
+   "id": "Ucapkan \"pa-ta-ka\" berulang secepat dan sejelas mungkin.",
+   "en": "Repeat \"pa-ta-ka\" as fast and clearly as you can."
+  },
+  "speech": {
+   "maxSec": 12,
+   "stopSilenceSec": 1.2,
+   "items": 2,
+   "asr": false
+  },
+  "default_sets": {
+   "reps": 2,
+   "sets": 1,
+   "rest_sec": 10
+  },
+  "levels": [
+   {
+    "level": 1
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3
+   }
+  ],
+  "safety": {
+   "id": "Istirahat jika suara serak atau lelah.",
+   "en": "Rest if your voice gets hoarse or tired."
+  },
+  "seated": true,
+  "framing": [
+   "audio"
+  ],
+  "metrics": [
+   "ddk_rate",
+   "ddk_cv",
+   "syllables"
+  ],
+  "sources": [
+   "PRD M4 (diadochokinesis)",
+   "asr-dysarthria"
+  ]
+ },
+ {
+  "slug": "speech_read",
+  "version": 1,
+  "module": "speech",
+  "status": "live",
+  "kind": "speech",
+  "title": {
+   "id": "Membaca kalimat",
+   "en": "Reading aloud"
+  },
+  "instruction": {
+   "id": "Bacalah kalimat di layar dengan jelas.",
+   "en": "Read the sentence on the screen clearly."
+  },
+  "speech": {
+   "maxSec": 15,
+   "stopSilenceSec": 1.5,
+   "items": 3,
+   "asr": true
+  },
+  "default_sets": {
+   "reps": 3,
+   "sets": 1,
+   "rest_sec": 10
+  },
+  "levels": [
+   {
+    "level": 1
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3
+   }
+  ],
+  "safety": {
+   "id": "Istirahat jika suara serak atau lelah.",
+   "en": "Rest if your voice gets hoarse or tired."
+  },
+  "seated": true,
+  "framing": [
+   "audio"
+  ],
+  "metrics": [
+   "words_clear",
+   "words_total",
+   "wer",
+   "speech_rate",
+   "pause_ratio",
+   "f0_sd_st",
+   "intensity_sd"
+  ],
+  "sources": [
+   "BM-ASR-1 (on-device Whisper)",
+   "asr-dysarthria (browser ASR)"
+  ]
+ },
+ {
+  "slug": "speech_phrase",
+  "version": 2,
+  "module": "speech",
+  "status": "live",
+  "kind": "speech",
+  "title": {
+   "id": "Kalimat bermakna",
+   "en": "Meaningful phrase"
+  },
+  "instruction": {
+   "id": "Ucapkan kalimat di layar, misalnya \"aku sayang kamu\".",
+   "en": "Say the phrase on screen, e.g. \"I love you\"."
+  },
+  "speech": {
+   "maxSec": 10,
+   "stopSilenceSec": 1.2,
+   "items": 2,
+   "asr": true
+  },
+  "default_sets": {
+   "reps": 2,
+   "sets": 1,
+   "rest_sec": 10
+  },
+  "levels": [
+   {
+    "level": 1
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3
+   }
+  ],
+  "safety": {
+   "id": "Istirahat jika suara serak atau lelah.",
+   "en": "Rest if your voice gets hoarse or tired."
+  },
+  "seated": true,
+  "framing": [
+   "audio"
+  ],
+  "metrics": [
+   "phrase_score",
+   "words_unclear",
+   "words_total"
+  ],
+  "sources": [
+   "10_IDEATION_DECISIONS (target-phrase practice)",
+   "BM-PHRASE-1 (known-text scoring)"
+  ]
+ },
+ {
+  "slug": "speech_naming",
+  "version": 1,
+  "module": "speech",
+  "status": "live",
+  "kind": "speech",
+  "title": {
+   "id": "Menyebut nama gambar",
+   "en": "Naming pictures"
+  },
+  "instruction": {
+   "id": "Sebutkan nama benda di gambar.",
+   "en": "Say the name of the thing in the picture."
+  },
+  "speech": {
+   "maxSec": 8,
+   "stopSilenceSec": 1.2,
+   "items": 3,
+   "asr": true
+  },
+  "default_sets": {
+   "reps": 3,
+   "sets": 1,
+   "rest_sec": 10
+  },
+  "levels": [
+   {
+    "level": 1
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3
+   }
+  ],
+  "safety": {
+   "id": "Istirahat jika suara serak atau lelah.",
+   "en": "Rest if your voice gets hoarse or tired."
+  },
+  "seated": true,
+  "framing": [
+   "audio"
+  ],
+  "metrics": [
+   "named",
+   "name_share",
+   "latency_s"
+  ],
+  "sources": [
+   "PRD M4 (aphasia-friendly picture naming)",
+   "neuros-rehab (voice-first interaction)"
+  ]
+ },
+ {
+  "slug": "speech_melody",
+  "version": 1,
+  "module": "speech",
+  "status": "live",
+  "kind": "speech",
+  "title": {
+   "id": "Bernyanyi kalimat",
+   "en": "Sing the phrase"
+  },
+  "instruction": {
+   "id": "Ucapkan kalimat sambil bernada tinggi-rendah, mengikuti ketukan.",
+   "en": "Say the phrase with high and low notes, on the beat."
+  },
+  "speech": {
+   "maxSec": 10,
+   "stopSilenceSec": 1.5,
+   "items": 1,
+   "asr": false
+  },
+  "default_sets": {
+   "reps": 1,
+   "sets": 1,
+   "rest_sec": 10
+  },
+  "levels": [
+   {
+    "level": 1
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3
+   }
+  ],
+  "safety": {
+   "id": "Istirahat jika suara serak atau lelah.",
+   "en": "Rest if your voice gets hoarse or tired."
+  },
+  "seated": true,
+  "framing": [
+   "audio"
+  ],
+  "metrics": [
+   "pitch_match",
+   "on_beat"
+  ],
+  "sources": [
+   "PRD M4 (melodic/rhythmic practice)"
+  ]
+ },
+ {
+  "slug": "speech_free",
+  "version": 1,
+  "module": "speech",
+  "status": "live",
+  "kind": "speech",
+  "title": {
+   "id": "Bercerita singkat",
+   "en": "Tell us about today"
+  },
+  "instruction": {
+   "id": "Ceritakan satu kalimat tentang hari ini.",
+   "en": "Say one sentence about your day."
+  },
+  "speech": {
+   "maxSec": 30,
+   "stopSilenceSec": 2.5,
+   "items": 1,
+   "asr": true
+  },
+  "default_sets": {
+   "reps": 1,
+   "sets": 1,
+   "rest_sec": 10
+  },
+  "levels": [
+   {
+    "level": 1
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3
+   }
+  ],
+  "safety": {
+   "id": "Istirahat jika suara serak atau lelah.",
+   "en": "Rest if your voice gets hoarse or tired."
+  },
+  "seated": true,
+  "framing": [
+   "audio"
+  ],
+  "metrics": [
+   "speech_rate",
+   "articulation_rate",
+   "pause_ratio",
+   "f0_sd_st",
+   "words_heard"
+  ],
+  "sources": [
+   "PRD M4 (free speech)"
+  ]
  }
 ]

@@ -1,0 +1,475 @@
+{
+ "torgo_utterances": 261,
+ "tts_files": 66,
+ "per_speaker_each": 12,
+ "models": {
+  "tiny": {
+   "load_ms": 805,
+   "real_time_factor": 0.39,
+   "torgo": {
+    "control": {
+     "n": 144,
+     "wer": 0.393,
+     "cer": 0.272,
+     "exact": 0.424,
+     "matched_vs_wrong_auc": 0.921,
+     "matched_mean": 0.459
+    },
+    "dysarthric": {
+     "n": 117,
+     "wer": 0.783,
+     "cer": 0.654,
+     "exact": 0.145,
+     "matched_vs_wrong_auc": 0.77,
+     "matched_mean": 0.198
+    },
+    "by_severity": {
+     "mild": {
+      "n": 48,
+      "wer": 0.532,
+      "cer": 0.385,
+      "exact": 0.333,
+      "matched_vs_wrong_auc": 0.905,
+      "matched_mean": 0.365
+     },
+     "moderate": {
+      "n": 24,
+      "wer": 0.912,
+      "cer": 0.824,
+      "exact": 0.042,
+      "matched_vs_wrong_auc": 0.7,
+      "matched_mean": 0.115
+     },
+     "severe": {
+      "n": 45,
+      "wer": 0.983,
+      "cer": 0.849,
+      "exact": 0,
+      "matched_vs_wrong_auc": 0.669,
+      "matched_mean": 0.063
+     }
+    },
+    "by_kind": {
+     "word": {
+      "control": {
+       "n": 72,
+       "wer": 0.556,
+       "cer": 0.4,
+       "exact": 0.444,
+       "matched_vs_wrong_auc": 0.984,
+       "matched_mean": 0.212
+      },
+      "dysarthric": {
+       "n": 60,
+       "wer": 0.867,
+       "cer": 0.71,
+       "exact": 0.133,
+       "matched_vs_wrong_auc": 0.899,
+       "matched_mean": 0.047
+      }
+     },
+     "sentence": {
+      "control": {
+       "n": 72,
+       "wer": 0.23,
+       "cer": 0.144,
+       "exact": 0.403,
+       "matched_vs_wrong_auc": 0.988,
+       "matched_mean": 0.707
+      },
+      "dysarthric": {
+       "n": 57,
+       "wer": 0.695,
+       "cer": 0.594,
+       "exact": 0.158,
+       "matched_vs_wrong_auc": 0.859,
+       "matched_mean": 0.356
+      }
+     }
+    },
+    "speaker_auc_matched_score": 0.95,
+    "speaker_auc_wer": 0.867,
+    "per_speaker": {
+     "F01": {
+      "group": "dysarthric",
+      "severity": "severe",
+      "n": 24,
+      "wer": 0.977,
+      "cer": 0.836,
+      "exact": 0,
+      "matched_vs_wrong_auc": 0.628,
+      "matched_mean": 0.079
+     },
+     "F03": {
+      "group": "dysarthric",
+      "severity": "mild",
+      "n": 24,
+      "wer": 0.724,
+      "cer": 0.565,
+      "exact": 0.125,
+      "matched_vs_wrong_auc": 0.903,
+      "matched_mean": 0.284
+     },
+     "FC01": {
+      "group": "control",
+      "severity": "control",
+      "n": 24,
+      "wer": 0.283,
+      "cer": 0.215,
+      "exact": 0.542,
+      "matched_vs_wrong_auc": 0.913,
+      "matched_mean": 0.467
+     },
+     "FC03": {
+      "group": "control",
+      "severity": "control",
+      "n": 24,
+      "wer": 0.414,
+      "cer": 0.288,
+      "exact": 0.417,
+      "matched_vs_wrong_auc": 0.915,
+      "matched_mean": 0.45
+     },
+     "M03": {
+      "group": "dysarthric",
+      "severity": "mild",
+      "n": 24,
+      "wer": 0.339,
+      "cer": 0.205,
+      "exact": 0.542,
+      "matched_vs_wrong_auc": 0.917,
+      "matched_mean": 0.445
+     },
+     "M04": {
+      "group": "dysarthric",
+      "severity": "severe",
+      "n": 21,
+      "wer": 0.989,
+      "cer": 0.864,
+      "exact": 0,
+      "matched_vs_wrong_auc": 0.712,
+      "matched_mean": 0.046
+     },
+     "M05": {
+      "group": "dysarthric",
+      "severity": "moderate",
+      "n": 24,
+      "wer": 0.912,
+      "cer": 0.824,
+      "exact": 0.042,
+      "matched_vs_wrong_auc": 0.7,
+      "matched_mean": 0.115
+     },
+     "MC01": {
+      "group": "control",
+      "severity": "control",
+      "n": 24,
+      "wer": 0.423,
+      "cer": 0.286,
+      "exact": 0.5,
+      "matched_vs_wrong_auc": 0.892,
+      "matched_mean": 0.495
+     },
+     "MC02": {
+      "group": "control",
+      "severity": "control",
+      "n": 24,
+      "wer": 0.4,
+      "cer": 0.271,
+      "exact": 0.375,
+      "matched_vs_wrong_auc": 0.953,
+      "matched_mean": 0.445
+     },
+     "MC03": {
+      "group": "control",
+      "severity": "control",
+      "n": 24,
+      "wer": 0.499,
+      "cer": 0.378,
+      "exact": 0.333,
+      "matched_vs_wrong_auc": 0.932,
+      "matched_mean": 0.402
+     },
+     "MC04": {
+      "group": "control",
+      "severity": "control",
+      "n": 24,
+      "wer": 0.338,
+      "cer": 0.195,
+      "exact": 0.375,
+      "matched_vs_wrong_auc": 0.91,
+      "matched_mean": 0.497
+     }
+    }
+   },
+   "tts": {
+    "id_clean": {
+     "n": 38,
+     "wer": 0.43,
+     "cer": 0.237,
+     "exact": 0.342,
+     "matched_vs_wrong_auc": 0.914,
+     "matched_mean": 0.451
+    },
+    "id_snr10": {
+     "n": 38,
+     "wer": 0.618,
+     "cer": 0.413,
+     "exact": 0.105,
+     "matched_vs_wrong_auc": 0.812,
+     "matched_mean": 0.262
+    },
+    "en_clean": {
+     "n": 28,
+     "wer": 0.021,
+     "cer": 0.025,
+     "exact": 0.893,
+     "matched_vs_wrong_auc": 1,
+     "matched_mean": 0.887
+    },
+    "en_snr10": {
+     "n": 28,
+     "wer": 0.121,
+     "cer": 0.105,
+     "exact": 0.679,
+     "matched_vs_wrong_auc": 1,
+     "matched_mean": 0.762
+    }
+   }
+  },
+  "base": {
+   "load_ms": 594,
+   "real_time_factor": 0.816,
+   "torgo": {
+    "control": {
+     "n": 144,
+     "wer": 0.209,
+     "cer": 0.147,
+     "exact": 0.688,
+     "matched_vs_wrong_auc": 0.962,
+     "matched_mean": 0.574
+    },
+    "dysarthric": {
+     "n": 117,
+     "wer": 0.662,
+     "cer": 0.483,
+     "exact": 0.231,
+     "matched_vs_wrong_auc": 0.825,
+     "matched_mean": 0.3
+    },
+    "by_severity": {
+     "mild": {
+      "n": 48,
+      "wer": 0.375,
+      "cer": 0.219,
+      "exact": 0.479,
+      "matched_vs_wrong_auc": 0.952,
+      "matched_mean": 0.508
+     },
+     "moderate": {
+      "n": 24,
+      "wer": 0.755,
+      "cer": 0.559,
+      "exact": 0.125,
+      "matched_vs_wrong_auc": 0.793,
+      "matched_mean": 0.229
+     },
+     "severe": {
+      "n": 45,
+      "wer": 0.92,
+      "cer": 0.723,
+      "exact": 0.022,
+      "matched_vs_wrong_auc": 0.715,
+      "matched_mean": 0.116
+     }
+    },
+    "by_kind": {
+     "word": {
+      "control": {
+       "n": 72,
+       "wer": 0.319,
+       "cer": 0.229,
+       "exact": 0.681,
+       "matched_vs_wrong_auc": 0.994,
+       "matched_mean": 0.343
+      },
+      "dysarthric": {
+       "n": 60,
+       "wer": 0.783,
+       "cer": 0.562,
+       "exact": 0.217,
+       "matched_vs_wrong_auc": 0.938,
+       "matched_mean": 0.126
+      }
+     },
+     "sentence": {
+      "control": {
+       "n": 72,
+       "wer": 0.1,
+       "cer": 0.064,
+       "exact": 0.694,
+       "matched_vs_wrong_auc": 0.989,
+       "matched_mean": 0.804
+      },
+      "dysarthric": {
+       "n": 57,
+       "wer": 0.535,
+       "cer": 0.4,
+       "exact": 0.246,
+       "matched_vs_wrong_auc": 0.906,
+       "matched_mean": 0.483
+      }
+     }
+    },
+    "speaker_auc_matched_score": 0.967,
+    "speaker_auc_wer": 0.967,
+    "per_speaker": {
+     "F01": {
+      "group": "dysarthric",
+      "severity": "severe",
+      "n": 24,
+      "wer": 0.925,
+      "cer": 0.717,
+      "exact": 0,
+      "matched_vs_wrong_auc": 0.679,
+      "matched_mean": 0.125
+     },
+     "F03": {
+      "group": "dysarthric",
+      "severity": "mild",
+      "n": 24,
+      "wer": 0.429,
+      "cer": 0.273,
+      "exact": 0.333,
+      "matched_vs_wrong_auc": 0.913,
+      "matched_mean": 0.453
+     },
+     "FC01": {
+      "group": "control",
+      "severity": "control",
+      "n": 24,
+      "wer": 0.13,
+      "cer": 0.119,
+      "exact": 0.833,
+      "matched_vs_wrong_auc": 0.934,
+      "matched_mean": 0.592
+     },
+     "FC03": {
+      "group": "control",
+      "severity": "control",
+      "n": 24,
+      "wer": 0.22,
+      "cer": 0.166,
+      "exact": 0.667,
+      "matched_vs_wrong_auc": 0.976,
+      "matched_mean": 0.573
+     },
+     "M03": {
+      "group": "dysarthric",
+      "severity": "mild",
+      "n": 24,
+      "wer": 0.321,
+      "cer": 0.166,
+      "exact": 0.625,
+      "matched_vs_wrong_auc": 0.983,
+      "matched_mean": 0.564
+     },
+     "M04": {
+      "group": "dysarthric",
+      "severity": "severe",
+      "n": 21,
+      "wer": 0.913,
+      "cer": 0.731,
+      "exact": 0.048,
+      "matched_vs_wrong_auc": 0.757,
+      "matched_mean": 0.105
+     },
+     "M05": {
+      "group": "dysarthric",
+      "severity": "moderate",
+      "n": 24,
+      "wer": 0.755,
+      "cer": 0.559,
+      "exact": 0.125,
+      "matched_vs_wrong_auc": 0.793,
+      "matched_mean": 0.229
+     },
+     "MC01": {
+      "group": "control",
+      "severity": "control",
+      "n": 24,
+      "wer": 0.188,
+      "cer": 0.123,
+      "exact": 0.708,
+      "matched_vs_wrong_auc": 0.964,
+      "matched_mean": 0.584
+     },
+     "MC02": {
+      "group": "control",
+      "severity": "control",
+      "n": 24,
+      "wer": 0.205,
+      "cer": 0.16,
+      "exact": 0.667,
+      "matched_vs_wrong_auc": 1,
+      "matched_mean": 0.584
+     },
+     "MC03": {
+      "group": "control",
+      "severity": "control",
+      "n": 24,
+      "wer": 0.324,
+      "cer": 0.183,
+      "exact": 0.583,
+      "matched_vs_wrong_auc": 0.951,
+      "matched_mean": 0.488
+     },
+     "MC04": {
+      "group": "control",
+      "severity": "control",
+      "n": 24,
+      "wer": 0.19,
+      "cer": 0.13,
+      "exact": 0.667,
+      "matched_vs_wrong_auc": 0.938,
+      "matched_mean": 0.62
+     }
+    }
+   },
+   "tts": {
+    "id_clean": {
+     "n": 38,
+     "wer": 0.452,
+     "cer": 0.16,
+     "exact": 0.342,
+     "matched_vs_wrong_auc": 0.972,
+     "matched_mean": 0.523
+    },
+    "id_snr10": {
+     "n": 38,
+     "wer": 0.526,
+     "cer": 0.279,
+     "exact": 0.237,
+     "matched_vs_wrong_auc": 0.873,
+     "matched_mean": 0.329
+    },
+    "en_clean": {
+     "n": 28,
+     "wer": 0.007,
+     "cer": 0.005,
+     "exact": 0.964,
+     "matched_vs_wrong_auc": 1,
+     "matched_mean": 0.886
+    },
+    "en_snr10": {
+     "n": 28,
+     "wer": 0.018,
+     "cer": 0.019,
+     "exact": 0.929,
+     "matched_vs_wrong_auc": 1,
+     "matched_mean": 0.834
+    }
+   }
+  }
+ }
+}

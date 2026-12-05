@@ -246,6 +246,19 @@ async def test_face_check_much_different_creates_urgent_alert(client, patient):
     assert face[0]["data"]["drivers"] == ["mouth_v"]
 
 
+async def test_speech_session_syncs_audio_attempt_metrics(client, patient):
+    a = f.attempt(2, slug="speech_read", exercise_version=1, framing="audio", side="none")
+    a["reps"][0]["features"] = {"words_clear": 4, "words_total": 5, "wer": 0.2, "speech_rate": 3.1}
+    a["summary"] = {"lang": "id", "items": ["water", "weather"], "unclear": ["putih"]}
+    await sync(client, patient, {"sessions": [f.session(attempts=[a])]})
+    s = (await client.get(f"/api/v1/patients/{patient.id}/sessions", headers=patient.h)).json()["items"][0]
+    d = (await client.get(f"/api/v1/sessions/{s['id']}", headers=patient.h)).json()
+    got = d["attempts"][0]
+    assert (got["exercise_slug"], got["framing"]) == ("speech_read", "audio")
+    assert got["reps"][0]["features"]["words_clear"] == 4
+    assert got["summary"]["unclear"] == ["putih"]
+
+
 async def test_calibration_range_must_be_ordered(client, patient):
     r = await client.post(
         f"/api/v1/patients/{patient.id}/sync",

@@ -27,14 +27,14 @@ test-api:      ## API integration tests against the real Postgres test database
 	  pytest -q -p no:cacheprovider --cov --cov-report=term:skip-covered --cov-report=html:htmlcov
 
 test-web:
-	pnpm --filter @regain/vision test && pnpm --filter @regain/api-client test
+	pnpm --filter @regain/vision test && pnpm --filter @regain/speech test && pnpm --filter @regain/api-client test
 	pnpm --filter @regain/ui-tokens test && pnpm --filter @regain/i18n test && pnpm --filter @regain/i18n check
 	pnpm --filter @regain/web test
 
 lint:
 	$(COMPOSE) run --rm --no-deps -v $(CURDIR)/apps/api:/app api ruff check .
 	pnpm --filter @regain/web typecheck && pnpm --filter @regain/api-client typecheck
-	pnpm --filter @regain/ui-tokens typecheck && pnpm --filter @regain/i18n typecheck
+	pnpm --filter @regain/ui-tokens typecheck && pnpm --filter @regain/i18n typecheck && pnpm --filter @regain/speech typecheck
 
 e2e:           ## Playwright smoke test against the running stack
 	pnpm exec playwright test

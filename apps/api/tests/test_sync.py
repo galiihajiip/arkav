@@ -1,0 +1,268 @@
+"""Offline sync: idempotency, last-writer-wins, label preservation, conflicts, isolation, concurrency."""
+
+import asyncio
+import copy
+import uuid
+from datetime import UTC, datetime, timedelta
+
+import pytest
+from sqlalchemy import func, select
+
+from app.models import Rep, TrainingSession
+from tests import factories as f
+from tests.conftest import consent, link, make_actor
+
+
+@pytest.fixture
+async def patient(client):
+    p = await make_actor(client, "patient")
+    await consent(client, p)
+    return p
+
+
+async def sync(client, p, body, h=None):
+    r = await client.post(f"/api/v1/patients/{p.id}/sync", headers=h or p.h, json=body)
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def statuses(out):
+    return [(x["kind"], x["status"], x.get("code")) for x in out["results"]]
+
+
+async def test_create_then_resend_is_unchanged(client, patient, dbs):
+    s = f.session(n_attempts=2, n_reps=4)
+    body = {
+        "sessions": [s],
+        "calibrations": [f.calibration()],
+        "assessments": [f.assessment()],
+        "symptom_checks": [f.symptom()],
+    }
+    first = await sync(client, patient, body)
+    assert sorted(x[1] for x in statuses(first)) == ["created"] * 4
+    again = await sync(client, patient, body)
+    assert sorted(x[1] for x in statuses(again)) == ["unchanged"] * 4
+    n = (await dbs.execute(select(func.count()).select_from(Rep))).scalar()
+    detail = (await client.get(f"/api/v1/sessions/{s['id']}", headers=patient.h)).json()
+    assert len(detail["attempts"]) == 2 and sum(len(a["reps"]) for a in detail["attempts"]) == 8
+    assert detail["reps_completed"] == 8 and detail["exercises"] == ["open_hand"]
+    await sync(client, patient, body)
+    assert (await dbs.execute(select(func.count()).select_from(Rep))).scalar() == n
+
+
+async def test_newer_copy_updates_and_adds_children_older_is_ignored(client, patient):
+    s = f.session(n_reps=2)
+    await sync(client, patient, {"sessions": [s]})
+    newer = copy.deepcopy(s)
+    t = datetime.fromisoformat(s["client_updated_at"]) + timedelta(minutes=1)
+    newer["client_updated_at"] = t.isoformat()
+    newer["attempts"][0]["reps"].append(f.rep(2))
+    newer["attempts"][0]["reps_completed"] = 3
+    newer["attempts"].append(f.attempt(1, slug="lift_wrist"))
+    assert statuses(await sync(client, patient, {"sessions": [newer]})) == [("session", "updated", None)]
+    older = copy.deepcopy(s)
+    older["client_updated_at"] = (t - timedelta(minutes=5)).isoformat()
+    older["attempts"] = []
+    assert statuses(await sync(client, patient, {"sessions": [older]})) == [("session", "unchanged", None)]
+    d = (await client.get(f"/api/v1/sessions/{s['id']}", headers=patient.h)).json()
+    assert len(d["attempts"]) == 2 and d["reps_completed"] == 4
+    # Children are never deleted by a newer copy that omits them.
+    newest = copy.deepcopy(newer)
+    newest["client_updated_at"] = (t + timedelta(minutes=1)).isoformat()
+    newest["attempts"] = newest["attempts"][:1]
+    await sync(client, patient, {"sessions": [newest]})
+    d = (await client.get(f"/api/v1/sessions/{s['id']}", headers=patient.h)).json()
+    assert len(d["attempts"]) == 2
+
+
+async def test_device_update_never_overwrites_therapist_label(client, patient):
+    th = await make_actor(client, "therapist", verified=True)
+    await link(client, patient, th, "therapist")
+    s = f.session(n_reps=1)
+    await sync(client, patient, {"sessions": [s]})
+    rep_id = s["attempts"][0]["reps"][0]["id"]
+    r = await client.put(f"/api/v1/reps/{rep_id}/label", headers=th.h, json={"label": "incomplete"})
+    assert r.status_code == 200 and r.json()["label"] == "incomplete"
+    s2 = copy.deepcopy(s)
+    s2["client_updated_at"] = (
+        datetime.fromisoformat(s["client_updated_at"]) + timedelta(minutes=1)
+    ).isoformat()
+    s2["attempts"][0]["reps"][0]["peak"] = 0.42
+    await sync(client, patient, {"sessions": [s2]})
+    rep = (await client.get(f"/api/v1/sessions/{s['id']}", headers=patient.h)).json()["attempts"][0]["reps"][
+        0
+    ]
+    assert rep["peak"] == 0.42 and rep["label"] == "incomplete" and rep["labelled_by"] == th.id
+    r = await client.put(f"/api/v1/reps/{rep_id}/label", headers=th.h, json={"label": None})
+    assert r.json()["label"] is None and r.json()["labelled_by"] is None
+
+
+async def test_ids_owned_by_another_patient_are_rejected(client, patient):
+    other = await make_actor(client, "patient")
+    await consent(client, other)
+    s, cal = f.session(), f.calibration()
+    await sync(client, other, {"sessions": [s], "calibrations": [cal]})
+    stolen = copy.deepcopy(s)
+    stolen["client_updated_at"] = (datetime.now(UTC)).isoformat()
+    out = await sync(client, patient, {"sessions": [stolen], "calibrations": [cal]})
+    assert sorted(statuses(out)) == [
+        ("calibration", "rejected", "id_conflict"),
+        ("session", "rejected", "id_conflict"),
+    ]
+    # Attempt id reused under a different session of the same patient → rejected, nothing half-written.
+    hijack = f.session(attempts=[copy.deepcopy(s["attempts"][0])])
+    assert statuses(await sync(client, patient, {"sessions": [hijack]})) == [
+        ("session", "rejected", "id_conflict")
+    ]
+    assert (await client.get(f"/api/v1/sessions/{hijack['id']}", headers=patient.h)).status_code == 404
+
+
+async def test_one_bad_item_does_not_fail_the_batch(client, patient):
+    a, b = f.session(), f.session()
+    other = await make_actor(client, "patient")
+    await consent(client, other)
+    await sync(client, other, {"sessions": [b]})
+    c = f.session()
+    out = await sync(client, patient, {"sessions": [a, b, c]})
+    assert [x[1] for x in statuses(out)] == ["created", "rejected", "created"]
+
+
+async def test_concurrent_identical_uploads_create_once(client, patient, dbs):
+    s = f.session(n_attempts=3, n_reps=10)
+    results = await asyncio.gather(
+        *[
+            client.post(f"/api/v1/patients/{patient.id}/sync", headers=patient.h, json={"sessions": [s]})
+            for _ in range(12)
+        ]
+    )
+    st = [r.json()["results"][0]["status"] for r in results]
+    assert all(r.status_code == 200 for r in results)
+    assert st.count("created") == 1 and st.count("unchanged") == 11, st
+    n = (
+        await dbs.execute(
+            select(func.count()).select_from(TrainingSession).where(TrainingSession.id == uuid.UUID(s["id"]))
+        )
+    ).scalar()
+    assert n == 1
+
+
+async def test_sync_requires_cloud_sync_consent_and_withdrawal_blocks_it(client):
+    p = await make_actor(client, "patient")
+    r = await client.post(f"/api/v1/patients/{p.id}/sync", headers=p.h, json={"sessions": [f.session()]})
+    assert r.status_code == 403 and r.json()["error"]["code"] == "consent_required"
+    await consent(client, p)
+    assert (await client.post(f"/api/v1/patients/{p.id}/sync", headers=p.h, json={})).status_code == 200
+    await consent(client, p, granted=False)
+    r = await client.post(f"/api/v1/patients/{p.id}/sync", headers=p.h, json={})
+    assert r.status_code == 403
+
+
+async def test_caregiver_upload_records_who_recorded(client, patient):
+    cg = await make_actor(client, "caregiver")
+    await link(client, patient, cg, "caregiver")
+    s = f.session()
+    await sync(client, patient, {"sessions": [s]}, h=cg.h)
+    d = (await client.get(f"/api/v1/sessions/{s['id']}", headers=patient.h)).json()
+    assert d["recorded_by"] == cg.id
+
+
+@pytest.mark.parametrize(
+    "mutate,loc",
+    [
+        (lambda s: s["attempts"][0]["reps"][0].update(peak="NaN"), "peak"),
+        (lambda s: s["attempts"][0]["reps"][0].update(ended_ms=1, started_ms=5), "reps"),
+        (
+            lambda s: s["attempts"][0]["reps"].append(
+                dict(s["attempts"][0]["reps"][0], id=str(uuid.uuid4()))
+            ),
+            "attempts",
+        ),
+        (lambda s: s.update(started_at=(datetime.now(UTC) + timedelta(days=3)).isoformat()), "started_at"),
+        (lambda s: s.update(started_at="2026-01-01T10:00:00"), "started_at"),  # naive timestamp
+        (lambda s: s.update(started_at="2019-01-01T10:00:00+00:00"), "started_at"),
+        (lambda s: s["attempts"][0].update(exercise_slug="DROP TABLE"), "exercise_slug"),
+        (lambda s: s["attempts"][0]["reps"][0].update(personal_score=1.5), "personal_score"),
+        (lambda s: s["attempts"][0]["reps"][0].update(quality_flags=["made_up"]), "quality_flags"),
+        (
+            lambda s: s["attempts"][0]["reps"][0].update(features={f"k{i}": 1.0 for i in range(65)}),
+            "features",
+        ),
+        (lambda s: s.update(video="base64..."), "video"),
+        (
+            lambda s: s["attempts"].append(
+                dict(f.attempt(1), reps=[dict(s["attempts"][0]["reps"][0], idx=0)])
+            ),
+            "sessions",
+        ),  # extra fields (e.g. raw media) are refused
+    ],
+)
+async def test_invalid_payloads_are_refused_with_field_details(client, patient, mutate, loc):
+    s = f.session()
+    mutate(s)
+    r = await client.post(f"/api/v1/patients/{patient.id}/sync", headers=patient.h, json={"sessions": [s]})
+    assert r.status_code == 422, r.text
+    err = r.json()["error"]
+    assert err["code"] == "validation_error" and err["message_key"] == "errors.validation_error"
+    assert any(loc in map(str, d["loc"]) for d in err["details"]), err["details"]
+
+
+async def test_red_flag_and_high_pain_create_alerts_inline_once(client, patient):
+    sc = f.symptom(pain=8, red_flags=["chest_pain"])
+    out = await sync(client, patient, {"symptom_checks": [sc]})
+    assert out["alerts_created"] == 2
+    again = await sync(client, patient, {"symptom_checks": [sc]})
+    assert again["alerts_created"] == 0
+    alerts = (
+        await client.get(f"/api/v1/patients/{patient.id}/alerts?open_only=true", headers=patient.h)
+    ).json()
+    kinds = sorted(a["kind"] for a in alerts)
+    assert kinds == ["high_pain", "red_flag"]
+    assert {a["severity"] for a in alerts} == {"urgent", "warning"}
+
+
+async def test_befast_assessment_creates_urgent_alert(client, patient):
+    out = await sync(
+        client, patient, {"assessments": [f.assessment(kind="befast", data={"positive": ["face"]})]}
+    )
+    assert out["alerts_created"] == 1
+
+
+async def test_calibration_range_must_be_ordered(client, patient):
+    r = await client.post(
+        f"/api/v1/patients/{patient.id}/sync",
+        headers=patient.h,
+        json={"calibrations": [f.calibration(values={"lo": 0.6, "hi": 0.2})]},
+    )
+    assert r.status_code == 422
+    await sync(
+        client,
+        patient,
+        {
+            "calibrations": [
+                f.calibration(
+                    recorded_at=(datetime.now(UTC) - timedelta(days=1)).isoformat(),
+                    values={"lo": 0.1, "hi": 0.5},
+                ),
+                f.calibration(values={"lo": 0.2, "hi": 0.7}),
+            ]
+        },
+    )
+    cals = (await client.get(f"/api/v1/patients/{patient.id}/calibrations", headers=patient.h)).json()
+    assert len(cals) == 1 and cals[0]["values"] == {"lo": 0.2, "hi": 0.7}
+
+
+async def test_sessions_pagination(client, patient):
+    base = datetime.now(UTC) - timedelta(days=2)
+    ss = [f.session(started=base + timedelta(minutes=i)) for i in range(7)]
+    await sync(client, patient, {"sessions": ss})
+    seen, cursor = [], None
+    while True:
+        q = f"?limit=3&cursor={cursor}" if cursor else "?limit=3"
+        page = (await client.get(f"/api/v1/patients/{patient.id}/sessions{q}", headers=patient.h)).json()
+        seen += [s["id"] for s in page["items"]]
+        cursor = page["next_cursor"]
+        if not cursor:
+            break
+    assert seen == [s["id"] for s in reversed(ss)]
+    bad = await client.get(f"/api/v1/patients/{patient.id}/sessions?cursor=nonsense", headers=patient.h)
+    assert bad.status_code == 422

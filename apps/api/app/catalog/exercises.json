@@ -1,0 +1,1457 @@
+[
+ {
+  "slug": "open_hand",
+  "version": 1,
+  "module": "hand",
+  "status": "live",
+  "title": {
+   "id": "Membuka telapak tangan",
+   "en": "Opening the hand"
+  },
+  "instruction": {
+   "id": "Kepalkan tangan pelan-pelan, lalu buka jari selebar yang nyaman.",
+   "en": "Make a gentle fist, then open your fingers as wide as is comfortable."
+  },
+  "signals": {
+   "close_up": "hand_openness",
+   "upper_body": "hand_openness"
+  },
+  "direction": 1,
+  "needs_hand": true,
+  "pose_landmarks": {
+   "left": [],
+   "right": []
+  },
+  "rep": {
+   "enter": 0.8,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 300,
+   "gapMs": 1000
+  },
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "cues": {
+   "start": {
+    "id": "Mulai dari kepalan tangan.",
+    "en": "Start with a fist."
+   },
+   "almost": {
+    "id": "Hampir! Coba buka sedikit lagi.",
+    "en": "Almost! Try opening a little more."
+   },
+   "good": {
+    "id": "Bagus sekali!",
+    "en": "Well done!"
+   },
+   "slow": {
+    "id": "Pelan-pelan saja.",
+    "en": "Nice and slow."
+   }
+  },
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "metrics": [
+   "reps",
+   "range",
+   "peak",
+   "duration",
+   "personal_score"
+  ],
+  "sources": [
+   "Upper-limb stroke exercise video dataset (491 clips, 4 exercises; references/datasets/upper-limb-exercise-videos)",
+   "hand_ai (therapist-demo calibration, hysteresis FSM)",
+   "HTV (exercise-definition schema)"
+  ]
+ },
+ {
+  "slug": "lift_wrist",
+  "version": 1,
+  "module": "hand",
+  "status": "live",
+  "title": {
+   "id": "Mengangkat pergelangan tangan",
+   "en": "Lifting the wrist"
+  },
+  "instruction": {
+   "id": "Letakkan lengan bawah di meja. Angkat punggung tangan ke atas, lalu turunkan.",
+   "en": "Rest your forearm on the table. Lift the back of your hand up, then lower it."
+  },
+  "signals": {
+   "close_up": "wrist_extension",
+   "upper_body": "wrist_extension"
+  },
+  "direction": 1,
+  "needs_hand": true,
+  "pose_landmarks": {
+   "left": [
+    11,
+    13,
+    15
+   ],
+   "right": [
+    12,
+    14,
+    16
+   ]
+  },
+  "rep": {
+   "enter": 0.8,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 300,
+   "gapMs": 1000
+  },
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "cues": {
+   "start": {
+    "id": "Lengan bawah tetap di meja.",
+    "en": "Keep your forearm on the table."
+   },
+   "almost": {
+    "id": "Hampir! Angkat sedikit lagi.",
+    "en": "Almost! Lift a little higher."
+   },
+   "good": {
+    "id": "Bagus!",
+    "en": "Good!"
+   },
+   "slow": {
+    "id": "Turunkan perlahan.",
+    "en": "Lower it slowly."
+   }
+  },
+  "safety": {
+   "id": "Jangan memaksa gerakan yang terasa sakit.",
+   "en": "Do not force a painful movement."
+  },
+  "seated": true,
+  "metrics": [
+   "reps",
+   "range",
+   "peak",
+   "duration",
+   "personal_score"
+  ],
+  "sources": [
+   "Upper-limb stroke exercise video dataset (491 clips, 4 exercises; references/datasets/upper-limb-exercise-videos)"
+  ]
+ },
+ {
+  "slug": "extend_elbow",
+  "version": 1,
+  "module": "upper_limb",
+  "status": "live",
+  "title": {
+   "id": "Meluruskan siku",
+   "en": "Extending the elbow"
+  },
+  "instruction": {
+   "id": "Tekuk siku, lalu luruskan lengan ke depan sejauh yang nyaman.",
+   "en": "Bend your elbow, then straighten your arm forward as far as is comfortable."
+  },
+  "signals": {
+   "upper_body": "elbow_angle",
+   "close_up": "hand_height"
+  },
+  "direction": 1,
+  "needs_hand": false,
+  "pose_landmarks": {
+   "left": [
+    11,
+    13,
+    15
+   ],
+   "right": [
+    12,
+    14,
+    16
+   ]
+  },
+  "rep": {
+   "enter": 0.8,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 250,
+   "gapMs": 1000
+  },
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 45
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "cues": {
+   "start": {
+    "id": "Duduk tegak, bahu rileks.",
+    "en": "Sit tall, shoulders relaxed."
+   },
+   "almost": {
+    "id": "Hampir lurus! Sedikit lagi.",
+    "en": "Almost straight! A little more."
+   },
+   "good": {
+    "id": "Lengan lurus, bagus!",
+    "en": "Arm straight, great!"
+   },
+   "slow": {
+    "id": "Kembali pelan-pelan.",
+    "en": "Come back slowly."
+   }
+  },
+  "safety": {
+   "id": "Duduk saat berlatih. Berhenti jika pusing.",
+   "en": "Stay seated. Stop if you feel dizzy."
+  },
+  "seated": true,
+  "metrics": [
+   "reps",
+   "range",
+   "peak",
+   "duration",
+   "personal_score"
+  ],
+  "sources": [
+   "Upper-limb stroke exercise video dataset (491 clips, 4 exercises; references/datasets/upper-limb-exercise-videos)",
+   "reach-and-rise (250 ms dwell rep cycle)"
+  ]
+ },
+ {
+  "slug": "lift_object",
+  "version": 1,
+  "module": "upper_limb",
+  "status": "live",
+  "title": {
+   "id": "Mengangkat benda ringan",
+   "en": "Lifting a light object"
+  },
+  "instruction": {
+   "id": "Pegang botol plastik kosong, angkat setinggi dada, lalu letakkan kembali.",
+   "en": "Hold an empty plastic bottle, lift it to chest height, then put it back."
+  },
+  "signals": {
+   "upper_body": "wrist_rise",
+   "close_up": "hand_height"
+  },
+  "direction": 1,
+  "needs_hand": true,
+  "pose_landmarks": {
+   "left": [
+    11,
+    13,
+    15
+   ],
+   "right": [
+    12,
+    14,
+    16
+   ]
+  },
+  "rep": {
+   "enter": 0.8,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 250,
+   "gapMs": 1200
+  },
+  "default_sets": {
+   "reps": 8,
+   "sets": 2,
+   "rest_sec": 45
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 4,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 8,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 12,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "cues": {
+   "start": {
+    "id": "Genggam botolnya dengan mantap.",
+    "en": "Hold the bottle firmly."
+   },
+   "almost": {
+    "id": "Hampir! Angkat sedikit lebih tinggi.",
+    "en": "Almost! Lift a little higher."
+   },
+   "good": {
+    "id": "Bagus, letakkan perlahan.",
+    "en": "Good, put it down gently."
+   },
+   "slow": {
+    "id": "Pelan saja, tidak perlu cepat.",
+    "en": "Take your time."
+   }
+  },
+  "safety": {
+   "id": "Gunakan benda kosong yang tidak pecah. Tetap duduk.",
+   "en": "Use an empty, unbreakable object. Stay seated."
+  },
+  "seated": true,
+  "metrics": [
+   "reps",
+   "range",
+   "peak",
+   "duration",
+   "personal_score"
+  ],
+  "sources": [
+   "Upper-limb stroke exercise video dataset (491 clips, 4 exercises; references/datasets/upper-limb-exercise-videos)"
+  ]
+ },
+ {
+  "slug": "finger_spread",
+  "version": 1,
+  "module": "hand",
+  "status": "planned",
+  "title": {
+   "id": "Merenggangkan jari",
+   "en": "Spreading the fingers"
+  },
+  "instruction": {
+   "id": "Rapatkan jari, lalu renggangkan selebar mungkin.",
+   "en": "Close your fingers together, then spread them wide."
+  },
+  "metrics": [
+   "spread_range",
+   "reps"
+  ],
+  "framing": [],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "HTV (finger-spread-close)",
+   "telerehab-hand-therapy (Open/Close)"
+  ]
+ },
+ {
+  "slug": "thumb_opposition",
+  "version": 1,
+  "module": "hand",
+  "status": "planned",
+  "title": {
+   "id": "Menyentuh ujung jari dengan ibu jari",
+   "en": "Thumb to each fingertip"
+  },
+  "instruction": {
+   "id": "Sentuhkan ibu jari ke tiap ujung jari, satu per satu.",
+   "en": "Touch your thumb to each fingertip in turn."
+  },
+  "metrics": [
+   "touch_accuracy",
+   "sequence_time"
+  ],
+  "framing": [],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "hand_ai",
+   "neuros-rehab (per-finger guidance)"
+  ]
+ },
+ {
+  "slug": "pinch_hold",
+  "version": 1,
+  "module": "hand",
+  "status": "planned",
+  "title": {
+   "id": "Mencubit dan menahan",
+   "en": "Pinch and hold"
+  },
+  "instruction": {
+   "id": "Cubit ibu jari dan telunjuk, tahan 3 detik.",
+   "en": "Pinch thumb and index finger, hold for 3 seconds."
+  },
+  "metrics": [
+   "hold_time",
+   "tremor"
+  ],
+  "framing": [],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "Therapeutic-Hand-Rehab-Game (dual-threshold pinch, EMA tremor damping)"
+  ]
+ },
+ {
+  "slug": "finger_tapping",
+  "version": 1,
+  "module": "hand",
+  "status": "planned",
+  "title": {
+   "id": "Mengetuk jari",
+   "en": "Finger tapping"
+  },
+  "instruction": {
+   "id": "Ketukkan telunjuk ke ibu jari secepat yang nyaman.",
+   "en": "Tap index finger to thumb as fast as is comfortable."
+  },
+  "metrics": [
+   "tap_rate",
+   "regularity"
+  ],
+  "framing": [],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "PRD M1"
+  ]
+ },
+ {
+  "slug": "shoulder_flexion",
+  "version": 1,
+  "module": "upper_limb",
+  "status": "planned",
+  "title": {
+   "id": "Mengangkat lengan ke depan",
+   "en": "Raising the arm forward"
+  },
+  "instruction": {
+   "id": "Angkat lengan lurus ke depan setinggi yang nyaman.",
+   "en": "Raise your straight arm forward as high as is comfortable."
+  },
+  "metrics": [
+   "shoulder_angle",
+   "trunk_lean"
+  ],
+  "framing": [
+   "upper_body"
+  ],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Duduk saat berlatih. Berhenti jika pusing.",
+   "en": "Stay seated. Stop if you feel dizzy."
+  },
+  "seated": true,
+  "sources": [
+   "Stroke_Rehab_System (exercise catalog)",
+   "rehabitation (12 definitions)"
+  ]
+ },
+ {
+  "slug": "shoulder_abduction",
+  "version": 1,
+  "module": "upper_limb",
+  "status": "planned",
+  "title": {
+   "id": "Mengangkat lengan ke samping",
+   "en": "Raising the arm to the side"
+  },
+  "instruction": {
+   "id": "Angkat lengan ke samping setinggi bahu.",
+   "en": "Raise your arm out to the side to shoulder height."
+  },
+  "metrics": [
+   "shoulder_angle",
+   "shoulder_hiking"
+  ],
+  "framing": [
+   "upper_body"
+  ],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Duduk saat berlatih. Berhenti jika pusing.",
+   "en": "Stay seated. Stop if you feel dizzy."
+  },
+  "seated": true,
+  "sources": [
+   "rehabitation",
+   "TRSP (compensation labels)"
+  ]
+ },
+ {
+  "slug": "reach_forward",
+  "version": 1,
+  "module": "upper_limb",
+  "status": "planned",
+  "title": {
+   "id": "Meraih ke depan",
+   "en": "Reaching forward"
+  },
+  "instruction": {
+   "id": "Raih ke depan seolah mengambil gelas, lalu kembali.",
+   "en": "Reach forward as if for a cup, then come back."
+  },
+  "metrics": [
+   "reach_distance",
+   "trunk_lean",
+   "smoothness"
+  ],
+  "framing": [
+   "upper_body"
+  ],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Duduk saat berlatih. Berhenti jika pusing.",
+   "en": "Stay seated. Stop if you feel dizzy."
+  },
+  "seated": true,
+  "sources": [
+   "reach-and-rise",
+   "CogniCare reach games"
+  ]
+ },
+ {
+  "slug": "hand_to_mouth",
+  "version": 1,
+  "module": "upper_limb",
+  "status": "planned",
+  "title": {
+   "id": "Tangan ke mulut",
+   "en": "Hand to mouth"
+  },
+  "instruction": {
+   "id": "Bawa tangan ke mulut seperti makan, lalu turunkan.",
+   "en": "Bring your hand to your mouth as if eating, then lower it."
+  },
+  "metrics": [
+   "elbow_angle",
+   "hand_mouth_distance"
+  ],
+  "framing": [
+   "upper_body"
+  ],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Duduk saat berlatih. Berhenti jika pusing.",
+   "en": "Stay seated. Stop if you feel dizzy."
+  },
+  "seated": true,
+  "sources": [
+   "Stroke_Rehab_System (hand_to_mouth)"
+  ]
+ },
+ {
+  "slug": "face_smile",
+  "version": 1,
+  "module": "face",
+  "status": "planned",
+  "title": {
+   "id": "Tersenyum lebar",
+   "en": "Big smile"
+  },
+  "instruction": {
+   "id": "Tersenyum lebar, tahan 3 detik, lalu santai.",
+   "en": "Smile widely, hold for 3 seconds, then relax."
+  },
+  "metrics": [
+   "mouth_asymmetry",
+   "blendshape_smile"
+  ],
+  "framing": [
+   "face"
+  ],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "Facial-Stroke-Recognition (asymmetry features, quality guard)",
+   "neuros-rehab (mouth exercises)"
+  ]
+ },
+ {
+  "slug": "face_eyebrows",
+  "version": 1,
+  "module": "face",
+  "status": "planned",
+  "title": {
+   "id": "Mengangkat alis",
+   "en": "Raising the eyebrows"
+  },
+  "instruction": {
+   "id": "Angkat kedua alis setinggi mungkin, lalu turunkan.",
+   "en": "Raise both eyebrows as high as you can, then relax."
+  },
+  "metrics": [
+   "brow_asymmetry"
+  ],
+  "framing": [
+   "face"
+  ],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "Facial-Stroke-Recognition",
+   "FP-codebase"
+  ]
+ },
+ {
+  "slug": "face_close_eyes",
+  "version": 1,
+  "module": "face",
+  "status": "planned",
+  "title": {
+   "id": "Memejamkan mata rapat",
+   "en": "Closing the eyes tightly"
+  },
+  "instruction": {
+   "id": "Pejamkan mata serapat mungkin, lalu buka.",
+   "en": "Close your eyes tightly, then open them."
+  },
+  "metrics": [
+   "eye_closure_asymmetry"
+  ],
+  "framing": [
+   "face"
+  ],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "Facial-Stroke-Recognition"
+  ]
+ },
+ {
+  "slug": "face_puff_cheeks",
+  "version": 1,
+  "module": "face",
+  "status": "planned",
+  "title": {
+   "id": "Menggembungkan pipi",
+   "en": "Puffing the cheeks"
+  },
+  "instruction": {
+   "id": "Gembungkan pipi dan tahan udara 3 detik.",
+   "en": "Puff your cheeks and hold the air for 3 seconds."
+  },
+  "metrics": [
+   "cheek_asymmetry",
+   "hold_time"
+  ],
+  "framing": [
+   "face"
+  ],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "PRD M3"
+  ]
+ },
+ {
+  "slug": "speech_vowel",
+  "version": 1,
+  "module": "speech",
+  "status": "planned",
+  "title": {
+   "id": "Mengucap \"aaa\" panjang",
+   "en": "Long \"aaa\""
+  },
+  "instruction": {
+   "id": "Tarik napas, lalu ucapkan \"aaa\" selama mungkin.",
+   "en": "Take a breath, then say \"aaa\" for as long as you can."
+  },
+  "metrics": [
+   "max_phonation_time",
+   "loudness_stability"
+  ],
+  "framing": [],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "BM-SPEECH-1 acoustic features",
+   "dysarthria-main"
+  ]
+ },
+ {
+  "slug": "speech_pataka",
+  "version": 1,
+  "module": "speech",
+  "status": "planned",
+  "title": {
+   "id": "Mengucap \"pa-ta-ka\"",
+   "en": "Saying \"pa-ta-ka\""
+  },
+  "instruction": {
+   "id": "Ucapkan \"pa-ta-ka\" berulang secepat dan sejelas mungkin.",
+   "en": "Repeat \"pa-ta-ka\" as fast and clearly as you can."
+  },
+  "metrics": [
+   "ddk_rate",
+   "ddk_regularity"
+  ],
+  "framing": [],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "PRD M4",
+   "asr-dysarthria"
+  ]
+ },
+ {
+  "slug": "speech_phrase",
+  "version": 1,
+  "module": "speech",
+  "status": "planned",
+  "title": {
+   "id": "Kalimat bermakna",
+   "en": "Meaningful phrase"
+  },
+  "instruction": {
+   "id": "Ucapkan kalimat di layar, misalnya \"aku sayang kamu\".",
+   "en": "Say the phrase on screen, e.g. \"I love you\"."
+  },
+  "metrics": [
+   "phrase_accuracy",
+   "unclear_words"
+  ],
+  "framing": [],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "10_IDEATION_DECISIONS (target-phrase practice)",
+   "BM-PHRASE-1 plan"
+  ]
+ },
+ {
+  "slug": "cog_pattern_memory",
+  "version": 1,
+  "module": "cognition",
+  "status": "planned",
+  "title": {
+   "id": "Mengingat pola",
+   "en": "Pattern memory"
+  },
+  "instruction": {
+   "id": "Perhatikan kotak yang menyala, lalu sentuh dengan urutan yang sama.",
+   "en": "Watch the lit squares, then tap them in the same order."
+  },
+  "metrics": [
+   "span",
+   "accuracy",
+   "reaction_ms"
+  ],
+  "framing": [],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "freefocusgames",
+   "CogniCare"
+  ]
+ },
+ {
+  "slug": "cog_visual_search",
+  "version": 1,
+  "module": "cognition",
+  "status": "planned",
+  "title": {
+   "id": "Mencari gambar",
+   "en": "Finding the picture"
+  },
+  "instruction": {
+   "id": "Temukan gambar yang sama dengan contoh.",
+   "en": "Find the picture that matches the example."
+  },
+  "metrics": [
+   "accuracy",
+   "reaction_ms"
+  ],
+  "framing": [],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "freefocusgames"
+  ]
+ },
+ {
+  "slug": "cog_daily_sequence",
+  "version": 1,
+  "module": "cognition",
+  "status": "planned",
+  "title": {
+   "id": "Urutan kegiatan sehari-hari",
+   "en": "Daily task order"
+  },
+  "instruction": {
+   "id": "Susun langkah membuat teh sesuai urutan.",
+   "en": "Put the steps for making tea in order."
+  },
+  "metrics": [
+   "accuracy",
+   "errors"
+  ],
+  "framing": [],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "PRD M5"
+  ]
+ },
+ {
+  "slug": "mirror_open_hand",
+  "version": 1,
+  "module": "mirror",
+  "status": "planned",
+  "title": {
+   "id": "Terapi cermin: membuka tangan",
+   "en": "Mirror therapy: opening the hand"
+  },
+  "instruction": {
+   "id": "Gerakkan tangan yang sehat; layar menampilkannya sebagai tangan yang sakit.",
+   "en": "Move your healthy hand; the screen shows it as your affected hand."
+  },
+  "metrics": [
+   "reps",
+   "session_minutes"
+  ],
+  "framing": [
+   "close_up"
+  ],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "mirror-therapy",
+   "mirror-hand"
+  ]
+ },
+ {
+  "slug": "adl_cup_to_mouth",
+  "version": 1,
+  "module": "adl",
+  "status": "planned",
+  "title": {
+   "id": "Membawa gelas ke mulut",
+   "en": "Cup to mouth"
+  },
+  "instruction": {
+   "id": "Ambil gelas plastik kosong, bawa ke mulut, lalu letakkan kembali.",
+   "en": "Pick up an empty plastic cup, bring it to your mouth, then put it back."
+  },
+  "metrics": [
+   "phase_times",
+   "hand_mouth_distance"
+  ],
+  "framing": [
+   "upper_body"
+  ],
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "safety": {
+   "id": "Duduk saat berlatih. Berhenti jika pusing.",
+   "en": "Stay seated. Stop if you feel dizzy."
+  },
+  "seated": true,
+  "sources": [
+   "PRD M12"
+  ]
+ }
+]

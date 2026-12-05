@@ -6,6 +6,7 @@ x-api-env: &api-env
   REGAIN_REDIS_URL: redis://redis:6379/0
   REGAIN_CORS_ORIGINS: '["https://localhost"]'
   REGAIN_LOG_LEVEL: ${REGAIN_LOG_LEVEL:-INFO}
+  REGAIN_SEED_DEMO: ${REGAIN_SEED_DEMO:-false}
 
 services:
   db:

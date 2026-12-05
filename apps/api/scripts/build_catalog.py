@@ -1,0 +1,386 @@
+"""Builds app/catalog/exercises.json (the seeded exercise catalog). Edit here, run, commit both.
+
+Live definitions mirror packages/vision/src/exercises.ts exactly (a test checks this); planned ones describe the
+exercises PRD modules M1–M6/M12 will run, with their sources (reference repos used with owner permission, datasets).
+Usage: python scripts/build_catalog.py
+"""
+
+import json
+from pathlib import Path
+
+L = lambda i, e: {"id": i, "en": e}  # noqa: E731
+ARM = {"left": [11, 13, 15], "right": [12, 14, 16]}
+HAND_ONLY = {"left": [], "right": []}
+DS = "Upper-limb stroke exercise video dataset (491 clips, 4 exercises; references/datasets/upper-limb-exercise-videos)"
+STOP_PAIN = L("Berhenti jika terasa nyeri tajam.", "Stop if you feel sharp pain.")
+SEATED = L("Duduk saat berlatih. Berhenti jika pusing.", "Stay seated. Stop if you feel dizzy.")
+
+
+def levels(reps):
+    return [
+        {"level": 1, "reps": max(4, reps - 4), "sets": 1, "target_fraction": 0.6},
+        {"level": 2, "reps": reps, "sets": 2, "target_fraction": 0.8},
+        {"level": 3, "reps": reps + 4, "sets": 3, "target_fraction": 0.9},
+    ]
+
+
+def live(slug, module, title, instruction, signals, rep, sets, cues, safety, pose, needs_hand, sources):
+    return dict(
+        slug=slug,
+        version=1,
+        module=module,
+        status="live",
+        title=title,
+        instruction=instruction,
+        signals=signals,
+        direction=1,
+        needs_hand=needs_hand,
+        pose_landmarks=pose,
+        rep=rep,
+        default_sets=sets,
+        levels=levels(sets["reps"]),
+        cues=cues,
+        safety=safety,
+        seated=True,
+        metrics=["reps", "range", "peak", "duration", "personal_score"],
+        sources=sources,
+    )
+
+
+def planned(slug, module, title, instruction, metrics, sources, safety=STOP_PAIN, seated=True, framing=None):
+    return dict(
+        slug=slug,
+        version=1,
+        module=module,
+        status="planned",
+        title=title,
+        instruction=instruction,
+        metrics=metrics,
+        framing=framing or [],
+        default_sets={"reps": 10, "sets": 2, "rest_sec": 30},
+        levels=levels(10),
+        safety=safety,
+        seated=seated,
+        sources=sources,
+    )
+
+
+EX = [
+    live(
+        "open_hand",
+        "hand",
+        L("Membuka telapak tangan", "Opening the hand"),
+        L(
+            "Kepalkan tangan pelan-pelan, lalu buka jari selebar yang nyaman.",
+            "Make a gentle fist, then open your fingers as wide as is comfortable.",
+        ),
+        {"close_up": "hand_openness", "upper_body": "hand_openness"},
+        {"enter": 0.8, "exit": 0.3, "start": 0.2, "dwellMs": 300, "gapMs": 1000},
+        {"reps": 10, "sets": 2, "rest_sec": 30},
+        {
+            "start": L("Mulai dari kepalan tangan.", "Start with a fist."),
+            "almost": L("Hampir! Coba buka sedikit lagi.", "Almost! Try opening a little more."),
+            "good": L("Bagus sekali!", "Well done!"),
+            "slow": L("Pelan-pelan saja.", "Nice and slow."),
+        },
+        STOP_PAIN,
+        HAND_ONLY,
+        True,
+        [DS, "hand_ai (therapist-demo calibration, hysteresis FSM)", "HTV (exercise-definition schema)"],
+    ),
+    live(
+        "lift_wrist",
+        "hand",
+        L("Mengangkat pergelangan tangan", "Lifting the wrist"),
+        L(
+            "Letakkan lengan bawah di meja. Angkat punggung tangan ke atas, lalu turunkan.",
+            "Rest your forearm on the table. Lift the back of your hand up, then lower it.",
+        ),
+        {"close_up": "wrist_extension", "upper_body": "wrist_extension"},
+        {"enter": 0.8, "exit": 0.3, "start": 0.2, "dwellMs": 300, "gapMs": 1000},
+        {"reps": 10, "sets": 2, "rest_sec": 30},
+        {
+            "start": L("Lengan bawah tetap di meja.", "Keep your forearm on the table."),
+            "almost": L("Hampir! Angkat sedikit lagi.", "Almost! Lift a little higher."),
+            "good": L("Bagus!", "Good!"),
+            "slow": L("Turunkan perlahan.", "Lower it slowly."),
+        },
+        L("Jangan memaksa gerakan yang terasa sakit.", "Do not force a painful movement."),
+        ARM,
+        True,
+        [DS],
+    ),
+    live(
+        "extend_elbow",
+        "upper_limb",
+        L("Meluruskan siku", "Extending the elbow"),
+        L(
+            "Tekuk siku, lalu luruskan lengan ke depan sejauh yang nyaman.",
+            "Bend your elbow, then straighten your arm forward as far as is comfortable.",
+        ),
+        {"upper_body": "elbow_angle", "close_up": "hand_height"},
+        {"enter": 0.8, "exit": 0.3, "start": 0.2, "dwellMs": 250, "gapMs": 1000},
+        {"reps": 10, "sets": 2, "rest_sec": 45},
+        {
+            "start": L("Duduk tegak, bahu rileks.", "Sit tall, shoulders relaxed."),
+            "almost": L("Hampir lurus! Sedikit lagi.", "Almost straight! A little more."),
+            "good": L("Lengan lurus, bagus!", "Arm straight, great!"),
+            "slow": L("Kembali pelan-pelan.", "Come back slowly."),
+        },
+        SEATED,
+        ARM,
+        False,
+        [DS, "reach-and-rise (250 ms dwell rep cycle)"],
+    ),
+    live(
+        "lift_object",
+        "upper_limb",
+        L("Mengangkat benda ringan", "Lifting a light object"),
+        L(
+            "Pegang botol plastik kosong, angkat setinggi dada, lalu letakkan kembali.",
+            "Hold an empty plastic bottle, lift it to chest height, then put it back.",
+        ),
+        {"upper_body": "wrist_rise", "close_up": "hand_height"},
+        {"enter": 0.8, "exit": 0.3, "start": 0.2, "dwellMs": 250, "gapMs": 1200},
+        {"reps": 8, "sets": 2, "rest_sec": 45},
+        {
+            "start": L("Genggam botolnya dengan mantap.", "Hold the bottle firmly."),
+            "almost": L("Hampir! Angkat sedikit lebih tinggi.", "Almost! Lift a little higher."),
+            "good": L("Bagus, letakkan perlahan.", "Good, put it down gently."),
+            "slow": L("Pelan saja, tidak perlu cepat.", "Take your time."),
+        },
+        L(
+            "Gunakan benda kosong yang tidak pecah. Tetap duduk.",
+            "Use an empty, unbreakable object. Stay seated.",
+        ),
+        ARM,
+        True,
+        [DS],
+    ),
+    # M1 hand (planned)
+    planned(
+        "finger_spread",
+        "hand",
+        L("Merenggangkan jari", "Spreading the fingers"),
+        L(
+            "Rapatkan jari, lalu renggangkan selebar mungkin.",
+            "Close your fingers together, then spread them wide.",
+        ),
+        ["spread_range", "reps"],
+        ["HTV (finger-spread-close)", "telerehab-hand-therapy (Open/Close)"],
+    ),
+    planned(
+        "thumb_opposition",
+        "hand",
+        L("Menyentuh ujung jari dengan ibu jari", "Thumb to each fingertip"),
+        L(
+            "Sentuhkan ibu jari ke tiap ujung jari, satu per satu.",
+            "Touch your thumb to each fingertip in turn.",
+        ),
+        ["touch_accuracy", "sequence_time"],
+        ["hand_ai", "neuros-rehab (per-finger guidance)"],
+    ),
+    planned(
+        "pinch_hold",
+        "hand",
+        L("Mencubit dan menahan", "Pinch and hold"),
+        L("Cubit ibu jari dan telunjuk, tahan 3 detik.", "Pinch thumb and index finger, hold for 3 seconds."),
+        ["hold_time", "tremor"],
+        ["Therapeutic-Hand-Rehab-Game (dual-threshold pinch, EMA tremor damping)"],
+    ),
+    planned(
+        "finger_tapping",
+        "hand",
+        L("Mengetuk jari", "Finger tapping"),
+        L(
+            "Ketukkan telunjuk ke ibu jari secepat yang nyaman.",
+            "Tap index finger to thumb as fast as is comfortable.",
+        ),
+        ["tap_rate", "regularity"],
+        ["PRD M1"],
+    ),
+    # M2 upper limb (planned)
+    planned(
+        "shoulder_flexion",
+        "upper_limb",
+        L("Mengangkat lengan ke depan", "Raising the arm forward"),
+        L(
+            "Angkat lengan lurus ke depan setinggi yang nyaman.",
+            "Raise your straight arm forward as high as is comfortable.",
+        ),
+        ["shoulder_angle", "trunk_lean"],
+        ["Stroke_Rehab_System (exercise catalog)", "rehabitation (12 definitions)"],
+        SEATED,
+        framing=["upper_body"],
+    ),
+    planned(
+        "shoulder_abduction",
+        "upper_limb",
+        L("Mengangkat lengan ke samping", "Raising the arm to the side"),
+        L("Angkat lengan ke samping setinggi bahu.", "Raise your arm out to the side to shoulder height."),
+        ["shoulder_angle", "shoulder_hiking"],
+        ["rehabitation", "TRSP (compensation labels)"],
+        SEATED,
+        framing=["upper_body"],
+    ),
+    planned(
+        "reach_forward",
+        "upper_limb",
+        L("Meraih ke depan", "Reaching forward"),
+        L(
+            "Raih ke depan seolah mengambil gelas, lalu kembali.",
+            "Reach forward as if for a cup, then come back.",
+        ),
+        ["reach_distance", "trunk_lean", "smoothness"],
+        ["reach-and-rise", "CogniCare reach games"],
+        SEATED,
+        framing=["upper_body"],
+    ),
+    planned(
+        "hand_to_mouth",
+        "upper_limb",
+        L("Tangan ke mulut", "Hand to mouth"),
+        L(
+            "Bawa tangan ke mulut seperti makan, lalu turunkan.",
+            "Bring your hand to your mouth as if eating, then lower it.",
+        ),
+        ["elbow_angle", "hand_mouth_distance"],
+        ["Stroke_Rehab_System (hand_to_mouth)"],
+        SEATED,
+        framing=["upper_body"],
+    ),
+    # M3 face (planned)
+    planned(
+        "face_smile",
+        "face",
+        L("Tersenyum lebar", "Big smile"),
+        L("Tersenyum lebar, tahan 3 detik, lalu santai.", "Smile widely, hold for 3 seconds, then relax."),
+        ["mouth_asymmetry", "blendshape_smile"],
+        ["Facial-Stroke-Recognition (asymmetry features, quality guard)", "neuros-rehab (mouth exercises)"],
+        framing=["face"],
+    ),
+    planned(
+        "face_eyebrows",
+        "face",
+        L("Mengangkat alis", "Raising the eyebrows"),
+        L(
+            "Angkat kedua alis setinggi mungkin, lalu turunkan.",
+            "Raise both eyebrows as high as you can, then relax.",
+        ),
+        ["brow_asymmetry"],
+        ["Facial-Stroke-Recognition", "FP-codebase"],
+        framing=["face"],
+    ),
+    planned(
+        "face_close_eyes",
+        "face",
+        L("Memejamkan mata rapat", "Closing the eyes tightly"),
+        L("Pejamkan mata serapat mungkin, lalu buka.", "Close your eyes tightly, then open them."),
+        ["eye_closure_asymmetry"],
+        ["Facial-Stroke-Recognition"],
+        framing=["face"],
+    ),
+    planned(
+        "face_puff_cheeks",
+        "face",
+        L("Menggembungkan pipi", "Puffing the cheeks"),
+        L("Gembungkan pipi dan tahan udara 3 detik.", "Puff your cheeks and hold the air for 3 seconds."),
+        ["cheek_asymmetry", "hold_time"],
+        ["PRD M3"],
+        framing=["face"],
+    ),
+    # M4 speech (planned)
+    planned(
+        "speech_vowel",
+        "speech",
+        L('Mengucap "aaa" panjang', 'Long "aaa"'),
+        L(
+            'Tarik napas, lalu ucapkan "aaa" selama mungkin.',
+            'Take a breath, then say "aaa" for as long as you can.',
+        ),
+        ["max_phonation_time", "loudness_stability"],
+        ["BM-SPEECH-1 acoustic features", "dysarthria-main"],
+    ),
+    planned(
+        "speech_pataka",
+        "speech",
+        L('Mengucap "pa-ta-ka"', 'Saying "pa-ta-ka"'),
+        L(
+            'Ucapkan "pa-ta-ka" berulang secepat dan sejelas mungkin.',
+            'Repeat "pa-ta-ka" as fast and clearly as you can.',
+        ),
+        ["ddk_rate", "ddk_regularity"],
+        ["PRD M4", "asr-dysarthria"],
+    ),
+    planned(
+        "speech_phrase",
+        "speech",
+        L("Kalimat bermakna", "Meaningful phrase"),
+        L(
+            'Ucapkan kalimat di layar, misalnya "aku sayang kamu".',
+            'Say the phrase on screen, e.g. "I love you".',
+        ),
+        ["phrase_accuracy", "unclear_words"],
+        ["10_IDEATION_DECISIONS (target-phrase practice)", "BM-PHRASE-1 plan"],
+    ),
+    # M5 cognition (planned)
+    planned(
+        "cog_pattern_memory",
+        "cognition",
+        L("Mengingat pola", "Pattern memory"),
+        L(
+            "Perhatikan kotak yang menyala, lalu sentuh dengan urutan yang sama.",
+            "Watch the lit squares, then tap them in the same order.",
+        ),
+        ["span", "accuracy", "reaction_ms"],
+        ["freefocusgames", "CogniCare"],
+    ),
+    planned(
+        "cog_visual_search",
+        "cognition",
+        L("Mencari gambar", "Finding the picture"),
+        L("Temukan gambar yang sama dengan contoh.", "Find the picture that matches the example."),
+        ["accuracy", "reaction_ms"],
+        ["freefocusgames"],
+    ),
+    planned(
+        "cog_daily_sequence",
+        "cognition",
+        L("Urutan kegiatan sehari-hari", "Daily task order"),
+        L("Susun langkah membuat teh sesuai urutan.", "Put the steps for making tea in order."),
+        ["accuracy", "errors"],
+        ["PRD M5"],
+    ),
+    # M6 mirror (planned)
+    planned(
+        "mirror_open_hand",
+        "mirror",
+        L("Terapi cermin: membuka tangan", "Mirror therapy: opening the hand"),
+        L(
+            "Gerakkan tangan yang sehat; layar menampilkannya sebagai tangan yang sakit.",
+            "Move your healthy hand; the screen shows it as your affected hand.",
+        ),
+        ["reps", "session_minutes"],
+        ["mirror-therapy", "mirror-hand"],
+        framing=["close_up"],
+    ),
+    # M12 ADL (planned)
+    planned(
+        "adl_cup_to_mouth",
+        "adl",
+        L("Membawa gelas ke mulut", "Cup to mouth"),
+        L(
+            "Ambil gelas plastik kosong, bawa ke mulut, lalu letakkan kembali.",
+            "Pick up an empty plastic cup, bring it to your mouth, then put it back.",
+        ),
+        ["phase_times", "hand_mouth_distance"],
+        ["PRD M12"],
+        SEATED,
+        framing=["upper_body"],
+    ),
+]
+
+if __name__ == "__main__":
+    out = Path(__file__).resolve().parents[1] / "app/catalog/exercises.json"
+    out.write_text(json.dumps(EX, ensure_ascii=False, indent=1) + "\n")
+    print(f"wrote {len(EX)} exercises -> {out}")

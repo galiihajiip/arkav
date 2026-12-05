@@ -19,6 +19,10 @@
 
 	@api path /api/* /health /ready
 	handle @api {
+		# Also enforced by the API (413 payload_too_large); chunked bodies without Content-Length stop here.
+		request_body {
+			max_size 4MB
+		}
 		reverse_proxy api:8000
 	}
 

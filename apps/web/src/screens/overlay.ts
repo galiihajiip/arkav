@@ -28,3 +28,25 @@ export function drawOverlay(c: HTMLCanvasElement, v: HTMLVideoElement, f: Frame 
   }
   for (const h of f.hands) if (h) for (const [a, b] of HAND_EDGES) edge(h[a]!, h[b]!, "rgba(0,230,180,0.95)");
 }
+
+/**
+ * Face overlay for the mirror view: the eye line, the mouth-corner line and the face midline. When the two lines tilt
+ * against each other the asymmetry is visible at a glance (therapist explainability, no numbers on the patient's video).
+ */
+export function drawFaceOverlay(c: HTMLCanvasElement, v: HTMLVideoElement, face: { points: readonly (readonly [number, number])[] } | null) {
+  const ctx = c.getContext("2d");
+  if (!ctx) return;
+  const W = (c.width = c.clientWidth * devicePixelRatio);
+  const H = (c.height = c.clientHeight * devicePixelRatio);
+  ctx.clearRect(0, 0, W, H);
+  if (!face || !v.videoWidth) return;
+  const s = Math.max(W / v.videoWidth, H / v.videoHeight);
+  const ox = (W - v.videoWidth * s) / 2, oy = (H - v.videoHeight * s) / 2;
+  const P = (i: number) => { const p = face.points[i]!; return [ox + p[0] * v.videoWidth * s, oy + p[1] * v.videoHeight * s] as const; };
+  ctx.lineWidth = Math.max(3, 3 * devicePixelRatio);
+  ctx.lineCap = "round";
+  const line = (a: number, b: number, color: string) => { ctx.strokeStyle = color; ctx.beginPath(); ctx.moveTo(...P(a)); ctx.lineTo(...P(b)); ctx.stroke(); };
+  line(33, 263, "rgba(0,230,180,0.95)");   // eyes (outer corners)
+  line(61, 291, "rgba(255,200,0,0.95)");   // mouth corners
+  line(10, 152, "rgba(255,255,255,0.6)");  // midline (forehead to chin)
+}

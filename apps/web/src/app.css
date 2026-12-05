@@ -334,3 +334,6 @@ audio { width: 100%; min-height: var(--tap-min); }
 .game-bubble span { width: 70%; height: 70%; border-radius: 50%; background: rgb(111 209 181 / 0.6); transition: transform 80ms linear; }
 .exemplar { margin: 0; display: grid; gap: var(--space-1); }
 .exemplar video { width: 100%; max-width: 32rem; border-radius: var(--radius-md); background: #000; }
+.face-meter { display: grid; gap: 0.25rem; margin-bottom: 0.5rem; font-weight: var(--fw-bold); text-shadow: 0 2px 6px #000; }
+.face-meter .meter { border-color: #fff; background: rgb(255 255 255 / 0.2); }
+.face-meter .meter-fill { background: var(--stage-accent); }

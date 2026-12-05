@@ -5984,7 +5984,8 @@
      "high_pain",
      "inactivity",
      "performance_drop",
-     "befast"
+     "befast",
+     "face_change"
     ],
     "title": "AlertKind"
    },

@@ -17,14 +17,15 @@ and develop their work (evidence: `docs/permissions/`). Third-party datasets and
 | Therapeutic-Hand-Rehab-Game-main | repo owner | see LICENSES.md | Owner permission | Dual-threshold pinch hysteresis and EMA cursor tremor damping, ported to `CatchGame` (`packages/vision/src/games.ts`) |
 | rehab-glove-trainer-main | repo owner | see LICENSES.md | Owner permission | Healthy-hand reference averaged over takes (`ReferenceRecorder`) |
 | telerehab-hand-therapy-main | repo owner | see LICENSES.md | Owner permission | Open/close and Butterfly Garden designs inspired `BloomGame`/`CatchGame` (original visuals); per-patient range calibration |
-| neuros-rehab-main | repo owner | see LICENSES.md | Owner permission | Finger curl from joint angles (`handMath.ts` adapted in `packages/vision/src/hand.ts`); per-finger guidance from the healthy hand (`reference.ts`, `HandDiagram`) |
-| Facial-Stroke-Recognition-main (StrokeCare AI) | repo owner | see LICENSES.md | Owner permission | Face quality guard and asymmetry features (catalog: face_* exercises, planned Block 10) |
-| FP-codebase-repo-main | repo owner | see LICENSES.md | Owner permission | LOSO evaluation protocol; eyebrow exercise source |
+| neuros-rehab-main | repo owner | see LICENSES.md | Owner permission | Finger curl from joint angles (`handMath.ts` adapted in `packages/vision/src/hand.ts`); per-finger guidance from the healthy hand (`reference.ts`, `HandDiagram`); mouth exercise ideas (smile, lips to the side; Block 10) |
+| Facial-Stroke-Recognition-main (StrokeCare AI) | repo owner | see LICENSES.md | Owner permission | Face quality guard (blur, light, head pose, several faces) and eye/brow/mouth asymmetry features, ported to `packages/vision/src/face.ts` and `ml/bench/face_features.py` (Block 10); its bundled Kaggle image set used for BM-FACE-1 |
+| FP-codebase-repo-main | repo owner | see LICENSES.md | Owner permission | LOSO evaluation protocol; eyebrow exercise source (`face_eyebrows`, Block 10) |
 | freefocusgames-main, CogniCare (game-based-rehab-system-main) | repo owners | see LICENSES.md | Owner permission | Cognition game designs (catalog: cog_pattern_memory, cog_visual_search) |
 | mirror-therapy-main, mirror-hand-main | repo owners | see LICENSES.md | Owner permission | Mirror-therapy mode design (catalog: mirror_open_hand) |
 | dysarthria-main, asr-dysarthria-main | repo owners | see LICENSES.md | Owner permission | Speaker-level evaluation protocol; speech task ideas (catalog: speech_vowel, speech_pataka) |
 | stroke-compensation-transfer-eval-main | repo owner | see LICENSES.md | Owner permission | Compensation evaluation protocol reproduced in BM-PERS-1 (Block 03) |
-| MediaPipe Tasks (`@mediapipe/tasks-vision` 1.3.0, `mediapipe` 1.3.0, official .task models) | Google | Apache-2.0 | Licence | On-device hand/pose/face landmarks (ADR-0002) |
+| MediaPipe Tasks (`@mediapipe/tasks-vision` 1.3.0, `mediapipe` 1.3.0, official .task models) | Google | Apache-2.0 | Licence | On-device hand/pose/face landmarks and face blendshapes (`face_landmarker.task`, Block 10; ADR-0002) |
+| Annotated Facial Images for Stroke Classification (Kaggle) | dataset author (Elhanashy) | CC BY-SA 4.0 | Licence (attribution, share-alike for the data) | BM-FACE-1 benchmark (Block 10); 6-photo landmark parity fixture (numbers only) |
 | Upper-limb stroke exercise video dataset | dataset authors | see `docs/audit/DATASETS.md` (licence to be confirmed) | Team download | Benchmark (Block 03), golden test fixtures (derived landmarks only), catalog sources for the 4 live exercises |
 
 ## Libraries and assets in the PWA (Block 06)

@@ -80,4 +80,21 @@ async def for_assessment(
                 {"positive": [str(p)[:40] for p in positive][:10], "assessment_id": str(a_id)},
             )
         )
+    if kind == "face" and data.get("level") == "much_different":
+        # The face check never diagnoses; a large change from the person's own baseline is surfaced to the
+        # care team as urgent, the same way a positive BE-FAST answer is, because facial droop is time-critical.
+        drivers = data.get("drivers")
+        return int(
+            await create_alert(
+                db,
+                patient_id,
+                AlertKind.face_change,
+                Severity.urgent,
+                f"face:{a_id}",
+                {
+                    "drivers": [str(d)[:40] for d in drivers][:5] if isinstance(drivers, list) else [],
+                    "assessment_id": str(a_id),
+                },
+            )
+        )
     return 0

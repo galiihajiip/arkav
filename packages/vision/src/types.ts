@@ -18,4 +18,6 @@ export interface Frame {
   /** Up to two hands, each 21 points; slot order as returned by the detector. */
   hands: [(readonly P2[]) | null, (readonly P2[]) | null];
   handedness?: [("Left" | "Right") | null, ("Left" | "Right") | null];
+  /** Face Landmarker output (face module). */
+  face?: import("./face").FaceObs | null;
 }

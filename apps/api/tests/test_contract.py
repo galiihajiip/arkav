@@ -40,7 +40,7 @@ def test_live_catalog_matches_vision_package():
     for ex in bundled():
         if (
             ex["status"] == "live"
-            and ex.get("kind") != "game"
+            and ex.get("kind") not in ("game", "face")
             and ex["version"] >= latest.get(ex["slug"], {}).get("version", 0)
         ):
             latest[ex["slug"]] = ex
@@ -51,3 +51,21 @@ def test_live_catalog_matches_vision_package():
         assert ex["signals"] == e["signals"], slug
         assert ex["rep"] == e["rep"], slug
         assert ex["title"] == e["title"] and ex["instruction"] == e["instruction"], slug
+
+
+def test_live_face_catalog_matches_vision_package():
+    """Block 10: live face exercises = packages/vision FACE_MOVES (blendshapes, repetition rule, version)."""
+    snap = (
+        ROOT.parents[1] / "packages/vision/test/fixtures/face_moves.snapshot.json"
+        if len(ROOT.parents) > 1
+        else Path("/nonexistent")
+    )
+    if not snap.exists():
+        pytest.skip("packages/ not mounted (container run); checked in CI")
+    engine = {m["id"]: m for m in json.loads(snap.read_text())}
+    live = {ex["slug"]: ex for ex in bundled() if ex["status"] == "live" and ex.get("kind") == "face"}
+    assert set(live) == set(engine)
+    for slug, ex in live.items():
+        m = engine[slug]
+        assert (ex["version"], ex["rep"]) == (m["version"], m["rep"]), slug
+        assert ex["blendshapes"] == {"left": m["left"], "right": m["right"]}, slug

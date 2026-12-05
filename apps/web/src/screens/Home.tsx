@@ -1,6 +1,6 @@
 import { api, ApiError, unwrap, type Schemas } from "@regain/api-client";
 import { exerciseById } from "@regain/vision";
-import { AlertTriangle, Check, Download, Gamepad2, Link2, Play, UserPlus } from "lucide-react";
+import { AlertTriangle, Check, Download, Gamepad2, Link2, Play, ScanFace, UserPlus } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useAuth, useT } from "../app/context";
 import { href, navigate } from "../app/router";
@@ -72,6 +72,7 @@ export function PatientHome() {
                 <span className="plan-dose">{t("home.dose", { sets: i.sets, reps: i.reps })}</span>
                 {def ? <LinkButton href={href("exercise", {}, { ex: i.slug, ...i.query })} icon={Play}>{t("home.do")}</LinkButton>
                   : i.slug.startsWith("game_") ? <LinkButton href={href("games", {}, { g: i.slug.slice(5), ...(i.query?.amp ? { amp: i.query.amp } : {}) })} icon={Play}>{t("home.play")}</LinkButton>
+                  : i.slug.startsWith("face_") ? <LinkButton href={href("face", {}, { mode: "exercise", move: i.slug })} icon={Play}>{t("home.do")}</LinkButton>
                   : <span className="muted">{t("home.comingSoon")}</span>}
               </li>
             );
@@ -85,6 +86,9 @@ export function PatientHome() {
           <Stat label={t("home.reps")} value={fmt.number(week.reps)} />
         </div>
         <p className="muted">{week.sessions ? t("home.encourage") : t("home.firstOfWeek")}</p>
+      </Card>
+      <Card title={t("home.face")} tone="soft" actions={<LinkButton icon={ScanFace} href={href("face")}>{t("home.faceOpen")}</LinkButton>}>
+        <p>{t("home.faceBody")}</p>
       </Card>
       <Card title={t("home.games")} tone="soft" actions={<LinkButton icon={Gamepad2} href={href("games")}>{t("home.playGames")}</LinkButton>}>
         <p>{t("home.gamesBody")}</p>
@@ -218,6 +222,7 @@ export function exerciseTitle(slug: string, lang: "id" | "en", t: (k: never) => 
   if (slug === "game_bloom") return t("game.bloom" as never);
   if (slug === "game_catch") return t("game.catch" as never);
   if (slug === "game_pop") return t("game.pop" as never);
+  if (slug.startsWith("face_")) return t(`face.move.${slug}` as never);
   if (slug === "game_balloon") return t("game.balloon" as never);
   return slug;
 }

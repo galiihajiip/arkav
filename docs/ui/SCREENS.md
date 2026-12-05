@@ -58,5 +58,22 @@ Block 09 additions:
 - **Hand games screen** becomes **games**, with arm games Pop the Bubbles and Raise the Balloon and the movement boost.
 - **Programme editor**: per-item posture reminders and movement boost.
 
-Planned screens (later blocks): hand/arm/face/speech/cognition/mirror modules (Blocks 08–12B), therapist dashboard and
+Block 10 additions (`#/wajah`, `apps/web/src/screens/Face.tsx`):
+- **Home**: a "Face" card. Face exercises in a therapist's programme open the face screen.
+- **Face menu**: face check (privacy note: images never stored or sent), face exercises, and an always-visible
+  "Sudden facial droop? Call 119 now" banner.
+- **Face check stage** (fullscreen, mirrored): "Step n of 6" with the expression cue (spoken), a quality hint (no face,
+  only you, covered, turn/tilt, dark, blurry) or a capture progress bar; overlay lines for eyes, mouth and midline.
+- **Face check result**:
+  - first / similar / different / very different;
+  - "very different" makes "Call 119" the primary action, with a BE-FAST link;
+  - "different" shows a warning with a BE-FAST link;
+  - the regions that changed most and the number of earlier checks;
+  - "not a diagnosis" every time;
+  - never "normal".
+- **Face exercise setup**: movement (5), weaker side (right/left/not sure), mirror note.
+- **Face exercise stage**: calibration then reps, rep counter, and a symmetry meter (weaker ÷ stronger side).
+- **Face exercise done**: reps, left–right evenness, and saved status.
+
+Planned screens (later blocks): speech/cognition/mirror modules (Blocks 11–12B), therapist dashboard and
 programme editor, reports (Block 14), symptom check before sessions and red-flag flow (Block 15).

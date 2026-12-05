@@ -102,7 +102,7 @@ Follow-ups: frozen WavLM/HuBERT features (per dysarthria-main), target-phrase ph
 | Benchmark | Status | Blocker / plan |
 |---|---|---|
 | BM-PHRASE-1 (target phrase, "aku sayang kamu") | Not run | Needs a small consented Indonesian recording set (clear vs simulated slurred); method shortlist in `research/CANDIDATES.md` (CTC/GOP with wav2vec2-XLSR phonemes) |
-| BM-FACE-1 (face asymmetry) | Not run | No valid person-labelled face dataset locally (StrokeCare images lack person IDs); request YFP/AFLFP or record consented team simulations |
+| BM-FACE-1 (face asymmetry) | Run in Block 10 (§10) with pseudo-subjects | Still needs person-labelled, longitudinal data (YFP/AFLFP or consented team recordings) |
 | BM-RT-1 in browser/phones | Not run | Block 07 (tasks-vision 1.2.3 vs 1.3.0 in Chromium/WebKit + real phones) |
 | RTMPose challenger | Not run | Block 07 if FPS budget allows |
 | Rep counting (multi-rep streams) | Partially | Dataset clips are single attempts; FSM counting tested in Block 07 golden tests on concatenated clips |
@@ -184,3 +184,38 @@ ADR-0012, model card `MODEL_CARDS/compensation_cues.md`.
 | Heavy | 100% | 0% | 0% |
 
 The browser showed the same failure, so frames away from the calibration anchor are now rejected.
+
+## 10. Face asymmetry (Block 10, BM-FACE-1)
+**Data and protocol** (`ml/bench/bm_face1.py`, `results/bm_face1/summary.json`):
+- Data: Kaggle "Annotated Facial Images for Stroke Classification" (CC BY-SA 4.0), shipped in the
+  Facial-Stroke-Recognition repo. 1,249 stroke and 2,500 non-stroke images; 3,715 with a detected face.
+- Grouping: there are no person IDs, so 1,383 pseudo-subjects were built from near-duplicate images (dHash, Hamming
+  ≤ 12, union-find).
+- Features: MediaPipe Face Landmarker; 10 asymmetry features (ADR-0013); landmark cache in `ml/cache/face1.npz`.
+
+| Analysis | AUC (all) | AUC (frontal, \|yaw\| ≤ 0.25, n = 3,548) |
+|---|---|---|
+| Logistic regression, random 5-fold (leaky) | 0.957 | 0.957 |
+| Logistic regression, GroupKFold by pseudo-subject | 0.954 | 0.953 |
+| Untrained rule (sum of z) | 0.787 | 0.791 |
+| `mouth_v` alone | 0.919 | 0.924 |
+| `bs_frown` alone | 0.916 | 0.918 |
+| `eye` / `bs_cheek` alone | 0.73 / 0.70 | 0.74 / – |
+| Image properties only (width, height, aspect; GroupKFold) | **0.857** | |
+| Head yaw only | 0.364 | |
+
+**Reading the numbers:**
+- Image properties alone reach 0.857, so the classes differ by source as well as by face. The face-feature AUC is
+  inflated by that bias and is **not** a stroke-detection accuracy.
+- Grouping barely changes the AUC, but pseudo-subjects only catch near-duplicates, not the same person in two photos.
+- What the benchmark does support: mouth-corner height and the frown blendshape carry the asymmetry signal. The
+  comparison features follow from this.
+
+**Decision:** no population score. REGAIN compares each check with the person's own baseline and escalates only a large,
+consistent change (ADR-0013, `MODEL_CARDS/face_asymmetry.md`).
+
+**Parity and E2E:**
+- TS and Python features are identical on 6 dataset photos (`packages/vision/test/fixtures/face_parity.json`, numbers
+  only).
+- The E2E replays those landmark numbers through the real app: first check, a similar repeat, `much_different` against
+  a seeded baseline (call 119, BE-FAST, urgent alert), and the smile exercise with symmetry 0.7.

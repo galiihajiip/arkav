@@ -1,14 +1,15 @@
 /// <reference lib="webworker" />
 // Runs MediaPipe Tasks off the main thread. Frames arrive as transferable ImageBitmaps; results go back as plain
 // `Frame` objects that @regain/vision consumes. Video never leaves the device.
-import { FilesetResolver, HandLandmarker, PoseLandmarker } from "@mediapipe/tasks-vision";
+import { FaceLandmarker, FilesetResolver, HandLandmarker, PoseLandmarker } from "@mediapipe/tasks-vision";
 import type { Frame } from "@regain/vision";
 import type { Delegate, FromWorker, ToWorker } from "./protocol";
 
 let hand: HandLandmarker | null = null;
 let pose: PoseLandmarker | null = null;
+let face: FaceLandmarker | null = null;
 const post = (m: FromWorker) => (self as DedicatedWorkerGlobalScope).postMessage(m);
-function closeAll() { hand?.close(); pose?.close(); hand = null; pose = null; }
+function closeAll() { hand?.close(); pose?.close(); face?.close(); hand = null; pose = null; face = null; }
 
 async function create(models: ToWorker & { type: "init" }, delegate: Delegate) {
   // Module workers cannot importScripts, so use MediaPipe's ES-module WASM loader (useModule = true).
@@ -18,6 +19,12 @@ async function create(models: ToWorker & { type: "init" }, delegate: Delegate) {
   if (models.models.includes("hand")) {
     hand = await HandLandmarker.createFromOptions(fileset, {
       baseOptions: base("/models/hand_landmarker.task"), runningMode: "VIDEO", numHands: 2, canvas,
+    });
+  }
+  if (models.models.includes("face")) {
+    // Two faces so the quality guard can say "only one face, please" (someone else in view).
+    face = await FaceLandmarker.createFromOptions(fileset, {
+      baseOptions: base("/models/face_landmarker.task"), runningMode: "VIDEO", numFaces: 2, outputFaceBlendshapes: true, canvas,
     });
   }
   if (models.models.includes("pose")) {
@@ -60,6 +67,16 @@ self.onmessage = async (e: MessageEvent<ToWorker>) => {
         const r = pose.detectForVideo(msg.bitmap, msg.tMs);
         const lm = r.landmarks[0];
         frame.pose = lm ? lm.map((p) => ({ x: p.x, y: p.y, visibility: p.visibility ?? 1 })) : null;
+      }
+      if (face) {
+        const r = face.detectForVideo(msg.bitmap, msg.tMs);
+        const lm = r.faceLandmarks[0];
+        frame.face = lm ? {
+          points: lm.map((p) => [p.x, p.y] as const),
+          blend: r.faceBlendshapes[0] ? Object.fromEntries(r.faceBlendshapes[0].categories.map((c) => [c.categoryName, c.score])) : null,
+          count: r.faceLandmarks.length,
+          aspect: msg.bitmap.width / msg.bitmap.height,
+        } : null;
       }
       if (hand) {
         const r = hand.detectForVideo(msg.bitmap, msg.tMs);

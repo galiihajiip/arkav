@@ -14,6 +14,7 @@ export const ROUTES = {
   emergency: "/darurat",
   link: "/tautkan",
   games: "/permainan",
+  face: "/wajah",
   session: "/sesi/:id",
   patient: "/pasien/:id",
   gallery: "/galeri",

@@ -1,7 +1,7 @@
 import type { Frame } from "@regain/vision";
 
 export type Delegate = "GPU" | "CPU";
-export type ModelKind = "hand" | "pose";
+export type ModelKind = "hand" | "pose" | "face";
 
 export type ToWorker =
   | { type: "init"; models: ModelKind[]; poseVariant: "lite" | "full"; delegate: Delegate }

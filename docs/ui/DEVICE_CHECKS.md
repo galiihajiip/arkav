@@ -31,6 +31,11 @@ the result and device here (a photo or screen recording in the team drive is ide
 | Sit-to-stand: Start stays disabled until "A helper is next to me" is on | ✅ automated (unit/UI) | ☐ | ☐ | ☐ |
 | Pop the Bubbles: bubbles within reach; Raise the Balloon: lift to the line and hold | ☐ (balloon automated) | ☐ | ☐ | ☐ |
 | A coat or another person behind you: counting pauses with "We lost you on camera" instead of measuring it | ☐ | ☐ | ☐ | ☐ |
+| Face check with a real camera: six steps complete in good light; first result says "starting point" | ☐ (landmark replay automated) | ☐ | ☐ | ☐ |
+| Face check with glasses, with a headscarf (hijab), with a beard: no false "covered" hint; result "similar" on a repeat | ☐ | ☐ | ☐ | ☐ |
+| Face check in a dim room / with a second person in view: "too dark" / "only you" hints appear and nothing is recorded | ☐ | ☐ | ☐ | ☐ |
+| Consented volunteer: five good-day checks, then one with a simulated one-sided droop → "very different", call 119 shown | ☐ | ☐ | ☐ | ☐ |
+| Face exercise (smile, eyebrows, puff cheeks): reps count; symmetry meter moves when one side is held back | ☐ (smile automated) | ☐ | ☐ | ☐ |
 
 Known platform limits:
 - iPhone Safari has no element fullscreen, so the stage is edge to edge; it is fully clean only when installed to the

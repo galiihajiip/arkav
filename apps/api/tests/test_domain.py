@@ -17,7 +17,7 @@ async def test_catalog_lists_live_and_planned_with_sources(client):
     assert {e["module"] for e in ex} >= {"hand", "upper_limb", "face", "speech", "cognition", "mirror", "adl"}
     assert all(e["data"]["sources"] for e in ex)
     live = [e for e in ex if e["status"] == "live"]
-    exercises_live = [e for e in live if e["data"].get("kind") != "game"]
+    exercises_live = [e for e in live if e["data"].get("kind") not in ("game", "face")]
     assert len(exercises_live) == 15 and all(
         "rep" in e["data"] and "cues" in e["data"] for e in exercises_live
     )
@@ -26,6 +26,14 @@ async def test_catalog_lists_live_and_planned_with_sources(client):
         "game_catch",
         "game_pop",
         "game_balloon",
+    }
+    face = {e["slug"]: e["version"] for e in live if e["data"].get("kind") == "face"}
+    assert face == {
+        "face_smile": 2,
+        "face_eyebrows": 2,
+        "face_close_eyes": 2,
+        "face_puff_cheeks": 2,
+        "face_lips_side": 1,
     }
     # Block 08: the four hand exercises are live as version 2 (v1 planned kept as history).
     tapping = next(e for e in ex if e["slug"] == "finger_tapping")

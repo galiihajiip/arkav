@@ -7,6 +7,7 @@ import { PwaProvider } from "./pwa/pwa";
 import { LoginScreen, RegisterScreen, WelcomeScreen } from "./screens/Auth";
 import { ExerciseScreen } from "./screens/Exercise";
 import { GalleryScreen } from "./screens/Gallery";
+import { FaceScreen } from "./screens/Face";
 import { GamesScreen } from "./screens/Games";
 import { SessionDetailScreen } from "./screens/SessionDetail";
 import { EmergencyScreen, HelpScreen } from "./screens/Help";
@@ -43,6 +44,7 @@ function Screens() {
     case "emergency": return <EmergencyScreen />;
     case "link": return <LinkCodeScreen />;
     case "games": return <GamesScreen />;
+    case "face": return <FaceScreen />;
     case "session": return <SessionDetailScreen id={route.params.id!} />;
     case "patient": return <PatientDetailScreen id={route.params.id!} />;
     case "gallery": return <GalleryScreen />;

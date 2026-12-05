@@ -227,6 +227,25 @@ async def test_befast_assessment_creates_urgent_alert(client, patient):
     assert out["alerts_created"] == 1
 
 
+async def test_face_check_much_different_creates_urgent_alert(client, patient):
+    out = await sync(
+        client,
+        patient,
+        {
+            "assessments": [
+                f.assessment(kind="face", data={"level": "much_different", "drivers": ["mouth_v"]}),
+                f.assessment(kind="face", data={"level": "different", "drivers": ["eye"]}),
+                f.assessment(kind="face", data={"level": "similar"}),
+            ]
+        },
+    )
+    assert out["alerts_created"] == 1
+    alerts = (await client.get(f"/api/v1/patients/{patient.id}/alerts", headers=patient.h)).json()
+    face = [a for a in alerts if a["kind"] == "face_change"]
+    assert len(face) == 1 and face[0]["severity"] == "urgent"
+    assert face[0]["data"]["drivers"] == ["mouth_v"]
+
+
 async def test_calibration_range_must_be_ordered(client, patient):
     r = await client.post(
         f"/api/v1/patients/{patient.id}/sync",

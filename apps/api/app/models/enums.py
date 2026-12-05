@@ -91,6 +91,7 @@ class AlertKind(StrEnum):
     inactivity = "inactivity"
     performance_drop = "performance_drop"
     befast = "befast"
+    face_change = "face_change"  # face check much different from the personal baseline
 
 
 class Severity(StrEnum):

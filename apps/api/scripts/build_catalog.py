@@ -595,6 +595,75 @@ for g in EX[-2:]:
     g["module"] = "upper_limb"
     g["framing"] = ["upper_body"]
 
+
+# Block 10 face exercises (M3): blendshape movements from packages/vision/src/face.ts, read from the engine snapshot
+# packages/vision/test/fixtures/face_moves.snapshot.json. The four planned v1 entries stay as history; v2 is live.
+FACE_TEXT = {
+    "face_smile": (
+        L("Tersenyum lebar", "Big smile"),
+        L("Tersenyum lebar, tahan, lalu santai.", "Smile widely, hold, then relax."),
+        L("Tersenyum lebar, usahakan kedua sisi sama tinggi.", "Smile widely, try to lift both sides evenly."),
+        ["Facial-Stroke-Recognition (asymmetry features, quality guard)", "neuros-rehab (mouth exercises)"],
+    ),
+    "face_eyebrows": (
+        L("Mengangkat alis", "Raising the eyebrows"),
+        L("Angkat kedua alis, tahan, lalu turunkan.", "Raise both eyebrows, hold, then lower."),
+        L("Angkat alis setinggi mungkin.", "Raise your eyebrows as high as you can."),
+        ["Facial-Stroke-Recognition", "FP-codebase"],
+    ),
+    "face_close_eyes": (
+        L("Memejamkan mata rapat", "Closing the eyes tightly"),
+        L("Pejamkan mata rapat-rapat, tahan, lalu buka.", "Close your eyes tightly, hold, then open."),
+        L("Pejamkan rapat, lalu buka perlahan.", "Close tightly, then open slowly."),
+        ["Facial-Stroke-Recognition"],
+    ),
+    "face_puff_cheeks": (
+        L("Menggembungkan pipi", "Puffing the cheeks"),
+        L("Gembungkan pipi, tahan udara, lalu lepas.", "Puff your cheeks, hold the air, then let go."),
+        L("Tahan udaranya, jangan bocor.", "Hold the air in, don't let it escape."),
+        ["PRD M3"],
+    ),
+    "face_lips_side": (
+        L("Bibir ke samping", "Lips to the side"),
+        L(
+            "Geser bibir ke arah sisi yang lemah, tahan, lalu kembali.",
+            "Move your lips toward the weaker side, hold, then come back.",
+        ),
+        L("Geser bibir ke samping dan tahan.", "Move your lips to the side and hold."),
+        ["neuros-rehab (mouth exercises)"],
+    ),
+}
+FACE_ENGINE = json.loads(
+    (
+        Path(__file__).resolve().parents[3] / "packages/vision/test/fixtures/face_moves.snapshot.json"
+    ).read_text()
+)
+for m in FACE_ENGINE:
+    title, instruction, cue, sources = FACE_TEXT[m["id"]]
+    EX.append(
+        dict(
+            slug=m["id"],
+            version=m["version"],
+            module="face",
+            status="live",
+            kind="face",
+            title=title,
+            instruction=instruction,
+            blendshapes={"left": m["left"], "right": m["right"]},
+            rep=m["rep"],
+            default_sets={"reps": 8, "sets": 2, "rest_sec": 30},
+            levels=levels(8),
+            cues={"start": cue},
+            safety=L(
+                "Berhenti jika wajah terasa nyeri atau kram.", "Stop if your face hurts or cramps."
+            ),
+            seated=True,
+            framing=["face"],
+            metrics=["reps", "symmetry", "duration"],
+            sources=sources + ["Block 10 (MediaPipe Face Landmarker blendshapes)"],
+        )
+    )
+
 if __name__ == "__main__":
     out = Path(__file__).resolve().parents[1] / "app/catalog/exercises.json"
     out.write_text(json.dumps(EX, ensure_ascii=False, indent=1) + "\n")

@@ -1,0 +1,89 @@
+[
+ {
+  "id": "face_smile",
+  "version": 2,
+  "left": [
+   "mouthSmileLeft"
+  ],
+  "right": [
+   "mouthSmileRight"
+  ],
+  "rep": {
+   "enter": 0.75,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 600,
+   "gapMs": 1500
+  }
+ },
+ {
+  "id": "face_eyebrows",
+  "version": 2,
+  "left": [
+   "browOuterUpLeft"
+  ],
+  "right": [
+   "browOuterUpRight"
+  ],
+  "rep": {
+   "enter": 0.75,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 600,
+   "gapMs": 1500
+  }
+ },
+ {
+  "id": "face_close_eyes",
+  "version": 2,
+  "left": [
+   "eyeBlinkLeft",
+   "eyeSquintLeft"
+  ],
+  "right": [
+   "eyeBlinkRight",
+   "eyeSquintRight"
+  ],
+  "rep": {
+   "enter": 0.75,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 800,
+   "gapMs": 1500
+  }
+ },
+ {
+  "id": "face_puff_cheeks",
+  "version": 2,
+  "left": [
+   "cheekPuff"
+  ],
+  "right": [
+   "cheekPuff"
+  ],
+  "rep": {
+   "enter": 0.75,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 1500,
+   "gapMs": 1500
+  }
+ },
+ {
+  "id": "face_lips_side",
+  "version": 1,
+  "left": [
+   "mouthLeft"
+  ],
+  "right": [
+   "mouthRight"
+  ],
+  "rep": {
+   "enter": 0.7,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 500,
+   "gapMs": 1500
+  }
+ }
+]

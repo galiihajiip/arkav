@@ -5,7 +5,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { applyPrefs, clippedControls, expectNoSeriousA11y, horizontalOverflow, markOnboarded, registerViaApi, TEXT, THEMES } from "./helpers";
 
-const ANON = ["selamat-datang", "masuk", "daftar", "bantuan", "darurat", "pengaturan", "galeri", "latihan", "permainan"];
+const ANON = ["selamat-datang", "masuk", "daftar", "bantuan", "darurat", "pengaturan", "galeri", "latihan", "permainan", "wajah"];
 const PATIENT = ["", "progres", "pengaturan", "latihan"];
 const MEMBER = ["", "tautkan"];
 

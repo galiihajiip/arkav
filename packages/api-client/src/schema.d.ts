@@ -832,7 +832,7 @@ export interface components {
          * AlertKind
          * @enum {string}
          */
-        AlertKind: "red_flag" | "high_pain" | "inactivity" | "performance_drop" | "befast";
+        AlertKind: "red_flag" | "high_pain" | "inactivity" | "performance_drop" | "befast" | "face_change";
         /** AlertOut */
         AlertOut: {
             /**

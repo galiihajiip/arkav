@@ -36,6 +36,15 @@ class Settings(BaseSettings):
     seed_demo: bool = False
     inactivity_days: int = 3
 
+    # M7 coach LLM (Block 13, ADR-0017). "off" (default): templates only. "anthropic": needs ANTHROPIC_API_KEY (or an
+    # `ant auth login` profile) in the API's environment. "mock": deterministic, for tests and demos.
+    llm_provider: str = "off"
+    llm_model: str = "claude-opus-5-5"
+    llm_effort: str = "low"
+    llm_timeout_s: float = 20.0
+    llm_daily_budget_usd: float = 2.0  # all users together; over it, templates answer until the next UTC day
+    llm_user_per_hour: int = 20  # LLM-worded replies per user per hour; more are answered by templates
+
 
 @lru_cache
 def get_settings() -> Settings:

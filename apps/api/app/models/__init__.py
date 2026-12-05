@@ -1,5 +1,6 @@
 from app.models.catalog import ExerciseDefinition, Programme
 from app.models.clinical import Alert, Assessment, AuditLog, Report, SymptomCheck
+from app.models.coach import LlmCall, PlanDecision
 from app.models.patients import CareLink, Consent, PatientProfile
 from app.models.ping import Ping
 from app.models.training import Calibration, ExerciseAttempt, PersonalModel, Rep, TrainingSession
@@ -15,7 +16,9 @@ __all__ = [
     "Consent",
     "ExerciseAttempt",
     "ExerciseDefinition",
+    "LlmCall",
     "PatientProfile",
+    "PlanDecision",
     "PersonalModel",
     "Ping",
     "Programme",

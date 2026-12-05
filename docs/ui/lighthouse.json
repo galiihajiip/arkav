@@ -175,6 +175,15 @@
    ]
   },
   {
+   "route": "/#/tanya",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
    "route": "/#/galeri",
    "formFactor": "mobile",
    "accessibility": 100,
@@ -347,6 +356,15 @@
   },
   {
    "route": "/#/belajar",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/tanya",
    "formFactor": "desktop",
    "accessibility": 100,
    "bestPractices": 100,

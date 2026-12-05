@@ -53,3 +53,10 @@ With owner permission, all of the above may be reused in REGAIN. Credit every re
 - Reused code keeps a header comment: `// Adapted from <repo> (<owner>), <licence>, used with permission.`
 - Models are downloaded by script from official sources with checksums; we do not copy binary model files out of repos.
 - Face/voice datasets are used for benchmarking only and never bundled into the app.
+
+## Block 13 (M7 coach)
+| Item | Use | Terms | Notes |
+|---|---|---|---|
+| `anthropic` Python SDK 2.17 | Optional LLM calls from the API server | MIT | Locked in `apps/api/requirements.lock` |
+| Claude API (Anthropic) | Optional wording of coach replies and summaries | Anthropic commercial terms / usage policies | Off by default. Only aggregated metrics and redacted questions are sent, only for patients who granted `ai_summary`; check data-processing terms and Indonesian PDP law obligations (cross-border transfer) before enabling in production |
+

@@ -28,6 +28,7 @@ export const ROUTES = {
   emg: "/otot",
   journal: "/jurnal",
   learn: "/belajar",
+  ask: "/tanya",
   session: "/sesi/:id",
   patient: "/pasien/:id",
   gallery: "/galeri",

@@ -34,6 +34,7 @@ import { enqueue, flush } from "../offline/outbox";
 import { api, ApiError, unwrap } from "@regain/api-client";
 import { loadModel, trainAndSave, type Caution } from "../personal/models";
 import { adviceFor, lighter, loadEntries } from "../tools/journal";
+import { eventForRep, IdleWatch, LinePicker } from "../coach/voiceCoach";
 import { useVision } from "../vision/useVision";
 import { buildSyncBody, type RecordedRep } from "./exerciseRecord";
 import { drawOverlay } from "./overlay";
@@ -49,7 +50,7 @@ const REF_EXERCISES = new Set(["open_hand", "finger_spread"]);
 const FINGER_KEYS = ["finger.thumb", "finger.index", "finger.middle", "finger.ring", "finger.pinky"] as const;
 
 export function ExerciseScreen() {
-  const { t, lang, fmt } = useT();
+  const { t, tAny, lang, fmt } = useT();
   const { prefs, update } = usePrefs();
   const { user, patient, consents } = useAuth();
   const route = useRoute();
@@ -117,7 +118,12 @@ export function ExerciseScreen() {
   const [calResult, setCalResult] = useState<{ version: number; metrics: TrainMetrics } | { error: string; labelled: number } | null>(null);
   // A tiring or painful day in the journal makes the session lighter (never harder); calibration keeps its count.
   const advice = adviceFor(loadEntries(user?.id ?? "guest"));
-  const target = calibrating ? Math.min(20, Math.max(4, Number(params.get("n")) || RECOMMENDED_REPS)) : lighter(def.defaultSets.reps, advice);
+  // Today's dose from the adaptive plan (Home passes reps × sets), within the therapist's limits.
+  const planned = Math.max(0, Math.min(100, (Number(params.get("reps")) || 0) * (Number(params.get("sets")) || 1)));
+  const target = calibrating ? Math.min(20, Math.max(4, Number(params.get("n")) || RECOMMENDED_REPS))
+    : lighter(planned > 0 ? planned : def.defaultSets.reps, advice);
+  const picker = useRef(new LinePicker(Date.now() % 997 + 1));
+  const idle = useRef(new IdleWatch());
   const anchor = useRef<PersonAnchor | null>(null);
   const armRefRec = useRef<{ values: number[]; t0: number } | null>(null);
   const [compCue, setCompCue] = useState<CompKind | null>(null);
@@ -305,7 +311,12 @@ export function ExerciseScreen() {
       }
       setState(st);
       if (st.compCue) { setCompCue(st.compCue); say(t(`comp.${st.compCue}`)); setTimeout(() => setCompCue(null), 4000); }
-      else if (st.cue && !(def.id === "thumb_opposition" && ev?.type === "rep")) say(L(st.cue));
+      else if (ev && ev.type !== "aborted" && !(def.id === "thumb_opposition" && ev.type === "rep")) {
+        // Voice coach: milestones (halfway, two left, last) and rotating praise; varied encouragement after a partial.
+        idle.current.activity(f.tMs);
+        say(tAny(picker.current.next(ev.type === "rep" ? eventForRep(st.reps, target) : "partial"), "vc.good.0"));
+      } else if (st.cue && !ev) say(L(st.cue));
+      else if (idle.current.check(f.tMs)) say(tAny(picker.current.next("idle"), "vc.idle.0"));
       if (st.reps >= target) {
         setPhase("done"); say(t("ex.doneSpeak", { reps: st.reps }));
         // Calibration: the therapist labels the last movement(s) on the result page, then saves and trains.
@@ -313,7 +324,7 @@ export function ExerciseScreen() {
       }
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [def, framing, side, autocal, lang, startCalibration, reference, usesRef, finishReference, postureCues, amplify, calibrating, target]);
+  }, [def, framing, side, autocal, lang, startCalibration, reference, usesRef, finishReference, postureCues, amplify, calibrating, target, t, tAny]);
 
   const vision = useVision(videoRef, models, onFrame);
 
@@ -432,6 +443,7 @@ export function ExerciseScreen() {
       else if (cmd === "repeat") tts.speak(lastSpoken.current, lang);
       else if (cmd === "help") say(t("voice.helpSpoken"));
       else if (cmd === "start" && phaseRef.current === "framing") startCalibration();
+      else if (cmd === "next") { say(t("voice.next")); finish(); navigate("home"); }
     };
     const l = listen(lang, { onHeard: (txt) => setHeard(txt), onCommand: handle, onError: () => setHeard(null) });
     return () => l.stop();

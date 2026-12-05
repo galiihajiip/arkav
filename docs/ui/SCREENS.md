@@ -185,4 +185,18 @@ Block 12 additions:
     calibration, the balloon game with a green band and stars.
   - **Swallowing & walking** (`#/belajar`): "no automatic scoring" notice, tips and danger signs for each, the
     therapist's reminders. The therapist sets them on the patient page ("Reminders for the patient").
+- **Coach** (Block 13):
+  - **Home, Today:** each exercise shows today's dose ("2 × 8 repetisi · level 2"), a badge (Up / Lighter / Same / Start /
+    Rest) and the reason in a sentence ("Naik ke 10 repetisi karena 3 hari berturut-turut 8 repetisi tercapai"). A rest
+    day shows "Istirahat hari ini" and the reason instead of a Start button. Start passes the dose to the exercise.
+  - **Home, Coach card:** today's encouraging line (offline: a built-in line), "AI" note when an LLM worded it, "Ask the
+    coach".
+  - **Ask the coach** (`#/tanya`): permanent red panel (sudden symptoms → "Call 119" button, BE-FAST link); question
+    field, voice input, example questions; answer card with the in-app source links, the "sudden symptoms → 119" line
+    and an AI note when applicable; emergencies show the answer in a red panel with the call button; medical questions
+    say to ask the doctor or therapist.
+  - **Patient page (family, therapist):** "This week's summary"; "Ask the coach" for this patient; therapist:
+    "Practice adjustments (14 days)" with the reason and rule of each change. **Session page:** "Session digest".
+  - **During exercise:** the voice coach speaks milestones (halfway, two left, last), varied praise, gentle lines after a
+    partial attempt, a prompt after 20 s without movement; "lanjut / next" moves on.
 

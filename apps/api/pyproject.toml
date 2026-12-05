@@ -19,6 +19,8 @@ dependencies = [
   "opentelemetry-api<1.46",
   "argon2-cffi>=23.1",
   "email-validator>=2.2",
+  # M7 coach (Block 13, ADR-0017): optional LLM provider behind app/services/llm; off unless configured.
+  "anthropic>=1.0",
 ]
 
 [project.optional-dependencies]
@@ -46,6 +48,8 @@ extend-immutable-calls = ["app.core.deps.require", "fastapi.Depends", "fastapi.Q
 
 [tool.ruff.lint.per-file-ignores]
 "migrations/versions/*" = ["E501", "I001"]
+# Education articles (prose content, one sentence per string): wrapping them would hurt review by therapists.
+"app/services/llm/knowledge.py" = ["E501"]
 
 [tool.coverage.run]
 source = ["app"]

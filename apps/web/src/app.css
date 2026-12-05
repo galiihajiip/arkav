@@ -526,3 +526,13 @@ audio { width: 100%; min-height: var(--tap-min); }
 .emg-band { position: absolute; left: 0; right: 0; background: rgba(40, 170, 90, 0.35); border-top: 3px solid #1d7f45; border-bottom: 3px solid #1d7f45; }
 .emg-balloon { position: absolute; left: 50%; transform: translate(-50%, 50%); font-size: 3rem; transition: bottom 80ms linear; }
 .cal-unlabelled { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); padding: var(--space-1) 0; border-bottom: 1px solid var(--color-border); }
+
+/* ---- Block 13 · M7 coach: plan reasons, ask screen ------------------------------------------------------------ */
+.plan-reason { flex-basis: 100%; color: var(--color-muted); }
+.plan-item { flex-wrap: wrap; }
+.plan-pill { display: inline-block; margin-left: 0.5em; padding: 0 0.6em; border: 2px solid var(--color-border-strong); border-radius: var(--radius-pill); font-size: 0.85em; font-weight: var(--fw-bold); }
+.plan-pill.plan-progress { color: var(--color-ok); border-color: var(--color-ok); }
+.plan-pill.plan-regress, .plan-pill.plan-rest { color: var(--color-warning); border-color: var(--color-warning); }
+.ask-form { display: grid; gap: var(--space-1); }
+.ask-examples { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: var(--space-2) 0; }
+.ask-examples .chip { min-height: var(--tap-min); padding: 0 var(--space-2); border-radius: var(--radius-pill); border: 2px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text); font: inherit; cursor: pointer; text-align: left; }

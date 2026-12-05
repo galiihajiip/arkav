@@ -1,12 +1,13 @@
 import { api, ApiError, unwrap, type Schemas } from "@regain/api-client";
 import { adlTaskById, exerciseById, testDue } from "@regain/vision";
 import { PersonalModelsCard } from "./Personal";
+import { CoachCard, PlanLogCard, useReason, WeeklySummaryCard } from "./Coach";
 import { FunctionTrendCard } from "./FTest";
 import { remindersOf, TherapistRemindersCard } from "./Learn";
 import { adviceFor, loadEntries, MOODS } from "../tools/journal";
 import { lastSeen, loadMine, markSeen, missed } from "../tools/reminders";
 import {
-  AlertTriangle, BookOpen, Brain, Check, ClipboardCheck, Download, Eye, FlipHorizontal2, Gamepad2, Hand, Link2, MessageSquareText, Mic, Play,
+  AlertTriangle, BookOpen, Brain, MessageCircleQuestion, Check, ClipboardCheck, Download, Eye, FlipHorizontal2, Gamepad2, Hand, Link2, MessageSquareText, Mic, Play,
   ScanFace, Smartphone, SmilePlus, UserPlus, Utensils, Zap,
 } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
@@ -51,6 +52,10 @@ export function PatientHome() {
   const { t, fmt, lang } = useT();
   const { user, offline } = useAuth();
   const prog = useAsync(() => api.GET("/api/v1/patients/{patient_id}/programme", { params: { path: { patient_id: user!.id } } }).then(unwrap), [user?.id]);
+  // Today's adaptive plan (dose + reason per exercise); offline it falls back to the prescription as stored.
+  const plan = useAsync(() => api.GET("/api/v1/patients/{patient_id}/plan/today", { params: { path: { patient_id: user!.id } } }).then(unwrap), [user?.id]);
+  const reason = useReason();
+  const planBy = new Map((plan.data?.items ?? []).map((i) => [i.exercise_slug, i]));
   const [history, setHistory] = useState<LocalSession[]>([]);
   useEffect(() => { recentHistory().then(setHistory).catch(() => setHistory([])); }, []);
   const week = useMemo(() => {
@@ -89,11 +94,24 @@ export function PatientHome() {
         <ol className="plan">
           {items.map((i) => {
             const def = exerciseById(i.slug);
+            const p = planBy.get(i.slug);
+            const adapted = p && p.reason !== "not_adapted";
+            if (p && p.action === "rest") {
+              return (
+                <li key={i.slug} className="plan-item" data-testid="plan-item" data-action="rest">
+                  <span className="plan-name">{exerciseTitle(i.slug, lang, t)}</span>
+                  <span className="plan-dose"><strong>{t("coach.restToday")}</strong></span>
+                  <span className="plan-reason">{reason(p.reason, p.params)}</span>
+                </li>
+              );
+            }
             return (
-              <li key={i.slug} className="plan-item">
-                <span className="plan-name">{exerciseTitle(i.slug, lang, t)}</span>
-                <span className="plan-dose">{t("home.dose", { sets: i.sets, reps: i.reps })}</span>
-                {def ? <LinkButton href={href("exercise", {}, { ex: i.slug, ...i.query })} icon={Play}>{t("home.do")}</LinkButton>
+              <li key={i.slug} className="plan-item" data-testid="plan-item" data-action={p?.action ?? "none"}>
+                <span className="plan-name">{exerciseTitle(i.slug, lang, t)}
+                  {adapted && <span className={`plan-pill plan-${p.action}`}>{t(`coach.action.${p.action}`)}</span>}</span>
+                <span className="plan-dose">{adapted ? t("coach.dose", { sets: p.dose.sets, reps: p.dose.reps, level: p.dose.level }) : t("home.dose", { sets: i.sets, reps: i.reps })}</span>
+                {adapted && <span className="plan-reason" data-testid="plan-reason">{reason(p.reason, p.params)}</span>}
+                {def ? <LinkButton href={href("exercise", {}, { ex: i.slug, ...i.query, ...(adapted ? { reps: String(p.dose.reps), sets: String(p.dose.sets) } : {}) })} icon={Play}>{t("home.do")}</LinkButton>
                   : i.slug.startsWith("game_") ? <LinkButton href={href("games", {}, { g: i.slug.slice(5), ...(i.query?.amp ? { amp: i.query.amp } : {}) })} icon={Play}>{t("home.play")}</LinkButton>
                   : i.slug.startsWith("speech_") ? <LinkButton href={href("speech", {}, { task: i.slug })} icon={Play}>{t("home.do")}</LinkButton>
                   : i.slug.startsWith("mirror_") ? <LinkButton href={href("mirror", {}, { move: i.slug })} icon={Play}>{t("home.do")}</LinkButton>
@@ -109,6 +127,7 @@ export function PatientHome() {
           })}
         </ol>
       </Card>
+      {user && <CoachCard patientId={user.id} />}
       <Card title={t("home.thisWeek")}>
         <div className="stats">
           <Stat label={t("home.days")} value={fmt.number(week.days)} />
@@ -264,8 +283,11 @@ export function PatientDetailScreen({ id }: { id: string }) {
           </ul>
         )}
       </Card>
+      <WeeklySummaryCard patientId={id} />
+      <LinkButton icon={MessageCircleQuestion} href={href("ask", {}, { patient: id })}>{t("coach.askOpen")}</LinkButton>
       <JournalCard patientId={id} />
       <FunctionTrendCard patientId={id} />
+      {user?.role === "therapist" && <PlanLogCard patientId={id} />}
       {user?.role === "therapist" && <PersonalModelsCard patientId={id} />}
       {user?.role === "therapist" && <TherapistRemindersCard patientId={id} extra={p.profile.extra} />}
       {user?.role === "therapist" && <ProgrammeEditor patientId={id} />}

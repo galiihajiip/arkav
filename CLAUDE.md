@@ -55,6 +55,10 @@ presentational components so they can restyle without touching logic. See `docs/
 - `make seed-demo` — synthetic demo accounts (password in `apps/api/app/seed.py`) · `make load` — concurrent sync load sanity
 - `make e2e` — Playwright against the running stack: smoke, axe in every theme × text size, layout matrix, patient journey
   with a fake camera, offline outbox, media errors · `make lighthouse` · `make screenshots` (docs/ui/screenshots) · `make exemplars` (local example videos)
+- Coach (Block 13): adaptive rules `apps/api/app/services/adaptive.py`; LLM gateway `app/services/llm/` (off by default:
+  `REGAIN_LLM_PROVIDER=off|mock|anthropic`); evaluation `docker compose run --rm -v $PWD:/repo -w /repo/apps/api api python -m
+  app.services.llm.eval --all --out /repo/docs/benchmark/LLM_EVAL.md` (`--live` spends money: ask first). Never tune rules
+  on `tests/llm_eval/heldout_v2.json`; add a new held-out set instead.
 - `make lint` — ruff + TypeScript typecheck · `make bench` — ML benchmark in a container · `make reset` — wipe volumes
 - `make certs` / `make lan-ip` — test on phones over Wi-Fi (see README)
 - ML harness: `cd ml && .venv/bin/python bench/<script>.py`; speech ASR benchmark (same code as the app): `pnpm --filter @regain/speech exec tsx ../../ml/bench/bm_asr1.ts`

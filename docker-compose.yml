@@ -9,6 +9,11 @@ x-api-env: &api-env
   REGAIN_SEED_DEMO: ${REGAIN_SEED_DEMO:-false}
   # Local stack: E2E suites create many accounts from one IP. A public deployment should use the API default (20/h).
   REGAIN_RL_REGISTER_PER_IP: ${REGAIN_RL_REGISTER_PER_IP:-500}
+  # M7 coach LLM (ADR-0017): off by default; the coach then answers from templates.
+  REGAIN_LLM_PROVIDER: ${REGAIN_LLM_PROVIDER:-off}
+  REGAIN_LLM_MODEL: ${REGAIN_LLM_MODEL:-claude-opus-5-5}
+  REGAIN_LLM_DAILY_BUDGET_USD: ${REGAIN_LLM_DAILY_BUDGET_USD:-2.0}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
 
 services:
   db:

@@ -51,3 +51,6 @@ and develop their work (evidence: `docs/permissions/`). Third-party datasets and
 | vite-plugin-pwa | Anthony Fu & contributors | MIT | Manifest + service worker build |
 | openapi-typescript, openapi-fetch | Drew Powers & contributors | MIT | Typed API client |
 | axe-core (@axe-core/playwright), Lighthouse | Deque Systems; Google | MPL-2.0; Apache-2.0 | Accessibility testing only (not shipped) |
+| Anthropic Python SDK (`anthropic`) | Anthropic | MIT | Licence | Optional LLM provider for the M7 coach (`apps/api/app/services/llm/provider.py`, Block 13) |
+| HTV (voice-led coach flow), neuros-rehab (adaptive next session), Stroke_Rehab_System (recommender and trajectory rules) | repository owners | Owner permission | Concepts only | Voice-coach phases and confirmations; rule-based progression/regression; the RF recommender was evaluated and **not** used (no outcome data; ADR-0017) |
+

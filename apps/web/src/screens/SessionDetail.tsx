@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { useAuth, useT } from "../app/context";
 import { href } from "../app/router";
 import { Replay } from "../components/Replay";
+import { DigestCard } from "./Coach";
 import { Banner, Card, LinkButton, Loading, Page } from "../components/ui";
 import { exerciseTitle } from "./Home";
 
@@ -39,6 +40,7 @@ export function SessionDetailScreen({ id }: { id: string }) {
   return (
     <Page title={t("session.title")} lead={fmt.dateTime(data.started_at)}
       secondary={<LinkButton block href={href("patient", { id: data.patient_id })}>{t("common.back")}</LinkButton>}>
+      <DigestCard sessionId={id} />
       {data.attempts.map((a) => {
         const def = exerciseById(a.exercise_slug);
         const s = a.summary as Record<string, number>;

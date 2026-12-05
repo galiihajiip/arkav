@@ -21,6 +21,7 @@ import { SensorScreen } from "./screens/Sensor";
 import { EmgScreen } from "./screens/Emg";
 import { JournalScreen } from "./screens/Journal";
 import { LearnScreen } from "./screens/Learn";
+import { AskScreen } from "./screens/Coach";
 import { GamesScreen } from "./screens/Games";
 import { SessionDetailScreen } from "./screens/SessionDetail";
 import { EmergencyScreen, HelpScreen } from "./screens/Help";
@@ -71,6 +72,7 @@ function Screens() {
     case "emg": return <EmgScreen />;
     case "journal": return <JournalScreen />;
     case "learn": return <LearnScreen />;
+    case "ask": return <AskScreen />;
     case "session": return <SessionDetailScreen id={route.params.id!} />;
     case "patient": return <PatientDetailScreen id={route.params.id!} />;
     case "gallery": return <GalleryScreen />;

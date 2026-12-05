@@ -7,7 +7,7 @@ import { applyPrefs, clippedControls, expectNoSeriousA11y, horizontalOverflow, m
 
 const ANON = ["selamat-datang", "masuk", "daftar", "bantuan", "darurat", "pengaturan", "galeri", "latihan", "permainan", "wajah", "bicara", "otak", "cermin", "amati",
   "sehari-hari", "papan", "tangan-lemah", "tes-fungsi", "sensor", "otot", "jurnal", "belajar"];
-const PATIENT = ["", "progres", "pengaturan", "latihan"];
+const PATIENT = ["", "progres", "pengaturan", "latihan", "tanya"];
 const MEMBER = ["", "tautkan"];
 
 async function check(page: Page, routes: string[], label: string) {

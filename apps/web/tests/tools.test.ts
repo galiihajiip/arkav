@@ -109,3 +109,33 @@ describe("EMG simulator calibrated on the whole recording", () => {
     expect(stars).toBeGreaterThanOrEqual(2);
   });
 });
+
+import { eventForRep, IdleWatch, LinePicker, VARIANTS } from "../src/coach/voiceCoach";
+describe("voice coach", () => {
+  it("milestones: halfway, two left, last; praise otherwise", () => {
+    const evs = Array.from({ length: 10 }, (_, i) => eventForRep(i + 1, 10));
+    expect(evs).toEqual(["good", "good", "good", "good", "halfway", "good", "good", "two_left", "last", "good"]);
+    expect(eventForRep(3, 4)).toBe("last");
+  });
+  it("never repeats the same variant twice in a row; keys exist for every variant", async () => {
+    const p = new LinePicker(7);
+    let prev = "";
+    for (let i = 0; i < 50; i++) { const k = p.next("good"); expect(k).not.toBe(prev); prev = k; }
+    const { dictionaries } = await import("@regain/i18n");
+    const { id, en } = dictionaries;
+    for (const [ev, n] of Object.entries(VARIANTS)) for (let i = 0; i < n; i++) {
+      expect((id as Record<string, string>)[`vc.${ev}.${i}`], `id vc.${ev}.${i}`).toBeTruthy();
+      expect((en as Record<string, string>)[`vc.${ev}.${i}`], `en vc.${ev}.${i}`).toBeTruthy();
+    }
+  });
+  it("idle prompt after 20 s without activity, at most every 30 s", () => {
+    const w = new IdleWatch();
+    expect(w.check(0)).toBe(false);
+    expect(w.check(19_000)).toBe(false);
+    expect(w.check(20_500)).toBe(true);
+    expect(w.check(30_000)).toBe(false);
+    w.activity(31_000);
+    expect(w.check(45_000)).toBe(false);
+    expect(w.check(52_000)).toBe(true);
+  });
+});

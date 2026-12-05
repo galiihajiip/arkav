@@ -15,8 +15,9 @@
 | M12 ADL tasks with real objects | P1 | 12B | BM-OBJ-1 (detector choice); `packages/vision/test/adl.test.ts` (VR-AOT Move Can golden sequence: 2 moves, phases; synthetic cup and spoon); `e2e/adl.spec.ts` (avatar fake camera: object found or marked, phases, 2 moves synced; cup task gate and run). Team cup recording still to do |
 | M13 AAC, reminders, function tests, phone sensor, EMG sim, journal, swallowing/walking | P1/P2 | 12B | `packages/vision/test/tools.test.ts` (motion reps, blocks/pegs, pinch); `apps/web/tests/tools.test.ts` (AAC, reminders, weak-hand score, journal advice, EMG); API mood / low-mood alert / weak_hand / profile merge tests; `e2e/tools.spec.ts`; a11y on every new route |
 | M4 Target-phrase speech scoring ("aku sayang kamu") | P0 | 03, 11 | BM-PHRASE-1, E2E speech |
-| M7 Adaptive programme (rules) | P0 | 13 | Decision-table tests |
-| M7 LLM coach & summaries | P1 | 13 | LLM eval set (safety 100%) |
+| M7 Adaptive programme (rules) | P0 | 13 | `apps/api/tests/test_adaptive.py` (decision table R1–R8 row by row; prescription ceiling property over a grid); `test_coach.py::test_adaptive_plan_endpoint` (start, rest after pain 8, step-up after 3 good days, stable within a day); `e2e/coach.spec.ts` (Home reasons, rest day) |
+| M7 Voice coach | P0 | 13 | `apps/web/tests/tools.test.ts` (milestones, no repeated variant, idle prompt, every key in ID/EN); camera E2E specs speak through it |
+| M7 LLM coach & summaries | P1 | 13 | `docs/benchmark/LLM_EVAL.md` (dev 56/56, safety 37/37; held-out v1 20/20 after broadening; held-out v2 8/24, safety 3/16 rules-only, 10/10 missed emergencies still told "call 119"); `test_coach.py` (output filter, fallbacks, budget, number guard, consent gate, endpoints, provider with a fake client); `e2e/coach.spec.ts` (Ask: emergency/education/clinician; weekly summary). Live LLM evaluation not run (no credentials) |
 | M8 Progress, caregiver, therapist, reports, alerts | P0 | 05, 14 | Role-based E2E (Journey 5) |
 | M9 Safety, BE-FAST, consent, privacy | P0 | 15 | Safety E2E (Journey 4), threat model |
 | M10 PWA, offline, a11y, i18n, themes, fullscreen camera | P0 | 06, 16 | Lighthouse/axe, device matrix, Journey 3 |

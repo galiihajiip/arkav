@@ -40,7 +40,7 @@ def test_live_catalog_matches_vision_package():
     for ex in bundled():
         if (
             ex["status"] == "live"
-            and ex.get("kind") not in ("game", "face", "speech")
+            and ex.get("kind") not in ("game", "face", "speech", "cognition", "mirror", "aot")
             and ex["version"] >= latest.get(ex["slug"], {}).get("version", 0)
         ):
             latest[ex["slug"]] = ex
@@ -87,3 +87,41 @@ def test_live_speech_catalog_matches_speech_package():
         t = engine[slug]
         assert (ex["version"], ex["metrics"]) == (t["version"], t["metrics"]), slug
         assert ex["speech"] == {k: t[k] for k in ("maxSec", "stopSilenceSec", "items", "asr")}, slug
+
+
+def _snapshot(rel: str):
+    snap = ROOT.parents[1] / rel if len(ROOT.parents) > 1 else Path("/nonexistent")
+    if not snap.exists():
+        pytest.skip("packages/ not mounted (container run); checked in CI")
+    return json.loads(snap.read_text())
+
+
+def test_live_cognition_catalog_matches_cognition_package():
+    """Block 12: live cognition games = packages/cognition GAMES (version, rounds, levels, metrics)."""
+    engine = {g["id"]: g for g in _snapshot("packages/cognition/test/fixtures/cognition_games.snapshot.json")}
+    live = {ex["slug"]: ex for ex in bundled() if ex["status"] == "live" and ex.get("kind") == "cognition"}
+    assert set(live) == set(engine)
+    for slug, ex in live.items():
+        g = engine[slug]
+        assert (ex["version"], ex["metrics"]) == (g["version"], g["metrics"]), slug
+        assert ex["cognition"] == {"rounds": g["rounds"], "optional": g["optional"], "levels": g["levels"]}, (
+            slug
+        )
+
+
+def test_live_mirror_and_aot_catalog_match_vision_package():
+    """Block 12: mirror moves = packages/vision MIRROR_MOVES; action-observation exemplars = aotLibrary.ts."""
+    moves = {m["id"]: m for m in _snapshot("packages/vision/test/fixtures/mirror_moves.snapshot.json")}
+    live = {ex["slug"]: ex for ex in bundled() if ex["status"] == "live" and ex.get("kind") == "mirror"}
+    assert set(live) == set(moves)
+    for slug, ex in live.items():
+        m = moves[slug]
+        assert ex["version"] == m["version"] and ex["framing"] == [m["framing"]], slug
+        assert ex["mirror"] == {
+            k: m[k] for k in ("signal", "paceSec", "reps", "sets", "restSec", "ownReps")
+        }, slug
+    lib = {a["id"]: a for a in _snapshot("packages/vision/test/fixtures/aot_library.snapshot.json")}
+    aot = {ex["slug"]: ex for ex in bundled() if ex["status"] == "live" and ex.get("kind") == "aot"}
+    assert set(aot) == set(lib)
+    for slug, ex in aot.items():
+        assert ex["aot"] == {k: lib[slug][k] for k in ("kind", "sides", "video", "source", "licence")}, slug

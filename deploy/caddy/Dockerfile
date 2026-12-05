@@ -10,12 +10,14 @@ COPY packages/api-client/package.json packages/api-client/
 COPY packages/ui-tokens/package.json packages/ui-tokens/
 COPY packages/i18n/package.json packages/i18n/
 COPY packages/speech/package.json packages/speech/
+COPY packages/cognition/package.json packages/cognition/
 RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store pnpm install --frozen-lockfile --filter @regain/web...
 COPY packages/vision packages/vision
 COPY packages/api-client packages/api-client
 COPY packages/ui-tokens packages/ui-tokens
 COPY packages/i18n packages/i18n
 COPY packages/speech packages/speech
+COPY packages/cognition packages/cognition
 COPY apps/web apps/web
 # prepare-assets downloads the official MediaPipe models and Whisper (pinned, SHA-256 verified) during the build.
 ARG REGAIN_BUILD=docker

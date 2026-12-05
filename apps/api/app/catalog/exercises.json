@@ -3581,5 +3581,1375 @@
   "sources": [
    "PRD M4 (free speech)"
   ]
+ },
+ {
+  "slug": "cog_pattern_memory",
+  "version": 2,
+  "module": "cognition",
+  "status": "live",
+  "kind": "cognition",
+  "title": {
+   "id": "Mengingat pola",
+   "en": "Pattern memory"
+  },
+  "instruction": {
+   "id": "Perhatikan kotak yang menyala, lalu sentuh kotak-kotak itu.",
+   "en": "Watch the lit squares, then touch them."
+  },
+  "cognition": {
+   "rounds": 6,
+   "optional": false,
+   "levels": [
+    {
+     "cols": 3,
+     "rows": 3,
+     "lit": 2,
+     "showMs": 3000
+    },
+    {
+     "cols": 4,
+     "rows": 3,
+     "lit": 3,
+     "showMs": 3000
+    },
+    {
+     "cols": 4,
+     "rows": 4,
+     "lit": 4,
+     "showMs": 3500
+    },
+    {
+     "cols": 5,
+     "rows": 4,
+     "lit": 5,
+     "showMs": 3500
+    },
+    {
+     "cols": 6,
+     "rows": 4,
+     "lit": 6,
+     "showMs": 4000
+    }
+   ]
+  },
+  "default_sets": {
+   "reps": 6,
+   "sets": 1,
+   "rest_sec": 10
+  },
+  "levels": [
+   {
+    "level": 1
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3
+   },
+   {
+    "level": 4
+   },
+   {
+    "level": 5
+   }
+  ],
+  "safety": {
+   "id": "Istirahat jika lelah atau pusing.",
+   "en": "Rest if you feel tired or dizzy."
+  },
+  "seated": true,
+  "framing": [],
+  "metrics": [
+   "level",
+   "pass",
+   "hits",
+   "false_taps",
+   "misses",
+   "rt_ms",
+   "left_targets",
+   "right_targets",
+   "left_misses",
+   "right_misses"
+  ],
+  "sources": [
+   "freefocusgames (memory grid)",
+   "CogniCare pattern game (game-based-rehab-system)"
+  ]
+ },
+ {
+  "slug": "cog_visual_search",
+  "version": 2,
+  "module": "cognition",
+  "status": "live",
+  "kind": "cognition",
+  "title": {
+   "id": "Mencari gambar",
+   "en": "Finding pictures"
+  },
+  "instruction": {
+   "id": "Temukan semua gambar yang sama dengan contoh.",
+   "en": "Find every picture that matches the example."
+  },
+  "cognition": {
+   "rounds": 4,
+   "optional": false,
+   "levels": [
+    {
+     "cols": 4,
+     "rows": 3,
+     "targets": 4,
+     "similar": false
+    },
+    {
+     "cols": 5,
+     "rows": 4,
+     "targets": 4,
+     "similar": false
+    },
+    {
+     "cols": 6,
+     "rows": 4,
+     "targets": 6,
+     "similar": true
+    },
+    {
+     "cols": 6,
+     "rows": 5,
+     "targets": 6,
+     "similar": true
+    },
+    {
+     "cols": 8,
+     "rows": 5,
+     "targets": 8,
+     "similar": true
+    }
+   ]
+  },
+  "default_sets": {
+   "reps": 4,
+   "sets": 1,
+   "rest_sec": 10
+  },
+  "levels": [
+   {
+    "level": 1
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3
+   },
+   {
+    "level": 4
+   },
+   {
+    "level": 5
+   }
+  ],
+  "safety": {
+   "id": "Istirahat jika lelah atau pusing.",
+   "en": "Rest if you feel tired or dizzy."
+  },
+  "seated": true,
+  "framing": [],
+  "metrics": [
+   "level",
+   "pass",
+   "hits",
+   "false_taps",
+   "misses",
+   "rt_ms",
+   "first_x",
+   "left_targets",
+   "right_targets",
+   "left_misses",
+   "right_misses"
+  ],
+  "sources": [
+   "freefocusgames (visual search, Schulte)",
+   "CogniCare find game",
+   "cancellation tests (left/right misses)"
+  ]
+ },
+ {
+  "slug": "cog_sequence_memory",
+  "version": 1,
+  "module": "cognition",
+  "status": "live",
+  "kind": "cognition",
+  "title": {
+   "id": "Mengingat urutan",
+   "en": "Remembering an order"
+  },
+  "instruction": {
+   "id": "Ingat urutan gambar, lalu sentuh dengan urutan yang sama.",
+   "en": "Remember the order of pictures, then touch them in order."
+  },
+  "cognition": {
+   "rounds": 6,
+   "optional": false,
+   "levels": [
+    {
+     "span": 2,
+     "choices": 4,
+     "showMs": 1500
+    },
+    {
+     "span": 3,
+     "choices": 6,
+     "showMs": 1500
+    },
+    {
+     "span": 4,
+     "choices": 6,
+     "showMs": 1300
+    },
+    {
+     "span": 5,
+     "choices": 8,
+     "showMs": 1200
+    },
+    {
+     "span": 6,
+     "choices": 9,
+     "showMs": 1100
+    }
+   ]
+  },
+  "default_sets": {
+   "reps": 6,
+   "sets": 1,
+   "rest_sec": 10
+  },
+  "levels": [
+   {
+    "level": 1
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3
+   },
+   {
+    "level": 4
+   },
+   {
+    "level": 5
+   }
+  ],
+  "safety": {
+   "id": "Istirahat jika lelah atau pusing.",
+   "en": "Rest if you feel tired or dizzy."
+  },
+  "seated": true,
+  "framing": [],
+  "metrics": [
+   "level",
+   "pass",
+   "span",
+   "in_order",
+   "errors",
+   "rt_ms"
+  ],
+  "sources": [
+   "freefocusgames (sequence/digit memory)",
+   "c-programming-games (concepts)"
+  ]
+ },
+ {
+  "slug": "cog_daily_sequence",
+  "version": 2,
+  "module": "cognition",
+  "status": "live",
+  "kind": "cognition",
+  "title": {
+   "id": "Urutan kegiatan sehari-hari",
+   "en": "Daily task order"
+  },
+  "instruction": {
+   "id": "Sentuh langkah kegiatan sehari-hari sesuai urutan.",
+   "en": "Touch the steps of an everyday task in order."
+  },
+  "cognition": {
+   "rounds": 3,
+   "optional": false,
+   "levels": [
+    {
+     "steps": 3,
+     "distractors": 0
+    },
+    {
+     "steps": 4,
+     "distractors": 0
+    },
+    {
+     "steps": 5,
+     "distractors": 0
+    },
+    {
+     "steps": 5,
+     "distractors": 1
+    },
+    {
+     "steps": 6,
+     "distractors": 2
+    }
+   ]
+  },
+  "default_sets": {
+   "reps": 3,
+   "sets": 1,
+   "rest_sec": 10
+  },
+  "levels": [
+   {
+    "level": 1
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3
+   },
+   {
+    "level": 4
+   },
+   {
+    "level": 5
+   }
+  ],
+  "safety": {
+   "id": "Istirahat jika lelah atau pusing.",
+   "en": "Rest if you feel tired or dizzy."
+  },
+  "seated": true,
+  "framing": [],
+  "metrics": [
+   "level",
+   "pass",
+   "steps",
+   "errors",
+   "distractor_taps",
+   "rt_ms"
+  ],
+  "sources": [
+   "CogniCare everyday-task game (game-based-rehab-system)"
+  ]
+ },
+ {
+  "slug": "cog_stroop",
+  "version": 1,
+  "module": "cognition",
+  "status": "live",
+  "kind": "cognition",
+  "title": {
+   "id": "Warna dan kata",
+   "en": "Colours and words"
+  },
+  "instruction": {
+   "id": "Sentuh warna huruf, bukan bacaan katanya.",
+   "en": "Touch the colour of the letters, not the word."
+  },
+  "cognition": {
+   "rounds": 2,
+   "optional": true,
+   "levels": [
+    {
+     "colours": 3,
+     "incongruent": 0.25,
+     "trials": 8
+    },
+    {
+     "colours": 3,
+     "incongruent": 0.4,
+     "trials": 10
+    },
+    {
+     "colours": 4,
+     "incongruent": 0.5,
+     "trials": 10
+    },
+    {
+     "colours": 4,
+     "incongruent": 0.6,
+     "trials": 12
+    },
+    {
+     "colours": 4,
+     "incongruent": 0.7,
+     "trials": 12
+    }
+   ]
+  },
+  "default_sets": {
+   "reps": 2,
+   "sets": 1,
+   "rest_sec": 10
+  },
+  "levels": [
+   {
+    "level": 1
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3
+   },
+   {
+    "level": 4
+   },
+   {
+    "level": 5
+   }
+  ],
+  "safety": {
+   "id": "Istirahat jika lelah atau pusing.",
+   "en": "Rest if you feel tired or dizzy."
+  },
+  "seated": true,
+  "framing": [],
+  "metrics": [
+   "level",
+   "pass",
+   "accuracy",
+   "rt_ms",
+   "rt_congruent_ms",
+   "rt_incongruent_ms",
+   "interference_ms"
+  ],
+  "sources": [
+   "freefocusgames (Stroop)"
+  ]
+ },
+ {
+  "slug": "mirror_open_hand",
+  "version": 2,
+  "module": "mirror",
+  "status": "live",
+  "kind": "mirror",
+  "title": {
+   "id": "Terapi cermin: membuka tangan",
+   "en": "Mirror therapy: opening the hand"
+  },
+  "instruction": {
+   "id": "Gerakkan sisi yang sehat mengikuti ketukan; layar menampilkannya sebagai sisi yang sakit. Di akhir, giliran sisi yang sakit.",
+   "en": "Move your healthy side with the beat; the screen shows it as your affected side. At the end, your affected side's turn."
+  },
+  "mirror": {
+   "signal": "hand_openness",
+   "paceSec": 4,
+   "reps": 8,
+   "sets": 2,
+   "restSec": 15,
+   "ownReps": 5
+  },
+  "default_sets": {
+   "reps": 8,
+   "sets": 2,
+   "rest_sec": 15
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika pusing, mual, atau nyeri.",
+   "en": "Stop if you feel dizzy, sick or in pain."
+  },
+  "seated": true,
+  "framing": [
+   "close_up"
+  ],
+  "metrics": [
+   "beats",
+   "beats_followed",
+   "healthy_range",
+   "affected_range_own",
+   "own_vs_healthy"
+  ],
+  "sources": [
+   "remorehab (MIT)",
+   "mirror-hand (session script)",
+   "mirror-therapy (Unity VR, concept)"
+  ]
+ },
+ {
+  "slug": "mirror_wrist_lift",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "mirror",
+  "title": {
+   "id": "Terapi cermin: mengangkat pergelangan",
+   "en": "Mirror therapy: lifting the wrist"
+  },
+  "instruction": {
+   "id": "Gerakkan sisi yang sehat mengikuti ketukan; layar menampilkannya sebagai sisi yang sakit. Di akhir, giliran sisi yang sakit.",
+   "en": "Move your healthy side with the beat; the screen shows it as your affected side. At the end, your affected side's turn."
+  },
+  "mirror": {
+   "signal": "wrist_extension",
+   "paceSec": 4,
+   "reps": 8,
+   "sets": 2,
+   "restSec": 15,
+   "ownReps": 5
+  },
+  "default_sets": {
+   "reps": 8,
+   "sets": 2,
+   "rest_sec": 15
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika pusing, mual, atau nyeri.",
+   "en": "Stop if you feel dizzy, sick or in pain."
+  },
+  "seated": true,
+  "framing": [
+   "close_up"
+  ],
+  "metrics": [
+   "beats",
+   "beats_followed",
+   "healthy_range",
+   "affected_range_own",
+   "own_vs_healthy"
+  ],
+  "sources": [
+   "remorehab (MIT)",
+   "mirror-hand (session script)",
+   "mirror-therapy (Unity VR, concept)"
+  ]
+ },
+ {
+  "slug": "mirror_thumb_touch",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "mirror",
+  "title": {
+   "id": "Terapi cermin: ibu jari ke jari",
+   "en": "Mirror therapy: thumb to finger"
+  },
+  "instruction": {
+   "id": "Gerakkan sisi yang sehat mengikuti ketukan; layar menampilkannya sebagai sisi yang sakit. Di akhir, giliran sisi yang sakit.",
+   "en": "Move your healthy side with the beat; the screen shows it as your affected side. At the end, your affected side's turn."
+  },
+  "mirror": {
+   "signal": "thumb_touch",
+   "paceSec": 3,
+   "reps": 8,
+   "sets": 2,
+   "restSec": 15,
+   "ownReps": 5
+  },
+  "default_sets": {
+   "reps": 8,
+   "sets": 2,
+   "rest_sec": 15
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika pusing, mual, atau nyeri.",
+   "en": "Stop if you feel dizzy, sick or in pain."
+  },
+  "seated": true,
+  "framing": [
+   "close_up"
+  ],
+  "metrics": [
+   "beats",
+   "beats_followed",
+   "healthy_range",
+   "affected_range_own",
+   "own_vs_healthy"
+  ],
+  "sources": [
+   "remorehab (MIT)",
+   "mirror-hand (session script)",
+   "mirror-therapy (Unity VR, concept)"
+  ]
+ },
+ {
+  "slug": "mirror_arm_raise",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "mirror",
+  "title": {
+   "id": "Terapi cermin: mengangkat lengan",
+   "en": "Mirror therapy: raising the arm"
+  },
+  "instruction": {
+   "id": "Gerakkan sisi yang sehat mengikuti ketukan; layar menampilkannya sebagai sisi yang sakit. Di akhir, giliran sisi yang sakit.",
+   "en": "Move your healthy side with the beat; the screen shows it as your affected side. At the end, your affected side's turn."
+  },
+  "mirror": {
+   "signal": "arm_elevation",
+   "paceSec": 5,
+   "reps": 6,
+   "sets": 2,
+   "restSec": 20,
+   "ownReps": 4
+  },
+  "default_sets": {
+   "reps": 6,
+   "sets": 2,
+   "rest_sec": 20
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika pusing, mual, atau nyeri.",
+   "en": "Stop if you feel dizzy, sick or in pain."
+  },
+  "seated": true,
+  "framing": [
+   "upper_body"
+  ],
+  "metrics": [
+   "beats",
+   "beats_followed",
+   "healthy_range",
+   "affected_range_own",
+   "own_vs_healthy"
+  ],
+  "sources": [
+   "remorehab (MIT)",
+   "mirror-hand (session script)",
+   "mirror-therapy (Unity VR, concept)"
+  ]
+ },
+ {
+  "slug": "mirror_elbow_bend",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "mirror",
+  "title": {
+   "id": "Terapi cermin: menekuk siku",
+   "en": "Mirror therapy: bending the elbow"
+  },
+  "instruction": {
+   "id": "Gerakkan sisi yang sehat mengikuti ketukan; layar menampilkannya sebagai sisi yang sakit. Di akhir, giliran sisi yang sakit.",
+   "en": "Move your healthy side with the beat; the screen shows it as your affected side. At the end, your affected side's turn."
+  },
+  "mirror": {
+   "signal": "elbow_angle",
+   "paceSec": 4,
+   "reps": 8,
+   "sets": 2,
+   "restSec": 15,
+   "ownReps": 5
+  },
+  "default_sets": {
+   "reps": 8,
+   "sets": 2,
+   "rest_sec": 15
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika pusing, mual, atau nyeri.",
+   "en": "Stop if you feel dizzy, sick or in pain."
+  },
+  "seated": true,
+  "framing": [
+   "upper_body"
+  ],
+  "metrics": [
+   "beats",
+   "beats_followed",
+   "healthy_range",
+   "affected_range_own",
+   "own_vs_healthy"
+  ],
+  "sources": [
+   "remorehab (MIT)",
+   "mirror-hand (session script)",
+   "mirror-therapy (Unity VR, concept)"
+  ]
+ },
+ {
+  "slug": "mirror_reach_side",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "mirror",
+  "title": {
+   "id": "Terapi cermin: meraih ke samping",
+   "en": "Mirror therapy: reaching sideways"
+  },
+  "instruction": {
+   "id": "Gerakkan sisi yang sehat mengikuti ketukan; layar menampilkannya sebagai sisi yang sakit. Di akhir, giliran sisi yang sakit.",
+   "en": "Move your healthy side with the beat; the screen shows it as your affected side. At the end, your affected side's turn."
+  },
+  "mirror": {
+   "signal": "reach_side",
+   "paceSec": 5,
+   "reps": 6,
+   "sets": 2,
+   "restSec": 20,
+   "ownReps": 4
+  },
+  "default_sets": {
+   "reps": 6,
+   "sets": 2,
+   "rest_sec": 20
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika pusing, mual, atau nyeri.",
+   "en": "Stop if you feel dizzy, sick or in pain."
+  },
+  "seated": true,
+  "framing": [
+   "upper_body"
+  ],
+  "metrics": [
+   "beats",
+   "beats_followed",
+   "healthy_range",
+   "affected_range_own",
+   "own_vs_healthy"
+  ],
+  "sources": [
+   "remorehab (MIT)",
+   "mirror-hand (session script)",
+   "mirror-therapy (Unity VR, concept)"
+  ]
+ },
+ {
+  "slug": "aot_bring_soap",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "aot",
+  "title": {
+   "id": "Mengangkat sabun",
+   "en": "Lifting the soap"
+  },
+  "instruction": {
+   "id": "Lihat contoh, bayangkan Anda melakukannya, lalu tirukan di depan kamera.",
+   "en": "Watch the example, imagine doing it, then copy it in front of the camera."
+  },
+  "aot": {
+   "kind": "arm",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "video": true,
+   "source": "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0",
+   "licence": "CC BY 4.0"
+  },
+  "default_sets": {
+   "reps": 3,
+   "sets": 1,
+   "rest_sec": 20
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [
+   "upper_body"
+  ],
+  "metrics": [
+   "similarity",
+   "extent_ratio",
+   "dtw"
+  ],
+  "sources": [
+   "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0"
+  ]
+ },
+ {
+  "slug": "aot_pour",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "aot",
+  "title": {
+   "id": "Menuang dari botol",
+   "en": "Pouring from a bottle"
+  },
+  "instruction": {
+   "id": "Lihat contoh, bayangkan Anda melakukannya, lalu tirukan di depan kamera.",
+   "en": "Watch the example, imagine doing it, then copy it in front of the camera."
+  },
+  "aot": {
+   "kind": "arm",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "video": true,
+   "source": "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0",
+   "licence": "CC BY 4.0"
+  },
+  "default_sets": {
+   "reps": 3,
+   "sets": 1,
+   "rest_sec": 20
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [
+   "upper_body"
+  ],
+  "metrics": [
+   "similarity",
+   "extent_ratio",
+   "dtw"
+  ],
+  "sources": [
+   "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0"
+  ]
+ },
+ {
+  "slug": "aot_clean_table",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "aot",
+  "title": {
+   "id": "Mengelap meja",
+   "en": "Wiping the table"
+  },
+  "instruction": {
+   "id": "Lihat contoh, bayangkan Anda melakukannya, lalu tirukan di depan kamera.",
+   "en": "Watch the example, imagine doing it, then copy it in front of the camera."
+  },
+  "aot": {
+   "kind": "arm",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "video": true,
+   "source": "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0",
+   "licence": "CC BY 4.0"
+  },
+  "default_sets": {
+   "reps": 3,
+   "sets": 1,
+   "rest_sec": 20
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [
+   "upper_body"
+  ],
+  "metrics": [
+   "similarity",
+   "extent_ratio",
+   "dtw"
+  ],
+  "sources": [
+   "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0"
+  ]
+ },
+ {
+  "slug": "aot_hammer",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "aot",
+  "title": {
+   "id": "Memalu",
+   "en": "Hammering"
+  },
+  "instruction": {
+   "id": "Lihat contoh, bayangkan Anda melakukannya, lalu tirukan di depan kamera.",
+   "en": "Watch the example, imagine doing it, then copy it in front of the camera."
+  },
+  "aot": {
+   "kind": "arm",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "video": true,
+   "source": "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0",
+   "licence": "CC BY 4.0"
+  },
+  "default_sets": {
+   "reps": 3,
+   "sets": 1,
+   "rest_sec": 20
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [
+   "upper_body"
+  ],
+  "metrics": [
+   "similarity",
+   "extent_ratio",
+   "dtw"
+  ],
+  "sources": [
+   "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0"
+  ]
+ },
+ {
+  "slug": "aot_toothbrush",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "aot",
+  "title": {
+   "id": "Menggosok gigi",
+   "en": "Brushing teeth"
+  },
+  "instruction": {
+   "id": "Lihat contoh, bayangkan Anda melakukannya, lalu tirukan di depan kamera.",
+   "en": "Watch the example, imagine doing it, then copy it in front of the camera."
+  },
+  "aot": {
+   "kind": "arm",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "video": true,
+   "source": "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0",
+   "licence": "CC BY 4.0"
+  },
+  "default_sets": {
+   "reps": 3,
+   "sets": 1,
+   "rest_sec": 20
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [
+   "upper_body"
+  ],
+  "metrics": [
+   "similarity",
+   "extent_ratio",
+   "dtw"
+  ],
+  "sources": [
+   "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0"
+  ]
+ },
+ {
+  "slug": "aot_elbow_flex",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "aot",
+  "title": {
+   "id": "Menekuk siku",
+   "en": "Bending the elbow"
+  },
+  "instruction": {
+   "id": "Lihat contoh, bayangkan Anda melakukannya, lalu tirukan di depan kamera.",
+   "en": "Watch the example, imagine doing it, then copy it in front of the camera."
+  },
+  "aot": {
+   "kind": "arm",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "video": true,
+   "source": "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0",
+   "licence": "CC BY 4.0"
+  },
+  "default_sets": {
+   "reps": 3,
+   "sets": 1,
+   "rest_sec": 20
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [
+   "upper_body"
+  ],
+  "metrics": [
+   "similarity",
+   "extent_ratio",
+   "dtw"
+  ],
+  "sources": [
+   "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0"
+  ]
+ },
+ {
+  "slug": "aot_reach_table",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "aot",
+  "title": {
+   "id": "Meraih ke meja",
+   "en": "Reaching to the table"
+  },
+  "instruction": {
+   "id": "Lihat contoh, bayangkan Anda melakukannya, lalu tirukan di depan kamera.",
+   "en": "Watch the example, imagine doing it, then copy it in front of the camera."
+  },
+  "aot": {
+   "kind": "arm",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "video": true,
+   "source": "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0",
+   "licence": "CC BY 4.0"
+  },
+  "default_sets": {
+   "reps": 3,
+   "sets": 1,
+   "rest_sec": 20
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [
+   "upper_body"
+  ],
+  "metrics": [
+   "similarity",
+   "extent_ratio",
+   "dtw"
+  ],
+  "sources": [
+   "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0"
+  ]
+ },
+ {
+  "slug": "aot_reach_high",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "aot",
+  "title": {
+   "id": "Meraih ke atas",
+   "en": "Reaching up high"
+  },
+  "instruction": {
+   "id": "Lihat contoh, bayangkan Anda melakukannya, lalu tirukan di depan kamera.",
+   "en": "Watch the example, imagine doing it, then copy it in front of the camera."
+  },
+  "aot": {
+   "kind": "arm",
+   "sides": [
+    "left",
+    "right"
+   ],
+   "video": true,
+   "source": "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0",
+   "licence": "CC BY 4.0"
+  },
+  "default_sets": {
+   "reps": 3,
+   "sets": 1,
+   "rest_sec": 20
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [
+   "upper_body"
+  ],
+  "metrics": [
+   "similarity",
+   "extent_ratio",
+   "dtw"
+  ],
+  "sources": [
+   "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0"
+  ]
+ },
+ {
+  "slug": "aot_open_hand",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "aot",
+  "title": {
+   "id": "Membuka tangan",
+   "en": "Opening the hand"
+  },
+  "instruction": {
+   "id": "Lihat contoh, bayangkan Anda melakukannya, lalu tirukan di depan kamera.",
+   "en": "Watch the example, imagine doing it, then copy it in front of the camera."
+  },
+  "aot": {
+   "kind": "hand",
+   "sides": [
+    "right"
+   ],
+   "video": false,
+   "source": "Upper-limb stroke exercise video dataset (landmarks only), clip 04_04_01_07",
+   "licence": "to be confirmed (numbers only)"
+  },
+  "default_sets": {
+   "reps": 3,
+   "sets": 1,
+   "rest_sec": 20
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [
+   "close_up"
+  ],
+  "metrics": [
+   "similarity",
+   "extent_ratio",
+   "dtw"
+  ],
+  "sources": [
+   "Upper-limb stroke exercise video dataset (landmarks only), clip 04_04_01_07"
+  ]
+ },
+ {
+  "slug": "aot_lift_wrist",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "aot",
+  "title": {
+   "id": "Mengangkat pergelangan",
+   "en": "Lifting the wrist"
+  },
+  "instruction": {
+   "id": "Lihat contoh, bayangkan Anda melakukannya, lalu tirukan di depan kamera.",
+   "en": "Watch the example, imagine doing it, then copy it in front of the camera."
+  },
+  "aot": {
+   "kind": "hand",
+   "sides": [
+    "left"
+   ],
+   "video": false,
+   "source": "Upper-limb stroke exercise video dataset (landmarks only), clip 05_03_01_05",
+   "licence": "to be confirmed (numbers only)"
+  },
+  "default_sets": {
+   "reps": 3,
+   "sets": 1,
+   "rest_sec": 20
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [
+   "close_up"
+  ],
+  "metrics": [
+   "similarity",
+   "extent_ratio",
+   "dtw"
+  ],
+  "sources": [
+   "Upper-limb stroke exercise video dataset (landmarks only), clip 05_03_01_05"
+  ]
+ },
+ {
+  "slug": "aot_extend_elbow",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "aot",
+  "title": {
+   "id": "Meluruskan siku",
+   "en": "Straightening the elbow"
+  },
+  "instruction": {
+   "id": "Lihat contoh, bayangkan Anda melakukannya, lalu tirukan di depan kamera.",
+   "en": "Watch the example, imagine doing it, then copy it in front of the camera."
+  },
+  "aot": {
+   "kind": "hand",
+   "sides": [
+    "left"
+   ],
+   "video": false,
+   "source": "Upper-limb stroke exercise video dataset (landmarks only), clip 04_02_00_02",
+   "licence": "to be confirmed (numbers only)"
+  },
+  "default_sets": {
+   "reps": 3,
+   "sets": 1,
+   "rest_sec": 20
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [
+   "close_up"
+  ],
+  "metrics": [
+   "similarity",
+   "extent_ratio",
+   "dtw"
+  ],
+  "sources": [
+   "Upper-limb stroke exercise video dataset (landmarks only), clip 04_02_00_02"
+  ]
+ },
+ {
+  "slug": "aot_lift_object",
+  "version": 1,
+  "module": "mirror",
+  "status": "live",
+  "kind": "aot",
+  "title": {
+   "id": "Mengangkat benda",
+   "en": "Lifting an object"
+  },
+  "instruction": {
+   "id": "Lihat contoh, bayangkan Anda melakukannya, lalu tirukan di depan kamera.",
+   "en": "Watch the example, imagine doing it, then copy it in front of the camera."
+  },
+  "aot": {
+   "kind": "hand",
+   "sides": [
+    "left"
+   ],
+   "video": false,
+   "source": "Upper-limb stroke exercise video dataset (landmarks only), clip 02_01_01_08",
+   "licence": "to be confirmed (numbers only)"
+  },
+  "default_sets": {
+   "reps": 3,
+   "sets": 1,
+   "rest_sec": 20
+  },
+  "levels": [
+   {
+    "level": 1
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "framing": [
+   "close_up"
+  ],
+  "metrics": [
+   "similarity",
+   "extent_ratio",
+   "dtw"
+  ],
+  "sources": [
+   "Upper-limb stroke exercise video dataset (landmarks only), clip 02_01_01_08"
+  ]
  }
 ]

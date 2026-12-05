@@ -748,6 +748,143 @@ for t in SPEECH_ENGINE:
         )
     )
 
+# Block 12 (M5 cognition, M6 mirror therapy and action observation). Definitions live in packages/cognition and
+# packages/vision (mirror.ts, aotLibrary.ts) and are read from their snapshots; the contract test enforces catalog = engine.
+PKG = Path(__file__).resolve().parents[3] / "packages"
+COG_TEXT = {
+    "cog_pattern_memory": (
+        L("Mengingat pola", "Pattern memory"),
+        L(
+            "Perhatikan kotak yang menyala, lalu sentuh kotak-kotak itu.",
+            "Watch the lit squares, then touch them.",
+        ),
+        ["freefocusgames (memory grid)", "CogniCare pattern game (game-based-rehab-system)"],
+    ),
+    "cog_visual_search": (
+        L("Mencari gambar", "Finding pictures"),
+        L("Temukan semua gambar yang sama dengan contoh.", "Find every picture that matches the example."),
+        [
+            "freefocusgames (visual search, Schulte)",
+            "CogniCare find game",
+            "cancellation tests (left/right misses)",
+        ],
+    ),
+    "cog_sequence_memory": (
+        L("Mengingat urutan", "Remembering an order"),
+        L(
+            "Ingat urutan gambar, lalu sentuh dengan urutan yang sama.",
+            "Remember the order of pictures, then touch them in order.",
+        ),
+        ["freefocusgames (sequence/digit memory)", "c-programming-games (concepts)"],
+    ),
+    "cog_daily_sequence": (
+        L("Urutan kegiatan sehari-hari", "Daily task order"),
+        L(
+            "Sentuh langkah kegiatan sehari-hari sesuai urutan.",
+            "Touch the steps of an everyday task in order.",
+        ),
+        ["CogniCare everyday-task game (game-based-rehab-system)"],
+    ),
+    "cog_stroop": (
+        L("Warna dan kata", "Colours and words"),
+        L("Sentuh warna huruf, bukan bacaan katanya.", "Touch the colour of the letters, not the word."),
+        ["freefocusgames (Stroop)"],
+    ),
+}
+for g in json.loads((PKG / "cognition/test/fixtures/cognition_games.snapshot.json").read_text()):
+    title, instruction, sources = COG_TEXT[g["id"]]
+    EX.append(
+        dict(
+            slug=g["id"],
+            version=g["version"],
+            module="cognition",
+            status="live",
+            kind="cognition",
+            title=title,
+            instruction=instruction,
+            cognition={"rounds": g["rounds"], "optional": g["optional"], "levels": g["levels"]},
+            default_sets={"reps": g["rounds"], "sets": 1, "rest_sec": 10},
+            levels=[{"level": n} for n in range(1, len(g["levels"]) + 1)],
+            safety=L("Istirahat jika lelah atau pusing.", "Rest if you feel tired or dizzy."),
+            seated=True,
+            framing=[],
+            metrics=g["metrics"],
+            sources=sources,
+        )
+    )
+
+MIRROR_TEXT = {
+    "mirror_open_hand": L("Terapi cermin: membuka tangan", "Mirror therapy: opening the hand"),
+    "mirror_wrist_lift": L("Terapi cermin: mengangkat pergelangan", "Mirror therapy: lifting the wrist"),
+    "mirror_thumb_touch": L("Terapi cermin: ibu jari ke jari", "Mirror therapy: thumb to finger"),
+    "mirror_arm_raise": L("Terapi cermin: mengangkat lengan", "Mirror therapy: raising the arm"),
+    "mirror_elbow_bend": L("Terapi cermin: menekuk siku", "Mirror therapy: bending the elbow"),
+    "mirror_reach_side": L("Terapi cermin: meraih ke samping", "Mirror therapy: reaching sideways"),
+}
+for m in json.loads((PKG / "vision/test/fixtures/mirror_moves.snapshot.json").read_text()):
+    EX.append(
+        dict(
+            slug=m["id"],
+            version=m["version"],
+            module="mirror",
+            status="live",
+            kind="mirror",
+            title=MIRROR_TEXT[m["id"]],
+            instruction=L(
+                "Gerakkan sisi yang sehat mengikuti ketukan; layar menampilkannya sebagai sisi yang sakit. "
+                "Di akhir, giliran sisi yang sakit.",
+                "Move your healthy side with the beat; the screen shows it as your affected side. "
+                "At the end, your affected side's turn.",
+            ),
+            mirror={k: m[k] for k in ("signal", "paceSec", "reps", "sets", "restSec", "ownReps")},
+            default_sets={"reps": m["reps"], "sets": m["sets"], "rest_sec": m["restSec"]},
+            levels=[{"level": 1}],
+            safety=L("Berhenti jika pusing, mual, atau nyeri.", "Stop if you feel dizzy, sick or in pain."),
+            seated=True,
+            framing=[m["framing"]],
+            metrics=["beats", "beats_followed", "healthy_range", "affected_range_own", "own_vs_healthy"],
+            sources=["remorehab (MIT)", "mirror-hand (session script)", "mirror-therapy (Unity VR, concept)"],
+        )
+    )
+
+AOT_TEXT = {
+    "aot_reach_table": L("Meraih ke meja", "Reaching to the table"),
+    "aot_reach_high": L("Meraih ke atas", "Reaching up high"),
+    "aot_elbow_flex": L("Menekuk siku", "Bending the elbow"),
+    "aot_bring_soap": L("Mengangkat sabun", "Lifting the soap"),
+    "aot_pour": L("Menuang dari botol", "Pouring from a bottle"),
+    "aot_clean_table": L("Mengelap meja", "Wiping the table"),
+    "aot_hammer": L("Memalu", "Hammering"),
+    "aot_toothbrush": L("Menggosok gigi", "Brushing teeth"),
+    "aot_open_hand": L("Membuka tangan", "Opening the hand"),
+    "aot_lift_wrist": L("Mengangkat pergelangan", "Lifting the wrist"),
+    "aot_extend_elbow": L("Meluruskan siku", "Straightening the elbow"),
+    "aot_lift_object": L("Mengangkat benda", "Lifting an object"),
+}
+for a in json.loads((PKG / "vision/test/fixtures/aot_library.snapshot.json").read_text()):
+    EX.append(
+        dict(
+            slug=a["id"],
+            version=a["version"],
+            module="mirror",
+            status="live",
+            kind="aot",
+            title=AOT_TEXT[a["id"]],
+            instruction=L(
+                "Lihat contoh, bayangkan Anda melakukannya, lalu tirukan di depan kamera.",
+                "Watch the example, imagine doing it, then copy it in front of the camera.",
+            ),
+            aot={k: a[k] for k in ("kind", "sides", "video", "source", "licence")},
+            default_sets={"reps": 3, "sets": 1, "rest_sec": 20},
+            levels=[{"level": 1}],
+            safety=STOP_PAIN,
+            seated=True,
+            framing=["close_up" if a["kind"] == "hand" else "upper_body"],
+            metrics=["similarity", "extent_ratio", "dtw"],
+            sources=[a["source"]],
+        )
+    )
+
 if __name__ == "__main__":
     out = Path(__file__).resolve().parents[1] / "app/catalog/exercises.json"
     out.write_text(json.dumps(EX, ensure_ascii=False, indent=1) + "\n")

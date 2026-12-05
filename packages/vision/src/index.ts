@@ -15,3 +15,6 @@ export * from "./reference";
 export * from "./games";
 export * from "./compensation";
 export * from "./face";
+export * from "./aot";
+export * from "./mirror";
+export * from "./aotPlayer";

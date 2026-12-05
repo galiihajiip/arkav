@@ -259,6 +259,37 @@ async def test_speech_session_syncs_audio_attempt_metrics(client, patient):
     assert got["summary"]["unclear"] == ["putih"]
 
 
+async def test_cognition_and_mirror_sessions_sync(client, patient):
+    """Block 12: a touch-only cognition game (no framing) and a mirror-therapy attempt sync with their numbers."""
+    cog = f.attempt(2, slug="cog_visual_search", exercise_version=2, framing=None, side="none")
+    cog["reps"][0]["features"] = {
+        "level": 2,
+        "pass": 1,
+        "hits": 4,
+        "misses": 0,
+        "left_misses": 0,
+        "right_misses": 0,
+        "first_x": 0.12,
+    }
+    cog["summary"] = {
+        "level_start": 1,
+        "level_end": 2,
+        "input": "touch",
+        "left_miss_rate": 0.0,
+        "side_flag": "none",
+    }
+    mir = f.attempt(2, slug="mirror_arm_raise", exercise_version=1, framing="upper_body", side="left")
+    mir["reps"][1]["features"] = {"segment": 1, "affected_range_own": 41.5, "own_vs_healthy": 0.46}
+    mir["summary"] = {"comfort": "fine", "sets_done": 2, "mirror_fps": 30}
+    await sync(client, patient, {"sessions": [f.session(attempts=[cog, mir])]})
+    s = (await client.get(f"/api/v1/patients/{patient.id}/sessions", headers=patient.h)).json()["items"][0]
+    d = (await client.get(f"/api/v1/sessions/{s['id']}", headers=patient.h)).json()
+    got = {a["exercise_slug"]: a for a in d["attempts"]}
+    assert got["cog_visual_search"]["framing"] is None
+    assert got["cog_visual_search"]["reps"][0]["features"]["first_x"] == 0.12
+    assert got["mirror_arm_raise"]["reps"][1]["features"]["own_vs_healthy"] == 0.46
+
+
 async def test_calibration_range_must_be_ordered(client, patient):
     r = await client.post(
         f"/api/v1/patients/{patient.id}/sync",

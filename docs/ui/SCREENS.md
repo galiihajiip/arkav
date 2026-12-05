@@ -102,3 +102,45 @@ Block 11 additions (`#/bicara`, `apps/web/src/screens/Speech.tsx`):
 
 Planned screens (later blocks): cognition/mirror modules (Blocks 12–12B), therapist dashboard and
 programme editor, reports (Block 14), symptom check before sessions and red-flag flow (Block 15).
+
+Block 12 additions:
+- **Home**: a "Mirror therapy" card (Mirror · Watch examples) and a "Brain practice" card; mirror, `aot_*` and `cog_*`
+  items in a therapist's programme open the right screen.
+- **Brain practice** (`#/otak`, `screens/Cognition.tsx`):
+  - **Menu:** full session (about 8 minutes, four games); one game (pattern memory, finding pictures, remembering an
+    order, daily task order, colours and words · harder); the "Point with a finger in front of the camera" toggle;
+    the "not a health test" note.
+  - **Game page:** "Game n of N · Round r of R · Level l"; Listen (TTS) and Stop.
+  - **Boards:**
+    - pattern memory: a grid that lights up, then "Now touch the squares that were lit" and Done;
+    - finding pictures: "Find every cat 🐱 · 3 more" and "I can't find any more";
+    - remembering an order: one big picture at a time, then numbered slots, picture choices and "Remove the last one";
+    - daily task order: the placed steps listed in order, step cards, and gentle hints;
+    - Stroop: a big word on a dark card and colour buttons with swatches.
+  - **Scanning anchor:** a red "Start here" line appears on the side that was missed before.
+  - **Feedback between rounds:** "Very good!" / "That's all right. Let's try again.", plus level up/down and Next.
+  - **Finish:** right/total per game and the level now; a left/right note for you and your therapist when one side
+    was missed more; saved / saved on this device.
+  - **Hand pointing:** a small camera preview bottom right; a big cursor ring fills while holding.
+- **Mirror therapy** (`#/cermin`, `screens/Mirror.tsx`):
+  - **Setup:** how to practise (3 steps); hand moves (camera close) / arm moves (half body); affected side; placement
+    tip; safety note.
+  - **Live, fullscreen:**
+    - the reflected picture with a soft seam;
+    - "Set 1 of 2 · 3/8" and a pacer ring saying Raise/Lower;
+    - beeps and voice cues;
+    - a rest countdown;
+    - mirror-line nudge buttons;
+    - fps in the corner;
+    - the "Your turn" badge in the own turn (mirror off), with a hint when the affected side is not seen.
+  - **Result:** "With the beat n/N"; "Your left side's turn: x% of your right side"; mirror smoothness; "How did that
+    feel?" (comfortable / a bit sore / painful → rest and tell the therapist); saved.
+- **Watch, imagine, do** (`#/amati`, `screens/Observe.tsx`):
+  - **Pick:** everyday arm movements (8, VR-AOT avatar) / hand movements (4, line figure); side to practise; sources
+    note.
+  - **Watch:** the example video, flipped like a mirror and looping, or a line figure; source and licence line;
+    video ⇄ line drawing; "I have watched it".
+  - **Imagine:** a guided script read aloud and a 12 s countdown; "I'm ready".
+  - **Do, fullscreen camera:** the example in a corner; "Starting in 3", then "Do the movement · n"; Done.
+  - **Result:** "Like the example x%" (very / fairly alike / still different), movement size %, tries; path drawing
+    (dashed example, solid you); Try again / Watch again / Finish and save; "encouragement, not a grade".

@@ -272,3 +272,59 @@ consistent change (ADR-0013, `MODEL_CARDS/face_asymmetry.md`).
 - The app therefore counts a picture as named when its name wins the closed set with ≥ 40% of the total score, or
   when free recognition heard it (`closedSetPick`).
 - The rule was found when the Indonesian E2E naming check failed. It needs real speakers to confirm.
+
+## 12. Action observation (Block 12, BM-AOT-1): exemplar similarity
+**Code:** `ml/bench/bm_aot1.ts` runs the app's own `packages/vision/src/aot.ts` (features, trajectory, DTW).
+**Outputs:** `results/bm_aot1/summary.json` and `by_exercise.csv`.
+
+**Pairing rule:** every comparison pairs an exemplar clip with an attempt clip from a **different person** (or, for
+VR-AOT, the other arm's recording). AUCs use the unrounded DTW distance. The similarity scale (logistic, centred at
+0.34, width 0.065) only changes the percentage shown, not the ranking.
+
+**A. Right vs wrong exercise.**
+- Data: upper-limb exercise videos (491 clips, 4 exercises, hand-centred camera).
+- Exemplar: one complete clip per subject; attempts are complete clips of all four exercises by other subjects.
+
+| Hand features (openness, height) | shape (shown) | raw |
+|---|---|---|
+| Pooled AUC | 0.78 | 0.83 |
+| Lifting an object | 0.78 | 0.88 |
+| Extending the elbow | 0.89 | 0.92 |
+| Lifting the wrist | 0.66 | 0.71 |
+| Opening the hand | 0.95 | 0.98 |
+| Median similarity, same exercise / different | 94% / 4% | 90% / 1% |
+
+**Arm features on these videos:** shoulders are mostly out of frame, so only 2 exemplars were measurable. They are
+not usable with this camera view; they are meant for an upper-body view (C).
+
+**B. Complete vs incomplete repetitions** (same exercise, other subjects).
+
+| Exercise | Size ratio AUC (`extentRatio`) | Shape similarity AUC |
+|---|---|---|
+| Lifting an object | 0.70 | 0.52 |
+| Extending the elbow | 0.71 | 0.77 |
+| Lifting the wrist | 0.88 | 0.70 |
+| Opening the hand | 0.85 | 1.00 |
+
+This is why the app shows the size separately from the shape.
+
+**C. Arm features on VR-AOT** (Zenodo, CC BY 4.0).
+- Data: 33 gestures × left/right arm, front view of a seated avatar, MediaPipe Pose on every frame.
+- The arm was visible in 79–100% of frames; all 66 videos were usable.
+- Exemplar: one side's version of a gesture. Positive pair: the other arm's version of the same gesture. Negatives:
+  the other 32 gestures.
+
+| | shape (shown) | raw |
+|---|---|---|
+| AUC same vs different gesture | 0.975 | 0.978 |
+| Top-1 among 33 | 0.85 | 0.92 |
+| Median similarity, same / different | 96% / 3% | 96% / 1% |
+| 90th percentile similarity, different gestures | 58% | 53% |
+
+This is an **optimistic upper bound**: one motion-capture performer and one avatar for both arms. It shows that the
+side-independent arm features and DTW work; it does not show generalisation to stroke survivors. That needs
+recordings of people (team to-do).
+
+**Not measured yet:**
+- similarity on stroke survivors;
+- whether higher similarity tracks therapist ratings.

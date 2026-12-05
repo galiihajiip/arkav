@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAuth, useT } from "../app/context";
 import { href } from "../app/router";
 import { Banner, Button, Card, LinkButton, Loading, Page } from "../components/ui";
+import { exerciseTitle } from "./Home";
 
 type Detail = Schemas["SessionDetail"];
 type Rep = Schemas["RepOut"];
@@ -43,14 +44,40 @@ export function SessionDetailScreen({ id }: { id: string }) {
       {data.attempts.map((a) => {
         const def = exerciseById(a.exercise_slug);
         const s = a.summary as Record<string, number>;
+        const sx = a.summary as Record<string, string | number>;
+        const sideText = a.side === "left" ? t("side.left") : a.side === "right" ? t("side.right") : t("session.sideNone");
+        // Modules without the movement columns (speech, cognition, mirror, action observation): one column per measure.
+        const keys = def ? [] : [...new Set(a.reps.flatMap((r) => Object.keys(r.features ?? {})))].slice(0, 14);
         return (
-          <Card key={a.id} title={`${def ? def.title[lang] : a.exercise_slug} · ${t(`side.${a.side === "left" ? "left" : "right"}`)}`}>
+          <Card key={a.id} title={`${exerciseTitle(a.exercise_slug, lang, t as never)} · ${sideText}`}>
             <p>{t("session.counts", { reps: a.reps_completed ?? 0, partial: a.reps_partial ?? 0 })}
               {Number.isFinite(s.match_mean) ? ` · ${t("session.match", { pct: fmt.percent(s.match_mean!) })}` : ""}
               {Number.isFinite(s.tap_rate) ? ` · ${t("session.tapRate", { rate: fmt.number(s.tap_rate!, 1), cv: fmt.number(s.tap_cv ?? NaN, 2) })}` : ""}
-              {Number.isFinite(s.level_end) ? ` · ${t("session.level", { from: s.level_start ?? "", to: s.level_end! })}` : ""}</p>
+              {Number.isFinite(s.level_end) ? ` · ${t("session.level", { from: s.level_start ?? "", to: s.level_end! })}` : ""}
+              {sx.side_flag === "left" || sx.side_flag === "right" ? ` · ${t(sx.side_flag === "left" ? "session.sideFlag.left" : "session.sideFlag.right", { l: fmt.percent(Number(sx.left_miss_rate)), r: fmt.percent(Number(sx.right_miss_rate)) })}` : ""}
+              {typeof sx.comfort === "string" ? ` · ${t("session.comfort", { c: t(`mirror.feel.${sx.comfort === "painful" ? "painful" : sx.comfort === "sore" ? "sore" : "fine"}`) })}` : ""}
+              {Number.isFinite(s.best_similarity) ? ` · ${t("session.bestSim", { pct: fmt.percent(s.best_similarity!) })}` : ""}</p>
             {a.has_trace && <Replay attemptId={a.id} />}
-            <div className="table-wrap" tabIndex={0} role="region" aria-label={t("session.repsTable")}>
+            {!def && keys.length > 0 && (
+              <div className="table-wrap" tabIndex={0} role="region" aria-label={t("session.repsTable")}>
+                <table className="table" data-testid="features-table">
+                  <thead><tr><th scope="col">#</th><th scope="col">{t("session.col.outcome")}</th>{keys.map((k) => <th key={k} scope="col">{tAny(`feat.${k}`, "session.col.value")}</th>)}</tr></thead>
+                  <tbody>
+                    {a.reps.map((r) => {
+                      const f = (r.features ?? {}) as Record<string, number | null>;
+                      return (
+                        <tr key={r.id}>
+                          <td>{r.idx + 1}</td>
+                          <td>{t(`session.outcome.${r.outcome === "rep" ? "rep" : r.outcome === "partial" ? "partial" : "aborted"}`)}</td>
+                          {keys.map((k) => <td key={k}>{num(f[k])}</td>)}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {def && <div className="table-wrap" tabIndex={0} role="region" aria-label={t("session.repsTable")}>
               <table className="table">
                 <thead>
                   <tr>
@@ -88,7 +115,7 @@ export function SessionDetailScreen({ id }: { id: string }) {
                   })}
                 </tbody>
               </table>
-            </div>
+            </div>}
           </Card>
         );
       })}

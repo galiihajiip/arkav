@@ -9,6 +9,7 @@
  */
 import { CacheableResponsePlugin } from "workbox-cacheable-response";
 import { ExpirationPlugin } from "workbox-expiration";
+import { RangeRequestsPlugin } from "workbox-range-requests";
 import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from "workbox-precaching";
 import { NavigationRoute, registerRoute } from "workbox-routing";
 import { CacheFirst, NetworkOnly } from "workbox-strategies";
@@ -29,6 +30,16 @@ registerRoute(
   new CacheFirst({
     cacheName: "regain-ai-models",
     plugins: [new CacheableResponsePlugin({ statuses: [0, 200] }), new ExpirationPlugin({ maxEntries: 20 })],
+  }),
+);
+
+// Action-observation example videos (M6): cached the first time they are watched, so practice works offline after.
+// Range requests are answered from the cached full file (Safari asks for byte ranges when playing video).
+registerRoute(
+  ({ url }) => url.pathname.startsWith("/aot/") || url.pathname.startsWith("/exemplars/"),
+  new CacheFirst({
+    cacheName: "regain-exemplars",
+    plugins: [new CacheableResponsePlugin({ statuses: [200] }), new RangeRequestsPlugin(), new ExpirationPlugin({ maxEntries: 40 })],
   }),
 );
 

@@ -26,6 +26,20 @@ function armCamera() {
   if (clips.length) concat(clips, FAKE_ARM_CAMERA, "640:360");
 }
 
+/**
+ * Seated avatar seen from the front (VR-AOT dataset, CC BY 4.0): "reaching high" done with the avatar's RIGHT arm,
+ * flipped horizontally so it reads as a LEFT-arm movement, then looped. Used by the mirror-therapy and
+ * action-observation E2E tests (compared with the separate left-arm exemplar, never with itself).
+ */
+export const FAKE_AVATAR_CAMERA = join(__dirname, ".cache", "avatar_reach_high.y4m");
+function avatarCamera() {
+  if (existsSync(FAKE_AVATAR_CAMERA)) return;
+  const src = join(__dirname, "..", "apps", "web", "public", "aot", "aot_reach_high_right.mp4");
+  if (!existsSync(src)) { console.warn("avatar exemplar not built; mirror/AOT camera E2E tests will be skipped"); return; }
+  mkdirSync(join(__dirname, ".cache"), { recursive: true });
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-stream_loop", "3", "-i", src, "-vf", "hflip,scale=640:480,fps=15,setsar=1", "-pix_fmt", "yuv420p", FAKE_AVATAR_CAMERA]);
+}
+
 /** Fake microphone: the synthetic sustained vowel from the speech fixtures (Praat KlattGrid, no person). */
 export const FAKE_MIC = join(__dirname, "..", "packages", "speech", "test", "fixtures", "vowel_male.wav");
 /** Spoken practice items in Indonesian and English (macOS voices; generated locally, never committed). */
@@ -51,6 +65,7 @@ function speechAudio() {
 export default function globalSetup() {
   speechAudio();
   armCamera();
+  avatarCamera();
   if (existsSync(FAKE_CAMERA)) return;
   const dir = join(__dirname, "..", "references", "datasets", "upper-limb-exercise-videos", "Exercise", "4_Opening the Hand", "Complete", "Train");
   if (!existsSync(dir)) { console.warn("exercise dataset not found; camera E2E tests will be skipped"); return; }

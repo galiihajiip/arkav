@@ -1,0 +1,68 @@
+[
+ {
+  "id": "mirror_open_hand",
+  "version": 2,
+  "framing": "close_up",
+  "signal": "hand_openness",
+  "paceSec": 4,
+  "reps": 8,
+  "sets": 2,
+  "restSec": 15,
+  "ownReps": 5
+ },
+ {
+  "id": "mirror_wrist_lift",
+  "version": 1,
+  "framing": "close_up",
+  "signal": "wrist_extension",
+  "paceSec": 4,
+  "reps": 8,
+  "sets": 2,
+  "restSec": 15,
+  "ownReps": 5
+ },
+ {
+  "id": "mirror_thumb_touch",
+  "version": 1,
+  "framing": "close_up",
+  "signal": "thumb_touch",
+  "paceSec": 3,
+  "reps": 8,
+  "sets": 2,
+  "restSec": 15,
+  "ownReps": 5
+ },
+ {
+  "id": "mirror_arm_raise",
+  "version": 1,
+  "framing": "upper_body",
+  "signal": "arm_elevation",
+  "paceSec": 5,
+  "reps": 6,
+  "sets": 2,
+  "restSec": 20,
+  "ownReps": 4
+ },
+ {
+  "id": "mirror_elbow_bend",
+  "version": 1,
+  "framing": "upper_body",
+  "signal": "elbow_angle",
+  "paceSec": 4,
+  "reps": 8,
+  "sets": 2,
+  "restSec": 15,
+  "ownReps": 5
+ },
+ {
+  "id": "mirror_reach_side",
+  "version": 1,
+  "framing": "upper_body",
+  "signal": "reach_side",
+  "paceSec": 5,
+  "reps": 6,
+  "sets": 2,
+  "restSec": 20,
+  "ownReps": 4
+ }
+]

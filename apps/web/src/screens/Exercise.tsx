@@ -204,8 +204,11 @@ export function ExerciseScreen() {
       const left = (autocal ? AUTOCAL_MS : CAL_MS) - (f.tMs - s.t0);
       setCalLeft(Math.max(0, Math.ceil(left / 1000)));
       if (Number.isFinite(raw)) (ph === "cal_rest" ? s.rest : s.target).push(raw);
-      // Resting posture for the compensation indicators: the calibration's rest phase (first 2 s in demo mode).
-      if (compMon.current && sameP && (ph === "cal_rest") && (!autocal || f.tMs - s.t0 < 2000)) {
+      // Resting posture for the compensation indicators: the calibration's rest phase (first 2 s in automatic mode,
+      // stretched to 3.5 s when tracking is slow, e.g. a busy phone at 2–3 fps, so the 5 samples it needs still arrive
+      // and posture is not silently left unmeasured).
+      const restWindow = compMon.current && compMon.current.baselineCount < 5 ? 3500 : 2000;
+      if (compMon.current && sameP && (ph === "cal_rest") && (!autocal || f.tMs - s.t0 < restWindow)) {
         const tp = torsoPoints(f);
         compMon.current.addBaseline(tp.l, tp.r, tp.head);
       }

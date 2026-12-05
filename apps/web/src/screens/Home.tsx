@@ -1,6 +1,6 @@
 import { api, ApiError, unwrap, type Schemas } from "@regain/api-client";
 import { exerciseById } from "@regain/vision";
-import { AlertTriangle, Check, Download, Gamepad2, Link2, Mic, Play, ScanFace, UserPlus } from "lucide-react";
+import { AlertTriangle, Brain, Check, Download, Eye, FlipHorizontal2, Gamepad2, Link2, Mic, Play, ScanFace, UserPlus } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useAuth, useT } from "../app/context";
 import { href, navigate } from "../app/router";
@@ -73,6 +73,9 @@ export function PatientHome() {
                 {def ? <LinkButton href={href("exercise", {}, { ex: i.slug, ...i.query })} icon={Play}>{t("home.do")}</LinkButton>
                   : i.slug.startsWith("game_") ? <LinkButton href={href("games", {}, { g: i.slug.slice(5), ...(i.query?.amp ? { amp: i.query.amp } : {}) })} icon={Play}>{t("home.play")}</LinkButton>
                   : i.slug.startsWith("speech_") ? <LinkButton href={href("speech", {}, { task: i.slug })} icon={Play}>{t("home.do")}</LinkButton>
+                  : i.slug.startsWith("mirror_") ? <LinkButton href={href("mirror", {}, { move: i.slug })} icon={Play}>{t("home.do")}</LinkButton>
+                  : i.slug.startsWith("aot_") ? <LinkButton href={href("observe", {}, { ex: i.slug })} icon={Play}>{t("home.do")}</LinkButton>
+                  : i.slug.startsWith("cog_") ? <LinkButton href={href("cognition", {}, { game: i.slug })} icon={Play}>{t("home.play")}</LinkButton>
                   : i.slug.startsWith("face_") ? <LinkButton href={href("face", {}, { mode: "exercise", move: i.slug })} icon={Play}>{t("home.do")}</LinkButton>
                   : <span className="muted">{t("home.comingSoon")}</span>}
               </li>
@@ -90,6 +93,14 @@ export function PatientHome() {
       </Card>
       <Card title={t("home.speech")} tone="soft" actions={<LinkButton icon={Mic} href={href("speech")}>{t("home.speechOpen")}</LinkButton>}>
         <p>{t("home.speechBody")}</p>
+      </Card>
+      <Card title={t("home.mirror")} tone="soft" actions={<>
+        <LinkButton icon={FlipHorizontal2} href={href("mirror")}>{t("home.mirrorOpen")}</LinkButton>
+        <LinkButton icon={Eye} href={href("observe")}>{t("home.observeOpen")}</LinkButton></>}>
+        <p>{t("home.mirrorBody")}</p>
+      </Card>
+      <Card title={t("home.cog")} tone="soft" actions={<LinkButton icon={Brain} href={href("cognition")}>{t("home.cogOpen")}</LinkButton>}>
+        <p>{t("home.cogBody")}</p>
       </Card>
       <Card title={t("home.face")} tone="soft" actions={<LinkButton icon={ScanFace} href={href("face")}>{t("home.faceOpen")}</LinkButton>}>
         <p>{t("home.faceBody")}</p>
@@ -230,6 +241,10 @@ export function exerciseTitle(slug: string, lang: "id" | "en", t: (k: never) => 
   if (slug === "speech") return t("speech.title" as never);
   if (slug.startsWith("speech_")) return t(`speech.task.${slug}` as never);
   if (slug === "game_balloon") return t("game.balloon" as never);
+  if (slug === "cognition") return t("cog.title" as never);
+  if (slug.startsWith("mirror_")) return t(`mirror.move.${slug}` as never);
+  if (slug.startsWith("aot_")) return t(`aot.ex.${slug}` as never);
+  if (slug.startsWith("cog_")) return t(`cog.${slug}.title` as never);
   return slug;
 }
 

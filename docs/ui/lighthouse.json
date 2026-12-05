@@ -94,6 +94,33 @@
    ]
   },
   {
+   "route": "/#/otak",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/cermin",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/amati",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
    "route": "/#/galeri",
    "formFactor": "mobile",
    "accessibility": 100,
@@ -185,6 +212,33 @@
   },
   {
    "route": "/#/bicara",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/otak",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/cermin",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": [
+    "valid-source-maps"
+   ]
+  },
+  {
+   "route": "/#/amati",
    "formFactor": "desktop",
    "accessibility": 100,
    "bestPractices": 100,

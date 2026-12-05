@@ -21,6 +21,8 @@ ml/cache/
 *.y4m
 *.wav
 *.mp4
+# Action-observation exemplars (VR-AOT, CC BY 4.0, 360p, credited): small and redistributable, so committed.
+!apps/web/public/aot/*.mp4
 # Secrets
 .env
 .env.*

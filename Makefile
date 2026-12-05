@@ -27,7 +27,7 @@ test-api:      ## API integration tests against the real Postgres test database
 	  pytest -q -p no:cacheprovider --cov --cov-report=term:skip-covered --cov-report=html:htmlcov
 
 test-web:
-	pnpm --filter @regain/vision test && pnpm --filter @regain/speech test && pnpm --filter @regain/api-client test
+	pnpm --filter @regain/vision test && pnpm --filter @regain/speech test && pnpm --filter @regain/cognition test && pnpm --filter @regain/api-client test
 	pnpm --filter @regain/ui-tokens test && pnpm --filter @regain/i18n test && pnpm --filter @regain/i18n check
 	pnpm --filter @regain/web test
 
@@ -35,9 +35,14 @@ lint:
 	$(COMPOSE) run --rm --no-deps -v $(CURDIR)/apps/api:/app api ruff check .
 	pnpm --filter @regain/web typecheck && pnpm --filter @regain/api-client typecheck
 	pnpm --filter @regain/ui-tokens typecheck && pnpm --filter @regain/i18n typecheck && pnpm --filter @regain/speech typecheck
+	pnpm --filter @regain/vision typecheck && pnpm --filter @regain/cognition typecheck
+
+# macOS: keep the display awake during browser tests. With the display asleep, headless WebKit's hit-testing breaks
+# ("<html> intercepts pointer events" on every click), which fails the phone-webkit project (Block 12 finding).
+KEEP_AWAKE := $(shell command -v caffeinate >/dev/null 2>&1 && echo "caffeinate -d -i -u")
 
 e2e:           ## Playwright smoke test against the running stack
-	pnpm exec playwright test
+	$(KEEP_AWAKE) pnpm exec playwright test
 
 bench:         ## Re-run the exercise-video benchmark in a container
 	$(COMPOSE) --profile bench run --rm bench

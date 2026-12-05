@@ -9,8 +9,8 @@
 | M3 Face exercises | P1 | 10 | E2E face exercise |
 | M4 Speech basic (acoustic metrics, read-aloud) | P0 | 11 | Metric unit tests vs Praat, E2E speech |
 | M4 Dysarthria score / ASR intelligibility | P1 | 03, 11 | BM-SPEECH-1/2, model card |
-| M5 Cognition games | P1 | 12 | Unit + E2E smoke |
-| M6 Mirror therapy & action observation | P1 | 12 | FPS + orientation tests |
+| M5 Cognition games | P1 | 12 | `packages/cognition` unit tests (scoring, staircase, left/right, daily-task prerequisites, Stroop); `e2e/cognition.spec.ts` (full ID session synced, Stroop EN, largest text on a phone, left-miss anchor) |
+| M6 Mirror therapy & action observation | P1 | 12 | `test/mirror.test.ts` (seam, orientation, cover crop, session), `e2e/mirror.spec.ts` (pixel reflection check both sides, fps ≥ 20 headless), BM-AOT-1, `e2e/observe.spec.ts` |
 | M11 Therapist-calibrated personal models | P0 | 03, 12B | BM-PERS-1, calibration→abstain→review E2E |
 | M12 ADL tasks with real objects | P1 | 12B | Cup-task fake-camera E2E |
 | M13 AAC, reminders, function tests, phone sensor, EMG sim, journal | P1/P2 | 12B | Unit + E2E smoke |

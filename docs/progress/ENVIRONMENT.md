@@ -21,3 +21,10 @@ Checked 2026-12-04.
 - Done 2026-12-04: ffmpeg installed, Python 3.12 installed via uv, Docker build cache and unused images pruned.
   Pruned images are re-pulled automatically by `docker compose` when needed.
 - Real-device testing: at least one iPhone/iPad and one Android phone in the team for Blocks 06/16.
+
+## Headless WebKit and a sleeping display (Block 12)
+On macOS, when the display goes to sleep (Energy settings: display sleep 10 min), Playwright's headless WebKit can no
+longer click anything: every click fails with "`<html>` intercepts pointer events", even on a one-button page, while
+Chromium is unaffected. The `phone-webkit` project then fails 7 tests (smoke + cognition). `make e2e` now wraps
+Playwright in `caffeinate -d -i -u`; when running `pnpm exec playwright test` directly, run `caffeinate -u -t 2` first or
+keep the display awake.

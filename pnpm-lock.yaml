@@ -29,6 +29,9 @@ importers:
       '@regain/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
+      '@regain/cognition':
+        specifier: workspace:*
+        version: link:../../packages/cognition
       '@regain/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
@@ -57,6 +60,9 @@ importers:
         specifier: ^7.4.1
         version: 7.4.1
       workbox-precaching:
+        specifier: ^7.4.1
+        version: 7.4.1
+      workbox-range-requests:
         specifier: ^7.4.1
         version: 7.4.1
       workbox-routing:
@@ -112,6 +118,18 @@ importers:
       openapi-typescript:
         specifier: ^7.13.0
         version: 7.13.0(typescript@5.9.3)
+      typescript:
+        specifier: ~5.9.0
+        version: 5.9.3
+      vitest:
+        specifier: ^3.2.0
+        version: 3.2.7(@types/node@22.20.7)(jsdom@26.1.0(supports-color@10.2.2))(supports-color@10.2.2)(terser@5.51.4)(tsx@4.23.15)
+
+  packages/cognition:
+    devDependencies:
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.7
       typescript:
         specifier: ~5.9.0
         version: 5.9.3

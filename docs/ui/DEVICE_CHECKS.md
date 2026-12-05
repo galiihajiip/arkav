@@ -42,6 +42,14 @@ the result and device here (a photo or screen recording in the team drive is ide
 | Speech: a real Indonesian voice reading "Saya mau minum air putih." shows most words as clear; mumbling shows unclear words | ☐ | ☐ | ☐ | ☐ |
 | Speech: noisy room (TV on) shows "The room is a bit noisy" | ☐ | ☐ | ☐ | ☐ |
 | Speech on iPhone: recording works after tapping Record (Safari audio unlock), and replay plays | ☐ | ☐ | ☐ | ☐ |
+| Mirror (arm), affected left and right: reflection lines up with the shoulders (no double shoulder), nudge buttons move the line | ✅ automated (avatar camera, pixel check) | ☐ | ☐ | ☐ |
+| Mirror frame rate during a set (shown bottom left; note the phone model; target ≥ 24 fps) | ☐ (≥ 20 headless) | ☐ | ☐ | ☐ |
+| Mirror (hand), both hands on a table, phone propped landscape: the seam sits between the hands; own turn measures the affected hand | ☐ | ☐ | ☐ | ☐ |
+| Mirror: a volunteer reports how the reflection feels (natural / odd / dizzy); the comfort question is answered | ☐ | ☐ | ☐ | ☐ |
+| Watch–imagine–do: example video plays offline after first view (airplane mode); a real person copying "Reach up high" scores clearly higher than doing a different gesture | ☐ (avatar automated) | ☐ | ☐ | ☐ |
+| Brain practice at the largest text on a 360 px phone: every square ≥ 56 px, no sideways scroll | ✅ automated (WebKit) | ☐ | ☐ | ☐ |
+| Brain practice, hand pointing: the cursor follows the index finger and a 1.2 s hold presses a square | ☐ | ☐ | ☐ | ☐ |
+| Brain practice with a therapist: a patient with known left neglect gets the left-side note and the red start line | ☐ | ☐ | ☐ | ☐ |
 
 Known platform limits:
 - iPhone Safari has no element fullscreen, so the stage is edge to edge; it is fully clean only when installed to the

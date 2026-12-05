@@ -17,7 +17,11 @@ async def test_catalog_lists_live_and_planned_with_sources(client):
     assert {e["module"] for e in ex} >= {"hand", "upper_limb", "face", "speech", "cognition", "mirror", "adl"}
     assert all(e["data"]["sources"] for e in ex)
     live = [e for e in ex if e["status"] == "live"]
-    exercises_live = [e for e in live if e["data"].get("kind") not in ("game", "face", "speech")]
+    exercises_live = [
+        e
+        for e in live
+        if e["data"].get("kind") not in ("game", "face", "speech", "cognition", "mirror", "aot")
+    ]
     assert len(exercises_live) == 15 and all(
         "rep" in e["data"] and "cues" in e["data"] for e in exercises_live
     )
@@ -45,6 +49,19 @@ async def test_catalog_lists_live_and_planned_with_sources(client):
         "speech_melody": 1,
         "speech_free": 1,
     }
+    # Block 12: cognition games (pattern/search/daily replace their planned v1), mirror moves, AOT exemplars.
+    cog = {e["slug"]: e["version"] for e in live if e["data"].get("kind") == "cognition"}
+    assert cog == {
+        "cog_pattern_memory": 2,
+        "cog_visual_search": 2,
+        "cog_sequence_memory": 1,
+        "cog_daily_sequence": 2,
+        "cog_stroop": 1,
+    }
+    mirror = {e["slug"]: e["version"] for e in live if e["data"].get("kind") == "mirror"}
+    assert mirror["mirror_open_hand"] == 2 and len(mirror) == 6
+    aot = [e for e in live if e["data"].get("kind") == "aot"]
+    assert len(aot) == 12 and all(e["data"]["aot"]["source"] for e in aot)
     # Block 08: the four hand exercises are live as version 2 (v1 planned kept as history).
     tapping = next(e for e in ex if e["slug"] == "finger_tapping")
     assert (tapping["version"], tapping["status"]) == (2, "live")

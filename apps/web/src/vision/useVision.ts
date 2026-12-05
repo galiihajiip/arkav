@@ -5,6 +5,9 @@ import type { Delegate, FromWorker, ModelKind, ToWorker } from "./protocol";
 const SLOW_GPU_MS = 120;
 const PROBE_WARMUP = 3; // first frames include shader compilation
 const PROBE_N = 8;
+/** Results after which the delegate choice is settled (a slow GPU is swapped for the CPU before this). Screens that
+ * time a recording or a session start their clock after this many results, so the swap never falls inside it. */
+export const SETTLED_RESULTS = PROBE_WARMUP + PROBE_N + 1;
 
 export type VisionError = "model_load_failed";
 export interface VisionStats { fps: number; inferMs: number; delegate: Delegate | null; loadMs: number }

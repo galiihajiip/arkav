@@ -1,0 +1,142 @@
+[
+ {
+  "id": "aot_bring_soap",
+  "version": 1,
+  "kind": "arm",
+  "sides": [
+   "left",
+   "right"
+  ],
+  "video": true,
+  "source": "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0",
+  "licence": "CC BY 4.0"
+ },
+ {
+  "id": "aot_pour",
+  "version": 1,
+  "kind": "arm",
+  "sides": [
+   "left",
+   "right"
+  ],
+  "video": true,
+  "source": "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0",
+  "licence": "CC BY 4.0"
+ },
+ {
+  "id": "aot_clean_table",
+  "version": 1,
+  "kind": "arm",
+  "sides": [
+   "left",
+   "right"
+  ],
+  "video": true,
+  "source": "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0",
+  "licence": "CC BY 4.0"
+ },
+ {
+  "id": "aot_hammer",
+  "version": 1,
+  "kind": "arm",
+  "sides": [
+   "left",
+   "right"
+  ],
+  "video": true,
+  "source": "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0",
+  "licence": "CC BY 4.0"
+ },
+ {
+  "id": "aot_toothbrush",
+  "version": 1,
+  "kind": "arm",
+  "sides": [
+   "left",
+   "right"
+  ],
+  "video": true,
+  "source": "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0",
+  "licence": "CC BY 4.0"
+ },
+ {
+  "id": "aot_elbow_flex",
+  "version": 1,
+  "kind": "arm",
+  "sides": [
+   "left",
+   "right"
+  ],
+  "video": true,
+  "source": "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0",
+  "licence": "CC BY 4.0"
+ },
+ {
+  "id": "aot_reach_table",
+  "version": 1,
+  "kind": "arm",
+  "sides": [
+   "left",
+   "right"
+  ],
+  "video": true,
+  "source": "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0",
+  "licence": "CC BY 4.0"
+ },
+ {
+  "id": "aot_reach_high",
+  "version": 1,
+  "kind": "arm",
+  "sides": [
+   "left",
+   "right"
+  ],
+  "video": true,
+  "source": "VR-AOT dataset (Sci Data 2026; Zenodo 10.5281/zenodo.15879945), CC BY 4.0",
+  "licence": "CC BY 4.0"
+ },
+ {
+  "id": "aot_open_hand",
+  "version": 1,
+  "kind": "hand",
+  "sides": [
+   "right"
+  ],
+  "video": false,
+  "source": "Upper-limb stroke exercise video dataset (landmarks only), clip 04_04_01_07",
+  "licence": "to be confirmed (numbers only)"
+ },
+ {
+  "id": "aot_lift_wrist",
+  "version": 1,
+  "kind": "hand",
+  "sides": [
+   "left"
+  ],
+  "video": false,
+  "source": "Upper-limb stroke exercise video dataset (landmarks only), clip 05_03_01_05",
+  "licence": "to be confirmed (numbers only)"
+ },
+ {
+  "id": "aot_extend_elbow",
+  "version": 1,
+  "kind": "hand",
+  "sides": [
+   "left"
+  ],
+  "video": false,
+  "source": "Upper-limb stroke exercise video dataset (landmarks only), clip 04_02_00_02",
+  "licence": "to be confirmed (numbers only)"
+ },
+ {
+  "id": "aot_lift_object",
+  "version": 1,
+  "kind": "hand",
+  "sides": [
+   "left"
+  ],
+  "video": false,
+  "source": "Upper-limb stroke exercise video dataset (landmarks only), clip 02_01_01_08",
+  "licence": "to be confirmed (numbers only)"
+ }
+]

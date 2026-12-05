@@ -1,0 +1,17 @@
+kind,mode,exercise,taskA_auc,taskB_sim_auc,taskB_extent_auc,same_median_d,diff_median_d,n_exemplars
+arm,shape,lift_object,0.685,0.45,0.575,0.413,0.409,2
+arm,shape,extend_elbow,NaN,NaN,NaN,NaN,0.494,1
+arm,shape,lift_wrist,NaN,NaN,NaN,NaN,0.422,1
+arm,shape,open_hand,NaN,NaN,NaN,NaN,0.57,1
+arm,raw,lift_object,0.669,0.3,0.575,0.552,0.363,2
+arm,raw,extend_elbow,NaN,NaN,NaN,NaN,0.602,1
+arm,raw,lift_wrist,NaN,NaN,NaN,NaN,2.396,1
+arm,raw,open_hand,NaN,NaN,NaN,NaN,9.201,1
+hand,shape,lift_object,0.779,0.521,0.698,0.312,0.596,6
+hand,shape,extend_elbow,0.886,0.769,0.707,0.253,0.557,6
+hand,shape,lift_wrist,0.664,0.7,0.884,0.058,0.465,6
+hand,shape,open_hand,0.948,1,0.849,0.026,0.485,6
+hand,raw,lift_object,0.878,0.468,0.698,0.358,0.987,6
+hand,raw,extend_elbow,0.922,0.686,0.707,0.285,0.895,6
+hand,raw,lift_wrist,0.712,0.641,0.884,0.164,0.479,6
+hand,raw,open_hand,0.981,0.997,0.849,0.057,0.474,6

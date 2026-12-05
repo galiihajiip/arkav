@@ -39,6 +39,8 @@ export class CompensationMonitor {
   ) {}
 
   get ready(): boolean { return this.base !== null; }
+  /** Resting-posture samples collected so far (the baseline needs at least 5). */
+  get baselineCount(): number { return this.samples.length; }
   get thresholds(): CompDev | null { return this.base?.thr ?? null; }
 
   addBaseline(l: P2, r: P2, head: P2): void {

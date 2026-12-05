@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  BloomGame, CatchGame, fingerCurls, fingerMatch, fingerSpread, LevelAdapter, nearestTouch, overallMatch,
+  BloomGame, CatchGame, PersonAnchor, ReachPopGame, signal, fingerCurls, fingerMatch, fingerSpread, LevelAdapter, nearestTouch, overallMatch,
   pinchCloseness, ReferenceRecorder, repMetrics, smoothnessWord, tapRhythm, thumbGap, tremorWord, type Five, type P2,
 } from "../src";
 
@@ -155,5 +155,57 @@ describe("games", () => {
     const states = [0.72, 0.6, 0.68, 0.5, 0.66, 0.55].map((c) => g.push([0.5, 0.5], c, (t += 33)).grabbing);
     expect(states).toEqual([true, true, true, true, true, true]);
     expect(g.push([0.5, 0.5], 0.4, (t += 33)).grabbing).toBe(false);
+  });
+});
+
+describe("upper-limb signals and reach game", () => {
+  const pose = (pts: Record<number, P2>) => {
+    const p: ({ x: number; y: number; visibility: number } | undefined)[] = [];
+    for (const [i, [x, y]] of Object.entries(pts)) p[Number(i)] = { x, y, visibility: 0.99 };
+    return { tMs: 0, pose: p, hands: [null, null] as [null, null] };
+  };
+  // Person facing the camera: their right shoulder appears on the image left (unmirrored frames).
+  const base = { 11: [0.6, 0.4] as P2, 12: [0.4, 0.4] as P2, 23: [0.58, 0.75] as P2, 24: [0.42, 0.75] as P2, 9: [0.48, 0.3] as P2, 10: [0.52, 0.3] as P2 };
+  it("arm elevation: ~0° arm down, ~90° out to the side, ~180° overhead", () => {
+    expect(signal("arm_elevation", pose({ ...base, 14: [0.4, 0.55], 16: [0.4, 0.7] }), "right")).toBeLessThan(10);
+    const side = signal("arm_elevation", pose({ ...base, 14: [0.25, 0.4], 16: [0.1, 0.4] }), "right");
+    expect(side).toBeGreaterThan(85);
+    expect(side).toBeLessThan(95);
+    expect(signal("arm_elevation", pose({ ...base, 14: [0.4, 0.25], 16: [0.4, 0.1] }), "right")).toBeGreaterThan(170);
+  });
+  it("hand to mouth, side reach and sit-to-stand grow in the right direction", () => {
+    const far = signal("hand_mouth", pose({ ...base, 14: [0.4, 0.55], 16: [0.4, 0.7] }), "right");
+    const near = signal("hand_mouth", pose({ ...base, 14: [0.4, 0.5], 16: [0.47, 0.32] }), "right");
+    expect(near).toBeGreaterThan(0.8);
+    expect(far).toBeLessThan(near);
+    expect(signal("reach_side", pose({ ...base, 16: [0.1, 0.45] }), "right")).toBeGreaterThan(signal("reach_side", pose({ ...base, 16: [0.38, 0.6] }), "right"));
+    const standing = pose({ 11: [0.6, 0.2], 12: [0.4, 0.2], 23: [0.58, 0.5], 24: [0.42, 0.5] });
+    expect(signal("hip_rise", standing, "right")).toBeGreaterThan(signal("hip_rise", pose(base), "right"));
+  });
+  it("reach & pop: a bubble inside the reach envelope pops after the dwell; amplification extends reach", () => {
+    const g = new ReachPopGame(1, 5, "right");
+    let s = g.push([0.6, 0.4], [0.6, 0.6], 0.35, 0);
+    const b = s.bubble;
+    expect(Math.hypot(b[0] - 0.6, b[1] - 0.4)).toBeLessThanOrEqual(0.35 * 0.5 + 1e-9);
+    for (let t = 33; t < 400; t += 33) s = g.push([0.6, 0.4], b, 0.35, t);
+    expect(s.popped).toBe(1);
+    const amp = new ReachPopGame(1, 5, "right", 2);
+    const half: P2 = [0.6 + (b[0] - 0.6) / 2, 0.4 + (b[1] - 0.4) / 2];
+    let a = amp.push([0.6, 0.4], half, 0.35, 0);
+    for (let t = 33; t < 400; t += 33) a = amp.push([0.6, 0.4], half, 0.35, t);
+    expect(a.popped).toBe(1); // half the movement is enough at 2× amplification
+  });
+});
+
+describe("person anchor", () => {
+  const at = (x: number, y: number, w = 0.2) => ({ tMs: 0, hands: [null, null] as [null, null],
+    pose: Object.assign([], { 11: { x: x + w / 2, y, visibility: 0.99 }, 12: { x: x - w / 2, y, visibility: 0.99 } }) });
+  it("rejects a pose that jumps across the frame (a cloth or coat) but keeps leaning and reaching", () => {
+    const a = new PersonAnchor();
+    for (let i = 0; i < 10; i++) a.add(at(0.3, 0.5));
+    expect(a.finish()).toBe(true);
+    expect(a.same(at(0.36, 0.55))).toBe(true);   // leaning
+    expect(a.same(at(0.7, 0.3))).toBe(false);    // something else across the room
+    expect(new PersonAnchor().same(at(0.7, 0.3))).toBe(true); // no anchor yet: no opinion
   });
 });

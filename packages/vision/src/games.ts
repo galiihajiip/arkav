@@ -197,3 +197,80 @@ export class CatchGame {
     };
   }
 }
+
+// ---- Reach & pop (upper limb) -----------------------------------------------------------------------------------
+
+export const POP_LEVELS: Record<Level, { reach: number; radius: number; dwellMs: number; timeLimitMs: number }> = {
+  1: { reach: 0.5, radius: 0.12, dwellMs: 150, timeLimitMs: 20_000 },
+  2: { reach: 0.7, radius: 0.09, dwellMs: 250, timeLimitMs: 15_000 },
+  3: { reach: 0.9, radius: 0.07, dwellMs: 400, timeLimitMs: 10_000 },
+};
+
+export interface PopState {
+  level: Level;
+  cursor: P2 | null;
+  bubble: P2;
+  bubbleR: number;
+  popped: number;
+  rounds: number;
+  touching: number; // 0..1 of the dwell needed to pop
+  event: "popped" | "timeout" | null;
+  adapt: Adapt | null;
+}
+
+/**
+ * Reach-and-pop (reach-and-rise / CogniCare reach games, owner permission): bubbles appear inside the person's own
+ * reach envelope (`armLen`, measured during calibration, as a fraction set by the level) on the trained side; the
+ * wrist is the cursor. `amplify` ≥ 1 scales the wrist's distance from the shoulder so small movements reach further
+ * (motion amplification: a training aid, recorded as such).
+ */
+export class ReachPopGame {
+  private adapter: LevelAdapter;
+  private rand: () => number;
+  private bubble: P2 = [0.5, 0.5];
+  private since = NaN;
+  private roundStart = NaN;
+  private popped = 0;
+  private rounds = 0;
+  private cursor: P2 | null = null;
+  constructor(level: Level = 1, seed = 1, private side: "left" | "right" = "right", private amplify = 1) {
+    this.adapter = new LevelAdapter(level);
+    this.rand = rng(seed);
+  }
+
+  private place(shoulder: P2, armLen: number) {
+    const cfg = POP_LEVELS[this.adapter.level];
+    // Angles from straight down (0) to overhead (π), toward the trained side; display is mirrored.
+    const dir = this.side === "right" ? 1 : -1;
+    const a = (0.25 + this.rand() * 0.55) * Math.PI;
+    const r = armLen * cfg.reach * (0.85 + this.rand() * 0.15);
+    const x = Math.min(0.92, Math.max(0.08, shoulder[0] + dir * Math.sin(a) * r));
+    const y = Math.min(0.85, Math.max(0.1, shoulder[1] + Math.cos(a) * r));
+    this.bubble = [x, y];
+  }
+
+  /** `shoulder`/`wrist` in display coordinates (mirrored); `armLen` in the same units. */
+  push(shoulder: P2 | null, wrist: P2 | null, armLen: number, tMs: number): PopState {
+    const cfg = POP_LEVELS[this.adapter.level];
+    let event: PopState["event"] = null;
+    let adapt: Adapt | null = null;
+    if (!Number.isFinite(this.roundStart) && shoulder) { this.place(shoulder, armLen); this.roundStart = tMs; }
+    if (shoulder && wrist) {
+      const a = Math.max(1, this.amplify);
+      this.cursor = [shoulder[0] + (wrist[0] - shoulder[0]) * a, shoulder[1] + (wrist[1] - shoulder[1]) * a];
+    }
+    const near = this.cursor !== null && Math.hypot(this.cursor[0] - this.bubble[0], this.cursor[1] - this.bubble[1]) <= cfg.radius;
+    if (near) { if (!Number.isFinite(this.since)) this.since = tMs; } else this.since = NaN;
+    const touching = near ? Math.min(1, (tMs - this.since) / cfg.dwellMs) : 0;
+    if (touching >= 1 && shoulder) {
+      this.popped++; this.rounds++; event = "popped";
+      adapt = this.adapter.record(tMs - this.roundStart <= cfg.timeLimitMs);
+      this.place(shoulder, armLen); this.roundStart = tMs; this.since = NaN;
+    } else if (Number.isFinite(this.roundStart) && tMs - this.roundStart > cfg.timeLimitMs * 2 && shoulder) {
+      this.rounds++; event = "timeout"; adapt = this.adapter.record(false);
+      this.place(shoulder, armLen); this.roundStart = tMs;
+    }
+    return { level: this.adapter.level, cursor: this.cursor, bubble: this.bubble, bubbleR: POP_LEVELS[this.adapter.level].radius,
+      popped: this.popped, rounds: this.rounds, touching, event, adapt };
+  }
+}

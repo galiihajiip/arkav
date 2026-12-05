@@ -57,3 +57,4 @@ regain-local-root.crt
 e2e/.cache/
 htmlcov/
 .coverage
+apps/web/public/exemplars/

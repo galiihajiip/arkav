@@ -325,3 +325,12 @@ audio { width: 100%; min-height: var(--tap-min); }
 .prog-fields { display: flex; flex-wrap: wrap; gap: var(--space-1); }
 .prog-num { display: grid; gap: 2px; font-weight: var(--fw-bold); }
 .prog-num input { width: 5.5em; }
+.game-balloon { position: absolute; left: 50%; transform: translateX(-50%); width: min(30vmin, 12rem); transition: bottom 120ms linear; }
+.game-balloon-svg { width: 100%; height: auto; }
+.game-balloon-body { fill: #ff8fa3; stroke: #fff; stroke-width: 3; }
+.game-balloon-string { fill: none; stroke: #fff; stroke-width: 3; }
+.game-target-line { position: absolute; left: 10%; right: 10%; top: 22%; border-top: 4px dashed rgb(255 255 255 / 0.85); }
+.game-bubble { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; border: 5px solid #fff; background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / 0.7), rgb(127 200 255 / 0.35)); display: grid; place-items: center; }
+.game-bubble span { width: 70%; height: 70%; border-radius: 50%; background: rgb(111 209 181 / 0.6); transition: transform 80ms linear; }
+.exemplar { margin: 0; display: grid; gap: var(--space-1); }
+.exemplar video { width: 100%; max-width: 32rem; border-radius: var(--radius-md); background: #000; }

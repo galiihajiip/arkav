@@ -34,6 +34,13 @@ With owner permission, all of the above may be reused in REGAIN. Credit every re
 | Remotion | HTV (`package.json` name "remotion") | Remotion has its own company licence for some uses; check before shipping Remotion code |
 | Fonts, sounds (mp3/wav), icons | freefocusgames (181 mp3), HTV (`ASSET_CREDITS.md`), mirror-therapy (wav) | Each asset's own licence; check `ASSET_CREDITS.md` before reuse |
 
+## Datasets used directly by REGAIN (Blocks 03–09)
+| Dataset | Where REGAIN uses it | Terms status | What is distributed |
+|---|---|---|---|
+| Upper-limb stroke exercise video dataset (491 clips, 4 exercises; faces blurred by the authors where visible) | Benchmarks (Block 03); golden tests (Blocks 07–09, landmarks only, git-ignored cache); E2E fake cameras (git-ignored y4m); optional exemplar videos (`make exemplars`, Block 09) | **Licence to be confirmed with the authors** (team to-do) | Committed: derived landmark fixtures (16 clips, numbers only). Not committed or deployed: videos, y4m, exemplar mp4 (local use only until the licence is confirmed) |
+| Toronto Rehab Stroke Pose (TRSP), Kinect joints | BM-PERS-1 (Block 03), compensation-cue benchmark and parity fixture (Block 09, `packages/vision/test/fixtures/comp_parity.json`) | Research dataset; check its terms before any redistribution | Committed: a parity fixture of 3 trials projected to 2D (shoulders + head, numbers only). Flag: confirm redistribution is allowed |
+| TORGO (Kaggle copy) | BM-SPEECH-1 (Block 03) | Research licence (University of Toronto) | Nothing (results only) |
+
 ## Rules for REGAIN code
 - Reused code keeps a header comment: `// Adapted from <repo> (<owner>), <licence>, used with permission.`
 - Models are downloaded by script from official sources with checksums; we do not copy binary model files out of repos.

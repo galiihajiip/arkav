@@ -27,7 +27,7 @@ describe("landmark trace for replay", () => {
 });
 
 describe("summary for patient and therapist", () => {
-  const m = (rom: number, ldlj: number, tremor: number, holdMs = 500) => ({ rom, holdMs, durationMs: 2000, peakSpeed: 1.2, ldlj, tremor });
+  const m = (rom: number, ldlj: number, tremor: number, holdMs = 500) => ({ rom, holdMs, durationMs: 2000, peakSpeed: 1.2, ldlj, tremor, romRaw: NaN });
   it("words for the patient, numbers for the therapist, NaN never sent", () => {
     const s = summarise([
       { outcome: "rep", endMs: 1000, metrics: m(1, -6.5, 0.01) },

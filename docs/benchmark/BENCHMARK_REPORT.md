@@ -151,3 +151,36 @@ personal model reproduces scikit-learn `LogisticRegression(C=0.5, class_weight="
 
 This is a stricter, simpler rule than the per-clip personal model of §2 (AUC 0.99–1.00). It is the live counting rule
 the patient actually sees. Rows: `results/golden_hand_block08.json`. ADR-0011.
+
+## 9. Upper limb (Block 09): golden test and compensation cues
+**Live engine on real clips.**
+- Calibration: per-subject (the same subject's other complete clips).
+- Rep MAE: each clip is one attempt, so the expected count is 1 for a complete clip and 0 for an incomplete one.
+
+| Exercise | Evaluated | Rep MAE | Accuracy | Balanced acc. | Sens. | Spec. |
+|---|---|---|---|---|---|---|
+| Lifting an object (`hand_height`) | 123/123 | 0.057 | 0.943 | 0.943 | 0.903 | 0.984 |
+| Extending the elbow (`hand_size`) | 127/127 | 0.126 | 0.874 | 0.875 | 0.883 | 0.866 |
+| Extending the elbow with `hand_height` (previous) | 127/127 | 0.480 | 0.512 | 0.536 | 0.967 | 0.104 |
+| Opening the hand / lifting the wrist (Block 08) | see §8 | 0.155 / 0.140 | 0.864 / 0.868 | | | |
+
+Rows: `results/golden_block08_09.json`.
+
+**Compensation cues on TRSP.**
+- Data: Kinect joints projected to a front camera 2.5 m away.
+- Protocol: LOSO; `ml/bench/bm_comp_cues.py`, `results/bm_comp_cues/summary.json`.
+- Results: lean AUC 0.95; reminder precision/recall 0.56/0.76 on healthy simulations, 0.20/0.34 on stroke patients.
+  Hiking (shrug) AUC 0.74 and patients P 0.06. Rotation AUC 0.54.
+- Decision: reminders off by default, rotation never shown from the front, indicators recorded for the therapist.
+
+ADR-0012, model card `MODEL_CARDS/compensation_cues.md`.
+
+**Person anchor.** Pose tracking on a 708-frame seated side-view clip (Python, VIDEO mode):
+
+| Model | Right person | Wrong object | No pose |
+|---|---|---|---|
+| Full | 79% | 6% | 14% |
+| Lite | 42% | 52% | 6% |
+| Heavy | 100% | 0% | 0% |
+
+The browser showed the same failure, so frames away from the calibration anchor are now rejected.

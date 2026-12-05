@@ -74,12 +74,12 @@ export async function clippedControls(page: Page): Promise<string[]> {
  * 15 s (slow CI machine, odd framing) the test taps "I am ready", like a person would. Never waits on a vanished button.
  */
 export async function passFraming(page: Page) {
-  const calibrating = page.getByText(/Lakukan gerakan beberapa kali|Do the movement a few times/);
+  const calibrating = page.getByText(/Lakukan gerakan beberapa kali|Do the movement a few times|Posisi awal|Starting position|Sekarang gerakkan|Now move as far/);
   const counting = page.getByTestId("rep-count");
   const ready = page.getByRole("button", { name: /Saya sudah siap|I am ready/ });
   const t0 = Date.now();
   await expect.poll(async () => {
-    if (await calibrating.isVisible() || await counting.isVisible()) return "past";
+    if (await calibrating.first().isVisible() || await counting.isVisible()) return "past";
     if (Date.now() - t0 > 15_000 && await ready.isVisible()) { await ready.click({ timeout: 2_000 }).catch(() => undefined); }
     return "framing";
   }, { timeout: 90_000, intervals: [250] }).toBe("past");

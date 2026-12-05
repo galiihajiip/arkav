@@ -7,7 +7,10 @@ and develop their work (evidence: `docs/permissions/`). Third-party datasets and
 | Source | Author / owner | Licence | Permission | What REGAIN uses |
 |---|---|---|---|---|
 | hand_ai-master (`references/repos/hand_ai-master`) | repo owner (see repo) | see `docs/audit/LICENSES.md` | Owner permission | Therapist-demo calibration → personal thresholds; hysteresis rep state machine (`reps.ts`, Block 07); palm-scaled spread/opposition metrics adapted in `packages/vision/src/hand.ts` (Block 08) |
-| reach-and-rise-main | repo owner | see LICENSES.md | Owner permission | 250 ms dwell rep cycle with reset on tracking gaps (Block 07); prescription versioning idea (`programmes`, Block 05) |
+| reach-and-rise-main | repo owner | MIT | Owner permission | 250 ms dwell rep cycle with reset on tracking gaps (Block 07); prescription versioning (`programmes`, Block 05); reach-and-pop game idea (`ReachPopGame`, Block 09) |
+| game-based-rehab-system-main (CogniCare) | repo owner | see LICENSES.md | Owner permission | Reach and arm-raise game designs and personal-range calibration (Pop the Bubbles, Raise the Balloon) |
+| MotionBridge-main | repo owner | see LICENSES.md | Owner permission | Motion amplification for weak movements (runner `amplify`, game cursor scaling) |
+| mmc-upper-limb-main | repo owner | MIT | Owner permission | Alt Murphy measures (drinking task → hand-to-mouth, elbow flexion) as catalog sources |
 | HTV-main | repo owner | see LICENSES.md | Owner permission | Exercise-definition-as-data schema (`packages/vision/src/exercises.ts`, `apps/api/app/catalog/exercises.json`); finger-spread exercise |
 | Stroke_Rehab_System-main | repo owner | see LICENSES.md | Owner permission | Exercise catalog entries (shoulder_flexion, hand_to_mouth) and difficulty-level idea (catalog `levels`) |
 | rehabitation-main | repo owner | see LICENSES.md | Owner permission | Upper-limb exercise definitions and compensation flags (catalog: shoulder_flexion/abduction) |

@@ -40,5 +40,23 @@ Block 08 additions to existing screens:
 - **Patient detail (therapist)**: sessions link to the detail screen, plus the programme editor (add/remove exercises
   and games; sets, reps, level, days/week; notes; saved as a new version).
 
+Block 09 additions:
+- **Exercise setup**:
+  - hand and arm/activity groups;
+  - camera position choice (hand on the table / upper body visible) for exercises that support both;
+  - side-view advice for forward movements;
+  - caregiver confirmation switch that gates "Start" for sit-to-stand;
+  - options card: posture reminders (trial, off by default), movement boost (off / 1.5× / 2×), and healthy-arm
+    recording for symmetry;
+  - optional example video.
+- **Camera stage**:
+  - healthy-arm recording countdown;
+  - "Boosted 1.5×" badge;
+  - posture reminder text (only when turned on);
+  - "We lost you on camera" when the pose jumps away from the person.
+- **Exercise done**: symmetry vs the healthy arm.
+- **Hand games screen** becomes **games**, with arm games Pop the Bubbles and Raise the Balloon and the movement boost.
+- **Programme editor**: per-item posture reminders and movement boost.
+
 Planned screens (later blocks): hand/arm/face/speech/cognition/mirror modules (Blocks 08–12B), therapist dashboard and
 programme editor, reports (Block 14), symptom check before sessions and red-flag flow (Block 15).

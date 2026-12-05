@@ -14,7 +14,15 @@ export interface ExerciseDefinition {
   id: string;
   /** Catalog version this definition corresponds to (apps/api/app/catalog/exercises.json); defaults to 1. */
   version?: number;
-  module: "hand" | "upper_limb";
+  module: "hand" | "upper_limb" | "adl";
+  /** Best camera view. "side": a front camera cannot see the forward (depth) part, so ROM is flagged as partial. */
+  bestView?: "front" | "side";
+  /** Standing exercise: only with a caregiver present (fall risk). */
+  requiresCaregiver?: boolean;
+  /** Posture (compensation) indicators are measured during this exercise (pose-based, upper body). */
+  compensation?: boolean;
+  /** Unit of the underlying signal for therapist numbers. */
+  unit?: "deg" | "sw" | "ratio";
   title: Localised;
   instruction: Localised;
   /** Signal per supported framing mode (ADR-0003). */
@@ -129,10 +137,10 @@ export const EXERCISES: ExerciseDefinition[] = [
     safety: { id: "Berhenti jika tangan terasa kram.", en: "Stop if your hand cramps." },
   },
   {
-    id: "extend_elbow", module: "upper_limb",
+    id: "extend_elbow", version: 2, module: "upper_limb", compensation: true,
     title: { id: "Meluruskan siku", en: "Extending the elbow" },
     instruction: { id: "Tekuk siku, lalu luruskan lengan ke depan sejauh yang nyaman.", en: "Bend your elbow, then straighten your arm forward as far as is comfortable." },
-    signals: { upper_body: "elbow_angle", close_up: "hand_height" }, direction: 1, needsHand: false,
+    signals: { upper_body: "elbow_angle", close_up: "hand_size" }, direction: 1, needsHand: false,
     poseLandmarks: ARM, rep: { enter: 0.8, exit: 0.3, start: 0.2, dwellMs: 250, gapMs: 1000 },
     defaultSets: { reps: 10, sets: 2, restSec: 45 },
     cues: {
@@ -144,7 +152,7 @@ export const EXERCISES: ExerciseDefinition[] = [
     safety: { id: "Duduk saat berlatih. Berhenti jika pusing.", en: "Stay seated. Stop if you feel dizzy." },
   },
   {
-    id: "lift_object", module: "upper_limb",
+    id: "lift_object", module: "upper_limb", compensation: true,
     title: { id: "Mengangkat benda ringan", en: "Lifting a light object" },
     instruction: { id: "Pegang botol plastik kosong, angkat setinggi dada, lalu letakkan kembali.", en: "Hold an empty plastic bottle, lift it to chest height, then put it back." },
     signals: { upper_body: "wrist_rise", close_up: "hand_height" }, direction: 1, needsHand: true,
@@ -159,5 +167,75 @@ export const EXERCISES: ExerciseDefinition[] = [
     safety: { id: "Gunakan benda kosong yang tidak pecah. Tetap duduk.", en: "Use an empty, unbreakable object. Stay seated." },
   },
 ];
+
+const ARM_CUES = (lift: { id: string; en: string }) => ({
+  start: { id: "Duduk tegak, punggung bersandar.", en: "Sit tall, back against the chair." },
+  almost: { id: "Hampir! Sedikit lagi.", en: "Almost! A little more." },
+  good: lift,
+  slow: { id: "Turunkan perlahan.", en: "Lower it slowly." },
+});
+const UPPER_REP = { enter: 0.8, exit: 0.3, start: 0.2, dwellMs: 300, gapMs: 1200 };
+const SEATED_SAFETY = { id: "Duduk saat berlatih. Berhenti jika nyeri atau pusing.", en: "Stay seated. Stop if you feel pain or dizziness." };
+
+// Block 08/09: upper limb & posture (M2). Seated by default; compensation indicators recorded for the therapist.
+EXERCISES.push(
+  {
+    id: "shoulder_abduction", version: 2, module: "upper_limb", bestView: "front", compensation: true, unit: "deg",
+    title: { id: "Mengangkat lengan ke samping", en: "Raising the arm to the side" },
+    instruction: { id: "Angkat lengan lurus ke samping setinggi bahu, lalu turunkan perlahan.", en: "Raise your straight arm out to the side to shoulder height, then lower it slowly." },
+    signals: { upper_body: "arm_elevation" }, direction: 1, needsHand: false, poseLandmarks: ARM, rep: UPPER_REP,
+    defaultSets: { reps: 8, sets: 2, restSec: 45 }, cues: ARM_CUES({ id: "Bagus, setinggi bahu!", en: "Good, shoulder height!" }), safety: SEATED_SAFETY,
+  },
+  {
+    id: "shoulder_flexion", version: 2, module: "upper_limb", bestView: "side", compensation: true, unit: "deg",
+    title: { id: "Mengangkat lengan ke depan", en: "Raising the arm forward" },
+    instruction: { id: "Angkat lengan lurus ke depan setinggi yang nyaman, lalu turunkan perlahan.", en: "Raise your straight arm forward as high as is comfortable, then lower it slowly." },
+    signals: { upper_body: "arm_elevation" }, direction: 1, needsHand: false, poseLandmarks: ARM, rep: UPPER_REP,
+    defaultSets: { reps: 8, sets: 2, restSec: 45 }, cues: ARM_CUES({ id: "Tinggi sekali, bagus!", en: "Nice and high!" }), safety: SEATED_SAFETY,
+  },
+  {
+    id: "flex_elbow", version: 1, module: "upper_limb", bestView: "front", compensation: true, unit: "deg",
+    title: { id: "Menekuk siku", en: "Bending the elbow" },
+    instruction: { id: "Lengan di samping badan. Tekuk siku, bawa tangan ke arah bahu, lalu luruskan.", en: "Arm by your side. Bend your elbow to bring your hand toward your shoulder, then straighten." },
+    signals: { upper_body: "elbow_angle" }, direction: -1, needsHand: false, poseLandmarks: ARM, rep: UPPER_REP,
+    defaultSets: { reps: 10, sets: 2, restSec: 45 }, cues: ARM_CUES({ id: "Tekukan yang bagus!", en: "Good bend!" }), safety: SEATED_SAFETY,
+  },
+  {
+    id: "reach_forward", version: 2, module: "upper_limb", bestView: "front", compensation: true, unit: "ratio",
+    title: { id: "Meraih ke depan", en: "Reaching forward" },
+    instruction: { id: "Raih ke depan seolah mengambil gelas, luruskan siku, lalu kembali. Punggung tetap bersandar.", en: "Reach forward as if for a cup, straightening your elbow, then come back. Keep your back against the chair." },
+    // Toward a front camera the reaching hand looks bigger (hand_size), so depth is measured from the front.
+    signals: { upper_body: "hand_size" }, direction: 1, needsHand: true, poseLandmarks: ARM, rep: UPPER_REP,
+    defaultSets: { reps: 8, sets: 2, restSec: 45 }, cues: ARM_CUES({ id: "Raihan yang bagus!", en: "Good reach!" }), safety: SEATED_SAFETY,
+  },
+  {
+    id: "reach_side", version: 1, module: "upper_limb", bestView: "front", compensation: true, unit: "sw",
+    title: { id: "Meraih ke samping", en: "Reaching to the side" },
+    instruction: { id: "Raih ke samping sejauh yang nyaman tanpa memiringkan badan, lalu kembali.", en: "Reach out to the side as far as is comfortable without leaning, then come back." },
+    signals: { upper_body: "reach_side" }, direction: 1, needsHand: false, poseLandmarks: ARM, rep: UPPER_REP,
+    defaultSets: { reps: 8, sets: 2, restSec: 45 }, cues: ARM_CUES({ id: "Jauh sekali, bagus!", en: "Far reach, well done!" }), safety: SEATED_SAFETY,
+  },
+  {
+    id: "hand_to_mouth", version: 2, module: "upper_limb", bestView: "front", compensation: true, unit: "sw",
+    title: { id: "Tangan ke mulut (seperti minum)", en: "Hand to mouth (like drinking)" },
+    instruction: { id: "Bawa tangan ke mulut seolah minum dari gelas, lalu turunkan ke meja.", en: "Bring your hand to your mouth as if drinking from a cup, then lower it to the table." },
+    signals: { upper_body: "hand_mouth" }, direction: 1, needsHand: false, poseLandmarks: { left: [9, 10, 11, 13, 15], right: [9, 10, 12, 14, 16] }, rep: UPPER_REP,
+    defaultSets: { reps: 8, sets: 2, restSec: 45 }, cues: ARM_CUES({ id: "Sampai mulut, bagus!", en: "All the way, well done!" }), safety: SEATED_SAFETY,
+  },
+  {
+    id: "sit_to_stand", version: 1, module: "adl", bestView: "side", requiresCaregiver: true, unit: "sw",
+    title: { id: "Berdiri dari duduk", en: "Sit to stand" },
+    instruction: { id: "Kaki rata di lantai. Condongkan badan sedikit, berdiri, lalu duduk kembali perlahan.", en: "Feet flat on the floor. Lean forward a little, stand up, then sit back down slowly." },
+    signals: { upper_body: "hip_rise" }, direction: 1, needsHand: false, poseLandmarks: { left: [11, 12, 23, 24], right: [11, 12, 23, 24] },
+    rep: { enter: 0.8, exit: 0.3, start: 0.2, dwellMs: 500, gapMs: 1500 }, defaultSets: { reps: 5, sets: 2, restSec: 60 },
+    cues: {
+      start: { id: "Pastikan pendamping ada di dekat Anda.", en: "Make sure your helper is next to you." },
+      almost: { id: "Hampir berdiri tegak.", en: "Almost standing tall." },
+      good: { id: "Berdiri tegak, bagus! Duduk perlahan.", en: "Standing tall, well done! Sit down slowly." },
+      slow: { id: "Pelan-pelan saja.", en: "Take it slowly." },
+    },
+    safety: { id: "Hanya dengan pendamping di samping Anda. Gunakan kursi kokoh tanpa roda.", en: "Only with a helper beside you. Use a sturdy chair without wheels." },
+  },
+);
 
 export const exerciseById = (id: string) => EXERCISES.find((e) => e.id === id);

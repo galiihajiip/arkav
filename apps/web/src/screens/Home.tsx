@@ -4,7 +4,7 @@ import { AlertTriangle, Check, Download, Gamepad2, Link2, Play, UserPlus } from 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useAuth, useT } from "../app/context";
 import { href, navigate } from "../app/router";
-import { Banner, Button, Card, Empty, LinkButton, Loading, Page, Stat, TextField } from "../components/ui";
+import { Banner, Button, Card, Empty, LinkButton, Loading, Page, Stat, TextField, Toggle } from "../components/ui";
 import { recentHistory, type LocalSession } from "../offline/history";
 import { platform, usePwa } from "../pwa/pwa";
 
@@ -50,7 +50,9 @@ export function PatientHome() {
     const s = history.filter((h) => new Date(h.startedAt) >= ws);
     return { sessions: s.length, days: new Set(s.map((h) => h.startedAt.slice(0, 10))).size, reps: s.reduce((a, h) => a + h.reps, 0) };
   }, [history]);
-  const items: { slug: string; reps: number; sets: number }[] = (prog.data as Programme | null | undefined)?.items.map((i) => ({ slug: i.exercise_slug, reps: i.reps ?? 10, sets: i.sets ?? 2 }))
+  const items: { slug: string; reps: number; sets: number; query?: Record<string, string> }[] = (prog.data as Programme | null | undefined)?.items.map((i) => ({
+    slug: i.exercise_slug, reps: i.reps ?? 10, sets: i.sets ?? 2,
+    query: { ...(i.posture_cues ? { cues: "1" } : {}), ...((i.amplify ?? 1) > 1 ? { amp: String(i.amplify) } : {}) } }))
     ?? [{ slug: "open_hand", reps: 10, sets: 2 }, { slug: "lift_wrist", reps: 10, sets: 2 }];
   const first = items.find((i) => exerciseById(i.slug)) ?? items[0]!;
 
@@ -66,9 +68,10 @@ export function PatientHome() {
             const def = exerciseById(i.slug);
             return (
               <li key={i.slug} className="plan-item">
-                <span className="plan-name">{def ? def.title[lang] : i.slug}</span>
+                <span className="plan-name">{exerciseTitle(i.slug, lang, t)}</span>
                 <span className="plan-dose">{t("home.dose", { sets: i.sets, reps: i.reps })}</span>
-                {def ? <LinkButton href={href("exercise", {}, { ex: i.slug })} icon={Play}>{t("home.do")}</LinkButton>
+                {def ? <LinkButton href={href("exercise", {}, { ex: i.slug, ...i.query })} icon={Play}>{t("home.do")}</LinkButton>
+                  : i.slug.startsWith("game_") ? <LinkButton href={href("games", {}, { g: i.slug.slice(5), ...(i.query?.amp ? { amp: i.query.amp } : {}) })} icon={Play}>{t("home.play")}</LinkButton>
                   : <span className="muted">{t("home.comingSoon")}</span>}
               </li>
             );
@@ -214,6 +217,8 @@ export function exerciseTitle(slug: string, lang: "id" | "en", t: (k: never) => 
   if (d) return d.title[lang];
   if (slug === "game_bloom") return t("game.bloom" as never);
   if (slug === "game_catch") return t("game.catch" as never);
+  if (slug === "game_pop") return t("game.pop" as never);
+  if (slug === "game_balloon") return t("game.balloon" as never);
   return slug;
 }
 
@@ -271,7 +276,15 @@ function ProgrammeEditor({ patientId }: { patientId: string }) {
               {num(t("prog.reps"), it.reps ?? 10, 1, 50, (v) => setItem(i, { reps: v }))}
               {num(t("prog.level"), it.level ?? 2, 1, 3, (v) => setItem(i, { level: v }))}
               {num(t("prog.days"), it.days_per_week ?? 5, 1, 7, (v) => setItem(i, { days_per_week: v }))}
+              <label className="prog-num">
+                <span>{t("prog.amplify")}</span>
+                <select className="input input-compact" value={String(it.amplify ?? 1)} onChange={(e) => setItem(i, { amplify: Number(e.target.value) })}>
+                  <option value="1">{t("ex.amplifyOff")}</option><option value="1.5">1,5×</option><option value="2">2×</option>
+                </select>
+              </label>
             </div>
+            <Toggle label={t("prog.postureCues")} description={t("prog.postureCuesDesc")} checked={it.posture_cues ?? false}
+              onChange={(v) => setItem(i, { posture_cues: v })} />
             <Button variant="ghost" onClick={() => setItems(items.filter((_, j) => j !== i))}>{t("prog.remove")}</Button>
           </li>
         ))}

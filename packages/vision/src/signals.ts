@@ -1,11 +1,11 @@
 /** Per-frame scalar signals that drive live exercises. NaN = not measurable in this frame (never guessed). */
-import { angleAt, dist, NAN2, type P2 } from "./geometry";
+import { angleAt, dist, mid, NAN2, type P2 } from "./geometry";
 import { fingerSpread, nearestTouch, pinchCloseness } from "./hand";
 import { HAND, POSE, type Frame } from "./types";
 
 export type Side = "left" | "right";
 export type SignalName = "hand_openness" | "elbow_angle" | "wrist_extension" | "hand_height" | "wrist_rise"
-  | "finger_spread" | "pinch" | "thumb_touch";
+  | "finger_spread" | "pinch" | "thumb_touch" | "arm_elevation" | "hand_mouth" | "reach_side" | "hip_rise" | "hand_size";
 
 const VIS = 0.5;
 const posePt = (f: Frame, i: number): P2 => {
@@ -61,6 +61,34 @@ export function signal(name: SignalName, f: Frame, side: Side): number {
       // Thumb opposition: closeness of the thumb to whichever fingertip it is nearest.
       const n = nearestTouch(h);
       return Number.isFinite(n.gap) ? Math.max(0, 1 - n.gap) : NaN;
+    }
+    case "hand_size":
+      // Close-up reach/elbow extension toward a front camera: the hand looks bigger as it comes closer. ln(palm length)
+      // so the change is relative. On the exercise videos this separates complete from incomplete elbow extension
+      // (per-clip AUC 0.79 one-sided, 0.93 for any size change), where hand height does not (Block 09 golden test).
+      return h ? Math.log(dist(h[HAND.WRIST]!, h[HAND.MIDDLE_MCP]!) + 1e-9) : NaN;
+    case "arm_elevation":
+      // Angle at the shoulder between the trunk (shoulder→hip) and the upper arm (shoulder→elbow): 0° arm down,
+      // 90° horizontal, 180° overhead. Abduction is fully visible from the front; flexion (forward) is best from the side.
+      return angleAt(posePt(f, j.hip), posePt(f, j.sh), posePt(f, j.el));
+    case "hand_mouth": {
+      // Drinking-task proxy: closeness of the wrist to the mouth, in shoulder widths (1 = touching).
+      const sw = dist(posePt(f, j.sh), posePt(f, j.osh));
+      const mouth = mid(posePt(f, 9), posePt(f, 10));
+      return Number.isFinite(sw) && sw > 1e-3 ? 1 - dist(posePt(f, j.wr), mouth) / sw : NaN;
+    }
+    case "reach_side": {
+      // Sideways reach: wrist distance outward from the shoulder, in shoulder widths (image x; sign per side).
+      const sh = posePt(f, j.sh), wr = posePt(f, j.wr), osh = posePt(f, j.osh);
+      const sw = dist(sh, osh);
+      const out = Math.sign(sh[0] - osh[0]); // away from the body midline
+      return Number.isFinite(sw) && sw > 1e-3 ? (out * (wr[0] - sh[0])) / sw : NaN;
+    }
+    case "hip_rise": {
+      // Sit-to-stand: hip midpoint height relative to the shoulder width (larger when standing up).
+      const hm = mid(posePt(f, POSE.L_HIP), posePt(f, POSE.R_HIP));
+      const sw = dist(posePt(f, POSE.L_SHOULDER), posePt(f, POSE.R_SHOULDER));
+      return Number.isFinite(sw) && sw > 1e-3 ? -hm[1] / sw : NaN;
     }
     case "wrist_rise": {
       const sh = posePt(f, j.sh), wr = posePt(f, j.wr), osh = posePt(f, j.osh);

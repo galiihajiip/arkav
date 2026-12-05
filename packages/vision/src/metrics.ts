@@ -12,7 +12,7 @@
  */
 import { nanMean } from "./num";
 
-export interface Sample { t: number; raw: number; smooth: number }
+export interface Sample { t: number; raw: number; smooth: number; value?: number }
 export interface RepMetrics {
   rom: number;
   holdMs: number;
@@ -20,11 +20,13 @@ export interface RepMetrics {
   peakSpeed: number;
   ldlj: number;
   tremor: number;
+  /** Range of the underlying signal within the repetition, in its own unit (degrees for joint angles). */
+  romRaw: number;
 }
 
 export function repMetrics(samples: readonly Sample[], targetThreshold: number): RepMetrics {
   const s = samples.filter((x) => Number.isFinite(x.smooth));
-  if (s.length < 3) return { rom: NaN, holdMs: 0, durationMs: 0, peakSpeed: NaN, ldlj: NaN, tremor: NaN };
+  if (s.length < 3) return { rom: NaN, holdMs: 0, durationMs: 0, peakSpeed: NaN, ldlj: NaN, tremor: NaN, romRaw: NaN };
   const t0 = s[0]!.t, t1 = s[s.length - 1]!.t;
   const durationMs = t1 - t0;
   let rom = -Infinity, holdMs = 0, peakSpeed = 0;
@@ -56,7 +58,9 @@ export function repMetrics(samples: readonly Sample[], targetThreshold: number):
   }
   const tremor = Math.sqrt(nanMean(samples.filter((x) => Number.isFinite(x.raw) && Number.isFinite(x.smooth))
     .map((x) => (x.raw - x.smooth) ** 2)));
-  return { rom, holdMs, durationMs, peakSpeed, ldlj, tremor };
+  const vals = samples.map((x) => x.value).filter((v): v is number => v !== undefined && Number.isFinite(v));
+  const romRaw = vals.length ? Math.max(...vals) - Math.min(...vals) : NaN;
+  return { rom, holdMs, durationMs, peakSpeed, ldlj, tremor, romRaw };
 }
 
 /**

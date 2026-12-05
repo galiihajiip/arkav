@@ -1,5 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-import { FAKE_CAMERA } from "./e2e/global-setup";
+import { FAKE_ARM_CAMERA, FAKE_CAMERA } from "./e2e/global-setup";
 
 // Runs against the Docker stack (`make up`). Caddy uses a local CA, so certificate errors are ignored in tests only.
 export default defineConfig({
@@ -29,8 +29,17 @@ export default defineConfig({
     },
     // --ignore-certificate-errors also covers the service-worker script fetch (ignoreHTTPSErrors does not), so the PWA's
     // service worker really registers under Caddy's local CA in tests.
-    { name: "desktop-chromium", testIgnore: /(exercise|perf|journey|hand)\.spec\.ts/, use: { ...devices["Desktop Chrome"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
-    { name: "phone-webkit", testIgnore: /(exercise|perf|journey|layout|camera-denied|hand)\.spec\.ts/, use: { ...devices["iPhone 15"], locale: "en-US" } },
-    { name: "tablet-chromium", testIgnore: /(exercise|perf|journey|layout|camera-denied|hand)\.spec\.ts/, use: { ...devices["Galaxy Tab S9"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
+    {
+      // Seated upper-body video as the webcam (pose-based exercises and games).
+      name: "camera-arm-chromium",
+      testMatch: /arm\.spec\.ts/,
+      use: {
+        ...devices["Desktop Chrome"], locale: "id-ID",
+        launchOptions: { args: ["--ignore-certificate-errors", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${FAKE_ARM_CAMERA}`, "--autoplay-policy=no-user-gesture-required"] },
+      },
+    },
+    { name: "desktop-chromium", testIgnore: /(exercise|perf|journey|hand|arm)\.spec\.ts/, use: { ...devices["Desktop Chrome"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
+    { name: "phone-webkit", testIgnore: /(exercise|perf|journey|layout|camera-denied|hand|arm)\.spec\.ts/, use: { ...devices["iPhone 15"], locale: "en-US" } },
+    { name: "tablet-chromium", testIgnore: /(exercise|perf|journey|layout|camera-denied|hand|arm)\.spec\.ts/, use: { ...devices["Galaxy Tab S9"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
   ],
 });

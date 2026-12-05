@@ -1,4 +1,4 @@
-"""Export landmarks of every "Lifting the Wrist" (3) and "Opening the Hand" (4) clip for the TS golden test.
+"""Export landmarks of every clip of the 4 exercises (1 lift object, 2 extend elbow, 3 lift wrist, 4 open hand) for the TS golden test.
 
 The TS engine (packages/vision) is run on these real recordings to check that it tells complete from incomplete
 repetitions (Block 08 acceptance). Derived landmarks only (no video); written to the git-ignored ml/cache.
@@ -26,7 +26,7 @@ def main() -> None:
     clips = []
     for f in sorted(CACHE.glob("*.npz")):
         ex = int(f.stem.split("_")[1])
-        if ex not in (3, 4):
+        if ex not in (1, 2, 3, 4):
             continue
         d = np.load(f)
         labels = [[{0: "Left", 1: "Right"}.get(int(x)) for x in row] for row in d["hand_label"]]  # 0=Left 1=Right -1=none

@@ -13,3 +13,4 @@ export * from "./hand";
 export * from "./metrics";
 export * from "./reference";
 export * from "./games";
+export * from "./compensation";

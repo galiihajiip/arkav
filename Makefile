@@ -3,7 +3,7 @@ COMPOSE := docker compose
 TEST_DB := postgresql+asyncpg://regain:regain@db:5432/regain_test
 API_RUN := $(COMPOSE) run --rm --no-deps -T -v $(CURDIR)/apps/api:/app api
 
-.PHONY: up down logs ps test test-api test-web lint e2e bench reset certs lan-ip seed-demo api-client authz-doc load lighthouse screenshots lighthouse screenshots
+.PHONY: up down logs ps test test-api test-web lint e2e bench reset certs lan-ip seed-demo api-client authz-doc load lighthouse screenshots exemplars lighthouse screenshots
 
 up:            ## Build and start the full stack, wait until healthy
 	@[ -f .env ] || cp .env.example .env
@@ -76,3 +76,6 @@ lighthouse:    ## Lighthouse accessibility/best-practices on every screen (needs
 
 screenshots:   ## Device-matrix screenshots into docs/ui/screenshots (needs `make up`)
 	REGAIN_SCREENSHOTS=1 pnpm exec playwright test --project=desktop-chromium e2e/layout.spec.ts
+
+exemplars:     ## Optional example videos for exercise setup, from the local dataset (local use only; see LICENSES.md)
+	node scripts/make-exemplars.mjs

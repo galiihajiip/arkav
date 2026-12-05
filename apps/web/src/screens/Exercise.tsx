@@ -4,7 +4,8 @@
  * cloud sync, queued for upload with per-rep metrics and a downsampled landmark trace for the therapist's replay.
  */
 import {
-  calibrateFromSamples, checkQuality, EXERCISES, ExerciseRunner, exerciseById, fingerExtension, fingerMatch, overallMatch,
+  calibrateFromSamples, checkQuality, CompensationMonitor, EXERCISES, ExerciseRunner, exerciseById, fingerExtension, fingerMatch,
+  overallMatch, PersonAnchor, torsoPoints, type CompKind,
   pickHand, ReferenceRecorder, signal, type Calibration, type ExerciseDefinition, type Five, type Frame, type Framing,
   type RunnerState, type Side,
 } from "@regain/vision";
@@ -19,8 +20,9 @@ import { CameraStage } from "../camera/CameraStage";
 import { enterFullscreen, exitFullscreen } from "../camera/fullscreen";
 import { useFraming } from "../camera/framing";
 import { useCamera } from "../camera/useCamera";
+import { Exemplar } from "../components/Exemplar";
 import { HandDiagram } from "../components/HandDiagram";
-import { Banner, Button, Card, ChoiceGroup, LinkButton, Page, Stat } from "../components/ui";
+import { Banner, Button, Card, ChoiceGroup, LinkButton, Page, Stat, Toggle } from "../components/ui";
 import {
   loadReference, meanFive, otherSide, referenceCalibration, saveCalibration, saveReference, type StoredReference,
 } from "../hand/handStore";
@@ -32,7 +34,9 @@ import { useVision } from "../vision/useVision";
 import { buildSyncBody, type RecordedRep } from "./exerciseRecord";
 import { drawOverlay } from "./overlay";
 
-type Phase = "setup" | "ref" | "framing" | "cal_rest" | "cal_target" | "run" | "done";
+type Phase = "setup" | "ref" | "ref_arm" | "framing" | "cal_rest" | "cal_target" | "run" | "done";
+const ARM_REF_MS = 6000;
+const armRefKey = (ex: string, healthy: Side) => `regain.armRef.${ex}.${healthy}`;
 const CAL_MS = 3000;
 const AUTOCAL_MS = 8000; // demo mode watches several repetitions before setting the target
 const REF_TAKES = 3, REF_TAKE_MS = 3000, REF_PAUSE_MS = 1500;
@@ -52,7 +56,19 @@ export function ExerciseScreen() {
   const [exId, setExId] = useState(params.get("ex") ?? "open_hand");
   const [side, setSide] = useState<Side>(defaultSide);
   const def = (exerciseById(exId) ?? EXERCISES[0]) as ExerciseDefinition;
-  const framing: Framing = def.signals.close_up ? "close_up" : "upper_body";
+  const bothFramings = Boolean(def.signals.close_up && def.signals.upper_body);
+  const [framingChoice, setFramingChoice] = useState<Framing | null>((params.get("framing") as Framing) ?? null);
+  const framing: Framing = framingChoice && def.signals[framingChoice] ? framingChoice : def.signals.close_up ? "close_up" : "upper_body";
+  // Options: posture reminders (opt-in, ADR-0012), motion amplification (training aid), caregiver confirmation.
+  const [postureCues, setPostureCues] = useState(params.get("cues") === "1");
+  const [amplify, setAmplify] = useState<number>(Math.min(3, Math.max(1, Number(params.get("amp")) || 1)));
+  const [caregiverOk, setCaregiverOk] = useState(false);
+  const measuresPosture = Boolean(def.compensation) && framing === "upper_body";
+  const [armRef, setArmRef] = useState<number | null>(null);
+  useEffect(() => {
+    const v = Number(localStorage.getItem(armRefKey(def.id, side === "left" ? "right" : "left")));
+    setArmRef(Number.isFinite(v) && v > 0 ? v : null);
+  }, [def.id, side]);
   const models = useMemo(() => (def.needsHand ? (framing === "close_up" ? ["hand"] : ["hand", "pose"]) : ["pose"]) as ("hand" | "pose")[], [def, framing]);
   const L = useCallback((x: { id: string; en: string }) => x[lang], [lang]);
   const usesRef = REF_EXERCISES.has(def.id);
@@ -68,6 +84,7 @@ export function ExerciseScreen() {
   const [saved, setSaved] = useState<"queued" | "local_only" | null>(null);
   const [feeling, setFeeling] = useState<number | null>(null);
   const [liveMatch, setLiveMatch] = useState<Five | null>(null);
+  const [symmetryShown, setSymmetryShown] = useState<number | null>(null);
   const [refTake, setRefTake] = useState(0);
   const [thumbTarget, setThumbTarget] = useState<1 | 2 | 3 | 4>(1);
   const [touched, setTouched] = useState<Five>([0, 0, 0, 0, 0]);
@@ -82,6 +99,10 @@ export function ExerciseScreen() {
     startedAt: Date; perf0: number; reps: RecordedRep[]; quality: Record<string, number>; calId: string; sessionId: string;
     trace: TraceRecorder; peakMatches: Five[]; repBest: Five | null;
   } | null>(null);
+  const compMon = useRef<CompensationMonitor | null>(null);
+  const anchor = useRef<PersonAnchor | null>(null);
+  const armRefRec = useRef<{ values: number[]; t0: number } | null>(null);
+  const [compCue, setCompCue] = useState<CompKind | null>(null);
   const refRec = useRef<{ rec: ReferenceRecorder; takeStart: number; lastT: number; pauseUntil: number; failures: number } | null>(null);
   const lastMatchAt = useRef(0);
   const thumbTargetRef = useRef<1 | 2 | 3 | 4>(1);
@@ -95,9 +116,10 @@ export function ExerciseScreen() {
 
   const startCalibration = useCallback(() => {
     samples.current = { rest: [], target: [], t0: 0 };
+    compMon.current = measuresPosture ? new CompensationMonitor() : null;
     setPhase("cal_rest");
     say(autocal ? t("ex.autocal") : t("ex.calRest"));
-  }, [autocal, say, t]);
+  }, [autocal, say, t, measuresPosture]);
 
   const finishReference = useCallback(() => {
     const r = refRec.current?.rec.result();
@@ -141,25 +163,61 @@ export function ExerciseScreen() {
       }
       return;
     }
-    if (ph === "framing") {
-      const q = checkQuality(f, framing, def.needsHand, def.poseLandmarks[side], side);
-      if (framingAssist.push(q.ok, q.issue, f.tMs)) startCalibration();
+    if (ph === "ref_arm") {
+      // Unaffected arm: a few comfortable movements give its range, so the affected arm can be compared (symmetry).
+      const ar = armRefRec.current;
+      if (!ar) return;
+      if (!ar.t0) ar.t0 = f.tMs;
+      const v = signal(def.signals[framing]!, f, otherSide(side));
+      if (Number.isFinite(v)) ar.values.push(v);
+      const left = ARM_REF_MS - (f.tMs - ar.t0);
+      setCalLeft(Math.max(0, Math.ceil(left / 1000)));
+      if (left <= 0) {
+        try {
+          const c = calibrateFromSamples(ar.values, def.direction);
+          const range = Math.abs(c.target - c.rest);
+          localStorage.setItem(armRefKey(def.id, otherSide(side)), String(range));
+          setArmRef(range);
+          say(t("armRef.done"));
+        } catch { say(t("ref.failed")); }
+        armRefRec.current = null;
+        framingAssist.reset();
+        setPhase("framing");
+      }
       return;
     }
-    const raw = signal(def.signals[framing]!, f, side);
+    if (ph === "framing") {
+      const q = checkQuality(f, framing, def.needsHand, def.poseLandmarks[side], side);
+      // The person's position while well framed becomes the anchor (pose models can latch onto a coat or cloth).
+      if (framing === "upper_body") {
+        if (!anchor.current) anchor.current = new PersonAnchor();
+        if (q.ok) anchor.current.add(f);
+      }
+      if (framingAssist.push(q.ok, q.issue, f.tMs)) { anchor.current?.finish(); startCalibration(); }
+      return;
+    }
+    const sameP = !anchor.current?.ready || anchor.current.same(f);
+    const raw = sameP ? signal(def.signals[framing]!, f, side) : NaN;
     const s = samples.current;
     if (ph === "cal_rest" || ph === "cal_target") {
       if (!s.t0) s.t0 = f.tMs;
       const left = (autocal ? AUTOCAL_MS : CAL_MS) - (f.tMs - s.t0);
       setCalLeft(Math.max(0, Math.ceil(left / 1000)));
       if (Number.isFinite(raw)) (ph === "cal_rest" ? s.rest : s.target).push(raw);
+      // Resting posture for the compensation indicators: the calibration's rest phase (first 2 s in demo mode).
+      if (compMon.current && sameP && (ph === "cal_rest") && (!autocal || f.tMs - s.t0 < 2000)) {
+        const tp = torsoPoints(f);
+        compMon.current.addBaseline(tp.l, tp.r, tp.head);
+      }
       if (left <= 0) {
         s.t0 = 0;
         if (ph === "cal_rest" && !autocal) { setPhase("cal_target"); say(t("ex.calTarget")); return; }
         try {
           cal.current = calibrateFromSamples(autocal ? s.rest : [...s.rest, ...s.target], def.direction);
           saveCalibration(def.id, side, cal.current);
-          runner.current = new ExerciseRunner(def, { side, framing, calibration: cal.current });
+          const mon = compMon.current && compMon.current.finishBaseline() ? compMon.current : undefined;
+          runner.current = new ExerciseRunner(def, { side, framing, calibration: cal.current, compensation: mon,
+            compensationCues: postureCues && Boolean(mon), amplify, anchor: anchor.current?.ready ? anchor.current : undefined });
           rec.current = { startedAt: new Date(), perf0: f.tMs, reps: [], quality: {}, calId: crypto.randomUUID(),
             sessionId: crypto.randomUUID(), trace: new TraceRecorder(side), peakMatches: [], repBest: null };
           thumbTargetRef.current = 1; setThumbTarget(1); setTouched([0, 0, 0, 0, 0]);
@@ -193,6 +251,8 @@ export function ExerciseScreen() {
         if (ev.type === "aborted") r.reps.push({ idx, outcome: "aborted", startMs: ev.atMs - r.perf0, endMs: ev.atMs - r.perf0, peak: null, score: null });
         else {
           const features = repFeatures(st.metrics, st.touched);
+          if (st.metrics && Number.isFinite(st.metrics.romRaw)) features.rom_raw = Math.round(st.metrics.romRaw * 1000) / 1000;
+          if (st.comp) for (const k of ["lean", "hiking"] as const) if (Number.isFinite(st.comp[k])) features[`comp_${k}`] = Math.round(st.comp[k] * 1000) / 1000;
           if (r.repBest && ev.type === "rep") {
             r.peakMatches.push(r.repBest);
             const om = overallMatch(r.repBest);
@@ -214,11 +274,12 @@ export function ExerciseScreen() {
         }
       }
       setState(st);
-      if (st.cue && !(def.id === "thumb_opposition" && ev?.type === "rep")) say(L(st.cue));
+      if (st.compCue) { setCompCue(st.compCue); say(t(`comp.${st.compCue}`)); setTimeout(() => setCompCue(null), 4000); }
+      else if (st.cue && !(def.id === "thumb_opposition" && ev?.type === "rep")) say(L(st.cue));
       if (st.reps >= def.defaultSets.reps) { setPhase("done"); say(t("ex.doneSpeak", { reps: st.reps })); void save(st); }
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [def, framing, side, autocal, lang, startCalibration, reference, usesRef, finishReference]);
+  }, [def, framing, side, autocal, lang, startCalibration, reference, usesRef, finishReference, postureCues, amplify]);
 
   const vision = useVision(videoRef, models, onFrame);
 
@@ -228,8 +289,12 @@ export function ExerciseScreen() {
     const endedAt = new Date();
     const sum = summarise(r.reps.map((x) => ({ outcome: x.outcome, endMs: x.endMs, metrics: x.features && "rom" in x.features
       ? { rom: x.features.rom!, holdMs: x.features.hold_ms ?? 0, durationMs: x.features.duration_ms ?? 0, peakSpeed: x.features.peak_speed ?? NaN,
-        ldlj: x.features.ldlj ?? NaN, tremor: x.features.tremor ?? NaN } : null })), def.id);
+        ldlj: x.features.ldlj ?? NaN, tremor: x.features.tremor ?? NaN, romRaw: x.features.rom_raw ?? NaN } : null })), def.id);
     const matchFive = r.peakMatches.length ? meanFive(r.peakMatches) : null;
+    const romRaws = r.reps.filter((x) => x.outcome === "rep").map((x) => x.features?.rom_raw).filter((v): v is number => Number.isFinite(v));
+    const romRawMean = romRaws.length ? romRaws.reduce((a, b) => a + b, 0) / romRaws.length : NaN;
+    const symmetry = armRef && cal.current ? Math.abs(cal.current.target - cal.current.rest) / armRef : NaN;
+    setSymmetryShown(Number.isFinite(symmetry) ? symmetry : null);
     setSummary({ ...sum, match: matchFive ? overallMatch(matchFive) : NaN, matchFive });
     const reps = final?.reps ?? sum.reps;
     const canSync = user?.role === "patient" && consents.cloud_sync === true;
@@ -241,6 +306,9 @@ export function ExerciseScreen() {
         const summaryNumbers = Object.fromEntries(Object.entries({
           rom_mean: round(sum.rom), hold_ms_mean: round(sum.holdMs, 0), ldlj_mean: round(sum.ldlj), tremor_mean: round(sum.tremor, 4),
           tap_rate: round(sum.tapRate), tap_cv: round(sum.tapCv), match_mean: round(matchFive ? overallMatch(matchFive) : NaN),
+          rom_raw_mean: round(romRawMean), symmetry: round(symmetry), amplify: amplify > 1 ? amplify : undefined,
+          posture_measured: measuresPosture ? 1 : undefined, posture_cues: measuresPosture && postureCues ? 1 : undefined,
+          depth_partial: def.bestView === "side" && framing === "upper_body" ? 1 : undefined,
         }).filter(([, v]) => v !== undefined)) as Record<string, number>;
         await enqueue(user.id, buildSyncBody({ sessionId: r.sessionId, calibrationId: r.calId, def, side, framing,
           startedAt: r.startedAt, endedAt, calibration: cal.current, reps: r.reps, quality: r.quality, summary: summaryNumbers,
@@ -252,14 +320,16 @@ export function ExerciseScreen() {
     }
   }
 
-  async function begin(withReference = false) {
+  async function begin(withReference = false, withArmRef = false) {
     setSaved(null); setFeeling(null); setState(null); setSummary(null); setLiveMatch(null);
+    anchor.current = null;
     framingAssist.reset();
+    if (withArmRef) armRefRec.current = { values: [], t0: 0 };
     if (withReference) { refRec.current = { rec: new ReferenceRecorder(), takeStart: 0, lastT: 0, pauseUntil: 0, failures: 0 }; setRefTake(0); }
-    flushSync(() => setPhase(withReference ? "ref" : "framing")); // the stage must be displayed before it can go fullscreen
+    flushSync(() => setPhase(withReference ? "ref" : withArmRef ? "ref_arm" : "framing")); // the stage must be displayed before it can go fullscreen
     // Requested inside the tap (browsers require a gesture) but not awaited: some browsers never settle the promise.
     void enterFullscreen(stageRef.current);
-    say(withReference ? t("ref.instruction", { side: t(`side.${otherSide(side)}`) })
+    say(withArmRef ? t("armRef.instruction", { side: t(`side.${otherSide(side)}`) }) : withReference ? t("ref.instruction", { side: t(`side.${otherSide(side)}`) })
       : t(framing === "close_up" ? "ex.framing.close" : "ex.framing.body"));
     await camera.start();
   }
@@ -317,6 +387,7 @@ export function ExerciseScreen() {
               {summary.smooth && <Stat label={t("sum.movement")} value={t(`sum.smooth.${summary.smooth}`)} />}
               {summary.steady && <Stat label={t("sum.steadiness")} value={t(`sum.steady.${summary.steady}`)} />}
               {def.id === "pinch_hold" && Number.isFinite(summary.holdMs) && <Stat label={t("sum.hold")} value={t("sum.seconds", { s: fmt.number(summary.holdMs / 1000, 1) })} />}
+              {symmetryShown !== null && <Stat label={t("sum.symmetry")} value={fmt.percent(Math.min(symmetryShown, 1.5))} hint={t("sum.symmetryHint")} />}
               {def.id === "finger_tapping" && Number.isFinite(summary.tapRate) && <Stat label={t("sum.tapRate")} value={t("sum.perSecond", { n: fmt.number(summary.tapRate, 1) })} />}
             </div>
             <p className="muted">{t("sum.note")}</p>
@@ -342,12 +413,42 @@ export function ExerciseScreen() {
     <>
       {phase === "setup" && (
         <Page title={t("ex.title")} lead={L(def.instruction)}
-          primary={<Button variant="primary" block icon={Play} onClick={() => void begin()}>{t("ex.start")}</Button>}
+          primary={<Button variant="primary" block icon={Play} disabled={def.requiresCaregiver && !caregiverOk} onClick={() => void begin()}>{t("ex.start")}</Button>}
           secondary={<Button block onClick={() => navigate("home")}>{t("common.back")}</Button>}>
-          <ChoiceGroup legend={t("ex.choose")} value={exId} onChange={setExId}
-            options={EXERCISES.map((e) => ({ value: e.id, label: L(e.title) }))} />
+          <ChoiceGroup legend={t("ex.chooseHand")} value={exId} onChange={(v) => { setExId(v); setCaregiverOk(false); }}
+            options={EXERCISES.filter((e) => e.module === "hand").map((e) => ({ value: e.id, label: L(e.title) }))} />
+          <ChoiceGroup legend={t("ex.chooseArm")} value={exId} onChange={(v) => { setExId(v); setCaregiverOk(false); }}
+            options={EXERCISES.filter((e) => e.module !== "hand").map((e) => ({ value: e.id, label: L(e.title) }))} />
           <ChoiceGroup legend={t("ex.side")} hint={t("ex.sideHint")} value={side} onChange={(v) => setSide(v)}
             options={[{ value: "left", label: t("side.left") }, { value: "right", label: t("side.right") }]} />
+          {bothFramings && (
+            <ChoiceGroup legend={t("ex.framingChoice")} value={framing} onChange={setFramingChoice} options={[
+              { value: "close_up", label: t("ex.framingClose"), description: t("ex.framing.close") },
+              { value: "upper_body", label: t("ex.framingBody"), description: t("ex.framing.body") },
+            ]} />
+          )}
+          {def.bestView === "side" && framing === "upper_body" && <Banner tone="info" title={t("ex.sideViewTitle")}>{t("ex.sideView")}</Banner>}
+          {def.requiresCaregiver && (
+            <Banner tone="warning" title={t("ex.caregiverTitle")}>
+              <Toggle label={t("ex.caregiverConfirm")} description={t("ex.caregiverDesc")} checked={caregiverOk} onChange={setCaregiverOk} />
+            </Banner>
+          )}
+          {def.module !== "hand" && (
+            <Card title={t("ex.optionsTitle")} tone="soft">
+              {measuresPosture && (
+                <Toggle label={t("ex.postureCues")} description={t("ex.postureCuesDesc")} checked={postureCues} onChange={setPostureCues} />
+              )}
+              <ChoiceGroup legend={t("ex.amplify")} hint={t("ex.amplifyHint")} value={amplify} onChange={setAmplify} options={[
+                { value: 1, label: t("ex.amplifyOff") }, { value: 1.5, label: "1,5×" }, { value: 2, label: "2×" },
+              ]} />
+              {def.signals[framing] && (
+                <>
+                  <p>{armRef ? t("armRef.have", { side: t(`side.${otherSide(side)}`) }) : t("armRef.why", { side: t(`side.${otherSide(side)}`) })}</p>
+                  <Button icon={RefreshCw} onClick={() => void begin(false, true)}>{t(armRef ? "ref.redo" : "armRef.record")}</Button>
+                </>
+              )}
+            </Card>
+          )}
           {usesRef && (
             <Card title={t("ref.title")} tone="soft">
               {reference ? (
@@ -363,6 +464,7 @@ export function ExerciseScreen() {
               )}
             </Card>
           )}
+          <Exemplar exercise={def.id} />
           <Banner tone="warning" title={t("ex.safetyTitle")}>{L(def.safety)}</Banner>
           <Banner tone="info" title={t("ex.setupTitle")}>
             <p><Hand aria-hidden="true" className="inline-icon" /> {t(framing === "close_up" ? "ex.framing.close" : "ex.framing.body")}</p>
@@ -372,7 +474,9 @@ export function ExerciseScreen() {
       )}
 
       <CameraStage stageRef={stageRef} videoRef={videoRef} canvasRef={canvasRef} camera={camera} hidden={!onStage}
-        title={phase === "ref" ? t("ref.title") : L(def.title)} badge={autocal ? t("ex.demoBadge") : undefined} onExit={finish}
+        title={phase === "ref" ? t("ref.title") : phase === "ref_arm" ? t("armRef.title") : L(def.title)}
+        badge={[autocal ? t("ex.demoBadge") : null, amplify > 1 ? t("ex.amplifyBadge", { x: String(amplify).replace(".", lang === "id" ? "," : ".") }) : null]
+          .filter(Boolean).join(" · ") || undefined} onExit={finish}
         exitLabel={phase === "run" ? t("ex.stop") : t("common.back")}
         extraError={vision.error === "model_load_failed" ? t("cam.model_load_failed") : null}
         hud={<div className="stage-hud" data-testid="hud" data-fps={vision.stats.fps} data-infer={vision.stats.inferMs}
@@ -385,11 +489,17 @@ export function ExerciseScreen() {
             <p className="stage-huge">{calLeft}</p>
           </div>
         )}
+        {phase === "ref_arm" && vision.status === "running" && (
+          <div className="stage-center" aria-live="polite">
+            <p className="stage-big">{t("armRef.instruction", { side: t(`side.${otherSide(side)}`) })}</p>
+            <p className="stage-huge">{calLeft}</p>
+          </div>
+        )}
         {phase === "framing" && vision.status === "running" && (
           <div className="stage-framing" aria-live="polite">
             <div className={`stage-silhouette ${framing}`} aria-hidden="true" />
             <p className="stage-cue">{framingAssist.hint ? t(`quality.${framingAssist.hint}`) : t("ex.framing.hold")}</p>
-            <button type="button" className="stage-chip stage-chip-big" onClick={startCalibration}>{t("ex.framing.ready")}</button>
+            <button type="button" className="stage-chip stage-chip-big" onClick={() => { anchor.current?.finish(); startCalibration(); }}>{t("ex.framing.ready")}</button>
           </div>
         )}
         {(phase === "cal_rest" || phase === "cal_target") && vision.status === "running" && (
@@ -416,7 +526,7 @@ export function ExerciseScreen() {
                 <div style={{ width: `${progress * 100}%` }} />
               </div>
               <p className="stage-cue" aria-live="polite">
-                {state.quality.ok ? (state.cue ? L(state.cue) : "") : t(`quality.${state.quality.issue ?? "no_hand"}`)}
+                {compCue ? t(`comp.${compCue}`) : state.quality.ok ? (state.cue ? L(state.cue) : "") : t(`quality.${state.quality.issue ?? "no_hand"}`)}
               </p>
             </div>
           </>

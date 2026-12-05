@@ -26,6 +26,12 @@ the result and device here (a photo or screen recording in the team drive is ide
 | Pinch & hold 3 s counts; tapping shows taps per second in the results | ☐ | ☐ | ☐ | ☐ |
 | Catch the Butterfly: pinch over the butterfly, carry, open over the flower | ☐ | ☐ | ☐ | ☐ |
 
+| Arm, seated, phone propped in front: raise the arm to the side; counts and "Boosted" badge when chosen | ✅ automated (side-view clip) | ☐ | ☐ | ☐ |
+| Posture reminders turned on: lean toward the camera → a gentle reminder after a moment (never during rest) | ☐ | ☐ | ☐ | ☐ |
+| Sit-to-stand: Start stays disabled until "A helper is next to me" is on | ✅ automated (unit/UI) | ☐ | ☐ | ☐ |
+| Pop the Bubbles: bubbles within reach; Raise the Balloon: lift to the line and hold | ☐ (balloon automated) | ☐ | ☐ | ☐ |
+| A coat or another person behind you: counting pauses with "We lost you on camera" instead of measuring it | ☐ | ☐ | ☐ | ☐ |
+
 Known platform limits:
 - iPhone Safari has no element fullscreen, so the stage is edge to edge; it is fully clean only when installed to the
   Home Screen.

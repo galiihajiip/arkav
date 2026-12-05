@@ -4,11 +4,11 @@
  * stage. Calm visuals, large targets, gentle celebration, automatic level adaptation; results are saved like exercises.
  */
 import {
-  BloomGame, CatchGame, calibrateFromSamples, OneEuro, pickHand, pinchCloseness, pinchPoint, signal,
-  type BloomState, type Calibration, type CatchState, type Frame, type Level, type P2, type Side,
+  BloomGame, CatchGame, calibrateFromSamples, OneEuro, pickHand, pinchCloseness, pinchPoint, ReachPopGame, signal,
+  type BloomState, type Calibration, type CatchState, type Frame, type Level, type P2, type PopState, type Side,
 } from "@regain/vision";
-import { Flower2, Gamepad2, Play } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Circle, Flower2, Gamepad2, Play } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useAuth, usePrefs, useT } from "../app/context";
 import { navigate, useRoute } from "../app/router";
@@ -22,7 +22,10 @@ import { addHistory } from "../offline/history";
 import { enqueue } from "../offline/outbox";
 import { useVision } from "../vision/useVision";
 
-type Game = "bloom" | "catch";
+type Game = "bloom" | "catch" | "pop" | "balloon";
+/** Hold-and-raise games share the BloomGame engine: a calibrated signal must pass the level's target and be held. */
+const HOLD_SIGNAL = { bloom: { signal: "hand_openness", calEx: "open_hand" }, balloon: { signal: "arm_elevation", calEx: "shoulder_abduction" } } as const;
+const POSE_GAMES = new Set<Game>(["pop", "balloon"]);
 type Phase = "setup" | "calibrate" | "play" | "done";
 const AUTOCAL_MS = 6000;
 const ROUNDS = 10;
@@ -43,7 +46,9 @@ export function GamesScreen() {
   const { prefs, update } = usePrefs();
   const { user, patient, consents } = useAuth();
   const q = useRoute().query;
-  const [game, setGame] = useState<Game>((q.get("g") as Game) === "catch" ? "catch" : "bloom");
+  const [game, setGame] = useState<Game>((["bloom", "catch", "pop", "balloon"] as Game[]).includes(q.get("g") as Game) ? q.get("g") as Game : "bloom");
+  const [amplify, setAmplify] = useState<number>(Math.min(3, Math.max(1, Number(q.get("amp")) || 1)));
+  const [pop, setPop] = useState<PopState | null>(null);
   const [side, setSide] = useState<Side>((q.get("side") as Side) ?? (patient?.profile.affected_side === "left" ? "left" : "right"));
   const [level, setLevel] = useState<Level>(1);
   const [phase, setPhaseState] = useState<Phase>("setup");
@@ -57,7 +62,7 @@ export function GamesScreen() {
   const [result, setResult] = useState<{ success: number; rounds: number; levelStart: Level; levelEnd: Level; saved: boolean } | null>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const engine = useRef<{ bloom?: BloomGame; catch?: CatchGame; filt: OneEuro; cal: Calibration | null; t0: number; samples: number[];
+  const engine = useRef<{ bloom?: BloomGame; catch?: CatchGame; pop?: ReachPopGame; armLens: number[]; filt: OneEuro; cal: Calibration | null; t0: number; samples: number[];
     rounds: { success: boolean; ms: number }[]; startedAt: Date; lastRoundAt: number; levelStart: Level; level: Level } | null>(null);
   const say = useCallback((s: string) => tts.speak(s, lang), [lang]);
   useEffect(() => { (tts as { enabled: boolean }).enabled = prefs.voice; }, [prefs.voice]);
@@ -72,15 +77,16 @@ export function GamesScreen() {
     if (ph === "calibrate") {
       // No stored calibration for opening the hand: watch a few open–close movements (6 s).
       if (!e.t0) e.t0 = f.tMs;
-      const v = signal("hand_openness", f, side);
+      const hs = HOLD_SIGNAL[game as "bloom" | "balloon"];
+      const v = signal(hs.signal, f, side);
       if (Number.isFinite(v)) e.samples.push(v);
       const left = AUTOCAL_MS - (f.tMs - e.t0);
       setCalLeft(Math.max(0, Math.ceil(left / 1000)));
       if (left <= 0) {
         try {
           e.cal = calibrateFromSamples(e.samples, 1);
-          saveCalibration("open_hand", side, e.cal);
-          e.lastRoundAt = f.tMs; setPhase("play"); say(t("game.bloom.go"));
+          saveCalibration(HOLD_SIGNAL[game as "bloom" | "balloon"].calEx, side, e.cal);
+          e.lastRoundAt = f.tMs; setPhase("play"); say(t(game === "balloon" ? "game.balloon.go" : "game.bloom.go"));
         } catch { e.t0 = 0; e.samples = []; say(t("ex.calRetry")); }
       }
       return;
@@ -90,11 +96,26 @@ export function GamesScreen() {
     const h = pickHand(f, side);
     let ev: string | null = null, adapt: BloomState["adapt"] = null;
     if (e.bloom && e.cal) {
-      const raw = signal("hand_openness", f, side);
-      const prog = e.filt.filter((raw - e.cal.rest) / (e.cal.target - e.cal.rest), f.tMs);
+      const raw = signal(HOLD_SIGNAL[game as "bloom" | "balloon"].signal, f, side);
+      // Motion amplification (training aid): partial movement reaches further on screen and counts.
+      const prog = e.filt.filter((raw - e.cal.rest) / (e.cal.target - e.cal.rest), f.tMs) * amplify;
       const s = e.bloom.push(prog, f.tMs);
       setBloom(s); ev = s.event; adapt = s.adapt;
-      if (ev === "bloomed") flash(t("game.bloom.yes", { count: s.bloomed }));
+      if (ev === "bloomed") flash(t(game === "balloon" ? "game.balloon.yes" : "game.bloom.yes", { count: s.bloomed }));
+    } else if (e.pop) {
+      const P = (i: number): P2 | null => {
+        const q = f.pose?.[i];
+        return q && q.visibility >= 0.5 ? toStage([q.x, q.y], videoRef.current, stageRef.current, true) : null;
+      };
+      const [sh, el, wr] = side === "left" ? [P(11), P(13), P(15)] : [P(12), P(14), P(16)];
+      if (sh && el && wr) {
+        e.armLens.push(Math.hypot(el[0] - sh[0], el[1] - sh[1]) + Math.hypot(wr[0] - el[0], wr[1] - el[1]));
+        if (e.armLens.length > 60) e.armLens.shift();
+      }
+      const arm = e.armLens.length ? [...e.armLens].sort((a, b) => a - b)[Math.floor(e.armLens.length / 2)]! : 0.3;
+      const s = e.pop.push(sh, wr, arm, f.tMs);
+      setPop(s); ev = s.event === "popped" ? "released" : s.event; adapt = s.adapt;
+      if (s.event === "popped") flash(t("game.pop.yes", { count: s.popped }));
     } else if (e.catch) {
       const pp = pinchPoint(h);
       const pt = pp ? toStage(pp, videoRef.current, stageRef.current, true) : null;
@@ -112,22 +133,26 @@ export function GamesScreen() {
     const successes = e.rounds.filter((r) => r.success).length;
     if (successes >= ROUNDS || f.tMs - e.t0 > MAX_MS) void end();
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [side, t, flash, say]);
+  }, [side, t, flash, say, game, amplify]);
 
-  const vision = useVision(videoRef, ["hand"], onFrame);
+  const models = useMemo(() => (POSE_GAMES.has(game) ? ["pose"] : ["hand"]) as ("hand" | "pose")[], [game]);
+  const vision = useVision(videoRef, models, onFrame);
   useEffect(() => {
     if (camera.status === "live" && phaseRef.current !== "setup" && phaseRef.current !== "done" && vision.status === "idle") void vision.start({ delegate: "GPU" });
   }, [camera.status, vision]);
 
   async function start() {
-    const cal = game === "bloom" ? loadCalibration("open_hand", side) : null;
-    engine.current = { bloom: game === "bloom" ? new BloomGame(level) : undefined, catch: game === "catch" ? new CatchGame(level, Date.now() % 100000, side) : undefined,
+    const hold = game === "bloom" || game === "balloon";
+    const cal = hold ? loadCalibration(HOLD_SIGNAL[game].calEx, side) : null;
+    engine.current = { bloom: hold ? new BloomGame(level) : undefined, catch: game === "catch" ? new CatchGame(level, Date.now() % 100000, side) : undefined,
+      pop: game === "pop" ? new ReachPopGame(level, Date.now() % 100000, side, amplify) : undefined, armLens: [],
       filt: new OneEuro(1.2, 0.03), cal, t0: 0, samples: [], rounds: [], startedAt: new Date(), lastRoundAt: NaN, levelStart: level, level };
-    setBloom(null); setCatchS(null); setResult(null); setMessage(null);
-    const needCal = game === "bloom" && !cal;
+    setBloom(null); setCatchS(null); setPop(null); setResult(null); setMessage(null);
+    const needCal = hold && !cal;
     flushSync(() => setPhase(needCal ? "calibrate" : "play"));
     void enterFullscreen(stageRef.current);
-    say(needCal ? t("game.bloom.calibrate") : t(game === "bloom" ? "game.bloom.go" : "game.catch.go"));
+    say(needCal ? t(game === "balloon" ? "game.balloon.calibrate" : "game.bloom.calibrate")
+      : t(game === "bloom" ? "game.bloom.go" : game === "balloon" ? "game.balloon.go" : game === "pop" ? "game.pop.go" : "game.catch.go"));
     if (!needCal && engine.current) engine.current.t0 = performance.now();
     await camera.start();
   }
@@ -139,7 +164,7 @@ export function GamesScreen() {
     vision.stop(); camera.stop(); void exitFullscreen();
     const success = e.rounds.filter((r) => r.success).length;
     const canSync = user?.role === "patient" && consents.cloud_sync === true;
-    const slug = game === "bloom" ? "game_bloom" : "game_catch";
+    const slug = `game_${game}`;
     const endedAt = new Date();
     const sessionId = crypto.randomUUID();
     if (e.rounds.length) {
@@ -152,7 +177,7 @@ export function GamesScreen() {
             client_updated_at: endedAt.toISOString(), device: { delegate: vision.stats.delegate, fps: vision.stats.fps }, model_versions: { tasks_vision: "1.3.0", game: `${slug}@1` },
             attempts: [{ id: crypto.randomUUID(), exercise_slug: slug, exercise_version: 1, side, framing: "close_up",
               started_at: e.startedAt.toISOString(), ended_at: endedAt.toISOString(), reps_completed: success, reps_partial: e.rounds.length - success,
-              summary: { level_start: e.levelStart, level_end: e.level, rounds: e.rounds.length },
+              summary: { level_start: e.levelStart, level_end: e.level, rounds: e.rounds.length, ...(amplify > 1 ? { amplify } : {}) },
               reps: e.rounds.slice(0, 500).map((r, i) => ({ id: crypto.randomUUID(), idx: i, outcome: r.success ? "rep" as const : "partial" as const,
                 started_ms: Math.round(tms), ended_ms: Math.round((tms += Math.max(0, r.ms))), features: { round_ms: Math.round(r.ms) } })) }] }] }, sessionId);
         }
@@ -169,7 +194,7 @@ export function GamesScreen() {
         secondary={<Button block onClick={() => navigate("home")}>{t("ex.toHome")}</Button>}>
         <Card>
           <div className="stats">
-            <Stat label={t(game === "bloom" ? "game.bloom.count" : "game.catch.count")} value={fmt.number(result.success)} />
+            <Stat label={t(`game.${game}.count`)} value={fmt.number(result.success)} />
             <Stat label={t("game.level")} value={`${result.levelStart} → ${result.levelEnd}`} />
           </div>
         </Card>
@@ -185,26 +210,34 @@ export function GamesScreen() {
         <Page title={t("game.title")} lead={t("game.lead")}
           primary={<Button variant="primary" block icon={Gamepad2} onClick={() => void start()}>{t("game.start")}</Button>}
           secondary={<Button block onClick={() => navigate("home")}>{t("common.back")}</Button>}>
-          <ChoiceGroup legend={t("game.choose")} value={game} onChange={setGame} columns={1} options={[
+          <ChoiceGroup legend={t("game.chooseHand")} value={game} onChange={setGame} columns={1} options={[
             { value: "bloom", label: t("game.bloom"), description: t("game.bloom.desc") },
             { value: "catch", label: t("game.catch"), description: t("game.catch.desc") },
           ]} />
+          <ChoiceGroup legend={t("game.chooseArm")} value={game} onChange={setGame} columns={1} options={[
+            { value: "pop", label: t("game.pop"), description: t("game.pop.desc") },
+            { value: "balloon", label: t("game.balloon"), description: t("game.balloon.desc") },
+          ]} />
+          {POSE_GAMES.has(game) && <Banner tone="info">{t("ex.framing.body")}</Banner>}
           <ChoiceGroup legend={t("ex.side")} value={side} onChange={setSide}
             options={[{ value: "left", label: t("side.left") }, { value: "right", label: t("side.right") }]} />
           <ChoiceGroup<Level> legend={t("game.startLevel")} hint={t("game.levelHint")} value={level} onChange={setLevel} options={[
             { value: 1, label: t("game.level1") }, { value: 2, label: t("game.level2") }, { value: 3, label: t("game.level3") },
           ]} />
+          <ChoiceGroup legend={t("ex.amplify")} hint={t("ex.amplifyHint")} value={amplify} onChange={setAmplify} options={[
+            { value: 1, label: t("ex.amplifyOff") }, { value: 1.5, label: "1,5×" }, { value: 2, label: "2×" },
+          ]} />
         </Page>
       )}
       <CameraStage stageRef={stageRef} videoRef={videoRef} camera={camera} hidden={!onStage}
-        title={t(game === "bloom" ? "game.bloom" : "game.catch")} onExit={() => void (phase === "play" ? end() : (vision.stop(), camera.stop(), void exitFullscreen(), setPhase("setup")))}
+        title={t(`game.${game}`)} badge={amplify > 1 ? t("ex.amplifyBadge", { x: String(amplify).replace(".", lang === "id" ? "," : ".") }) : undefined} onExit={() => void (phase === "play" ? end() : (vision.stop(), camera.stop(), void exitFullscreen(), setPhase("setup")))}
         exitLabel={t(phase === "play" ? "game.finish" : "common.back")}
         extraError={vision.error === "model_load_failed" ? t("cam.model_load_failed") : null}
         hud={<div className="stage-hud" data-testid="hud" data-fps={vision.stats.fps} data-delegate={vision.stats.delegate ?? ""}>{vision.stats.fps} FPS</div>}>
         {vision.status === "starting" && <div className="stage-center" role="status">{t("ex.loadingAi")}</div>}
         {phase === "calibrate" && vision.status === "running" && (
           <div className="stage-center" aria-live="polite">
-            <p className="stage-big">{t("game.bloom.calibrate")}</p>
+            <p className="stage-big">{t(game === "balloon" ? "game.balloon.calibrate" : "game.bloom.calibrate")}</p>
             <p className="stage-huge">{calLeft}</p>
           </div>
         )}
@@ -213,6 +246,24 @@ export function GamesScreen() {
             <Flower open={bloom?.bloom ?? 0} hold={bloom?.holdProgress ?? 0} />
             <div className="stage-counter" aria-live="polite"><Flower2 aria-hidden="true" /> <span className="stage-huge">{bloom?.bloomed ?? 0}</span></div>
             <p className="stage-cue game-hint">{bloom?.phase === "bloomed" ? t("game.bloom.close") : t("game.bloom.open")}</p>
+          </div>
+        )}
+        {phase === "play" && game === "balloon" && (
+          <div className="game-layer" data-testid="game-balloon" data-lifted={bloom?.bloomed ?? 0}>
+            <div className="game-target-line" aria-hidden="true" />
+            <div className="game-balloon" style={{ bottom: `${12 + 62 * (bloom?.bloom ?? 0)}%` }} aria-hidden="true"><Balloon hold={bloom?.holdProgress ?? 0} /></div>
+            <div className="stage-counter" aria-live="polite"><span className="stage-huge">{bloom?.bloomed ?? 0}</span></div>
+            <p className="stage-cue game-hint">{bloom?.phase === "bloomed" ? t("game.balloon.lower") : t("game.balloon.raise")}</p>
+          </div>
+        )}
+        {phase === "play" && game === "pop" && pop && (
+          <div className="game-layer" data-testid="game-pop" data-popped={pop.popped}>
+            <div className="game-bubble" style={{ ...pos(pop.bubble), width: `${pop.bubbleR * 200}vmin`, height: `${pop.bubbleR * 200}vmin` }} aria-hidden="true">
+              <span style={{ transform: `scale(${pop.touching})` }} />
+            </div>
+            {pop.cursor && <div className="game-cursor" style={pos(pop.cursor)} aria-hidden="true" />}
+            <div className="stage-counter" aria-live="polite"><Circle aria-hidden="true" /> <span className="stage-huge">{pop.popped}</span></div>
+            <p className="stage-cue game-hint">{t("game.pop.reach")}</p>
           </div>
         )}
         {phase === "play" && game === "catch" && catchS && (
@@ -244,6 +295,16 @@ function Flower({ open, hold, small }: { open: number; hold: number; small?: boo
           transform={`rotate(${(360 / petals) * i}) `} style={{ opacity: 0.35 + 0.65 * o }} />
       ))}
       <circle r={16 + 6 * o} className="game-center" />
+    </svg>
+  );
+}
+
+function Balloon({ hold }: { hold: number }) {
+  return (
+    <svg className="game-balloon-svg" viewBox="-50 -60 100 150" aria-hidden="true">
+      {hold > 0 && <circle r="56" cy="-4" className="game-hold" style={{ strokeDasharray: `${hold * 352} 352` }} />}
+      <ellipse cx="0" cy="-4" rx="38" ry="46" className="game-balloon-body" />
+      <path d="M0 42 q-6 20 4 40" className="game-balloon-string" />
     </svg>
   );
 }

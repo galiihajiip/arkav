@@ -1,0 +1,49 @@
+{
+ "note": "make load: 2 uvicorn workers + load client in one container, Docker Desktop (8 vCPU) on M1 Pro, regain_test DB, 2026-12-05",
+ "runs": [
+  {
+   "uploads": 440,
+   "unique_sessions": 400,
+   "duplicates": 40,
+   "concurrency": 32,
+   "patients": 25,
+   "reps_per_upload": 30,
+   "wall_s": 5.55,
+   "throughput_rps": 79.2,
+   "latency_ms": {
+    "p50": 282.3,
+    "p95": 1017.3,
+    "max": 1299.1
+   },
+   "errors": 0,
+   "error_samples": [],
+   "item_statuses": {
+    "created": 800,
+    "unchanged": 80
+   },
+   "sessions_stored": 400
+  },
+  {
+   "uploads": 440,
+   "unique_sessions": 400,
+   "duplicates": 40,
+   "concurrency": 300,
+   "patients": 25,
+   "reps_per_upload": 30,
+   "wall_s": 9.16,
+   "throughput_rps": 48.0,
+   "latency_ms": {
+    "p50": 4810.2,
+    "p95": 8122.4,
+    "max": 8857.7
+   },
+   "errors": 0,
+   "error_samples": [],
+   "item_statuses": {
+    "created": 800,
+    "unchanged": 80
+   },
+   "sessions_stored": 400
+  }
+ ]
+}

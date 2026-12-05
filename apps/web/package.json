@@ -16,7 +16,8 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "@mediapipe/tasks-vision": "1.3.0",
-    "@regain/vision": "workspace:*"
+    "@regain/vision": "workspace:*",
+    "@regain/api-client": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",

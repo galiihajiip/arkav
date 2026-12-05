@@ -14,6 +14,10 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @regain/web typecheck
+      - run: pnpm --filter @regain/api-client typecheck
+      - run: pnpm --filter @regain/api-client check:generated
+      - run: pnpm --filter @regain/vision test
+      - run: pnpm --filter @regain/api-client test
       - run: pnpm --filter @regain/web test
       - run: pnpm --filter @regain/web check:i18n
       - run: pnpm --filter @regain/web build
@@ -39,7 +43,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv venv --python 3.12 && uv pip install -r requirements.lock
       - run: uv run --no-sync ruff check .
-      - run: uv run --no-sync pytest -q
+      - run: uv run --no-sync pytest -q --cov --cov-report=term:skip-covered
 
   e2e:
     runs-on: ubuntu-latest

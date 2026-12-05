@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ExerciseScreen } from "./screens/Exercise";
-import { hello } from "./api";
-import { detectLang, t, type Lang } from "./i18n";
+import { ApiError, hello } from "./api";
+import { detectLang, t, tAny, type Lang } from "./i18n";
 
 type Theme = "system" | "light" | "dark" | "contrast";
 const SCALES = [0.9, 1, 1.2, 1.4, 1.6] as const; // 18px … 32px body text
@@ -10,7 +10,7 @@ export function App() {
   const [lang, setLang] = useState<Lang>(() => detectLang());
   const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem("regain.theme") as Theme) || "system");
   const [scale, setScale] = useState<number>(() => Number(localStorage.getItem("regain.scale")) || 1);
-  const [state, setState] = useState<{ kind: "idle" | "busy" | "ok" | "error"; count?: number }>({ kind: "idle" });
+  const [state, setState] = useState<{ kind: "idle" | "busy" | "ok" | "error"; count?: number; errorKey?: string }>({ kind: "idle" });
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -37,8 +37,9 @@ export function App() {
     try {
       const r = await hello(AbortSignal.timeout(8000));
       setState({ kind: "ok", count: r.total_pings });
-    } catch {
-      setState({ kind: "error" });
+    } catch (e) {
+      // Show why (offline, timeout, server) in plain language; fall back to the generic message.
+      setState({ kind: "error", errorKey: e instanceof ApiError ? e.messageKey : "hello.failed" });
     }
   }
 
@@ -95,7 +96,7 @@ export function App() {
         <p role="status" aria-live="polite" style={{ marginTop: "1rem" }}
           className={state.kind === "ok" ? "status-ok" : state.kind === "error" ? "status-error" : ""}>
           {state.kind === "ok" && t(lang, "hello.connected", { count: state.count ?? 0 })}
-          {state.kind === "error" && t(lang, "hello.failed")}
+          {state.kind === "error" && tAny(lang, state.errorKey, "hello.failed")}
         </p>
       </section>
     </main>

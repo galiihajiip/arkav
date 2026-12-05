@@ -1,0 +1,23 @@
+{
+  "name": "@regain/api-client",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "generate": "openapi-typescript ../../apps/api/openapi.json --default-non-nullable false -o src/schema.d.ts",
+    "check:generated": "openapi-typescript ../../apps/api/openapi.json --default-non-nullable false -o /tmp/regain-schema.d.ts && diff -q /tmp/regain-schema.d.ts src/schema.d.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.17.0"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0",
+    "typescript": "~5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

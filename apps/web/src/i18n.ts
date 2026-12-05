@@ -1,6 +1,35 @@
 // Minimal i18n for the scaffold. Block 06 replaces this with packages/i18n (type-safe keys, CI coverage check).
 export const dictionaries = {
   id: {
+    "errors.validation_error": "Ada isian yang belum sesuai. Periksa lagi, ya.",
+    "errors.not_authenticated": "Silakan masuk dulu.",
+    "errors.invalid_credentials": "Email/nomor HP atau kata sandi belum cocok.",
+    "errors.account_exists": "Akun dengan email/nomor HP ini sudah ada. Silakan masuk.",
+    "errors.forbidden": "Anda tidak punya izin untuk tindakan ini.",
+    "errors.csrf_origin": "Permintaan ditolak demi keamanan. Buka REGAIN dari alamat resminya.",
+    "errors.not_found": "Data tidak ditemukan.",
+    "errors.patient_not_found": "Data pasien tidak ditemukan atau akses sudah dicabut.",
+    "errors.method_not_allowed": "Tindakan ini tidak tersedia.",
+    "errors.conflict": "Data sedang diubah di tempat lain. Coba lagi.",
+    "errors.consent_required": "Pasien belum mengizinkan data latihan disimpan di server. Latihan tetap tersimpan di perangkat ini.",
+    "errors.invite_invalid": "Kode undangan salah atau sudah kedaluwarsa. Minta kode baru.",
+    "errors.invite_role_mismatch": "Kode ini untuk peran lain (keluarga atau terapis).",
+    "errors.already_linked": "Anda sudah terhubung dengan pasien ini.",
+    "errors.exercise_unknown": "Latihan tidak dikenal.",
+    "errors.rate_limited": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
+    "errors.payload_too_large": "Data terlalu besar untuk dikirim sekaligus.",
+    "errors.queue_unavailable": "Server sedang sibuk. Coba lagi beberapa menit lagi.",
+    "errors.internal_error": "Terjadi gangguan di server. Data Anda aman; coba lagi nanti.",
+    "errors.network_error": "Tidak ada koneksi internet. Latihan tetap bisa dilakukan dan akan dikirim nanti.",
+    "errors.timeout": "Server lama menjawab. Periksa koneksi, lalu coba lagi.",
+    "errors.unexpected_response": "Jawaban server tidak terduga. Coba lagi nanti.",
+    "alerts.red_flag": "Tanda bahaya dilaporkan. Jika gejala mendadak, segera telepon 119.",
+    "alerts.befast": "Pemeriksaan BE-FAST menunjukkan tanda stroke. Segera telepon 119.",
+    "alerts.high_pain": "Nyeri tinggi dilaporkan setelah latihan.",
+    "alerts.inactivity": "Belum ada latihan beberapa hari terakhir.",
+    "alerts.performance_drop": "Hasil latihan menurun dibanding minggu sebelumnya.",
+    "report.summary": "{sessions} sesi latihan pada {days} hari, total {reps} gerakan lengkap.",
+    "report.not_diagnosis": "Laporan ini catatan latihan, bukan diagnosis medis.",
     "app.tagline": "Raih kembali yang berarti.",
     "hello.title": "Cek koneksi sistem",
     "hello.body": "Tombol ini memastikan aplikasi, server, dan database sudah tersambung.",
@@ -48,6 +77,35 @@ export const dictionaries = {
     "quality.low_visibility": "Kurang terang atau tertutup. Cari tempat lebih terang.",
   },
   en: {
+    "errors.validation_error": "Some details are not quite right. Please check them.",
+    "errors.not_authenticated": "Please sign in first.",
+    "errors.invalid_credentials": "The email/phone number or password does not match.",
+    "errors.account_exists": "An account with this email/phone number already exists. Please sign in.",
+    "errors.forbidden": "You do not have permission to do this.",
+    "errors.csrf_origin": "Request refused for your safety. Open REGAIN from its official address.",
+    "errors.not_found": "Not found.",
+    "errors.patient_not_found": "Patient not found, or access was withdrawn.",
+    "errors.method_not_allowed": "This action is not available.",
+    "errors.conflict": "This was changed somewhere else. Please try again.",
+    "errors.consent_required": "The patient has not allowed practice data to be stored on the server. Practice is still saved on this device.",
+    "errors.invite_invalid": "The invite code is wrong or has expired. Ask for a new one.",
+    "errors.invite_role_mismatch": "This code is for a different role (family or therapist).",
+    "errors.already_linked": "You are already connected to this patient.",
+    "errors.exercise_unknown": "Unknown exercise.",
+    "errors.rate_limited": "Too many attempts. Wait a moment, then try again.",
+    "errors.payload_too_large": "Too much data to send at once.",
+    "errors.queue_unavailable": "The server is busy. Try again in a few minutes.",
+    "errors.internal_error": "Something went wrong on the server. Your data is safe; please try later.",
+    "errors.network_error": "No internet connection. You can still practise; results will be sent later.",
+    "errors.timeout": "The server is slow to answer. Check your connection and try again.",
+    "errors.unexpected_response": "Unexpected answer from the server. Please try later.",
+    "alerts.red_flag": "A warning sign was reported. If symptoms are sudden, call 119 now.",
+    "alerts.befast": "The BE-FAST check shows stroke warning signs. Call 119 now.",
+    "alerts.high_pain": "High pain was reported after practice.",
+    "alerts.inactivity": "No practice in the last few days.",
+    "alerts.performance_drop": "Practice results dropped compared with the week before.",
+    "report.summary": "{sessions} practice sessions on {days} days, {reps} complete movements in total.",
+    "report.not_diagnosis": "This report is a practice record, not a medical diagnosis.",
     "app.tagline": "Regain what matters.",
     "hello.title": "System connection check",
     "hello.body": "This button confirms the app, server and database are connected.",
@@ -108,4 +166,9 @@ export function detectLang(languages: readonly string[] = navigator.languages ??
 
 export function t(lang: Lang, key: Key, vars: Record<string, string | number> = {}): string {
   return dictionaries[lang][key].replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ""));
+}
+
+/** Translate a key that comes from data (e.g. an API error's message_key); unknown keys use the fallback. */
+export function tAny(lang: Lang, key: string | undefined, fallback: Key, vars: Record<string, string | number> = {}): string {
+  return t(lang, key && key in dictionaries[lang] ? (key as Key) : fallback, vars);
 }

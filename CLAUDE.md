@@ -49,9 +49,14 @@ presentational components so they can restyle without touching logic. See `docs/
 
 ## Commands
 - `make up` — build + start db, redis, api, worker, web (Caddy HTTPS) and wait until healthy → https://localhost
-- `make test` — API integration tests against real Postgres (`regain_test`) + web unit tests + i18n key check
+- `make test` — API integration tests against real Postgres (`regain_test`, with coverage) + vision/api-client/web unit tests + i18n check
+- `make api-client` — after any API change: refresh `apps/api/openapi.json` + generated TS client (tests fail if stale)
+- `make authz-doc` — after changing `apps/api/app/core/authz.py`: regenerate `docs/api/AUTHZ.md`
+- `make seed-demo` — synthetic demo accounts (password in `apps/api/app/seed.py`) · `make load` — concurrent sync load sanity
 - `make e2e` — Playwright (desktop Chromium, iPhone WebKit, Android tablet Chromium) against the running stack
 - `make lint` — ruff + TypeScript typecheck · `make bench` — ML benchmark in a container · `make reset` — wipe volumes
 - `make certs` / `make lan-ip` — test on phones over Wi-Fi (see README)
 - ML harness: `cd ml && .venv/bin/python bench/<script>.py`
 - pnpm 11 blocks dependency install scripts; allow-list lives in `pnpm-workspace.yaml` (`allowBuilds`).
+- API conventions: errors via `AppError(status, ErrorCode.x)` (+ `errors.x` in both web dictionaries); patient routes use
+  `require(Perm.…)`; new Python deps → `uv pip compile … -o apps/api/requirements.lock` (see Dockerfile comment).

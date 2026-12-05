@@ -1,7 +1,9 @@
 SHELL := /bin/bash
 COMPOSE := docker compose
+TEST_DB := postgresql+asyncpg://regain:regain@db:5432/regain_test
+API_RUN := $(COMPOSE) run --rm --no-deps -T -v $(CURDIR)/apps/api:/app api
 
-.PHONY: up down logs ps test test-api test-web lint e2e bench reset certs lan-ip
+.PHONY: up down logs ps test test-api test-web lint e2e bench reset certs lan-ip seed-demo api-client authz-doc load
 
 up:            ## Build and start the full stack, wait until healthy
 	@[ -f .env ] || cp .env.example .env
@@ -21,14 +23,16 @@ test: test-api test-web   ## All unit + integration tests
 
 test-api:      ## API integration tests against the real Postgres test database
 	$(COMPOSE) up -d --wait db redis
-	$(COMPOSE) run --rm --no-deps -v $(CURDIR)/apps/api:/app -e REGAIN_DATABASE_URL=postgresql+asyncpg://regain:regain@db:5432/regain_test api pytest -q
+	$(COMPOSE) run --rm --no-deps -v $(CURDIR)/apps/api:/app -e REGAIN_DATABASE_URL=$(TEST_DB) api \
+	  pytest -q -p no:cacheprovider --cov --cov-report=term:skip-covered --cov-report=html:htmlcov
 
 test-web:
+	pnpm --filter @regain/vision test && pnpm --filter @regain/api-client test
 	pnpm --filter @regain/web test && pnpm --filter @regain/web check:i18n
 
 lint:
 	$(COMPOSE) run --rm --no-deps -v $(CURDIR)/apps/api:/app api ruff check .
-	pnpm --filter @regain/web typecheck
+	pnpm --filter @regain/web typecheck && pnpm --filter @regain/api-client typecheck
 
 e2e:           ## Playwright smoke test against the running stack
 	pnpm exec playwright test
@@ -45,3 +49,22 @@ certs:         ## Export Caddy's local root CA (install it on phones/tablets to 
 
 lan-ip:
 	@ipconfig getifaddr en0 2>/dev/null || hostname -I | awk '{print $$1}'
+
+seed-demo:     ## Add SYNTHETIC demo accounts + 3 weeks of practice to the running stack (password in apps/api/app/seed.py)
+	$(COMPOSE) exec api python -m app.seed --demo
+
+api-client:    ## Refresh apps/api/openapi.json and the generated TypeScript client after changing the API
+	$(API_RUN) python -c "import json; from app.main import create_app; print(json.dumps(create_app().openapi(), indent=1))" > apps/api/openapi.json
+	pnpm --filter @regain/api-client generate
+
+authz-doc:     ## Regenerate docs/api/AUTHZ.md from the authorisation matrix in code
+	@mkdir -p docs/api
+	$(API_RUN) python -m app.core.authz > docs/api/AUTHZ.md
+
+load:          ## Load sanity: hundreds of concurrent offline-sync uploads against a real uvicorn (test database)
+	$(COMPOSE) up -d --wait db redis
+	$(COMPOSE) run --rm --no-deps -v $(CURDIR)/apps/api:/app -e REGAIN_DATABASE_URL=$(TEST_DB) \
+	  -e REGAIN_REDIS_URL=redis://redis:6379/2 -e REGAIN_RL_REGISTER_PER_IP=100000 \
+	  -e REGAIN_RL_LOGIN_PER_IP=100000 api sh -c \
+	  "alembic upgrade head && python -m app.seed && (uvicorn app.main:app --port 8001 --workers 2 --log-level warning &) \
+	   && python scripts/load_sync.py --base http://127.0.0.1:8001 $(LOAD_ARGS)"

@@ -6,4 +6,19 @@ and develop their work (evidence: `docs/permissions/`). Third-party datasets and
 
 | Source | Author / owner | Licence | Permission | What REGAIN uses |
 |---|---|---|---|---|
-| _(filled in as code, models, or assets are reused)_ | | | | |
+| hand_ai-master (`references/repos/hand_ai-master`) | repo owner (see repo) | see `docs/audit/LICENSES.md` | Owner permission | Idea: therapist-demo calibration → personal thresholds; hysteresis rep state machine (`packages/vision/src/reps.ts`, Block 07); catalog source for open_hand / thumb_opposition |
+| reach-and-rise-main | repo owner | see LICENSES.md | Owner permission | 250 ms dwell rep cycle with reset on tracking gaps (Block 07); prescription versioning idea (`programmes`, Block 05) |
+| HTV-main | repo owner | see LICENSES.md | Owner permission | Exercise-definition-as-data schema (`packages/vision/src/exercises.ts`, `apps/api/app/catalog/exercises.json`); finger-spread exercise |
+| Stroke_Rehab_System-main | repo owner | see LICENSES.md | Owner permission | Exercise catalog entries (shoulder_flexion, hand_to_mouth) and difficulty-level idea (catalog `levels`) |
+| rehabitation-main | repo owner | see LICENSES.md | Owner permission | Upper-limb exercise definitions and compensation flags (catalog: shoulder_flexion/abduction) |
+| Therapeutic-Hand-Rehab-Game-main | repo owner | see LICENSES.md | Owner permission | Dual-threshold pinch and EMA tremor damping (catalog: pinch_hold, planned) |
+| telerehab-hand-therapy-main | repo owner | see LICENSES.md | Owner permission | Open/close and Butterfly Garden exercise designs (catalog sources) |
+| neuros-rehab-main | repo owner | see LICENSES.md | Owner permission | Per-finger guidance from the healthy hand; mouth exercises (catalog: thumb_opposition, face_smile) |
+| Facial-Stroke-Recognition-main (StrokeCare AI) | repo owner | see LICENSES.md | Owner permission | Face quality guard and asymmetry features (catalog: face_* exercises, planned Block 10) |
+| FP-codebase-repo-main | repo owner | see LICENSES.md | Owner permission | LOSO evaluation protocol; eyebrow exercise source |
+| freefocusgames-main, CogniCare (game-based-rehab-system-main) | repo owners | see LICENSES.md | Owner permission | Cognition game designs (catalog: cog_pattern_memory, cog_visual_search) |
+| mirror-therapy-main, mirror-hand-main | repo owners | see LICENSES.md | Owner permission | Mirror-therapy mode design (catalog: mirror_open_hand) |
+| dysarthria-main, asr-dysarthria-main | repo owners | see LICENSES.md | Owner permission | Speaker-level evaluation protocol; speech task ideas (catalog: speech_vowel, speech_pataka) |
+| stroke-compensation-transfer-eval-main | repo owner | see LICENSES.md | Owner permission | Compensation evaluation protocol reproduced in BM-PERS-1 (Block 03) |
+| MediaPipe Tasks (`@mediapipe/tasks-vision` 1.3.0, `mediapipe` 1.3.0, official .task models) | Google | Apache-2.0 | Licence | On-device hand/pose/face landmarks (ADR-0002) |
+| Upper-limb stroke exercise video dataset | dataset authors | see `docs/audit/DATASETS.md` (licence to be confirmed) | Team download | Benchmark (Block 03), golden test fixtures (derived landmarks only), catalog sources for the 4 live exercises |

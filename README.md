@@ -28,6 +28,9 @@ means the PWA → API → PostgreSQL path works.
 | `make lint` | ruff + TypeScript typecheck |
 | `make bench` | Re-run the exercise-video benchmark in a container |
 | `make reset` | Stop and **delete** local data volumes |
+| `make seed-demo` | Add synthetic demo accounts and 3 weeks of practice (see `docs/api/README.md`) |
+| `make api-client` | Regenerate the OpenAPI snapshot and typed TS client after an API change |
+| `make load` | Load sanity: hundreds of concurrent offline-sync uploads |
 
 ## Open it on a phone or tablet (same Wi-Fi)
 Camera and microphone only work on HTTPS. To test on a real device:
@@ -44,6 +47,7 @@ apps/api        FastAPI API + arq worker, Alembic migrations, pytest integration
 deploy/         Caddy (HTTPS, security headers, /api proxy), Postgres init
 ml/             Benchmark harness (MediaPipe landmarks, personal models, speech baseline)
 e2e/            Playwright tests
+packages/       vision (on-device exercise engine), api-client (generated typed API client)
 docs/           PRD, architecture, ADRs, audit, benchmark report, preliminary-stage material, progress reports
 prompts/        Claude Code build blocks
 references/     Downloaded reference repos and datasets (git-ignored, read-only)
@@ -53,6 +57,7 @@ references/     Downloaded reference repos and datasets (git-ignored, read-only)
 - Product: `docs/02_PRD.md`, `docs/10_IDEATION_DECISIONS.md`
 - Evidence: `docs/benchmark/BENCHMARK_REPORT.md`, `docs/audit/REPO_AUDIT.md`
 - Decisions: `docs/adr/`
+- API: `docs/api/README.md` (guide), `docs/api/AUTHZ.md` (who can do what), https://localhost/api/docs
 - Proposal material: `docs/preliminary/`
 
 REGAIN is a rehabilitation companion, **not a medical device**; it does not diagnose. In an emergency call **119**.

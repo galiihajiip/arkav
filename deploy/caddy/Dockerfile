@@ -6,8 +6,10 @@ WORKDIR /repo
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/web/package.json apps/web/
 COPY packages/vision/package.json packages/vision/
+COPY packages/api-client/package.json packages/api-client/
 RUN --mount=type=cache,id=pnpm,target=/root/.local/share/pnpm/store pnpm install --frozen-lockfile --filter @regain/web...
 COPY packages/vision packages/vision
+COPY packages/api-client packages/api-client
 COPY apps/web apps/web
 # prepare-assets downloads the official MediaPipe models (SHA-256 verified) during the build.
 RUN pnpm --filter @regain/web build

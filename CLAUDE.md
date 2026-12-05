@@ -53,10 +53,14 @@ presentational components so they can restyle without touching logic. See `docs/
 - `make api-client` — after any API change: refresh `apps/api/openapi.json` + generated TS client (tests fail if stale)
 - `make authz-doc` — after changing `apps/api/app/core/authz.py`: regenerate `docs/api/AUTHZ.md`
 - `make seed-demo` — synthetic demo accounts (password in `apps/api/app/seed.py`) · `make load` — concurrent sync load sanity
-- `make e2e` — Playwright (desktop Chromium, iPhone WebKit, Android tablet Chromium) against the running stack
+- `make e2e` — Playwright against the running stack: smoke, axe in every theme × text size, layout matrix, patient journey
+  with a fake camera, offline outbox, media errors · `make lighthouse` · `make screenshots` (docs/ui/screenshots)
 - `make lint` — ruff + TypeScript typecheck · `make bench` — ML benchmark in a container · `make reset` — wipe volumes
 - `make certs` / `make lan-ip` — test on phones over Wi-Fi (see README)
 - ML harness: `cd ml && .venv/bin/python bench/<script>.py`
 - pnpm 11 blocks dependency install scripts; allow-list lives in `pnpm-workspace.yaml` (`allowBuilds`).
+- UI conventions: visual values only in `packages/ui-tokens` (+ `apps/web/src/app.css`); every string in
+  `packages/i18n/src/{id,en}.ts` (en is type-checked against id); presentational components in `apps/web/src/components/ui.tsx`,
+  shown in `#/galeri`; screens in `docs/ui/SCREENS.md`. Consent is never pre-ticked.
 - API conventions: errors via `AppError(status, ErrorCode.x)` (+ `errors.x` in both web dictionaries); patient routes use
   `require(Perm.…)`; new Python deps → `uv pip compile … -o apps/api/requirements.lock` (see Dockerfile comment).

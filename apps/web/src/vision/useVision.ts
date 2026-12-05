@@ -1,30 +1,20 @@
 import type { Frame } from "@regain/vision";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import type { Delegate, FromWorker, ModelKind, ToWorker } from "./protocol";
 
 const SLOW_GPU_MS = 120;
 const PROBE_WARMUP = 3; // first frames include shader compilation
 const PROBE_N = 8;
 
-export type CameraError = "denied" | "no_camera" | "busy" | "insecure" | "unsupported" | "model_load_failed" | "unknown";
+export type VisionError = "model_load_failed";
 export interface VisionStats { fps: number; inferMs: number; delegate: Delegate | null; loadMs: number }
 
-function mapError(e: unknown): CameraError {
-  const name = (e as { name?: string })?.name;
-  if (name === "NotAllowedError" || name === "SecurityError") return "denied";
-  if (name === "NotFoundError" || name === "OverconstrainedError") return "no_camera";
-  if (name === "NotReadableError" || name === "AbortError") return "busy";
-  return "unknown";
-}
-
 /**
- * Camera + on-device landmark inference. Frames are sent to the worker one at a time (backpressure): if inference is
+ * On-device landmark inference on a live <video> (the camera itself is managed by useCamera). Frames are sent to the worker one at a time (backpressure): if inference is
  * slower than the camera, frames are skipped instead of queued, so feedback latency stays bounded.
  */
-export function useVision(models: ModelKind[], onFrame: (f: Frame) => void) {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+export function useVision(videoRef: RefObject<HTMLVideoElement | null>, models: ModelKind[], onFrame: (f: Frame) => void) {
   const workerRef = useRef<Worker | null>(null);
-  const streamRef = useRef<MediaStream | null>(null);
   const busy = useRef(false);
   const sentAt = useRef(0);
   const running = useRef(false);
@@ -34,7 +24,7 @@ export function useVision(models: ModelKind[], onFrame: (f: Frame) => void) {
   const onFrameRef = useRef(onFrame);
   onFrameRef.current = onFrame;
   const [status, setStatus] = useState<"idle" | "starting" | "running" | "error">("idle");
-  const [error, setError] = useState<CameraError | null>(null);
+  const [error, setError] = useState<VisionError | null>(null);
   const [stats, setStats] = useState<VisionStats>({ fps: 0, inferMs: 0, delegate: null, loadMs: 0 });
 
   const pump = useCallback(async () => {
@@ -59,22 +49,7 @@ export function useVision(models: ModelKind[], onFrame: (f: Frame) => void) {
   const start = useCallback(async (opts: { poseVariant?: "lite" | "full"; delegate?: Delegate } = {}) => {
     setError(null);
     probe.current.opts = opts;
-    if (!window.isSecureContext) { setError("insecure"); setStatus("error"); return; }
-    if (!navigator.mediaDevices?.getUserMedia) { setError("unsupported"); setStatus("error"); return; }
     setStatus("starting");
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false,
-      });
-      streamRef.current = stream;
-      const v = videoRef.current!;
-      v.srcObject = stream;
-      v.muted = true;
-      v.playsInline = true;
-      await v.play();
-    } catch (e) {
-      setError(mapError(e)); setStatus("error"); return;
-    }
     const spawn = (delegate: Delegate) => {
       workerRef.current?.terminate(); // a fresh worker gives a clean WASM/GL state (re-init in place was unreliable)
       running.current = false;
@@ -125,29 +100,16 @@ export function useVision(models: ModelKind[], onFrame: (f: Frame) => void) {
       }
     };
     spawn(opts.delegate ?? "GPU");
-  }, [models, pump]);
+  }, [models, pump, videoRef]);
 
   const stop = useCallback(() => {
     running.current = false;
     workerRef.current?.terminate();
     workerRef.current = null;
-    streamRef.current?.getTracks().forEach((t) => t.stop());
-    streamRef.current = null;
     busy.current = false;
     setStatus("idle");
   }, []);
 
-  // Keep the screen awake while exercising; re-acquire after the tab becomes visible again.
-  useEffect(() => {
-    if (status !== "running" || !("wakeLock" in navigator)) return;
-    let lock: WakeLockSentinel | null = null;
-    const acquire = async () => { try { lock = await navigator.wakeLock.request("screen"); } catch { /* not allowed */ } };
-    const onVis = () => { if (!document.hidden) void acquire(); };
-    void acquire();
-    document.addEventListener("visibilitychange", onVis);
-    return () => { document.removeEventListener("visibilitychange", onVis); void lock?.release(); };
-  }, [status]);
-
   useEffect(() => stop, [stop]);
-  return { videoRef, start, stop, status, error, stats };
+  return { start, stop, status, error, stats };
 }

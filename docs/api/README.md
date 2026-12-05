@@ -25,7 +25,8 @@ both languages (checked by `apps/web/tests/api-errors.test.ts`). Validation deta
 ## Auth
 - `POST /api/v1/auth/register` (patient | caregiver | therapist) and `POST /api/v1/auth/login` with email **or** phone
   (`0812…`, `+62 812…`). The PWA uses the HttpOnly cookie (default); scripts pass `"transport": "bearer"`.
-- `GET/PATCH /api/v1/auth/me` (name, preferences: lang, text_scale 0.9–1.6, theme, voice), `POST /auth/password`
+- `GET /api/v1/auth/session` → `{user | null}` (always 200: the PWA's "who am I" check without a 401 in the console)
+- `GET/PATCH /api/v1/auth/me` (name, preferences: lang, text_scale 0.9–1.6, text_auto, theme, voice, voice_commands, controls_side), `POST /auth/password`
   (signs out other devices), `POST /auth/logout`, `DELETE /auth/me` (erases a patient's data).
 - Unsafe requests from a browser must come from our own origin (Origin check) → `errors.csrf_origin` otherwise.
 

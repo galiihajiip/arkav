@@ -1,0 +1,235 @@
+import { api, ApiError, unwrap, type Schemas } from "@regain/api-client";
+import { exerciseById } from "@regain/vision";
+import { AlertTriangle, Check, Download, Link2, Play, UserPlus } from "lucide-react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useAuth, useT } from "../app/context";
+import { href, navigate } from "../app/router";
+import { Banner, Button, Card, Empty, LinkButton, Loading, Page, Stat, TextField } from "../components/ui";
+import { recentHistory, type LocalSession } from "../offline/history";
+import { platform, usePwa } from "../pwa/pwa";
+
+type Programme = Schemas["ProgrammeOut"];
+
+function useAsync<T>(fn: () => Promise<T>, deps: unknown[]) {
+  const [state, setState] = useState<{ data?: T; error?: string; loading: boolean }>({ loading: true });
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    setState((s) => ({ ...s, loading: true }));
+    fn().then((data) => alive && setState({ data, loading: false }))
+      .catch((e) => alive && setState({ error: e instanceof ApiError ? e.messageKey : "errors.unexpected_response", loading: false }));
+    return () => { alive = false; };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [...deps, tick]);
+  return { ...state, reload: () => setTick((x) => x + 1) };
+}
+
+function weekStart(d = new Date()) {
+  const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x;
+}
+
+function InstallCard() {
+  const { t } = useT();
+  const pwa = usePwa();
+  if (pwa.installed) return null;
+  if (pwa.canInstall) {
+    return <Banner tone="info" title={t("install.title")} action={<Button icon={Download} onClick={() => void pwa.install()}>{t("install.button")}</Button>}>{t("install.body")}</Banner>;
+  }
+  if (platform() === "ios") return <Banner tone="info" title={t("install.title")}>{t("install.ios")}</Banner>;
+  return null;
+}
+
+export function PatientHome() {
+  const { t, fmt, lang } = useT();
+  const { user, offline } = useAuth();
+  const prog = useAsync(() => api.GET("/api/v1/patients/{patient_id}/programme", { params: { path: { patient_id: user!.id } } }).then(unwrap), [user?.id]);
+  const [history, setHistory] = useState<LocalSession[]>([]);
+  useEffect(() => { recentHistory().then(setHistory).catch(() => setHistory([])); }, []);
+  const week = useMemo(() => {
+    const ws = weekStart();
+    const s = history.filter((h) => new Date(h.startedAt) >= ws);
+    return { sessions: s.length, days: new Set(s.map((h) => h.startedAt.slice(0, 10))).size, reps: s.reduce((a, h) => a + h.reps, 0) };
+  }, [history]);
+  const items: { slug: string; reps: number; sets: number }[] = (prog.data as Programme | null | undefined)?.items.map((i) => ({ slug: i.exercise_slug, reps: i.reps ?? 10, sets: i.sets ?? 2 }))
+    ?? [{ slug: "open_hand", reps: 10, sets: 2 }, { slug: "lift_wrist", reps: 10, sets: 2 }];
+  const first = items.find((i) => exerciseById(i.slug)) ?? items[0]!;
+
+  return (
+    <Page title={t("home.greeting", { name: user?.display_name ?? "" })} lead={fmt.weekdayDate(new Date())}
+      primary={<LinkButton variant="primary" block icon={Play} href={href("exercise", {}, { ex: first.slug })}>{t("home.start")}</LinkButton>}>
+      {offline && <Banner tone="info">{t("home.offlineAccount")}</Banner>}
+      <Card title={t("home.today")}>
+        {prog.loading && <Loading label={t("common.loading")} />}
+        {!prog.loading && !prog.data && <p className="muted">{t("home.defaultPlan")}</p>}
+        <ol className="plan">
+          {items.map((i) => {
+            const def = exerciseById(i.slug);
+            return (
+              <li key={i.slug} className="plan-item">
+                <span className="plan-name">{def ? def.title[lang] : i.slug}</span>
+                <span className="plan-dose">{t("home.dose", { sets: i.sets, reps: i.reps })}</span>
+                {def ? <LinkButton href={href("exercise", {}, { ex: i.slug })} icon={Play}>{t("home.do")}</LinkButton>
+                  : <span className="muted">{t("home.comingSoon")}</span>}
+              </li>
+            );
+          })}
+        </ol>
+      </Card>
+      <Card title={t("home.thisWeek")}>
+        <div className="stats">
+          <Stat label={t("home.days")} value={fmt.number(week.days)} />
+          <Stat label={t("home.sessions")} value={fmt.number(week.sessions)} />
+          <Stat label={t("home.reps")} value={fmt.number(week.reps)} />
+        </div>
+        <p className="muted">{week.sessions ? t("home.encourage") : t("home.firstOfWeek")}</p>
+      </Card>
+      <InstallCard />
+    </Page>
+  );
+}
+
+export function ProgressScreen() {
+  const { t, fmt, lang } = useT();
+  const [history, setHistory] = useState<LocalSession[] | null>(null);
+  useEffect(() => { recentHistory(100).then(setHistory).catch(() => setHistory([])); }, []);
+  if (!history) return <Loading label={t("common.loading")} />;
+  const ws = weekStart();
+  const firstWeek = history.length ? weekStart(new Date(history[history.length - 1]!.startedAt)) : null;
+  const sum = (from: Date, to: Date) => history.filter((h) => new Date(h.startedAt) >= from && new Date(h.startedAt) < to).reduce((a, h) => a + h.reps, 0);
+  const thisWeek = sum(ws, new Date(ws.getTime() + 7 * 864e5));
+  const week1 = firstWeek ? sum(firstWeek, new Date(firstWeek.getTime() + 7 * 864e5)) : 0;
+  return (
+    <Page title={t("progress.title")} lead={t("progress.lead")}>
+      {history.length === 0 ? (
+        <Empty title={t("progress.empty")}><LinkButton variant="primary" icon={Play} href={href("exercise")}>{t("home.start")}</LinkButton></Empty>
+      ) : (
+        <>
+          <Card title={t("progress.compare")}>
+            <div className="stats">
+              <Stat label={t("progress.firstWeek")} value={fmt.number(week1)} hint={t("home.reps")} />
+              <Stat label={t("progress.thisWeek")} value={fmt.number(thisWeek)} hint={t("home.reps")} />
+            </div>
+          </Card>
+          <Card title={t("progress.recent")}>
+            <ul className="list">
+              {history.slice(0, 30).map((h) => (
+                <li key={h.id} className="list-item">
+                  <span className="list-main">{exerciseById(h.exercise)?.title[lang] ?? h.exercise}</span>
+                  <span>{t("progress.reps", { reps: h.reps, target: h.target })}</span>
+                  <span className="muted">{fmt.dateTime(h.startedAt)} · {t(h.synced === "queued" ? "progress.synced" : "progress.deviceOnly")}</span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </>
+      )}
+    </Page>
+  );
+}
+
+export function MemberHome() {
+  const { t, tAny, fmt } = useT();
+  const { user } = useAuth();
+  const list = useAsync(() => api.GET("/api/v1/patients").then(unwrap), [user?.id]);
+  return (
+    <Page title={t("member.title")} lead={t(user?.role === "therapist" ? "member.leadTherapist" : "member.leadCaregiver")}
+      primary={<LinkButton variant="primary" block icon={UserPlus} href={href("link")}>{t("member.add")}</LinkButton>}>
+      {user?.role === "therapist" && !user.verified && <Banner tone="warning">{t("member.unverified")}</Banner>}
+      {list.loading && <Loading label={t("common.loading")} />}
+      {list.error && <Banner tone="error" action={<Button onClick={list.reload}>{t("common.tryAgain")}</Button>}>{tAny(list.error, "errors.unexpected_response")}</Banner>}
+      {list.data && list.data.length === 0 && <Empty icon={Link2} title={t("member.empty")}>{t("member.emptyBody")}</Empty>}
+      {list.data && list.data.length > 0 && (
+        <ul className="list">
+          {list.data.map((p) => (
+            <li key={p.id} className="list-item">
+              <a className="list-main" href={href("patient", { id: p.id })}>{p.display_name}</a>
+              <span className="muted">{p.last_session_at ? t("member.lastSession", { when: fmt.relative(p.last_session_at) }) : t("member.noSession")}</span>
+              {p.open_alerts > 0 && <span className="pill pill-warning"><AlertTriangle aria-hidden="true" /> {t("member.alerts", { count: p.open_alerts })}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </Page>
+  );
+}
+
+export function PatientDetailScreen({ id }: { id: string }) {
+  const { t, tAny, fmt, lang } = useT();
+  const data = useAsync(async () => {
+    const path = { params: { path: { patient_id: id } } };
+    const [p, s, a] = await Promise.all([
+      api.GET("/api/v1/patients/{patient_id}", path).then(unwrap),
+      api.GET("/api/v1/patients/{patient_id}/sessions", { params: { path: { patient_id: id }, query: { limit: 10 } } }).then(unwrap),
+      api.GET("/api/v1/patients/{patient_id}/alerts", { params: { path: { patient_id: id }, query: { open_only: true } } }).then(unwrap),
+    ]);
+    return { p, s, a };
+  }, [id]);
+  if (data.loading && !data.data) return <Loading label={t("common.loading")} />;
+  if (data.error || !data.data) return <Page title={t("member.title")}><Banner tone="error">{tAny(data.error, "errors.unexpected_response")}</Banner></Page>;
+  const { p, s, a } = data.data;
+  return (
+    <Page title={p.display_name} lead={p.is_synthetic ? t("member.synthetic") : undefined}
+      secondary={<LinkButton block href={href("home")}>{t("common.back")}</LinkButton>}>
+      <Card title={t("member.openAlerts")}>
+        {a.length === 0 ? <p className="muted">{t("member.noAlerts")}</p> : (
+          <ul className="list">
+            {a.map((al) => (
+              <li key={al.id} className="list-item">
+                <span className="list-main"><AlertTriangle aria-hidden="true" className="inline-icon" /> {tAny(al.message_key, "errors.unexpected_response")}</span>
+                <span className="muted">{fmt.dateTime(al.created_at)}</span>
+                <Button icon={Check} onClick={() => void api.POST("/api/v1/alerts/{alert_id}/ack", { params: { path: { alert_id: al.id } } }).then(unwrap).then(data.reload)}>
+                  {t("member.ack")}
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+      <Card title={t("progress.recent")}>
+        {s.items.length === 0 ? <p className="muted">{t("member.noSession")}</p> : (
+          <ul className="list">
+            {s.items.map((x) => (
+              <li key={x.id} className="list-item">
+                <span className="list-main">{(x.exercises ?? []).map((e) => exerciseById(e)?.title[lang] ?? e).join(", ")}</span>
+                <span>{t("member.repsDone", { reps: x.reps_completed ?? 0 })}</span>
+                <span className="muted">{fmt.dateTime(x.started_at)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+      <p className="muted">{t("common.notMedical")}</p>
+    </Page>
+  );
+}
+
+export function LinkCodeScreen() {
+  const { t, tAny } = useT();
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const [done, setDone] = useState<string | null>(null);
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true); setErr(null);
+    try {
+      const l = unwrap(await api.POST("/api/v1/links/accept", { body: { code } }));
+      setDone(l.patient_name);
+    } catch (x) { setErr(x instanceof ApiError ? x.messageKey : "errors.unexpected_response"); } finally { setBusy(false); }
+  }
+  if (done) {
+    return <Page title={t("link.doneTitle")} lead={t("link.done", { name: done })}
+      primary={<Button variant="primary" block onClick={() => navigate("home")}>{t("member.title")}</Button>} />;
+  }
+  return (
+    <form onSubmit={submit}>
+      <Page title={t("link.title")} lead={t("link.lead")}
+        primary={<Button variant="primary" block type="submit" busy={busy} icon={Link2}>{t("link.button")}</Button>}
+        secondary={<LinkButton block href={href("home")}>{t("link.later")}</LinkButton>}>
+        {err && <Banner tone="error">{tAny(err, "errors.unexpected_response")}</Banner>}
+        <TextField label={t("link.code")} hint={t("link.codeHint")} value={code} onChange={(v) => setCode(v.toUpperCase())}
+          autoCapitalize="characters" autoComplete="one-time-code" spellCheck={false} maxLength={12} className="input input-code" required />
+      </Page>
+    </form>
+  );
+}

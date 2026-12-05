@@ -22,3 +22,13 @@ and develop their work (evidence: `docs/permissions/`). Third-party datasets and
 | stroke-compensation-transfer-eval-main | repo owner | see LICENSES.md | Owner permission | Compensation evaluation protocol reproduced in BM-PERS-1 (Block 03) |
 | MediaPipe Tasks (`@mediapipe/tasks-vision` 1.3.0, `mediapipe` 1.3.0, official .task models) | Google | Apache-2.0 | Licence | On-device hand/pose/face landmarks (ADR-0002) |
 | Upper-limb stroke exercise video dataset | dataset authors | see `docs/audit/DATASETS.md` (licence to be confirmed) | Team download | Benchmark (Block 03), golden test fixtures (derived landmarks only), catalog sources for the 4 live exercises |
+
+## Libraries and assets in the PWA (Block 06)
+| Source | Author | Licence | What REGAIN uses |
+|---|---|---|---|
+| Atkinson Hyperlegible Next (via @fontsource) | Braille Institute of America | SIL Open Font License 1.1 | Body font, self-hosted |
+| Lucide icons (lucide-react) | Lucide contributors | ISC | Interface icons |
+| Workbox | Google | MIT | Service worker precache, routing, caching |
+| vite-plugin-pwa | Anthony Fu & contributors | MIT | Manifest + service worker build |
+| openapi-typescript, openapi-fetch | Drew Powers & contributors | MIT | Typed API client |
+| axe-core (@axe-core/playwright), Lighthouse | Deque Systems; Google | MPL-2.0; Apache-2.0 | Accessibility testing only (not shipped) |

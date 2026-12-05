@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { CLIENT_ERROR_CODES } from "@regain/api-client";
 import { describe, expect, it } from "vitest";
-import { dictionaries } from "../src/i18n";
+import { dictionaries } from "@regain/i18n";
 
 // Every error code the API can return (from the committed OpenAPI snapshot) and every client-side code must have a
 // plain-language message in both languages: no silent or untranslated failure reaches an elderly user.

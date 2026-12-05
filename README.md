@@ -16,8 +16,8 @@ make up                  # builds and starts db, redis, api, worker, web; waits 
 ```
 
 Open **https://localhost**. The browser warns about the certificate the first time (Caddy's local CA): accept it, or run
-`make certs` and trust `regain-local-root.crt`. Press **Cek koneksi / Check connection**: a green message with a counter
-means the PWA → API → PostgreSQL path works.
+`make certs` and trust `regain-local-root.crt`. Create an account (or `make seed-demo` for demo accounts), or try an
+exercise without one. Help → **Cek koneksi / Check connection** shows whether the PWA → API → PostgreSQL path works.
 
 | Command | What it does |
 |---|---|
@@ -31,6 +31,8 @@ means the PWA → API → PostgreSQL path works.
 | `make seed-demo` | Add synthetic demo accounts and 3 weeks of practice (see `docs/api/README.md`) |
 | `make api-client` | Regenerate the OpenAPI snapshot and typed TS client after an API change |
 | `make load` | Load sanity: hundreds of concurrent offline-sync uploads |
+| `make lighthouse` | Lighthouse accessibility/best-practices for every screen |
+| `make screenshots` | Device-matrix screenshots into `docs/ui/screenshots/` |
 
 ## Open it on a phone or tablet (same Wi-Fi)
 Camera and microphone only work on HTTPS. To test on a real device:
@@ -47,7 +49,7 @@ apps/api        FastAPI API + arq worker, Alembic migrations, pytest integration
 deploy/         Caddy (HTTPS, security headers, /api proxy), Postgres init
 ml/             Benchmark harness (MediaPipe landmarks, personal models, speech baseline)
 e2e/            Playwright tests
-packages/       vision (on-device exercise engine), api-client (generated typed API client)
+packages/       vision (exercise engine), api-client (typed API client), ui-tokens (design tokens), i18n (ID/EN)
 docs/           PRD, architecture, ADRs, audit, benchmark report, preliminary-stage material, progress reports
 prompts/        Claude Code build blocks
 references/     Downloaded reference repos and datasets (git-ignored, read-only)
@@ -57,6 +59,7 @@ references/     Downloaded reference repos and datasets (git-ignored, read-only)
 - Product: `docs/02_PRD.md`, `docs/10_IDEATION_DECISIONS.md`
 - Evidence: `docs/benchmark/BENCHMARK_REPORT.md`, `docs/audit/REPO_AUDIT.md`
 - Decisions: `docs/adr/`
+- UI: `docs/ui/README.md` (designer handoff), `docs/ui/SCREENS.md`, https://localhost/#/galeri
 - API: `docs/api/README.md` (guide), `docs/api/AUTHZ.md` (who can do what), https://localhost/api/docs
 - Proposal material: `docs/preliminary/`
 

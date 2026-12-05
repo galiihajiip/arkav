@@ -3,7 +3,7 @@ COMPOSE := docker compose
 TEST_DB := postgresql+asyncpg://regain:regain@db:5432/regain_test
 API_RUN := $(COMPOSE) run --rm --no-deps -T -v $(CURDIR)/apps/api:/app api
 
-.PHONY: up down logs ps test test-api test-web lint e2e bench reset certs lan-ip seed-demo api-client authz-doc load
+.PHONY: up down logs ps test test-api test-web lint e2e bench reset certs lan-ip seed-demo api-client authz-doc load lighthouse screenshots lighthouse screenshots
 
 up:            ## Build and start the full stack, wait until healthy
 	@[ -f .env ] || cp .env.example .env
@@ -28,11 +28,13 @@ test-api:      ## API integration tests against the real Postgres test database
 
 test-web:
 	pnpm --filter @regain/vision test && pnpm --filter @regain/api-client test
-	pnpm --filter @regain/web test && pnpm --filter @regain/web check:i18n
+	pnpm --filter @regain/ui-tokens test && pnpm --filter @regain/i18n test && pnpm --filter @regain/i18n check
+	pnpm --filter @regain/web test
 
 lint:
 	$(COMPOSE) run --rm --no-deps -v $(CURDIR)/apps/api:/app api ruff check .
 	pnpm --filter @regain/web typecheck && pnpm --filter @regain/api-client typecheck
+	pnpm --filter @regain/ui-tokens typecheck && pnpm --filter @regain/i18n typecheck
 
 e2e:           ## Playwright smoke test against the running stack
 	pnpm exec playwright test
@@ -68,3 +70,9 @@ load:          ## Load sanity: hundreds of concurrent offline-sync uploads again
 	  -e REGAIN_RL_LOGIN_PER_IP=100000 api sh -c \
 	  "alembic upgrade head && python -m app.seed && (uvicorn app.main:app --port 8001 --workers 2 --log-level warning &) \
 	   && python scripts/load_sync.py --base http://127.0.0.1:8001 $(LOAD_ARGS)"
+
+lighthouse:    ## Lighthouse accessibility/best-practices on every screen (needs `make up`); writes docs/ui/lighthouse.json
+	node scripts/lighthouse.mjs
+
+screenshots:   ## Device-matrix screenshots into docs/ui/screenshots (needs `make up`)
+	REGAIN_SCREENSHOTS=1 pnpm exec playwright test --project=desktop-chromium e2e/layout.spec.ts

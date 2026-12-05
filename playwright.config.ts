@@ -21,7 +21,7 @@ export default defineConfig({
     },
     {
       name: "camera-chromium",
-      testMatch: /(exercise|perf)\.spec\.ts/,
+      testMatch: /(exercise|perf|journey)\.spec\.ts/,
       use: {
         ...devices["Desktop Chrome"], locale: "id-ID",
         launchOptions: { args: ["--ignore-certificate-errors", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${FAKE_CAMERA}`, "--autoplay-policy=no-user-gesture-required"] },
@@ -29,8 +29,8 @@ export default defineConfig({
     },
     // --ignore-certificate-errors also covers the service-worker script fetch (ignoreHTTPSErrors does not), so the PWA's
     // service worker really registers under Caddy's local CA in tests.
-    { name: "desktop-chromium", testIgnore: /(exercise|perf)\.spec\.ts/, use: { ...devices["Desktop Chrome"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
-    { name: "phone-webkit", testIgnore: /(exercise|perf)\.spec\.ts/, use: { ...devices["iPhone 15"], locale: "en-US" } },
-    { name: "tablet-chromium", testIgnore: /(exercise|perf)\.spec\.ts/, use: { ...devices["Galaxy Tab S9"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
+    { name: "desktop-chromium", testIgnore: /(exercise|perf|journey)\.spec\.ts/, use: { ...devices["Desktop Chrome"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
+    { name: "phone-webkit", testIgnore: /(exercise|perf|journey|layout|camera-denied)\.spec\.ts/, use: { ...devices["iPhone 15"], locale: "en-US" } },
+    { name: "tablet-chromium", testIgnore: /(exercise|perf|journey|layout|camera-denied)\.spec\.ts/, use: { ...devices["Galaxy Tab S9"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
   ],
 });

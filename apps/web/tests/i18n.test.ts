@@ -1,20 +1,16 @@
-import { beforeEach, describe, expect, it } from "vitest";
-import { detectLang, dictionaries, t } from "../src/i18n";
+import { dictionaries, translate } from "@regain/i18n";
+import { describe, expect, it } from "vitest";
 
-describe("i18n", () => {
-  beforeEach(() => localStorage.clear());
+describe("web uses the shared dictionaries", () => {
   it("has identical keys in id and en", () => {
     expect(Object.keys(dictionaries.en).sort()).toEqual(Object.keys(dictionaries.id).sort());
   });
-  it("detects Indonesian from browser languages", () => {
-    expect(detectLang(["id-ID", "en-US"])).toBe("id");
-    expect(detectLang(["en-GB"])).toBe("en");
-  });
-  it("prefers the saved choice", () => {
-    localStorage.setItem("regain.lang", "en");
-    expect(detectLang(["id-ID"])).toBe("en");
-  });
   it("interpolates variables", () => {
-    expect(t("en", "hello.connected", { count: 3 })).toBe("Connected. Total checks: 3.");
+    expect(translate("en", "hello.connected", { count: 3 })).toBe("Connected. Total checks: 3.");
+  });
+  it("picks plural forms", () => {
+    expect(translate("en", "outbox.title", { count: 1 })).toBe("1 practice session waiting to be sent");
+    expect(translate("en", "outbox.title", { count: 2 })).toBe("2 practice sessions waiting to be sent");
+    expect(translate("id", "outbox.title", { count: 2 })).toBe("2 latihan menunggu dikirim");
   });
 });

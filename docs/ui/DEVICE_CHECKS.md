@@ -1,0 +1,28 @@
+# Real-device checks (team)
+
+Automated tests cover Chromium (desktop, Android tablet emulation, camera with a dataset video, fullscreen asserted)
+and WebKit (iPhone 15 emulation, no camera). Camera fullscreen, wake lock, permission prompts and installation have
+to be confirmed on real phones. Open `https://<laptop LAN IP>` (README "Open it on a phone"), run each check, and note
+the result and device here (a photo or screen recording in the team drive is ideal).
+
+| Check | Chrome desktop (Win/Mac) | Android Chrome | iPhone Safari | iPad Safari |
+|---|---|---|---|---|
+| Install: Chrome shows "Install app" / iOS Share → Add to Home Screen; opens without browser bars | ✅ Chromium installability (automated) | ☐ | ☐ | ☐ |
+| Exercise → Start: the stage fills the whole screen (fullscreen; iOS: edge to edge, no bars when installed) | ✅ automated (`document.fullscreenElement`) | ☐ | ☐ | ☐ |
+| Screen stays on during an exercise (wake lock) | ☐ | ☐ | ☐ | ☐ |
+| Rotate the phone during an exercise: the stage re-lays out, counting continues | — | ☐ | ☐ | ☐ |
+| Press Home or take a call mid-exercise, come back: "Paused", then the camera resumes | ☐ | ☐ | ☐ | ☐ |
+| Block the camera in the prompt: the stage shows the steps for this browser; follow them; Try again works | ✅ simulated (automated) | ☐ | ☐ | ☐ |
+| Front camera is used; Switch camera works where there are two | ☐ | ☐ | ☐ | ☐ |
+| Mirrored preview: raising your right hand moves the hand on the right of the screen; the side picker "Right" counts it | ☐ | ☐ | ☐ | ☐ |
+| Settings → Text size 32 px and High contrast: everything readable, nothing cut off | ✅ automated | ☐ | ☐ | ☐ |
+| Voice guidance speaks Indonesian (and English after switching) | ☐ | ☐ | ☐ | ☐ |
+| Voice commands: say "berhenti" during an exercise → it stops; "Saya dengar: …" shows | ☐ | ☐ | ☐ (Safari 14.1+) | ☐ |
+| Airplane mode after one exercise: practise again, then reconnect → "waiting to be sent" disappears | ✅ automated (offline E2E) | ☐ | ☐ | ☐ |
+| FPS / GPU-CPU shown in the stage corner (note the numbers) | 15 FPS CPU (fake camera) | ☐ | ☐ | ☐ |
+
+Known platform limits:
+- iPhone Safari has no element fullscreen, so the stage is edge to edge; it is fully clean only when installed to the
+  Home Screen.
+- Background upload while the app is closed works only in Chromium. iOS uploads when the app is opened.
+- Orientation lock works only in Android fullscreen.

@@ -16,10 +16,14 @@ jobs:
       - run: pnpm --filter @regain/web typecheck
       - run: pnpm --filter @regain/api-client typecheck
       - run: pnpm --filter @regain/api-client check:generated
+      - run: pnpm --filter @regain/ui-tokens typecheck
+      - run: pnpm --filter @regain/ui-tokens test
+      - run: pnpm --filter @regain/i18n typecheck
+      - run: pnpm --filter @regain/i18n test
+      - run: pnpm --filter @regain/i18n check
       - run: pnpm --filter @regain/vision test
       - run: pnpm --filter @regain/api-client test
       - run: pnpm --filter @regain/web test
-      - run: pnpm --filter @regain/web check:i18n
       - run: pnpm --filter @regain/web build
 
   api:
@@ -57,6 +61,7 @@ jobs:
       - run: cp .env.example .env && docker compose up -d --build --wait
       - run: pnpm exec playwright install --with-deps chromium webkit
       - run: pnpm exec playwright test
+      - run: node scripts/lighthouse.mjs
       - if: failure()
         run: docker compose logs --tail=200
       - if: always()

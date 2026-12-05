@@ -1,0 +1,119 @@
+{
+ "lighthouse": "13.7.0",
+ "date": "2026-12-05",
+ "base": "https://localhost",
+ "results": [
+  {
+   "route": "/#/selamat-datang",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
+   "route": "/#/masuk",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
+   "route": "/#/daftar",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
+   "route": "/#/bantuan",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
+   "route": "/#/darurat",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
+   "route": "/#/pengaturan",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
+   "route": "/#/latihan",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
+   "route": "/#/galeri",
+   "formFactor": "mobile",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
+   "route": "/#/selamat-datang",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
+   "route": "/#/masuk",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
+   "route": "/#/daftar",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
+   "route": "/#/bantuan",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
+   "route": "/#/darurat",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
+   "route": "/#/pengaturan",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
+   "route": "/#/latihan",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  },
+  {
+   "route": "/#/galeri",
+   "formFactor": "desktop",
+   "accessibility": 100,
+   "bestPractices": 100,
+   "failedAudits": []
+  }
+ ]
+}

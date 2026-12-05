@@ -2,7 +2,6 @@
 is part of the schema, and the live catalog entries match packages/vision exercise definitions."""
 
 import json
-import re
 from pathlib import Path
 
 import pytest
@@ -28,23 +27,27 @@ def test_error_codes_are_enumerated_in_schema():
 
 
 def test_live_catalog_matches_vision_package():
-    ts = (
-        ROOT.parents[1] / "packages/vision/src/exercises.ts"
+    """Latest version of every live exercise = the engine definition (signals, repetition rule, direction, version)."""
+    snap = (
+        ROOT.parents[1] / "packages/vision/test/fixtures/exercises.snapshot.json"
         if len(ROOT.parents) > 1
         else Path("/nonexistent")
     )
-    if not ts.exists():
+    if not snap.exists():
         pytest.skip("packages/ not mounted (container run); checked in CI")
-    src = ts.read_text()
-    for ex in (e for e in bundled() if e["status"] == "live" and e.get("kind") != "game"):
-        block = src[src.index(f'id: "{ex["slug"]}"') :]
-        block = block[: block.index("safety:")]
-        rep = ex["rep"]
-        assert re.search(
-            rf"enter: {rep['enter']}, exit: {rep['exit']}, start: {rep['start']}, "
-            rf"dwellMs: {rep['dwellMs']}, gapMs: {rep['gapMs']}",
-            block,
-        ), ex["slug"]
-        for framing, signal in ex["signals"].items():
-            assert f'{framing}: "{signal}"' in block, (ex["slug"], framing)
-        assert ex["title"]["id"] in block and ex["instruction"]["en"] in block
+    engine = {e["id"]: e for e in json.loads(snap.read_text())}
+    latest: dict[str, dict] = {}
+    for ex in bundled():
+        if (
+            ex["status"] == "live"
+            and ex.get("kind") != "game"
+            and ex["version"] >= latest.get(ex["slug"], {}).get("version", 0)
+        ):
+            latest[ex["slug"]] = ex
+    assert set(latest) == set(engine), "catalog live exercises and engine exercises differ"
+    for slug, ex in latest.items():
+        e = engine[slug]
+        assert ex["version"] == e["version"], slug
+        assert ex["signals"] == e["signals"], slug
+        assert ex["rep"] == e["rep"], slug
+        assert ex["title"] == e["title"] and ex["instruction"] == e["instruction"], slug

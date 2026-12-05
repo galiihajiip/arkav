@@ -34,6 +34,11 @@ class ProgrammeItem(Strict):
     rest_sec: int = Field(30, ge=0, le=600)
     days_per_week: int = Field(5, ge=1, le=7)
     note: str | None = Field(None, max_length=300)
+    # Posture reminders during this exercise: off by default (limited precision on stroke patients, ADR-0012); a
+    # therapist turns them on after seeing them work for this patient.
+    posture_cues: bool = False
+    # Motion amplification for very weak movement (training aid; recorded with the results): 1 = off.
+    amplify: float = Field(1.0, ge=1.0, le=3.0)
 
 
 class ProgrammeIn(Strict):

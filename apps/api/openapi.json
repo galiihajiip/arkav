@@ -8015,6 +8015,18 @@
        }
       ],
       "title": "Note"
+     },
+     "posture_cues": {
+      "type": "boolean",
+      "title": "Posture Cues",
+      "default": false
+     },
+     "amplify": {
+      "type": "number",
+      "maximum": 3.0,
+      "minimum": 1.0,
+      "title": "Amplify",
+      "default": 1.0
      }
     },
     "additionalProperties": false,

@@ -1906,5 +1906,902 @@
   "sources": [
    "Therapeutic-Hand-Rehab-Game (EMA tremor damping, pinch hysteresis)"
   ]
+ },
+ {
+  "slug": "extend_elbow",
+  "version": 2,
+  "module": "upper_limb",
+  "status": "live",
+  "title": {
+   "id": "Meluruskan siku",
+   "en": "Extending the elbow"
+  },
+  "instruction": {
+   "id": "Tekuk siku, lalu luruskan lengan ke depan sejauh yang nyaman.",
+   "en": "Bend your elbow, then straighten your arm forward as far as is comfortable."
+  },
+  "signals": {
+   "upper_body": "elbow_angle",
+   "close_up": "hand_size"
+  },
+  "direction": 1,
+  "needs_hand": false,
+  "pose_landmarks": {
+   "left": [
+    11,
+    13,
+    15
+   ],
+   "right": [
+    12,
+    14,
+    16
+   ]
+  },
+  "rep": {
+   "enter": 0.8,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 250,
+   "gapMs": 1000
+  },
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 45
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "cues": {
+   "start": {
+    "id": "Duduk tegak, bahu rileks.",
+    "en": "Sit tall, shoulders relaxed."
+   },
+   "almost": {
+    "id": "Hampir lurus! Sedikit lagi.",
+    "en": "Almost straight! A little more."
+   },
+   "good": {
+    "id": "Lengan lurus, bagus!",
+    "en": "Arm straight, great!"
+   },
+   "slow": {
+    "id": "Kembali pelan-pelan.",
+    "en": "Come back slowly."
+   }
+  },
+  "safety": {
+   "id": "Duduk saat berlatih. Berhenti jika pusing.",
+   "en": "Stay seated. Stop if you feel dizzy."
+  },
+  "seated": true,
+  "metrics": [
+   "reps",
+   "range",
+   "peak",
+   "duration",
+   "personal_score"
+  ],
+  "sources": [
+   "Upper-limb stroke exercise video dataset (491 clips, 4 exercises; references/datasets/upper-limb-exercise-videos)",
+   "Block 09 golden test (hand_size close-up signal)"
+  ],
+  "best_view": "front",
+  "requires_caregiver": false
+ },
+ {
+  "slug": "shoulder_abduction",
+  "version": 2,
+  "module": "upper_limb",
+  "status": "live",
+  "title": {
+   "id": "Mengangkat lengan ke samping",
+   "en": "Raising the arm to the side"
+  },
+  "instruction": {
+   "id": "Angkat lengan lurus ke samping setinggi bahu, lalu turunkan perlahan.",
+   "en": "Raise your straight arm out to the side to shoulder height, then lower it slowly."
+  },
+  "signals": {
+   "upper_body": "arm_elevation"
+  },
+  "direction": 1,
+  "needs_hand": false,
+  "pose_landmarks": {
+   "left": [
+    11,
+    13,
+    15
+   ],
+   "right": [
+    12,
+    14,
+    16
+   ]
+  },
+  "rep": {
+   "enter": 0.8,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 300,
+   "gapMs": 1200
+  },
+  "default_sets": {
+   "reps": 8,
+   "sets": 2,
+   "rest_sec": 45
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 4,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 8,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 12,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "cues": {
+   "start": {
+    "id": "Duduk tegak, punggung bersandar.",
+    "en": "Sit tall, back against the chair."
+   },
+   "almost": {
+    "id": "Hampir! Sedikit lagi.",
+    "en": "Almost! A little more."
+   },
+   "good": {
+    "id": "Bagus, setinggi bahu!",
+    "en": "Good, shoulder height!"
+   },
+   "slow": {
+    "id": "Turunkan perlahan.",
+    "en": "Lower it slowly."
+   }
+  },
+  "safety": {
+   "id": "Duduk saat berlatih. Berhenti jika nyeri atau pusing.",
+   "en": "Stay seated. Stop if you feel pain or dizziness."
+  },
+  "seated": true,
+  "metrics": [
+   "reps",
+   "range",
+   "peak",
+   "duration",
+   "personal_score"
+  ],
+  "sources": [
+   "rehabitation (exercise definitions)",
+   "TRSP (compensation labels)"
+  ],
+  "best_view": "front",
+  "requires_caregiver": false
+ },
+ {
+  "slug": "shoulder_flexion",
+  "version": 2,
+  "module": "upper_limb",
+  "status": "live",
+  "title": {
+   "id": "Mengangkat lengan ke depan",
+   "en": "Raising the arm forward"
+  },
+  "instruction": {
+   "id": "Angkat lengan lurus ke depan setinggi yang nyaman, lalu turunkan perlahan.",
+   "en": "Raise your straight arm forward as high as is comfortable, then lower it slowly."
+  },
+  "signals": {
+   "upper_body": "arm_elevation"
+  },
+  "direction": 1,
+  "needs_hand": false,
+  "pose_landmarks": {
+   "left": [
+    11,
+    13,
+    15
+   ],
+   "right": [
+    12,
+    14,
+    16
+   ]
+  },
+  "rep": {
+   "enter": 0.8,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 300,
+   "gapMs": 1200
+  },
+  "default_sets": {
+   "reps": 8,
+   "sets": 2,
+   "rest_sec": 45
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 4,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 8,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 12,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "cues": {
+   "start": {
+    "id": "Duduk tegak, punggung bersandar.",
+    "en": "Sit tall, back against the chair."
+   },
+   "almost": {
+    "id": "Hampir! Sedikit lagi.",
+    "en": "Almost! A little more."
+   },
+   "good": {
+    "id": "Tinggi sekali, bagus!",
+    "en": "Nice and high!"
+   },
+   "slow": {
+    "id": "Turunkan perlahan.",
+    "en": "Lower it slowly."
+   }
+  },
+  "safety": {
+   "id": "Duduk saat berlatih. Berhenti jika nyeri atau pusing.",
+   "en": "Stay seated. Stop if you feel pain or dizziness."
+  },
+  "seated": true,
+  "metrics": [
+   "reps",
+   "range",
+   "peak",
+   "duration",
+   "personal_score"
+  ],
+  "sources": [
+   "Stroke_Rehab_System (exercise catalog)",
+   "rehabitation"
+  ],
+  "best_view": "side",
+  "requires_caregiver": false
+ },
+ {
+  "slug": "flex_elbow",
+  "version": 1,
+  "module": "upper_limb",
+  "status": "live",
+  "title": {
+   "id": "Menekuk siku",
+   "en": "Bending the elbow"
+  },
+  "instruction": {
+   "id": "Lengan di samping badan. Tekuk siku, bawa tangan ke arah bahu, lalu luruskan.",
+   "en": "Arm by your side. Bend your elbow to bring your hand toward your shoulder, then straighten."
+  },
+  "signals": {
+   "upper_body": "elbow_angle"
+  },
+  "direction": -1,
+  "needs_hand": false,
+  "pose_landmarks": {
+   "left": [
+    11,
+    13,
+    15
+   ],
+   "right": [
+    12,
+    14,
+    16
+   ]
+  },
+  "rep": {
+   "enter": 0.8,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 300,
+   "gapMs": 1200
+  },
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 45
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "cues": {
+   "start": {
+    "id": "Duduk tegak, punggung bersandar.",
+    "en": "Sit tall, back against the chair."
+   },
+   "almost": {
+    "id": "Hampir! Sedikit lagi.",
+    "en": "Almost! A little more."
+   },
+   "good": {
+    "id": "Tekukan yang bagus!",
+    "en": "Good bend!"
+   },
+   "slow": {
+    "id": "Turunkan perlahan.",
+    "en": "Lower it slowly."
+   }
+  },
+  "safety": {
+   "id": "Duduk saat berlatih. Berhenti jika nyeri atau pusing.",
+   "en": "Stay seated. Stop if you feel pain or dizziness."
+  },
+  "seated": true,
+  "metrics": [
+   "reps",
+   "range",
+   "peak",
+   "duration",
+   "personal_score"
+  ],
+  "sources": [
+   "rehabitation",
+   "mmc-upper-limb (Alt Murphy measures)"
+  ],
+  "best_view": "front",
+  "requires_caregiver": false
+ },
+ {
+  "slug": "reach_forward",
+  "version": 2,
+  "module": "upper_limb",
+  "status": "live",
+  "title": {
+   "id": "Meraih ke depan",
+   "en": "Reaching forward"
+  },
+  "instruction": {
+   "id": "Raih ke depan seolah mengambil gelas, luruskan siku, lalu kembali. Punggung tetap bersandar.",
+   "en": "Reach forward as if for a cup, straightening your elbow, then come back. Keep your back against the chair."
+  },
+  "signals": {
+   "upper_body": "hand_size"
+  },
+  "direction": 1,
+  "needs_hand": true,
+  "pose_landmarks": {
+   "left": [
+    11,
+    13,
+    15
+   ],
+   "right": [
+    12,
+    14,
+    16
+   ]
+  },
+  "rep": {
+   "enter": 0.8,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 300,
+   "gapMs": 1200
+  },
+  "default_sets": {
+   "reps": 8,
+   "sets": 2,
+   "rest_sec": 45
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 4,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 8,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 12,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "cues": {
+   "start": {
+    "id": "Duduk tegak, punggung bersandar.",
+    "en": "Sit tall, back against the chair."
+   },
+   "almost": {
+    "id": "Hampir! Sedikit lagi.",
+    "en": "Almost! A little more."
+   },
+   "good": {
+    "id": "Raihan yang bagus!",
+    "en": "Good reach!"
+   },
+   "slow": {
+    "id": "Turunkan perlahan.",
+    "en": "Lower it slowly."
+   }
+  },
+  "safety": {
+   "id": "Duduk saat berlatih. Berhenti jika nyeri atau pusing.",
+   "en": "Stay seated. Stop if you feel pain or dizziness."
+  },
+  "seated": true,
+  "metrics": [
+   "reps",
+   "range",
+   "peak",
+   "duration",
+   "personal_score"
+  ],
+  "sources": [
+   "reach-and-rise",
+   "CogniCare reach games",
+   "TRSP"
+  ],
+  "best_view": "front",
+  "requires_caregiver": false
+ },
+ {
+  "slug": "reach_side",
+  "version": 1,
+  "module": "upper_limb",
+  "status": "live",
+  "title": {
+   "id": "Meraih ke samping",
+   "en": "Reaching to the side"
+  },
+  "instruction": {
+   "id": "Raih ke samping sejauh yang nyaman tanpa memiringkan badan, lalu kembali.",
+   "en": "Reach out to the side as far as is comfortable without leaning, then come back."
+  },
+  "signals": {
+   "upper_body": "reach_side"
+  },
+  "direction": 1,
+  "needs_hand": false,
+  "pose_landmarks": {
+   "left": [
+    11,
+    13,
+    15
+   ],
+   "right": [
+    12,
+    14,
+    16
+   ]
+  },
+  "rep": {
+   "enter": 0.8,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 300,
+   "gapMs": 1200
+  },
+  "default_sets": {
+   "reps": 8,
+   "sets": 2,
+   "rest_sec": 45
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 4,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 8,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 12,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "cues": {
+   "start": {
+    "id": "Duduk tegak, punggung bersandar.",
+    "en": "Sit tall, back against the chair."
+   },
+   "almost": {
+    "id": "Hampir! Sedikit lagi.",
+    "en": "Almost! A little more."
+   },
+   "good": {
+    "id": "Jauh sekali, bagus!",
+    "en": "Far reach, well done!"
+   },
+   "slow": {
+    "id": "Turunkan perlahan.",
+    "en": "Lower it slowly."
+   }
+  },
+  "safety": {
+   "id": "Duduk saat berlatih. Berhenti jika nyeri atau pusing.",
+   "en": "Stay seated. Stop if you feel pain or dizziness."
+  },
+  "seated": true,
+  "metrics": [
+   "reps",
+   "range",
+   "peak",
+   "duration",
+   "personal_score"
+  ],
+  "sources": [
+   "CogniCare reach games",
+   "TRSP (side-to-side reach)"
+  ],
+  "best_view": "front",
+  "requires_caregiver": false
+ },
+ {
+  "slug": "hand_to_mouth",
+  "version": 2,
+  "module": "upper_limb",
+  "status": "live",
+  "title": {
+   "id": "Tangan ke mulut (seperti minum)",
+   "en": "Hand to mouth (like drinking)"
+  },
+  "instruction": {
+   "id": "Bawa tangan ke mulut seolah minum dari gelas, lalu turunkan ke meja.",
+   "en": "Bring your hand to your mouth as if drinking from a cup, then lower it to the table."
+  },
+  "signals": {
+   "upper_body": "hand_mouth"
+  },
+  "direction": 1,
+  "needs_hand": false,
+  "pose_landmarks": {
+   "left": [
+    9,
+    10,
+    11,
+    13,
+    15
+   ],
+   "right": [
+    9,
+    10,
+    12,
+    14,
+    16
+   ]
+  },
+  "rep": {
+   "enter": 0.8,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 300,
+   "gapMs": 1200
+  },
+  "default_sets": {
+   "reps": 8,
+   "sets": 2,
+   "rest_sec": 45
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 4,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 8,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 12,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "cues": {
+   "start": {
+    "id": "Duduk tegak, punggung bersandar.",
+    "en": "Sit tall, back against the chair."
+   },
+   "almost": {
+    "id": "Hampir! Sedikit lagi.",
+    "en": "Almost! A little more."
+   },
+   "good": {
+    "id": "Sampai mulut, bagus!",
+    "en": "All the way, well done!"
+   },
+   "slow": {
+    "id": "Turunkan perlahan.",
+    "en": "Lower it slowly."
+   }
+  },
+  "safety": {
+   "id": "Duduk saat berlatih. Berhenti jika nyeri atau pusing.",
+   "en": "Stay seated. Stop if you feel pain or dizziness."
+  },
+  "seated": true,
+  "metrics": [
+   "reps",
+   "range",
+   "peak",
+   "duration",
+   "personal_score"
+  ],
+  "sources": [
+   "Stroke_Rehab_System (hand_to_mouth)",
+   "mmc-upper-limb (drinking task)"
+  ],
+  "best_view": "front",
+  "requires_caregiver": false
+ },
+ {
+  "slug": "sit_to_stand",
+  "version": 1,
+  "module": "adl",
+  "status": "live",
+  "title": {
+   "id": "Berdiri dari duduk",
+   "en": "Sit to stand"
+  },
+  "instruction": {
+   "id": "Kaki rata di lantai. Condongkan badan sedikit, berdiri, lalu duduk kembali perlahan.",
+   "en": "Feet flat on the floor. Lean forward a little, stand up, then sit back down slowly."
+  },
+  "signals": {
+   "upper_body": "hip_rise"
+  },
+  "direction": 1,
+  "needs_hand": false,
+  "pose_landmarks": {
+   "left": [
+    11,
+    12,
+    23,
+    24
+   ],
+   "right": [
+    11,
+    12,
+    23,
+    24
+   ]
+  },
+  "rep": {
+   "enter": 0.8,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 500,
+   "gapMs": 1500
+  },
+  "default_sets": {
+   "reps": 5,
+   "sets": 2,
+   "rest_sec": 60
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 4,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 5,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 9,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "cues": {
+   "start": {
+    "id": "Pastikan pendamping ada di dekat Anda.",
+    "en": "Make sure your helper is next to you."
+   },
+   "almost": {
+    "id": "Hampir berdiri tegak.",
+    "en": "Almost standing tall."
+   },
+   "good": {
+    "id": "Berdiri tegak, bagus! Duduk perlahan.",
+    "en": "Standing tall, well done! Sit down slowly."
+   },
+   "slow": {
+    "id": "Pelan-pelan saja.",
+    "en": "Take it slowly."
+   }
+  },
+  "safety": {
+   "id": "Hanya dengan pendamping di samping Anda. Gunakan kursi kokoh tanpa roda.",
+   "en": "Only with a helper beside you. Use a sturdy chair without wheels."
+  },
+  "seated": false,
+  "metrics": [
+   "reps",
+   "range",
+   "peak",
+   "duration",
+   "personal_score"
+  ],
+  "sources": [
+   "Stroke_Rehab_System (sit_to_stand)"
+  ],
+  "best_view": "side",
+  "requires_caregiver": true
+ },
+ {
+  "slug": "game_pop",
+  "version": 1,
+  "module": "upper_limb",
+  "status": "live",
+  "kind": "game",
+  "title": {
+   "id": "Pecahkan Gelembung",
+   "en": "Pop the Bubbles"
+  },
+  "instruction": {
+   "id": "Raih gelembung dengan tangan dan tahan sebentar untuk memecahkannya.",
+   "en": "Reach a bubble with your hand and hold for a moment to pop it."
+  },
+  "metrics": [
+   "successes",
+   "level",
+   "round_ms",
+   "amplify"
+  ],
+  "framing": [
+   "upper_body"
+  ],
+  "default_sets": {
+   "reps": 10,
+   "sets": 1,
+   "rest_sec": 60
+  },
+  "levels": [
+   {
+    "level": 1
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "reach-and-rise",
+   "game-based-rehab-system (CogniCare reach games)"
+  ]
+ },
+ {
+  "slug": "game_balloon",
+  "version": 1,
+  "module": "upper_limb",
+  "status": "live",
+  "kind": "game",
+  "title": {
+   "id": "Naikkan Balon",
+   "en": "Raise the Balloon"
+  },
+  "instruction": {
+   "id": "Angkat lengan ke samping untuk menaikkan balon sampai garis, lalu tahan.",
+   "en": "Raise your arm to the side to lift the balloon to the line, then hold."
+  },
+  "metrics": [
+   "successes",
+   "level",
+   "round_ms",
+   "amplify"
+  ],
+  "framing": [
+   "upper_body"
+  ],
+  "default_sets": {
+   "reps": 10,
+   "sets": 1,
+   "rest_sec": 60
+  },
+  "levels": [
+   {
+    "level": 1
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "game-based-rehab-system (arm-raise game)",
+   "MotionBridge (motion amplification)"
+  ]
  }
 ]

@@ -1575,6 +1575,16 @@ export interface components {
             days_per_week?: number;
             /** Note */
             note?: string | null;
+            /**
+             * Posture Cues
+             * @default false
+             */
+            posture_cues?: boolean;
+            /**
+             * Amplify
+             * @default 1
+             */
+            amplify?: number;
         };
         /** ProgrammeOut */
         ProgrammeOut: {

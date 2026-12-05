@@ -18,10 +18,15 @@ async def test_catalog_lists_live_and_planned_with_sources(client):
     assert all(e["data"]["sources"] for e in ex)
     live = [e for e in ex if e["status"] == "live"]
     exercises_live = [e for e in live if e["data"].get("kind") != "game"]
-    assert len(exercises_live) == 8 and all(
+    assert len(exercises_live) == 15 and all(
         "rep" in e["data"] and "cues" in e["data"] for e in exercises_live
     )
-    assert {e["slug"] for e in live if e["data"].get("kind") == "game"} == {"game_bloom", "game_catch"}
+    assert {e["slug"] for e in live if e["data"].get("kind") == "game"} == {
+        "game_bloom",
+        "game_catch",
+        "game_pop",
+        "game_balloon",
+    }
     # Block 08: the four hand exercises are live as version 2 (v1 planned kept as history).
     tapping = next(e for e in ex if e["slug"] == "finger_tapping")
     assert (tapping["version"], tapping["status"]) == (2, "live")
@@ -51,14 +56,25 @@ async def test_programme_versioning_and_unknown_exercise(client):
     url = f"/api/v1/patients/{p.id}/programmes"
     assert (await client.get(f"/api/v1/patients/{p.id}/programme", headers=p.h)).json() is None
     r1 = await client.post(url, headers=th.h, json={"items": [{"exercise_slug": "open_hand", "reps": 8}]})
+    assert r1.json()["items"][0]["posture_cues"] is False and r1.json()["items"][0]["amplify"] == 1.0
+    cues = await client.post(
+        url,
+        headers=th.h,
+        json={"items": [{"exercise_slug": "reach_side", "posture_cues": True, "amplify": 1.5}]},
+    )
+    assert cues.json()["items"][0]["posture_cues"] is True and cues.json()["version"] == 2
+    bad_amp = await client.post(
+        url, headers=th.h, json={"items": [{"exercise_slug": "reach_side", "amplify": 5}]}
+    )
+    assert bad_amp.status_code == 422
     r2 = await client.post(
         url, headers=th.h, json={"items": [{"exercise_slug": "lift_wrist"}], "notes": "v2"}
     )
-    assert (r1.json()["version"], r2.json()["version"]) == (1, 2)
+    assert (r1.json()["version"], r2.json()["version"]) == (1, 3)
     assert r1.json()["items"][0]["exercise_version"] == 1
     active = (await client.get(f"/api/v1/patients/{p.id}/programme", headers=p.h)).json()
-    assert active["version"] == 2 and active["notes"] == "v2"
-    assert [x["version"] for x in (await client.get(url, headers=p.h)).json()] == [2, 1]
+    assert active["version"] == 3 and active["notes"] == "v2"
+    assert [x["version"] for x in (await client.get(url, headers=p.h)).json()] == [3, 2, 1]
     bad = await client.post(url, headers=th.h, json={"items": [{"exercise_slug": "moonwalk"}]})
     assert bad.status_code == 422 and bad.json()["error"]["code"] == "exercise_unknown"
 

@@ -522,6 +522,79 @@ EX += [
     ),
 ]
 
+
+# Block 09 upper limb & posture (M2): read from the engine snapshot packages/vision/test/fixtures/exercises.snapshot.json
+# (guarded by packages/vision/test/defs.test.ts; the API contract test checks catalog = engine). Planned v1 entries stay.
+SOURCES_09 = {
+    "extend_elbow": [DS, "Block 09 golden test (hand_size close-up signal)"],
+    "shoulder_abduction": ["rehabitation (exercise definitions)", "TRSP (compensation labels)"],
+    "shoulder_flexion": ["Stroke_Rehab_System (exercise catalog)", "rehabitation"],
+    "flex_elbow": ["rehabitation", "mmc-upper-limb (Alt Murphy measures)"],
+    "reach_forward": ["reach-and-rise", "CogniCare reach games", "TRSP"],
+    "reach_side": ["CogniCare reach games", "TRSP (side-to-side reach)"],
+    "hand_to_mouth": ["Stroke_Rehab_System (hand_to_mouth)", "mmc-upper-limb (drinking task)"],
+    "sit_to_stand": ["Stroke_Rehab_System (sit_to_stand)"],
+}
+ENGINE = json.loads(
+    (
+        Path(__file__).resolve().parents[3] / "packages/vision/test/fixtures/exercises.snapshot.json"
+    ).read_text()
+)
+for e in (x for x in ENGINE if x["module"] != "hand" and x["id"] != "lift_object"):
+    entry = live(
+        e["id"],
+        e["module"],
+        e["title"],
+        e["instruction"],
+        e["signals"],
+        e["rep"],
+        {
+            "reps": e["defaultSets"]["reps"],
+            "sets": e["defaultSets"]["sets"],
+            "rest_sec": e["defaultSets"]["restSec"],
+        },
+        e["cues"],
+        e["safety"],
+        e["poseLandmarks"],
+        e["needsHand"],
+        SOURCES_09[e["id"]],
+    )
+    entry.update(
+        version=e.get("version", 1),
+        direction=e["direction"],
+        best_view=e.get("bestView", "front"),
+        requires_caregiver=bool(e.get("requiresCaregiver")),
+        seated=not e.get("requiresCaregiver"),
+    )
+    EX.append(entry)
+
+
+EX += [
+    game(
+        "game_pop",
+        L("Pecahkan Gelembung", "Pop the Bubbles"),
+        L(
+            "Raih gelembung dengan tangan dan tahan sebentar untuk memecahkannya.",
+            "Reach a bubble with your hand and hold for a moment to pop it.",
+        ),
+        ["successes", "level", "round_ms", "amplify"],
+        ["reach-and-rise", "game-based-rehab-system (CogniCare reach games)"],
+    ),
+    game(
+        "game_balloon",
+        L("Naikkan Balon", "Raise the Balloon"),
+        L(
+            "Angkat lengan ke samping untuk menaikkan balon sampai garis, lalu tahan.",
+            "Raise your arm to the side to lift the balloon to the line, then hold.",
+        ),
+        ["successes", "level", "round_ms", "amplify"],
+        ["game-based-rehab-system (arm-raise game)", "MotionBridge (motion amplification)"],
+    ),
+]
+for g in EX[-2:]:
+    g["module"] = "upper_limb"
+    g["framing"] = ["upper_body"]
+
 if __name__ == "__main__":
     out = Path(__file__).resolve().parents[1] / "app/catalog/exercises.json"
     out.write_text(json.dumps(EX, ensure_ascii=False, indent=1) + "\n")

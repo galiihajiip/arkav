@@ -8,6 +8,7 @@ from typing import Any
 
 from fastapi import APIRouter, Query, Request
 from sqlalchemy import select
+from sqlalchemy.orm import undefer
 
 from app.core.audit import record
 from app.core.authz import Perm
@@ -142,7 +143,13 @@ async def export_data(request: Request, db: SessionDep, acc: Access = require(Pe
     )
     sids = [s.id for s in sess]
     atts = (
-        (await db.execute(select(ExerciseAttempt).where(ExerciseAttempt.session_id.in_(sids))))
+        (
+            await db.execute(
+                select(ExerciseAttempt)
+                .options(undefer(ExerciseAttempt.trace))
+                .where(ExerciseAttempt.session_id.in_(sids))
+            )
+        )
         .scalars()
         .all()
         if sids

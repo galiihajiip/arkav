@@ -266,3 +266,47 @@ async def test_sessions_pagination(client, patient):
     assert seen == [s["id"] for s in reversed(ss)]
     bad = await client.get(f"/api/v1/patients/{patient.id}/sessions?cursor=nonsense", headers=patient.h)
     assert bad.status_code == 422
+
+
+def trace(n=5):
+    return {"fps": 10, "side": "right", "frames": [[i * 100, *([500] * 42)] for i in range(n)] + [[n * 100]]}
+
+
+async def test_trace_is_stored_replayable_and_never_erased_by_a_newer_copy(client, patient):
+    th = await make_actor(client, "therapist", verified=True)
+    await link(client, patient, th, "therapist")
+    s = f.session(n_reps=2)
+    s["attempts"][0]["trace"] = trace()
+    await sync(client, patient, {"sessions": [s]})
+    d = (await client.get(f"/api/v1/sessions/{s['id']}", headers=th.h)).json()
+    assert d["attempts"][0]["has_trace"] is True and "trace" not in d["attempts"][0]
+    aid = s["attempts"][0]["id"]
+    tr = (await client.get(f"/api/v1/attempts/{aid}/trace", headers=th.h)).json()
+    assert tr["fps"] == 10 and len(tr["frames"]) == 6 and tr["exercise_slug"] == "open_hand"
+    newer = copy.deepcopy(s)
+    newer["client_updated_at"] = (
+        datetime.fromisoformat(s["client_updated_at"]) + timedelta(minutes=1)
+    ).isoformat()
+    del newer["attempts"][0]["trace"]
+    await sync(client, patient, {"sessions": [newer]})
+    assert (await client.get(f"/api/v1/attempts/{aid}/trace", headers=th.h)).status_code == 200
+    stranger = await make_actor(client, "caregiver")
+    assert (await client.get(f"/api/v1/attempts/{aid}/trace", headers=stranger.h)).status_code == 404
+    export = (await client.get(f"/api/v1/patients/{patient.id}/export", headers=patient.h)).json()
+    assert export["attempts"][0]["trace"]["fps"] == 10
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"fps": 30, "side": "right", "frames": []},
+        {"fps": 10, "side": "right", "frames": [[0, 1, 2]]},
+        {"fps": 10, "side": "right", "frames": [[0, *([5000] * 42)]]},
+        {"fps": 10, "side": "right", "frames": [[0]] * 901},
+    ],
+)
+async def test_trace_validation(client, patient, bad):
+    s = f.session()
+    s["attempts"][0]["trace"] = bad
+    r = await client.post(f"/api/v1/patients/{patient.id}/sync", headers=patient.h, json={"sessions": [s]})
+    assert r.status_code == 422

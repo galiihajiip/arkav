@@ -145,5 +145,7 @@ if __name__ == "__main__":
     ap.add_argument("--patients", type=int, default=25)
     ap.add_argument("--uploads", type=int, default=400)
     ap.add_argument("--concurrency", type=int, default=300)
-    ap.add_argument("--out", help="also write the result JSON here (path inside the container, e.g. /app/...)")
+    ap.add_argument(
+        "--out", help="also write the result JSON here (path inside the container, e.g. /app/...)"
+    )
     raise SystemExit(asyncio.run(main(ap.parse_args())))

@@ -16,7 +16,7 @@ import uuid
 from datetime import UTC, datetime
 
 import structlog
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -48,31 +48,22 @@ def _attempt_row(a: AttemptIn, session_id: uuid.UUID) -> dict:
         reps_partial=a.reps_partial,
         reps_aborted=a.reps_aborted,
         summary=a.summary,
+        trace=a.trace.model_dump(mode="json") if a.trace else None,
     )
 
 
-REP_MUTABLE = (
-    "idx",
-    "outcome",
-    "started_ms",
-    "ended_ms",
-    "peak",
-    "features",
-    "quality_flags",
-    "personal_score",
-    "abstained",
-)  # never label / labelled_by / labelled_at: therapist-owned
-REP_CHUNK = 2000  # 11 bind parameters per row; asyncpg allows 32 767 per statement
-
-
-def _upsert(model, mutable: tuple[str, ...], parent_col: str):
+def _upsert(model, mutable: tuple[str, ...], parent_col: str, keep_if_null: tuple[str, ...] = ()):
     """INSERT … ON CONFLICT (id) DO UPDATE, executed with a list of rows (executemany / insertmanyvalues), so the
     statement is compiled once and cached however many rows a session has. The WHERE keeps a child from moving to
     another parent: a conflicting id owned elsewhere returns no row, which the caller turns into `id_conflict`."""
     stmt = pg_insert(model)
     return stmt.on_conflict_do_update(
         index_elements=["id"],
-        set_={k: stmt.excluded[k] for k in mutable},
+        set_={
+            **{k: stmt.excluded[k] for k in mutable},
+            # A newer copy without a trace keeps the stored one (sync never deletes data).
+            **{k: func.coalesce(stmt.excluded[k], getattr(model, k)) for k in keep_if_null},
+        },
         where=getattr(model, parent_col) == getattr(stmt.excluded, parent_col),
     ).returning(model.id)
 
@@ -101,7 +92,7 @@ REP_MUTABLE = (
     "personal_score",
     "abstained",
 )  # never label / labelled_by / labelled_at: therapist-owned
-_ATTEMPTS = _upsert(ExerciseAttempt, ATTEMPT_MUTABLE, "session_id")
+_ATTEMPTS = _upsert(ExerciseAttempt, ATTEMPT_MUTABLE, "session_id", keep_if_null=("trace",))
 _REPS = _upsert(Rep, REP_MUTABLE, "attempt_id")
 
 

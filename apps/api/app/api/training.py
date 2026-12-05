@@ -41,6 +41,7 @@ from app.schemas.training import (
     SymptomCheckOut,
     SyncIn,
     SyncOut,
+    TraceOut,
 )
 from app.services import sync as sync_service
 from app.services.queue import enqueue_soft
@@ -185,10 +186,23 @@ async def get_session_detail(
     by_attempt: dict[uuid.UUID, list[RepOut]] = {}
     for r in reps:
         by_attempt.setdefault(r.attempt_id, []).append(RepOut.model_validate(r))
+    traced = set(
+        (
+            await db.execute(
+                select(ExerciseAttempt.id).where(
+                    ExerciseAttempt.session_id == s.id, ExerciseAttempt.trace.is_not(None)
+                )
+            )
+        ).scalars()
+    )
     out = SessionDetail(
         **SessionOut.model_validate(s).model_dump(),
         attempts=[
-            AttemptDetail(**AttemptOut.model_validate(a).model_dump(), reps=by_attempt.get(a.id, []))
+            AttemptDetail(
+                **AttemptOut.model_validate(a).model_dump(),
+                reps=by_attempt.get(a.id, []),
+                has_trace=a.id in traced,
+            )
             for a in attempts
         ],
     )
@@ -206,6 +220,25 @@ async def get_session_detail(
         )
         await db.commit()
     return out
+
+
+@router.get("/attempts/{attempt_id}/trace", response_model=TraceOut)
+async def get_trace(attempt_id: uuid.UUID, user: CurrentUser, db: SessionDep) -> TraceOut:
+    """Downsampled hand landmarks of one attempt, for the therapist's replay (recordings.read)."""
+    row = (
+        await db.execute(
+            select(ExerciseAttempt.exercise_slug, ExerciseAttempt.trace, TrainingSession.patient_id)
+            .join(TrainingSession, TrainingSession.id == ExerciseAttempt.session_id)
+            .where(ExerciseAttempt.id == attempt_id)
+        )
+    ).first()
+    if row is None or row.trace is None:
+        raise AppError(404, ErrorCode.not_found)
+    try:
+        await check_access(db, user, row.patient_id, Perm.recordings_read)
+    except AppError:
+        raise AppError(404, ErrorCode.not_found) from None
+    return TraceOut(attempt_id=attempt_id, exercise_slug=row.exercise_slug, **row.trace)
 
 
 @router.put("/reps/{rep_id}/label", response_model=RepOut)

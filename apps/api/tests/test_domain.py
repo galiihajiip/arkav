@@ -17,7 +17,16 @@ async def test_catalog_lists_live_and_planned_with_sources(client):
     assert {e["module"] for e in ex} >= {"hand", "upper_limb", "face", "speech", "cognition", "mirror", "adl"}
     assert all(e["data"]["sources"] for e in ex)
     live = [e for e in ex if e["status"] == "live"]
-    assert len(live) == 4 and all("rep" in e["data"] and "cues" in e["data"] for e in live)
+    exercises_live = [e for e in live if e["data"].get("kind") != "game"]
+    assert len(exercises_live) == 8 and all(
+        "rep" in e["data"] and "cues" in e["data"] for e in exercises_live
+    )
+    assert {e["slug"] for e in live if e["data"].get("kind") == "game"} == {"game_bloom", "game_catch"}
+    # Block 08: the four hand exercises are live as version 2 (v1 planned kept as history).
+    tapping = next(e for e in ex if e["slug"] == "finger_tapping")
+    assert (tapping["version"], tapping["status"]) == (2, "live")
+    v1 = (await client.get("/api/v1/exercises/finger_tapping?version=1")).json()
+    assert v1["status"] == "planned"
     hand = (await client.get("/api/v1/exercises?module=hand")).json()
     assert {e["module"] for e in hand} == {"hand"}
     assert (await client.get("/api/v1/exercises/nope")).json()["error"]["code"] == "exercise_unknown"
@@ -25,11 +34,11 @@ async def test_catalog_lists_live_and_planned_with_sources(client):
 
 async def test_admin_publishes_new_exercise_version(client):
     admin = await make_admin(client)
-    cur = (await client.get("/api/v1/exercises/finger_tapping")).json()
-    body = {"module": "hand", "status": "planned", "data": {**cur["data"], "default_sets": {"reps": 12}}}
-    r = await client.put("/api/v1/admin/exercises/finger_tapping", headers=admin.h, json=body)
+    cur = (await client.get("/api/v1/exercises/face_smile")).json()
+    body = {"module": "face", "status": "planned", "data": {**cur["data"], "default_sets": {"reps": 12}}}
+    r = await client.put("/api/v1/admin/exercises/face_smile", headers=admin.h, json=body)
     assert r.status_code == 200 and r.json()["version"] == cur["version"] + 1
-    assert (await client.get("/api/v1/exercises/finger_tapping?version=1")).json()["version"] == 1
+    assert (await client.get("/api/v1/exercises/face_smile?version=1")).json()["version"] == 1
     p = await make_actor(client, "patient")
     assert (
         await client.put("/api/v1/admin/exercises/finger_tapping", headers=p.h, json=body)

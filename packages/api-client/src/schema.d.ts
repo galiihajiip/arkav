@@ -544,6 +544,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/attempts/{attempt_id}/trace": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Trace
+         * @description Downsampled hand landmarks of one attempt, for the therapist's replay (recordings.read).
+         */
+        get: operations["get_trace_api_v1_attempts__attempt_id__trace_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/reps/{rep_id}/label": {
         parameters: {
             query?: never;
@@ -923,6 +943,11 @@ export interface components {
             };
             /** Reps */
             reps: components["schemas"]["RepOut"][];
+            /**
+             * Has Trace
+             * @default false
+             */
+            has_trace?: boolean;
         };
         /** AttemptIn */
         AttemptIn: {
@@ -974,6 +999,7 @@ export interface components {
              * @default []
              */
             reps?: components["schemas"]["RepIn"][];
+            trace?: components["schemas"]["TraceIn"] | null;
         };
         /** AuditAdminOut */
         AuditAdminOut: {
@@ -1971,6 +1997,33 @@ export interface components {
              * @default 0
              */
             alerts_created?: number;
+        };
+        /**
+         * TraceIn
+         * @description Hand landmarks for replay: each frame is [t_ms, x0, y0, …, x20, y20] with coordinates × 1000 as integers, or
+         *     [t_ms] when no hand was seen. At most 10 fps and 90 s (900 frames).
+         */
+        TraceIn: {
+            /** Fps */
+            fps: number;
+            side: components["schemas"]["Side"];
+            /** Frames */
+            frames: number[][];
+        };
+        /** TraceOut */
+        TraceOut: {
+            /**
+             * Attempt Id
+             * Format: uuid
+             */
+            attempt_id: string;
+            /** Exercise Slug */
+            exercise_slug: string;
+            /** Fps */
+            fps: number;
+            side: components["schemas"]["Side"];
+            /** Frames */
+            frames: number[][];
         };
         /** UserOut */
         UserOut: {
@@ -5177,6 +5230,109 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SessionDetail"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    get_trace_api_v1_attempts__attempt_id__trace_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attempt_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TraceOut"];
                 };
             };
             /** @description Bad Request */

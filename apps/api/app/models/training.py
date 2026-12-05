@@ -15,6 +15,7 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base
@@ -58,6 +59,9 @@ class ExerciseAttempt(Base):
     reps_partial: Mapped[int] = mapped_column(Integer, default=0)
     reps_aborted: Mapped[int] = mapped_column(Integer, default=0)
     summary: Mapped[dict[str, Any]] = mapped_column(JSONType, default=dict)
+    # Optional downsampled hand-landmark trace for therapist replay (derived data, never video; cloud_sync consent).
+    # none_as_null: Python None must become SQL NULL (not JSON null) so COALESCE keeps an existing trace.
+    trace: Mapped[dict[str, Any] | None] = mapped_column(JSONB(none_as_null=True), deferred=True)
 
 
 class Rep(Base):

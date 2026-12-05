@@ -83,6 +83,24 @@ class RepIn(Strict):
         return self
 
 
+class TraceIn(Strict):
+    """Hand landmarks for replay: each frame is [t_ms, x0, y0, …, x20, y20] with coordinates × 1000 as integers, or
+    [t_ms] when no hand was seen. At most 10 fps and 90 s (900 frames)."""
+
+    fps: int = Field(ge=1, le=10)
+    side: Side
+    frames: list[list[int]] = Field(max_length=900)
+
+    @model_validator(mode="after")
+    def _shape(self) -> TraceIn:
+        for fr in self.frames:
+            if len(fr) not in (1, 43):
+                raise ValueError("each frame is [t_ms] or [t_ms, 42 coordinates]")
+            if fr[0] < 0 or fr[0] > 86_400_000 or any(v < -1000 or v > 2000 for v in fr[1:]):
+                raise ValueError("trace values out of range")
+        return self
+
+
 class AttemptIn(Strict):
     id: uuid.UUID
     exercise_slug: Slug
@@ -97,6 +115,7 @@ class AttemptIn(Strict):
     reps_aborted: int = Field(0, ge=0, le=1000)
     summary: SmallJSON = {}
     reps: list[RepIn] = Field([], max_length=500)
+    trace: TraceIn | None = None
 
     @model_validator(mode="after")
     def _check(self) -> AttemptIn:
@@ -226,6 +245,15 @@ class AttemptOut(Out):
 
 class AttemptDetail(AttemptOut):
     reps: list[RepOut]
+    has_trace: bool = False
+
+
+class TraceOut(Strict):
+    attempt_id: uuid.UUID
+    exercise_slug: str
+    fps: int
+    side: Side
+    frames: list[list[int]]
 
 
 class SessionOut(Out):

@@ -380,6 +380,148 @@ EX = [
     ),
 ]
 
+
+# Block 08: the four hand exercises now run in the engine. Versions are immutable, so the planned v1 entries stay
+# (history) and v2 carries the live definition mirrored from packages/vision/src/exercises.ts.
+def live_v2(*args):
+    return {**live(*args), "version": 2}
+
+
+EX += [
+    live_v2(
+        "finger_spread",
+        "hand",
+        L("Merenggangkan jari", "Spreading the fingers"),
+        L(
+            "Rapatkan jari-jari, lalu renggangkan selebar yang nyaman.",
+            "Bring your fingers together, then spread them as wide as is comfortable.",
+        ),
+        {"close_up": "finger_spread", "upper_body": "finger_spread"},
+        {"enter": 0.8, "exit": 0.3, "start": 0.2, "dwellMs": 300, "gapMs": 1000},
+        {"reps": 10, "sets": 2, "rest_sec": 30},
+        {
+            "start": L("Mulai dengan jari rapat.", "Start with your fingers together."),
+            "almost": L("Hampir! Renggangkan sedikit lagi.", "Almost! Spread a little more."),
+            "good": L("Bagus!", "Good!"),
+            "slow": L("Pelan-pelan saja.", "Nice and slow."),
+        },
+        STOP_PAIN,
+        HAND_ONLY,
+        True,
+        ["hand_ai (FINGER_SPREAD metric)", "HTV (finger-spread-close)", "telerehab-hand-therapy"],
+    ),
+    live_v2(
+        "thumb_opposition",
+        "hand",
+        L("Ibu jari ke ujung jari", "Thumb to each fingertip"),
+        L(
+            "Sentuhkan ibu jari ke ujung telunjuk, lalu buka. Ulangi ke jari tengah, manis, dan kelingking.",
+            "Touch your thumb to your index fingertip, then open. Repeat with the middle, ring and little finger.",
+        ),
+        {"close_up": "thumb_touch", "upper_body": "thumb_touch"},
+        {"enter": 0.8, "exit": 0.35, "start": 0.25, "dwellMs": 150, "gapMs": 1000},
+        {"reps": 8, "sets": 2, "rest_sec": 30},
+        {
+            "start": L("Mulai dari telunjuk.", "Start with the index finger."),
+            "almost": L("Hampir menyentuh! Sedikit lagi.", "Almost touching! A little more."),
+            "good": L("Tersentuh, bagus!", "Touched, well done!"),
+            "slow": L("Pelan-pelan, satu jari satu kali.", "Slowly, one finger at a time."),
+        },
+        STOP_PAIN,
+        HAND_ONLY,
+        True,
+        ["hand_ai (THUMB_OPPOSITION)", "neuros-rehab (per-finger guidance)"],
+    ),
+    live_v2(
+        "pinch_hold",
+        "hand",
+        L("Mencubit dan menahan", "Pinch and hold"),
+        L(
+            "Cubit ibu jari dan telunjuk, tahan sampai hitungan tiga, lalu lepas.",
+            "Pinch your thumb and index finger, hold for a count of three, then let go.",
+        ),
+        {"close_up": "pinch", "upper_body": "pinch"},
+        {"enter": 0.8, "exit": 0.35, "start": 0.25, "dwellMs": 3000, "gapMs": 1000},
+        {"reps": 6, "sets": 2, "rest_sec": 30},
+        {
+            "start": L("Cubit lalu tahan.", "Pinch and hold."),
+            "almost": L("Tahan sedikit lebih lama.", "Hold a little longer."),
+            "good": L("Kuat sekali, bagus!", "Strong, well done!"),
+            "slow": L("Lepas perlahan.", "Let go slowly."),
+        },
+        L("Jangan menekan terlalu keras. Berhenti jika nyeri.", "Do not press too hard. Stop if it hurts."),
+        HAND_ONLY,
+        True,
+        ["Therapeutic-Hand-Rehab-Game (dual-threshold pinch)"],
+    ),
+    live_v2(
+        "finger_tapping",
+        "hand",
+        L("Mengetuk jari", "Finger tapping"),
+        L(
+            "Ketukkan telunjuk ke ibu jari berulang-ulang, secepat yang nyaman.",
+            "Tap your index finger to your thumb again and again, as fast as is comfortable.",
+        ),
+        {"close_up": "pinch", "upper_body": "pinch"},
+        {"enter": 0.75, "exit": 0.4, "start": 0.3, "dwellMs": 40, "gapMs": 800},
+        {"reps": 20, "sets": 2, "rest_sec": 30},
+        {
+            "start": L("Ketuk, ketuk, ketuk.", "Tap, tap, tap."),
+            "almost": L("Sentuhkan sampai rapat.", "Touch all the way."),
+            "good": L("Ritmenya bagus!", "Nice rhythm!"),
+            "slow": L("Tidak perlu terburu-buru.", "No need to rush."),
+        },
+        L("Berhenti jika tangan terasa kram.", "Stop if your hand cramps."),
+        HAND_ONLY,
+        True,
+        ["PRD M1 (tap rate and regularity)"],
+    ),
+]
+
+
+# Block 08 hand games (engines in packages/vision/src/games.ts; three levels with automatic adaptation).
+def game(slug, title, instruction, metrics, sources):
+    return dict(
+        slug=slug,
+        version=1,
+        module="hand",
+        status="live",
+        kind="game",
+        title=title,
+        instruction=instruction,
+        metrics=metrics,
+        framing=["close_up"],
+        default_sets={"reps": 10, "sets": 1, "rest_sec": 60},
+        levels=[{"level": n} for n in (1, 2, 3)],
+        safety=STOP_PAIN,
+        seated=True,
+        sources=sources,
+    )
+
+
+EX += [
+    game(
+        "game_bloom",
+        L("Bunga Mekar", "Blooming Flower"),
+        L(
+            "Buka tangan untuk membuat bunga mekar, lalu tahan.",
+            "Open your hand to make the flower bloom, then hold.",
+        ),
+        ["successes", "level", "round_ms"],
+        ["telerehab-hand-therapy (Open/Close, Butterfly Garden designs)"],
+    ),
+    game(
+        "game_catch",
+        L("Tangkap Kupu-kupu", "Catch the Butterfly"),
+        L(
+            "Raih kupu-kupu, cubit untuk menangkap, bawa ke bunga, lalu lepaskan.",
+            "Reach the butterfly, pinch to catch it, carry it to the flower, then let go.",
+        ),
+        ["successes", "level", "round_ms"],
+        ["Therapeutic-Hand-Rehab-Game (EMA tremor damping, pinch hysteresis)"],
+    ),
+]
+
 if __name__ == "__main__":
     out = Path(__file__).resolve().parents[1] / "app/catalog/exercises.json"
     out.write_text(json.dumps(EX, ensure_ascii=False, indent=1) + "\n")

@@ -36,7 +36,7 @@ def test_live_catalog_matches_vision_package():
     if not ts.exists():
         pytest.skip("packages/ not mounted (container run); checked in CI")
     src = ts.read_text()
-    for ex in (e for e in bundled() if e["status"] == "live"):
+    for ex in (e for e in bundled() if e["status"] == "live" and e.get("kind") != "game"):
         block = src[src.index(f'id: "{ex["slug"]}"') :]
         block = block[: block.index("safety:")]
         rep = ex["rep"]

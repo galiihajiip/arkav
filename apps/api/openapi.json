@@ -3894,6 +3894,130 @@
     }
    }
   },
+  "/api/v1/attempts/{attempt_id}/trace": {
+   "get": {
+    "tags": [
+     "training"
+    ],
+    "summary": "Get Trace",
+    "description": "Downsampled hand landmarks of one attempt, for the therapist's replay (recordings.read).",
+    "operationId": "get_trace_api_v1_attempts__attempt_id__trace_get",
+    "parameters": [
+     {
+      "name": "attempt_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Attempt Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TraceOut"
+        }
+       }
+      }
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Unauthorized"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Request Entity Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Unprocessable Entity"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    }
+   }
+  },
   "/api/v1/reps/{rep_id}/label": {
    "put": {
     "tags": [
@@ -6111,6 +6235,11 @@
       },
       "type": "array",
       "title": "Reps"
+     },
+     "has_trace": {
+      "type": "boolean",
+      "title": "Has Trace",
+      "default": false
      }
     },
     "type": "object",
@@ -6232,6 +6361,16 @@
       "maxItems": 500,
       "title": "Reps",
       "default": []
+     },
+     "trace": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TraceIn"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "additionalProperties": false,
@@ -8942,6 +9081,79 @@
      "server_time"
     ],
     "title": "SyncOut"
+   },
+   "TraceIn": {
+    "properties": {
+     "fps": {
+      "type": "integer",
+      "maximum": 10.0,
+      "minimum": 1.0,
+      "title": "Fps"
+     },
+     "side": {
+      "$ref": "#/components/schemas/Side"
+     },
+     "frames": {
+      "items": {
+       "items": {
+        "type": "integer"
+       },
+       "type": "array"
+      },
+      "type": "array",
+      "maxItems": 900,
+      "title": "Frames"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "fps",
+     "side",
+     "frames"
+    ],
+    "title": "TraceIn",
+    "description": "Hand landmarks for replay: each frame is [t_ms, x0, y0, \u2026, x20, y20] with coordinates \u00d7 1000 as integers, or\n[t_ms] when no hand was seen. At most 10 fps and 90 s (900 frames)."
+   },
+   "TraceOut": {
+    "properties": {
+     "attempt_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Attempt Id"
+     },
+     "exercise_slug": {
+      "type": "string",
+      "title": "Exercise Slug"
+     },
+     "fps": {
+      "type": "integer",
+      "title": "Fps"
+     },
+     "side": {
+      "$ref": "#/components/schemas/Side"
+     },
+     "frames": {
+      "items": {
+       "items": {
+        "type": "integer"
+       },
+       "type": "array"
+      },
+      "type": "array",
+      "title": "Frames"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "attempt_id",
+     "exercise_slug",
+     "fps",
+     "side",
+     "frames"
+    ],
+    "title": "TraceOut"
    },
    "UserOut": {
     "properties": {

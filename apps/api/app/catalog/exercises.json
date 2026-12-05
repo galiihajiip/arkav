@@ -1453,5 +1453,458 @@
   "sources": [
    "PRD M12"
   ]
+ },
+ {
+  "slug": "finger_spread",
+  "version": 2,
+  "module": "hand",
+  "status": "live",
+  "title": {
+   "id": "Merenggangkan jari",
+   "en": "Spreading the fingers"
+  },
+  "instruction": {
+   "id": "Rapatkan jari-jari, lalu renggangkan selebar yang nyaman.",
+   "en": "Bring your fingers together, then spread them as wide as is comfortable."
+  },
+  "signals": {
+   "close_up": "finger_spread",
+   "upper_body": "finger_spread"
+  },
+  "direction": 1,
+  "needs_hand": true,
+  "pose_landmarks": {
+   "left": [],
+   "right": []
+  },
+  "rep": {
+   "enter": 0.8,
+   "exit": 0.3,
+   "start": 0.2,
+   "dwellMs": 300,
+   "gapMs": 1000
+  },
+  "default_sets": {
+   "reps": 10,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 6,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 10,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 14,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "cues": {
+   "start": {
+    "id": "Mulai dengan jari rapat.",
+    "en": "Start with your fingers together."
+   },
+   "almost": {
+    "id": "Hampir! Renggangkan sedikit lagi.",
+    "en": "Almost! Spread a little more."
+   },
+   "good": {
+    "id": "Bagus!",
+    "en": "Good!"
+   },
+   "slow": {
+    "id": "Pelan-pelan saja.",
+    "en": "Nice and slow."
+   }
+  },
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "metrics": [
+   "reps",
+   "range",
+   "peak",
+   "duration",
+   "personal_score"
+  ],
+  "sources": [
+   "hand_ai (FINGER_SPREAD metric)",
+   "HTV (finger-spread-close)",
+   "telerehab-hand-therapy"
+  ]
+ },
+ {
+  "slug": "thumb_opposition",
+  "version": 2,
+  "module": "hand",
+  "status": "live",
+  "title": {
+   "id": "Ibu jari ke ujung jari",
+   "en": "Thumb to each fingertip"
+  },
+  "instruction": {
+   "id": "Sentuhkan ibu jari ke ujung telunjuk, lalu buka. Ulangi ke jari tengah, manis, dan kelingking.",
+   "en": "Touch your thumb to your index fingertip, then open. Repeat with the middle, ring and little finger."
+  },
+  "signals": {
+   "close_up": "thumb_touch",
+   "upper_body": "thumb_touch"
+  },
+  "direction": 1,
+  "needs_hand": true,
+  "pose_landmarks": {
+   "left": [],
+   "right": []
+  },
+  "rep": {
+   "enter": 0.8,
+   "exit": 0.35,
+   "start": 0.25,
+   "dwellMs": 150,
+   "gapMs": 1000
+  },
+  "default_sets": {
+   "reps": 8,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 4,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 8,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 12,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "cues": {
+   "start": {
+    "id": "Mulai dari telunjuk.",
+    "en": "Start with the index finger."
+   },
+   "almost": {
+    "id": "Hampir menyentuh! Sedikit lagi.",
+    "en": "Almost touching! A little more."
+   },
+   "good": {
+    "id": "Tersentuh, bagus!",
+    "en": "Touched, well done!"
+   },
+   "slow": {
+    "id": "Pelan-pelan, satu jari satu kali.",
+    "en": "Slowly, one finger at a time."
+   }
+  },
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "metrics": [
+   "reps",
+   "range",
+   "peak",
+   "duration",
+   "personal_score"
+  ],
+  "sources": [
+   "hand_ai (THUMB_OPPOSITION)",
+   "neuros-rehab (per-finger guidance)"
+  ]
+ },
+ {
+  "slug": "pinch_hold",
+  "version": 2,
+  "module": "hand",
+  "status": "live",
+  "title": {
+   "id": "Mencubit dan menahan",
+   "en": "Pinch and hold"
+  },
+  "instruction": {
+   "id": "Cubit ibu jari dan telunjuk, tahan sampai hitungan tiga, lalu lepas.",
+   "en": "Pinch your thumb and index finger, hold for a count of three, then let go."
+  },
+  "signals": {
+   "close_up": "pinch",
+   "upper_body": "pinch"
+  },
+  "direction": 1,
+  "needs_hand": true,
+  "pose_landmarks": {
+   "left": [],
+   "right": []
+  },
+  "rep": {
+   "enter": 0.8,
+   "exit": 0.35,
+   "start": 0.25,
+   "dwellMs": 3000,
+   "gapMs": 1000
+  },
+  "default_sets": {
+   "reps": 6,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 4,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 6,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 10,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "cues": {
+   "start": {
+    "id": "Cubit lalu tahan.",
+    "en": "Pinch and hold."
+   },
+   "almost": {
+    "id": "Tahan sedikit lebih lama.",
+    "en": "Hold a little longer."
+   },
+   "good": {
+    "id": "Kuat sekali, bagus!",
+    "en": "Strong, well done!"
+   },
+   "slow": {
+    "id": "Lepas perlahan.",
+    "en": "Let go slowly."
+   }
+  },
+  "safety": {
+   "id": "Jangan menekan terlalu keras. Berhenti jika nyeri.",
+   "en": "Do not press too hard. Stop if it hurts."
+  },
+  "seated": true,
+  "metrics": [
+   "reps",
+   "range",
+   "peak",
+   "duration",
+   "personal_score"
+  ],
+  "sources": [
+   "Therapeutic-Hand-Rehab-Game (dual-threshold pinch)"
+  ]
+ },
+ {
+  "slug": "finger_tapping",
+  "version": 2,
+  "module": "hand",
+  "status": "live",
+  "title": {
+   "id": "Mengetuk jari",
+   "en": "Finger tapping"
+  },
+  "instruction": {
+   "id": "Ketukkan telunjuk ke ibu jari berulang-ulang, secepat yang nyaman.",
+   "en": "Tap your index finger to your thumb again and again, as fast as is comfortable."
+  },
+  "signals": {
+   "close_up": "pinch",
+   "upper_body": "pinch"
+  },
+  "direction": 1,
+  "needs_hand": true,
+  "pose_landmarks": {
+   "left": [],
+   "right": []
+  },
+  "rep": {
+   "enter": 0.75,
+   "exit": 0.4,
+   "start": 0.3,
+   "dwellMs": 40,
+   "gapMs": 800
+  },
+  "default_sets": {
+   "reps": 20,
+   "sets": 2,
+   "rest_sec": 30
+  },
+  "levels": [
+   {
+    "level": 1,
+    "reps": 16,
+    "sets": 1,
+    "target_fraction": 0.6
+   },
+   {
+    "level": 2,
+    "reps": 20,
+    "sets": 2,
+    "target_fraction": 0.8
+   },
+   {
+    "level": 3,
+    "reps": 24,
+    "sets": 3,
+    "target_fraction": 0.9
+   }
+  ],
+  "cues": {
+   "start": {
+    "id": "Ketuk, ketuk, ketuk.",
+    "en": "Tap, tap, tap."
+   },
+   "almost": {
+    "id": "Sentuhkan sampai rapat.",
+    "en": "Touch all the way."
+   },
+   "good": {
+    "id": "Ritmenya bagus!",
+    "en": "Nice rhythm!"
+   },
+   "slow": {
+    "id": "Tidak perlu terburu-buru.",
+    "en": "No need to rush."
+   }
+  },
+  "safety": {
+   "id": "Berhenti jika tangan terasa kram.",
+   "en": "Stop if your hand cramps."
+  },
+  "seated": true,
+  "metrics": [
+   "reps",
+   "range",
+   "peak",
+   "duration",
+   "personal_score"
+  ],
+  "sources": [
+   "PRD M1 (tap rate and regularity)"
+  ]
+ },
+ {
+  "slug": "game_bloom",
+  "version": 1,
+  "module": "hand",
+  "status": "live",
+  "kind": "game",
+  "title": {
+   "id": "Bunga Mekar",
+   "en": "Blooming Flower"
+  },
+  "instruction": {
+   "id": "Buka tangan untuk membuat bunga mekar, lalu tahan.",
+   "en": "Open your hand to make the flower bloom, then hold."
+  },
+  "metrics": [
+   "successes",
+   "level",
+   "round_ms"
+  ],
+  "framing": [
+   "close_up"
+  ],
+  "default_sets": {
+   "reps": 10,
+   "sets": 1,
+   "rest_sec": 60
+  },
+  "levels": [
+   {
+    "level": 1
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "telerehab-hand-therapy (Open/Close, Butterfly Garden designs)"
+  ]
+ },
+ {
+  "slug": "game_catch",
+  "version": 1,
+  "module": "hand",
+  "status": "live",
+  "kind": "game",
+  "title": {
+   "id": "Tangkap Kupu-kupu",
+   "en": "Catch the Butterfly"
+  },
+  "instruction": {
+   "id": "Raih kupu-kupu, cubit untuk menangkap, bawa ke bunga, lalu lepaskan.",
+   "en": "Reach the butterfly, pinch to catch it, carry it to the flower, then let go."
+  },
+  "metrics": [
+   "successes",
+   "level",
+   "round_ms"
+  ],
+  "framing": [
+   "close_up"
+  ],
+  "default_sets": {
+   "reps": 10,
+   "sets": 1,
+   "rest_sec": 60
+  },
+  "levels": [
+   {
+    "level": 1
+   },
+   {
+    "level": 2
+   },
+   {
+    "level": 3
+   }
+  ],
+  "safety": {
+   "id": "Berhenti jika terasa nyeri tajam.",
+   "en": "Stop if you feel sharp pain."
+  },
+  "seated": true,
+  "sources": [
+   "Therapeutic-Hand-Rehab-Game (EMA tremor damping, pinch hysteresis)"
+  ]
  }
 ]

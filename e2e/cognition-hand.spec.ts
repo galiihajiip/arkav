@@ -3,7 +3,7 @@
  * the on-device hand tracker drives the big cursor over the board, and touch keeps working at the same time.
  */
 import { existsSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { FAKE_CAMERA } from "./global-setup";
 
 test.skip(!existsSync(FAKE_CAMERA), "fake camera not built");

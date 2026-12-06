@@ -2400,6 +2400,146 @@
     }
    }
   },
+  "/api/v1/patients/{patient_id}/consents/history": {
+   "get": {
+    "tags": [
+     "patients"
+    ],
+    "summary": "Consent History",
+    "description": "Every consent given or withdrawn, newest first (UU PDP: the person can see what they agreed to and when).",
+    "operationId": "consent_history_api_v1_patients__patient_id__consents_history_get",
+    "parameters": [
+     {
+      "name": "patient_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Patient Id"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "minimum": 1,
+       "default": 100,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ConsentEvent"
+         },
+         "title": "Response Consent History Api V1 Patients  Patient Id  Consents History Get"
+        }
+       }
+      }
+     },
+     "400": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Bad Request"
+     },
+     "401": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Unauthorized"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Conflict"
+     },
+     "413": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Request Entity Too Large"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Unprocessable Entity"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorBody"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    }
+   }
+  },
   "/api/v1/exercises": {
    "get": {
     "tags": [
@@ -9007,6 +9147,17 @@
       ],
       "title": "Actor Role"
      },
+     "actor_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Actor Name"
+     },
      "action": {
       "type": "string",
       "title": "Action"
@@ -9369,6 +9520,47 @@
     ],
     "title": "CompareOut"
    },
+   "ConsentEvent": {
+    "properties": {
+     "kind": {
+      "$ref": "#/components/schemas/ConsentKind"
+     },
+     "granted": {
+      "type": "boolean",
+      "title": "Granted"
+     },
+     "policy_version": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Policy Version"
+     },
+     "at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "At"
+     },
+     "by_patient": {
+      "type": "boolean",
+      "title": "By Patient"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "kind",
+     "granted",
+     "policy_version",
+     "at",
+     "by_patient"
+    ],
+    "title": "ConsentEvent"
+   },
    "ConsentIn": {
     "properties": {
      "kind": {
@@ -9574,6 +9766,78 @@
      "reps"
     ],
     "title": "DoseOut"
+   },
+   "EmergencyInfo": {
+    "properties": {
+     "family_name": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 80
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Family Name"
+     },
+     "family_phone": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 24
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Family Phone"
+     },
+     "address": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 200
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Address"
+     },
+     "blood_thinner": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "yes",
+         "no",
+         "unknown"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Blood Thinner"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 300
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "EmergencyInfo",
+    "description": "Details for the Emergency page (Block 15): who to call and what to tell the 119 operator. All optional."
    },
    "ErrorBody": {
     "properties": {
@@ -10752,6 +11016,16 @@
       "additionalProperties": true,
       "type": "object",
       "title": "Extra"
+     },
+     "emergency": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/EmergencyInfo"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "type": "object",
@@ -10849,6 +11123,16 @@
        }
       ],
       "title": "Extra"
+     },
+     "emergency": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/EmergencyInfo"
+       },
+       {
+        "type": "null"
+       }
+      ]
      }
     },
     "additionalProperties": false,

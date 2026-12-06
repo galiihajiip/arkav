@@ -3,7 +3,7 @@
  * the calendar labels every day, achievements show, and everything passes axe at the largest text in dark and
  * high-contrast themes, for the patient and a caregiver.
  */
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { applyPrefs, clippedControls, expectNoSeriousA11y, horizontalOverflow, markOnboarded, registerViaApi } from "./helpers";
 
 const H = { origin: "https://localhost" };

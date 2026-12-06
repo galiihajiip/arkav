@@ -5,7 +5,7 @@
  * with per-movement times.
  */
 import { existsSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { FAKE_ADL_CAMERA } from "./global-setup";
 import { collectErrors, markOnboarded, registerViaApi } from "./helpers";
 

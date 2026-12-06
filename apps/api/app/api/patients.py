@@ -34,8 +34,10 @@ from app.models.enums import ConsentKind, LinkRelation, LinkStatus, Role, Severi
 from app.schemas.patients import (
     AcceptIn,
     AuditOut,
+    ConsentEvent,
     ConsentIn,
     ConsentState,
+    EmergencyInfo,
     InviteIn,
     InviteOut,
     LinkOut,
@@ -189,11 +191,19 @@ async def _patient_out(db: SessionDep, acc: Access) -> PatientOut:
     prof = await db.get(PatientProfile, acc.patient_id)
     if u is None or prof is None:
         raise AppError(404, ErrorCode.patient_not_found)
+    profile = ProfileOut.model_validate(prof)
+    em = (prof.extra or {}).get("emergency")
+    if isinstance(em, dict):
+        try:
+            profile.emergency = EmergencyInfo.model_validate(em)
+        except ValueError:
+            profile.emergency = None
+    profile.extra = {k: v for k, v in (prof.extra or {}).items() if k != "emergency"}
     return PatientOut(
         id=u.id,
         display_name=u.display_name,
         relation=acc.rel.value,
-        profile=ProfileOut.model_validate(prof),
+        profile=profile,
         is_synthetic=u.is_synthetic,
     )
 
@@ -217,6 +227,13 @@ async def patch_profile(
     if prof is None:
         raise AppError(404, ErrorCode.patient_not_found)
     changes = body.model_dump(exclude_unset=True)
+    if "emergency" in changes:
+        # Stored inside `extra` (no schema migration); typed and validated by EmergencyInfo. null removes it.
+        em = changes.pop("emergency")
+        em = {k: v for k, v in (em or {}).items() if v not in (None, "")}
+        extra = dict(changes.get("extra") or {})
+        extra["emergency"] = em or None
+        changes["extra"] = extra
     for k, v in changes.items():
         if k == "extra" and v is not None:
             # Merge, so features owning different keys (onboarding, the AAC board, therapist reminders) do not
@@ -468,4 +485,48 @@ async def access_log(
         .scalars()
         .all()
     )
-    return [AuditOut.model_validate(r) for r in rows]
+    names = {
+        uid: name
+        for uid, name in (
+            await db.execute(
+                select(User.id, User.display_name).where(
+                    User.id.in_({r.actor_id for r in rows if r.actor_id})
+                )
+            )
+        ).all()
+    }
+    out = []
+    for r in rows:
+        a = AuditOut.model_validate(r)
+        a.actor_name = names.get(r.actor_id) if r.actor_id else None
+        out.append(a)
+    return out
+
+
+@router.get("/patients/{patient_id}/consents/history", response_model=list[ConsentEvent])
+async def consent_history(
+    db: SessionDep, acc: Access = require(Perm.consent_read), limit: int = Query(100, ge=1, le=500)
+) -> list[ConsentEvent]:
+    """Every consent given or withdrawn, newest first (UU PDP: the person can see what they agreed to and when)."""
+    rows = (
+        (
+            await db.execute(
+                select(Consent)
+                .where(Consent.patient_id == acc.patient_id)
+                .order_by(Consent.created_at.desc(), Consent.id.desc())
+                .limit(limit)
+            )
+        )
+        .scalars()
+        .all()
+    )
+    return [
+        ConsentEvent(
+            kind=c.kind,
+            granted=c.granted,
+            policy_version=c.policy_version,
+            at=c.created_at,
+            by_patient=c.actor_id == acc.patient_id,
+        )
+        for c in rows
+    ]

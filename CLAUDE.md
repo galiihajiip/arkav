@@ -63,6 +63,9 @@ presentational components so they can restyle without touching logic. See `docs/
   `services/pdf.py`, CSV schema `docs/api/CSV_SCHEMA.md` (update it with any column change), Web Push `services/push.py`
   (VAPID keys from settings or generated into `app_secrets`). Chart colours are tokens `chart1…4` (contrast-tested).
 - `make lint` — ruff + TypeScript typecheck · `make bench` — ML benchmark in a container · `make reset` — wipe volumes
+- Safety/security (Block 15): rules `apps/web/src/safety/safety.ts`, BE-FAST triggers `packages/vision/src/befast.ts`
+  (BM-BEFAST-FACE: `ml/bench/bm_befast_face.py`); `make security` (gitleaks, npm/Python audits, live headers),
+  `make backup` / `make restore FILE=…`. Non-safety E2E specs import `./test` (marks today's symptom check done).
 - `make certs` / `make lan-ip` — test on phones over Wi-Fi (see README)
 - ML harness: `cd ml && .venv/bin/python bench/<script>.py`; speech ASR benchmark (same code as the app): `pnpm --filter @regain/speech exec tsx ../../ml/bench/bm_asr1.ts`
 - pnpm 11 blocks dependency install scripts; allow-list lives in `pnpm-workspace.yaml` (`allowBuilds`).

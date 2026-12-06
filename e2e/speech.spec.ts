@@ -6,7 +6,7 @@
  */
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 import { SPEECH_AUDIO } from "./global-setup";
 import { collectErrors, markOnboarded, registerViaApi } from "./helpers";
 import { ITEMS } from "./speech-items";

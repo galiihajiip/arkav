@@ -5,7 +5,7 @@
  * a usable frame rate, ends with the own turn without the mirror, and syncs numbers only.
  */
 import { existsSync } from "node:fs";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 import { FAKE_AVATAR_CAMERA } from "./global-setup";
 import { collectErrors, markOnboarded, registerViaApi } from "./helpers";
 
@@ -75,7 +75,7 @@ for (const affected of ["left", "right"] as const) {
     // Result + the one question.
     await expect(page.getByRole("heading", { name: "Terapi cermin selesai" })).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("mirror-result")).toBeVisible();
-    await page.getByRole("radio", { name: "Nyaman" }).click();
+    await page.getByRole("radio", { name: /^Tidak nyeri/ }).click();
     await expect(page.getByText("Hasil tersimpan dan akan dikirim ke terapis.")).toBeVisible();
 
     await expect.poll(async () => (await (await page.request.get(`/api/v1/patients/${user.id}/sessions`)).json()).items.length, { timeout: 30_000 }).toBe(1);

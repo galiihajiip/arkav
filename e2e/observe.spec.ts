@@ -4,7 +4,7 @@
  * recording of the same gesture, so the comparison runs against a separate exemplar file, never against itself.
  */
 import { existsSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { FAKE_AVATAR_CAMERA } from "./global-setup";
 import { collectErrors, markOnboarded, registerViaApi } from "./helpers";
 

@@ -43,6 +43,8 @@
   --stage-skeleton-hand: rgb(0 230 180 / 0.95);
   --stage-skeleton-arm: rgb(255 200 0 / 0.9);
   --stage-min-text-px: 24px;
+  --stage-sos-bg: #b3261e;
+  --stage-sos-text: #ffffff;
   color-scheme: light;
   --color-bg: #fbfaf7;
   --color-surface: #ffffff;

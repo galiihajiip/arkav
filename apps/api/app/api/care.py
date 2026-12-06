@@ -10,6 +10,8 @@ from fastapi import APIRouter, Query, Request
 from sqlalchemy import select
 from sqlalchemy.orm import undefer
 
+from app.config import get_settings
+from app.core import ratelimit
 from app.core.audit import record
 from app.core.authz import Perm
 from app.core.deps import Access, CurrentUser, SessionDep, check_access, require
@@ -88,6 +90,7 @@ async def request_report(
     body: ReportIn, request: Request, db: SessionDep, acc: Access = require(Perm.reports_create)
 ) -> ReportOut:
     """Queue a progress report for a period; poll GET /reports/{id} until status is ready or failed."""
+    await ratelimit.hit(f"report:user:{acc.user.id}", get_settings().rl_report_per_user, 3600)
     rep = Report(
         patient_id=acc.patient_id,
         period_start=body.period_start,
@@ -137,6 +140,7 @@ def _rows(objs) -> list[dict[str, Any]]:
 @router.get("/patients/{patient_id}/export")
 async def export_data(request: Request, db: SessionDep, acc: Access = require(Perm.export)) -> dict[str, Any]:
     """Everything REGAIN stores about the patient, as JSON (right of access / portability, UU PDP)."""
+    await ratelimit.hit(f"export:user:{acc.user.id}", get_settings().rl_export_per_user, 3600)
     pid = acc.patient_id
     sess = (
         (await db.execute(select(TrainingSession).where(TrainingSession.patient_id == pid))).scalars().all()

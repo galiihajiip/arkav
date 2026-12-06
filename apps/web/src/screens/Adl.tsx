@@ -12,6 +12,7 @@ import {
 import { Hand, MousePointerClick, Play, Utensils } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { PostSessionCheck } from "../safety/SafetyUi";
 import { useAuth, usePrefs, useT } from "../app/context";
 import { navigate, useRoute } from "../app/router";
 import { tts } from "../audio/tts";
@@ -213,6 +214,7 @@ export function AdlScreen() {
         {saved === "queued" && <Banner tone="ok" live>{t("ex.savedQueued")}</Banner>}
         {saved === "local_only" && <Banner tone="info" live>{t(user ? "ex.savedLocalNoConsent" : "ex.savedLocalGuest")}</Banner>}
         {done.length === 0 && <Banner tone="info">{t("adl.none")}</Banner>}
+        <PostSessionCheck sessionId={null} />
         {done.length > 0 && (
           <Card title={t("sum.title")}>
             <div className="stats" data-testid="adl-summary" data-reps={done.length} data-ok={ok.length}>

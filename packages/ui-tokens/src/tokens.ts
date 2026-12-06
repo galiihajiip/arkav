@@ -85,4 +85,6 @@ export const breakpoints = { tablet: 768, desktop: 1180 } as const;
 export const stage = {
   bg: "#000000", text: "#ffffff", scrim: "rgb(0 0 0 / 0.55)", accent: "#6fd1b5", badgeBg: "#ffd54a", badgeText: "#000000",
   skeletonHand: "rgb(0 230 180 / 0.95)", skeletonArm: "rgb(255 200 0 / 0.9)", minTextPx: 24,
+  // Emergency button on the stage (Block 15): white on dark red, 6.5:1.
+  sosBg: "#b3261e", sosText: "#ffffff",
 } as const;

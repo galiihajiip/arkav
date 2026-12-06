@@ -4,7 +4,7 @@
  * text size on a phone; and a simulated left-sided miss pattern that brings up the scanning anchor next time.
  * Rounds are seeded (?seed=) so the boards are the same on every run.
  */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 import { applyPrefs, collectErrors, expectNoSeriousA11y, horizontalOverflow, markOnboarded, registerViaApi, TEXT } from "./helpers";
 
 const desktopOnly = (name: string) => name !== "desktop-chromium";

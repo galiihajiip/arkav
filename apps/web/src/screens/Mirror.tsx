@@ -12,6 +12,7 @@ import {
 import { ChevronLeft, ChevronRight, FlipHorizontal2, Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { PostSessionCheck } from "../safety/SafetyUi";
 import { useAuth, usePrefs, useT } from "../app/context";
 import { useRoute } from "../app/router";
 import { beep } from "../audio/beep";
@@ -220,13 +221,10 @@ export function MirrorScreen() {
           </div>
           <p className="muted">{t("mirror.fps", { fps: result.fps })}</p>
         </Card>
-        <Card title={t("mirror.feelQ")}>
-          <ChoiceGroup legend={t("mirror.feelQ")} options={(["fine", "sore", "painful"] as const).map((c) => ({ value: c, label: t(`mirror.feel.${c}`) }))}
-            value={comfort} onChange={(v) => void save(v as Comfort)} />
-          {comfort === "painful" && <Banner tone="warning">{t("mirror.painful")}</Banner>}
-          {saved === true && <p className="muted">{t("mirror.saved")}</p>}
-          {saved === false && <p className="muted">{t("mirror.savedLocal")}</p>}
-        </Card>
+        <PostSessionCheck sessionId={null} onPain={(p) => void save(p >= 7 ? "painful" : p >= 4 ? "sore" : "fine")} />
+        {comfort === "painful" && <Banner tone="warning">{t("mirror.painful")}</Banner>}
+        {saved === true && <p className="muted">{t("mirror.saved")}</p>}
+        {saved === false && <p className="muted">{t("mirror.savedLocal")}</p>}
         <Button icon={FlipHorizontal2} onClick={() => setPhase("setup")}>{t("mirror.again")}</Button>
       </Page>
     );

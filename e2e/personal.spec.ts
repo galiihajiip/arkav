@@ -5,7 +5,7 @@
  * reviews the queue (replay + why), labels, and retrains a new version.
  */
 import { existsSync } from "node:fs";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 import { FAKE_CAMERA } from "./global-setup";
 import { collectErrors, markOnboarded, passFraming, registerViaApi } from "./helpers";
 

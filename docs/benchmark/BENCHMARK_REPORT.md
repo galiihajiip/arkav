@@ -385,3 +385,37 @@ Personal accuracy is leave-one-clip-out within each subject; personal coverage i
 - **Synthetic cup and spoon movements:** in the unit tests, two drinks are scored as reaching the mouth, and a lift
   that stops halfway is not.
 - **Not yet measured:** people with real cups and spoons (team recording).
+
+## 14. BE-FAST self-check triggers (Block 15, BM-BEFAST-FACE)
+**Question.** A first-time self-check has no personal face baseline, so the face item needs an absolute trigger. It is
+an escalation trigger only: a value below it never means "no stroke", and the app never says so.
+
+**Data and protocol** (`ml/bench/bm_befast_face.py`, `results/bm_befast_face/summary.json`):
+- Same cached MediaPipe features and dataset as BM-FACE-1 (§10); frontal faces only (|yaw| ≤ 0.25): 3,548 photos,
+  1,244 stroke, 2,304 non-stroke.
+- The trigger is a percentile of the **non-stroke** distribution, so the false-alarm rate on this data is set in advance.
+
+| Trigger | False alarms (non-stroke above) | Stroke photos above |
+|---|---|---|
+| `mouth_v` > p95 (0.0934) | 5.0 % | 60.1 % |
+| `bs_frown` > p95 (0.0153) | 5.0 % | 59.4 % |
+| **Either above its p95 (used)** | **9.9 %** | **79.2 %** |
+| `mouth_v` > p99 (0.1286) | 1.0 % | 42.0 % |
+
+**Reading the numbers.** The dataset is source-biased (§10: image properties alone reach AUC 0.857), photos are not
+smiles taken on cue, and there are no person IDs, so "79 % of stroke photos above" is not a sensitivity. The table
+supports only the false-alarm side: about 1 in 10 healthy frontal faces would be asked to call 119 by the face item
+alone. Escalating on a false alarm is the acceptable error in an emergency screen; staying silent is not.
+
+**Personal baseline.** When the person has earlier face checks (Block 10), their own baseline decides ("different",
+z ≥ 3 on the smile), plus the absolute trigger × 1.5 as a backstop.
+
+**Arm drift.** No labelled data exists for webcam arm drift. The rule is geometric and stated as such: drift difference
+≥ 0.25 shoulder widths (≈ 9–10 cm at the wrist) or one arm ≥ 0.35 down over the 10 s hold, or one arm never raised.
+Landmark jitter is ≈ 0.02 shoulder widths (unit test `befast.test.ts` "small jitter does not trigger").
+
+**Known earlier weakness.** Many users already had a stroke: an old facial palsy or arm weakness would trigger every
+time. When the profile lists that impairment, a concerning reading asks "worse than usual?" (yes / not sure →
+escalate). When the camera cannot measure, the person or a companion is asked directly. Speech is judged the same way,
+by listening to the recording (BE-FAST "S" is a human judgement; automatic speech recognition is unreliable on
+dysarthric speech, ADR-0014).

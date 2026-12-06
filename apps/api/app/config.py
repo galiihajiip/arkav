@@ -29,6 +29,13 @@ class Settings(BaseSettings):
     rl_login_fail_per_account: int = 10  # failed attempts per 15 minutes
     rl_register_per_ip: int = 20  # per hour
     rl_invite_accept_per_user: int = 10  # per 15 minutes
+    # Heavy or bulk endpoints, per signed-in user (Block 15 security review).
+    rl_export_per_user: int = 10  # full JSON export per hour
+    rl_csv_per_user: int = 60  # CSV downloads per hour
+    rl_report_per_user: int = 20  # PDF report requests per hour
+    rl_sync_per_user: int = (
+        240  # sync / symptom uploads per minute (the outbox retries; bulk replays are batched)
+    )
 
     max_body_bytes: int = 2 * 1024 * 1024
     db_pool_size: int = 10

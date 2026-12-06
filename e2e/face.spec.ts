@@ -6,7 +6,7 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 import { collectErrors, markOnboarded, registerViaApi } from "./helpers";
 
 type Case = { image: string; aspect: number; points: number[][]; blend: Record<string, number>; expected: Record<string, number> };

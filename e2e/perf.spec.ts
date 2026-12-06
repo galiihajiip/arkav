@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { FAKE_CAMERA } from "./global-setup";
 
 // Performance matrix (run manually: REGAIN_PERF=1). Measures steady-state FPS and inference time of the live engine.

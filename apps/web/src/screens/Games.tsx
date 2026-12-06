@@ -10,6 +10,7 @@ import {
 import { Circle, Flower2, Gamepad2, Play } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { PostSessionCheck } from "../safety/SafetyUi";
 import { useAuth, usePrefs, useT } from "../app/context";
 import { navigate, useRoute } from "../app/router";
 import { tts } from "../audio/tts";
@@ -198,6 +199,7 @@ export function GamesScreen() {
             <Stat label={t("game.level")} value={`${result.levelStart} → ${result.levelEnd}`} />
           </div>
         </Card>
+        <PostSessionCheck sessionId={null} />
         <Banner tone={result.saved ? "ok" : "info"}>{t(result.saved ? "ex.savedQueued" : user ? "ex.savedLocalNoConsent" : "ex.savedLocalGuest")}</Banner>
       </Page>
     );

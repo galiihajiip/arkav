@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { FAKE_CAMERA } from "./global-setup";
 import { passFraming } from "./helpers";
 

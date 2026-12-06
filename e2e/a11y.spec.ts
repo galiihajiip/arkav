@@ -2,7 +2,7 @@
  * Accessibility bar (docs/05_ACCESSIBILITY_SPEC.md): every screen, in light / dark / high-contrast and at the smallest
  * and largest text size, has 0 serious/critical axe violations and no horizontal scrolling.
  */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 import { applyPrefs, clippedControls, expectNoSeriousA11y, horizontalOverflow, markOnboarded, registerViaApi, TEXT, THEMES } from "./helpers";
 
 const ANON = ["selamat-datang", "masuk", "daftar", "bantuan", "darurat", "pengaturan", "galeri", "latihan", "permainan", "wajah", "bicara", "otak", "cermin", "amati",

@@ -1,0 +1,57 @@
+{
+ "n_frontal": 3548,
+ "n_stroke": 1244,
+ "n_nonstroke": 2304,
+ "features": {
+  "mouth_v": {
+   "p90": {
+    "threshold": 0.0633,
+    "false_alarm": 0.1,
+    "stroke_above": 0.784
+   },
+   "p95": {
+    "threshold": 0.0934,
+    "false_alarm": 0.05,
+    "stroke_above": 0.601
+   },
+   "p97.5": {
+    "threshold": 0.1143,
+    "false_alarm": 0.025,
+    "stroke_above": 0.501
+   },
+   "p99": {
+    "threshold": 0.1286,
+    "false_alarm": 0.01,
+    "stroke_above": 0.42
+   }
+  },
+  "bs_frown": {
+   "p90": {
+    "threshold": 0.0076,
+    "false_alarm": 0.1,
+    "stroke_above": 0.743
+   },
+   "p95": {
+    "threshold": 0.0153,
+    "false_alarm": 0.05,
+    "stroke_above": 0.594
+   },
+   "p97.5": {
+    "threshold": 0.0236,
+    "false_alarm": 0.025,
+    "stroke_above": 0.466
+   },
+   "p99": {
+    "threshold": 0.0459,
+    "false_alarm": 0.01,
+    "stroke_above": 0.297
+   }
+  }
+ },
+ "rule_either_p95": {
+  "mouth_v": 0.0934,
+  "bs_frown": 0.0153,
+  "false_alarm": 0.099,
+  "stroke_above": 0.792
+ }
+}

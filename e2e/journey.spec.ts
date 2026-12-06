@@ -4,7 +4,7 @@
  * the session reaches the server through the offline outbox. Then the same while offline: queued, then delivered.
  */
 import { existsSync } from "node:fs";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 import { FAKE_CAMERA } from "./global-setup";
 import { collectErrors, passFraming, PASSWORD } from "./helpers";
 
@@ -84,7 +84,7 @@ test("register → onboarding → first exercise → synced to the server", asyn
   await page.goto("/#/latihan?ex=open_hand&side=right&autocal=1");
   await runExercise(page);
   await expect(page.getByText(/akan dikirim|will be sent/)).toBeVisible();
-  await page.getByRole("radio", { name: /Nyaman|Comfortable/ }).click();
+  await page.getByRole("radio", { name: /^(Tidak nyeri|No pain)/ }).click();
   await expect.poll(async () => (await (await page.request.get(`/api/v1/patients/${me.user.id}/sessions`)).json()).items.length,
     { timeout: 20_000 }).toBe(1);
   const s = (await (await page.request.get(`/api/v1/patients/${me.user.id}/sessions`)).json()).items[0];

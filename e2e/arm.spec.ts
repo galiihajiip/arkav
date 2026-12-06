@@ -4,7 +4,7 @@
  * posture numbers for the therapist; an arm game; and seated framing on a phone in portrait and landscape.
  */
 import { existsSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { FAKE_ARM_CAMERA } from "./global-setup";
 import { collectErrors, markOnboarded, passFraming, registerViaApi } from "./helpers";
 

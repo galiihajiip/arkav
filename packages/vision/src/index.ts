@@ -23,3 +23,4 @@ export * from "./popPriors";
 export * from "./adl";
 export * from "./motion";
 export * from "./ftest";
+export * from "./befast";

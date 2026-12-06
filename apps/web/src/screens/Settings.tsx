@@ -1,14 +1,14 @@
 import { api, ApiError, unwrap } from "@regain/api-client";
-import { Download, LogOut, Share2, Trash2 } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useAuth, useT } from "../app/context";
-import { href, navigate } from "../app/router";
+import { Download, LogOut, Save, Share2, ShieldCheck } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useAuth, usePatientUpdater, useT } from "../app/context";
+import { href, navigate, useRoute } from "../app/router";
 import { CameraCheck, MicCheck } from "../components/DeviceCheck";
-import { Banner, Button, Card, ConfirmDialog, LinkButton, Page, TextField, Toggle } from "../components/ui";
-import { clear, STORES } from "../offline/db";
+import { Banner, Button, Card, ChoiceGroup, LinkButton, Page, TextField, Toggle } from "../components/ui";
 import { platform, usePwa } from "../pwa/pwa";
 import { DisplaySettings } from "./DisplaySettings";
 import { InviteCode } from "./Onboarding";
+import { DeleteAccount, downloadMyData } from "./Privacy";
 import { AlertPrefsCard } from "./ProgressViews";
 import { currentSubscription, pushSupported, subscribe, unsubscribe } from "../pwa/push";
 
@@ -32,35 +32,65 @@ function NotificationsCard() {
   );
 }
 
+type Thinner = "yes" | "no" | "unknown";
+const PHONE_RE = /^\+?[0-9 ()-]+$/;
+const phoneOk = (v: string) => v === "" || (PHONE_RE.test(v) && v.replace(/\D/g, "").length >= 6 && v.replace(/\D/g, "").length <= 20);
+
+/** Emergency details (Block 15): who to call and what the 119 operator needs. Shown only on the Emergency page. */
+function EmergencyInfoCard({ patientId }: { patientId: string }) {
+  const { t, tAny } = useT();
+  const { patient } = useAuth();
+  const refresh = usePatientUpdater();
+  const em = patient?.profile.emergency;
+  const [name, setName] = useState(em?.family_name ?? "");
+  const [phone, setPhone] = useState(em?.family_phone ?? "");
+  const [address, setAddress] = useState(em?.address ?? "");
+  const [thinner, setThinner] = useState<Thinner | null>(em?.blood_thinner ?? null);
+  const [notes, setNotes] = useState(em?.notes ?? "");
+  const [state, setState] = useState<"idle" | "busy" | "saved" | string>("idle");
+  async function save() {
+    if (!phoneOk(phone)) return;
+    setState("busy");
+    try {
+      unwrap(await api.PATCH("/api/v1/patients/{patient_id}/profile", { params: { path: { patient_id: patientId } }, body: {
+        emergency: { family_name: name || null, family_phone: phone || null, address: address || null, blood_thinner: thinner, notes: notes || null },
+      } }));
+      await refresh();
+      setState("saved");
+    } catch (e) { setState(e instanceof ApiError ? e.messageKey : "errors.unexpected_response"); }
+  }
+  return (
+    <Card title={t("emg2.title")}>
+      <p>{t("emg2.lead")}</p>
+      <TextField label={t("emg2.familyName")} value={name} onChange={setName} maxLength={80} autoComplete="off" />
+      <TextField label={t("emg2.familyPhone")} hint={t("emg2.familyPhoneHint")} value={phone} onChange={setPhone} type="tel" inputMode="tel"
+        maxLength={24} error={phoneOk(phone) ? undefined : t("emg2.phoneInvalid")} autoComplete="off" />
+      <TextField label={t("emg2.address")} value={address} onChange={setAddress} maxLength={200} autoComplete="street-address" />
+      <ChoiceGroup<Thinner> legend={t("emg2.thinner")} value={thinner} onChange={setThinner} options={[
+        { value: "yes", label: t("emg2.thinner.yes") }, { value: "no", label: t("emg2.thinner.no") }, { value: "unknown", label: t("emg2.thinner.unknown") },
+      ]} />
+      <TextField label={t("emg2.notes")} hint={t("emg2.notesHint")} value={notes} onChange={setNotes} maxLength={300} />
+      <Button variant="primary" icon={Save} busy={state === "busy"} onClick={() => void save()} disabled={!phoneOk(phone)}>{t("emg2.save")}</Button>
+      {state === "saved" && <Banner tone="ok" live>{t("emg2.saved")}</Banner>}
+      {state !== "idle" && state !== "busy" && state !== "saved" && <Banner tone="error">{tAny(state, "errors.unexpected_response")}</Banner>}
+    </Card>
+  );
+}
+
 export function SettingsScreen() {
   const { t, tAny } = useT();
-  const { user, consents, setConsent, logout, status } = useAuth();
+  const { user, consents, logout, status } = useAuth();
   const pwa = usePwa();
   const [err, setErr] = useState<string | null>(null);
   const [invite, setInvite] = useState<{ code: string; expires_at: string } | null>(null);
-  const [delOpen, setDelOpen] = useState(false);
-  const [delPw, setDelPw] = useState("");
   const isPatient = user?.role === "patient";
   const fail = (e: unknown) => setErr(e instanceof ApiError ? e.messageKey : "errors.unexpected_response");
-
-  async function exportData() {
-    try {
-      const data = unwrap(await api.GET("/api/v1/patients/{patient_id}/export", { params: { path: { patient_id: user!.id } } }));
-      const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
-      const a = Object.assign(document.createElement("a"), { href: url, download: `regain-data-${new Date().toISOString().slice(0, 10)}.json` });
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-    } catch (e) { fail(e); }
-  }
-  async function deleteAccount() {
-    try {
-      unwrap(await api.DELETE("/api/v1/auth/me", { body: { password: delPw, confirm: "DELETE" } }));
-      await clear(STORES.outbox); await clear(STORES.history);
-      setDelOpen(false);
-      await logout();
-      navigate("welcome");
-    } catch (e) { setDelOpen(false); fail(e); }
-  }
+  const route = useRoute();
+  const emergencyRef = useRef<HTMLDivElement>(null);
+  // #/pengaturan?section=emergency (from the Emergency page): scroll to the emergency details.
+  useEffect(() => {
+    if (route.query.get("section") === "emergency") emergencyRef.current?.scrollIntoView({ block: "start" });
+  }, [route.query]);
 
   return (
     <Page title={t("settings.title")}>
@@ -70,16 +100,11 @@ export function SettingsScreen() {
       {user && <NotificationsCard />}
       {isPatient && (
         <Card title={t("settings.privacy")}>
-          <Toggle label={t("consent.cloud_sync")} description={t("consent.cloud_sync.desc")} checked={consents.cloud_sync ?? false}
-            onChange={(v) => void setConsent("cloud_sync", v).catch(fail)} />
-          <Toggle label={t("consent.caregiver_alerts")} description={t("consent.caregiver_alerts.desc")} checked={consents.caregiver_alerts ?? false}
-            onChange={(v) => void setConsent("caregiver_alerts", v).catch(fail)} />
-          <Toggle label={t("consent.ai_summary")} description={t("consent.ai_summary.desc")} checked={consents.ai_summary ?? false}
-            onChange={(v) => void setConsent("ai_summary", v).catch(fail)} />
-          <Toggle label={t("consent.research")} description={t("consent.research.desc")} checked={consents.research ?? false}
-            onChange={(v) => void setConsent("research", v).catch(fail)} />
+          <p>{t("pc.summary", { n: (["cloud_sync", "caregiver_alerts", "ai_summary", "research"] as const).filter((k) => consents[k]).length, total: 4 })}</p>
+          <LinkButton variant="primary" icon={ShieldCheck} href={href("privacy")}>{t("pc.open")}</LinkButton>
         </Card>
       )}
+      {isPatient && user && <div ref={emergencyRef} id="emergency"><EmergencyInfoCard patientId={user.id} /></div>}
       {isPatient && user && <AlertPrefsCard patientId={user.id} canEdit />}
       {isPatient && (
         <Card title={t("settings.family")}>
@@ -102,9 +127,9 @@ export function SettingsScreen() {
           <>
             <p>{t("settings.signedInAs", { name: user.display_name, login: user.email ?? user.phone ?? "" })}</p>
             <div className="actions">
-              {isPatient && <Button icon={Download} onClick={() => void exportData()}>{t("settings.export")}</Button>}
+              {isPatient && <Button icon={Download} onClick={() => void downloadMyData(user.id).catch(fail)}>{t("settings.export")}</Button>}
               <Button icon={LogOut} onClick={() => void logout().then(() => navigate("welcome"))}>{t("settings.logout")}</Button>
-              <Button variant="danger" icon={Trash2} onClick={() => setDelOpen(true)}>{t("settings.delete")}</Button>
+              <DeleteAccount onError={setErr} />
             </div>
           </>
         ) : (
@@ -115,11 +140,6 @@ export function SettingsScreen() {
         )}
         <p className="muted">{t("settings.version", { version: __APP_VERSION__ })}</p>
       </Card>
-      <ConfirmDialog open={delOpen} danger title={t("settings.deleteTitle")} confirmLabel={t("settings.deleteConfirm")}
-        cancelLabel={t("common.cancel")} onCancel={() => setDelOpen(false)} onConfirm={() => void deleteAccount()}>
-        <p>{t(isPatient ? "settings.deleteBodyPatient" : "settings.deleteBody")}</p>
-        <TextField label={t("auth.password")} type="password" value={delPw} onChange={setDelPw} autoComplete="current-password" />
-      </ConfirmDialog>
     </Page>
   );
 }

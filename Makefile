@@ -3,7 +3,7 @@ COMPOSE := docker compose
 TEST_DB := postgresql+asyncpg://regain:regain@db:5432/regain_test
 API_RUN := $(COMPOSE) run --rm --no-deps -T -v $(CURDIR)/apps/api:/app api
 
-.PHONY: up down logs ps test test-api test-web lint e2e bench reset certs lan-ip seed-demo api-client authz-doc load lighthouse screenshots exemplars lighthouse screenshots
+.PHONY: up down logs ps test test-api test-web lint security backup restore e2e bench reset certs lan-ip seed-demo api-client authz-doc load lighthouse screenshots exemplars lighthouse screenshots
 
 up:            ## Build and start the full stack, wait until healthy
 	@[ -f .env ] || cp .env.example .env
@@ -36,6 +36,22 @@ lint:
 	pnpm --filter @regain/web typecheck && pnpm --filter @regain/api-client typecheck
 	pnpm --filter @regain/ui-tokens typecheck && pnpm --filter @regain/i18n typecheck && pnpm --filter @regain/speech typecheck
 	pnpm --filter @regain/vision typecheck && pnpm --filter @regain/cognition typecheck
+
+security:       ## Secrets scan (git history), dependency audits (npm prod + dev high, Python lock), live security headers
+	docker run --rm -v $(CURDIR):/repo ghcr.io/gitleaks/gitleaks:latest git /repo --no-banner --redact --config /repo/.gitleaks.toml
+	pnpm audit --prod --audit-level low
+	pnpm audit --audit-level high
+	uvx pip-audit -r apps/api/requirements.lock --disable-pip --no-deps --progress-spinner off
+	python3 scripts/check_headers.py https://localhost
+
+backup:         ## Dump the database to backups/regain-<time>.sql.gz (keep dumps encrypted and off this machine)
+	mkdir -p backups
+	$(COMPOSE) exec -T db pg_dump -U regain --no-owner --clean --if-exists regain | gzip > backups/regain-$$(date +%Y%m%d-%H%M%S).sql.gz
+	@ls -1t backups | head -1
+
+restore:        ## Replace the database with a dump: make restore FILE=backups/regain-....sql.gz [DB=regain]
+	@test -n "$(FILE)" || (echo "usage: make restore FILE=backups/regain-YYYYmmdd-HHMMSS.sql.gz" && exit 1)
+	gunzip -c $(FILE) | $(COMPOSE) exec -T db psql -U regain -v ON_ERROR_STOP=1 -q $(or $(DB),regain)
 
 # macOS: keep the display awake during browser tests. With the display asleep, headless WebKit's hit-testing breaks
 # ("<html> intercepts pointer events" on every click), which fails the phone-webkit project (Block 12 finding).

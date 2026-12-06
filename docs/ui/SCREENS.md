@@ -215,3 +215,31 @@ Block 12 additions:
     family).
   - **Settings:** "Notifications on this device" (on/off; unsupported/blocked explained); patients: "Notice rules".
 
+
+Block 15 additions (safety, BE-FAST self-check, consent centre; ADR-0019):
+- **Symptom check before movement practice** (`safety/SafetyUi.tsx`, route-level gate on `#/latihan`, `#/permainan`,
+  `#/cermin`, `#/amati`, `#/sehari-hari`, `#/sensor`, `#/otot`): "Question n of 5", one question per screen, read-aloud
+  button; yes/no as two big buttons; pain as six faces 0–10; fatigue as four faces. States: red flag → Emergency (stop
+  mode); pain ≥ 7 → "Rest today" (+ "I still want a light session" with confirmation); tired → "A lighter session
+  today" → Continue; closed for the day after a red flag ("A health worker has said I may practise today" with
+  confirmation). Keys `sc.*`.
+- **After practice** (exercise, games, mirror, daily activities): pain faces + "Did anything new come on?" → the red-flag
+  list → Send; a red flag escalates. Keys `sc.*`.
+- **Standing exercises** (sit-to-stand): four-item checklist and fall-prevention tips; Start opens when all are ticked
+  (`stand.*`).
+- **Camera stage**: Emergency button (top, strong-hand side) and the rest prompt every 15 minutes (rest 2 min /
+  finish for today / continue a little; counting overlay) (`stage.emergency`, `rest.*`).
+- **Emergency (final)** (`#/darurat`, `screens/Emergency.tsx`): 119 first, call family / add a family number; stop mode
+  banner with the reported flags; BE-FAST signs with icon, tick and "listen", "read all"; onset time; "What to tell the
+  119 operator" card with read-aloud and a large view; notify family (consent / queued offline / no consent); self-check
+  link. Keys `sos.*`, `flag.*`.
+- **BE-FAST self-check** (`#/cek-befast`, `screens/BeFast.tsx`): intro (don't check if signs are clear → 119), stage
+  "Step n of 6" face (smile) then arms (raise, hold 10 s countdown) with "Skip this step"; questions when not measured
+  or when an earlier weakness is known; speech (record, play, yes / not sure / no, "Cannot speak"); balance, eyes,
+  headache; result either Emergency stop mode or "did not find a clear sign … cannot rule a stroke out" with 119 and an
+  item list. Keys `bf.*`.
+- **Consent centre** (`#/persetujuan`, `screens/Privacy.tsx`): consents with details and dates, withdraw confirmation;
+  video and sound (never sent); who can see my data (remove access, cancel code, invite family/therapist); access
+  history; consent history; rights, download, delete. Keys `pc.*`, `audit.*`.
+- **Settings**: privacy summary + "Manage privacy and consent"; "Emergency details" form (family name and phone, address,
+  blood thinner, notes) reachable from Emergency via `#/pengaturan?section=emergency`. Keys `emg2.*`.

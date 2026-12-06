@@ -12,6 +12,8 @@ export const ROUTES = {
   settings: "/pengaturan",
   help: "/bantuan",
   emergency: "/darurat",
+  befast: "/cek-befast",
+  privacy: "/persetujuan",
   link: "/tautkan",
   games: "/permainan",
   face: "/wajah",

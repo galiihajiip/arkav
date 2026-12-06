@@ -11,6 +11,8 @@ from sqlalchemy import func, select, tuple_
 from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.exc import IntegrityError
 
+from app.config import get_settings
+from app.core import ratelimit
 from app.core.audit import record
 from app.core.authz import Perm
 from app.core.deps import Access, CurrentUser, SessionDep, check_access, consent_granted, require
@@ -55,6 +57,7 @@ async def sync(
     body: SyncIn, request: Request, db: SessionDep, acc: Access = require(Perm.recordings_write)
 ) -> SyncOut:
     """Upload records made on the device (possibly offline). Idempotent; safe to retry. See ADR-0009."""
+    await ratelimit.hit(f"sync:user:{acc.user.id}", get_settings().rl_sync_per_user, 60)
     out = await sync_service.run(db, acc.patient_id, acc.user.id, body)
     changed = sum(r.status in ("created", "updated") for r in out.results)
     if changed:
@@ -79,6 +82,7 @@ async def add_symptom_check(
     """Record a pain/fatigue/red-flag check (online shortcut for sync; needs the cloud_sync consent).
 
     Red flags and high pain create alerts immediately, inside this request."""
+    await ratelimit.hit(f"sync:user:{acc.user.id}", get_settings().rl_sync_per_user, 60)
     if not await consent_granted(db, acc.patient_id, "cloud_sync"):
         raise AppError(
             403,

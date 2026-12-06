@@ -369,6 +369,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/patients/{patient_id}/consents/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Consent History
+         * @description Every consent given or withdrawn, newest first (UU PDP: the person can see what they agreed to and when).
+         */
+        get: operations["consent_history_api_v1_patients__patient_id__consents_history_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/exercises": {
         parameters: {
             query?: never;
@@ -1374,6 +1394,8 @@ export interface components {
             actor_id: string | null;
             /** Actor Role */
             actor_role: string | null;
+            /** Actor Name */
+            actor_name?: string | null;
             /** Action */
             action: string;
             /** Target Type */
@@ -1500,6 +1522,21 @@ export interface components {
             /** Same Period */
             same_period: boolean;
         };
+        /** ConsentEvent */
+        ConsentEvent: {
+            kind: components["schemas"]["ConsentKind"];
+            /** Granted */
+            granted: boolean;
+            /** Policy Version */
+            policy_version: string | null;
+            /**
+             * At
+             * Format: date-time
+             */
+            at: string;
+            /** By Patient */
+            by_patient: boolean;
+        };
         /** ConsentIn */
         ConsentIn: {
             kind: components["schemas"]["ConsentKind"];
@@ -1559,6 +1596,22 @@ export interface components {
             sets: number;
             /** Reps */
             reps: number;
+        };
+        /**
+         * EmergencyInfo
+         * @description Details for the Emergency page (Block 15): who to call and what to tell the 119 operator. All optional.
+         */
+        EmergencyInfo: {
+            /** Family Name */
+            family_name?: string | null;
+            /** Family Phone */
+            family_phone?: string | null;
+            /** Address */
+            address?: string | null;
+            /** Blood Thinner */
+            blood_thinner?: ("yes" | "no" | "unknown") | null;
+            /** Notes */
+            notes?: string | null;
         };
         /** ErrorBody */
         ErrorBody: {
@@ -2030,6 +2083,7 @@ export interface components {
             extra: {
                 [key: string]: unknown;
             };
+            emergency?: components["schemas"]["EmergencyInfo"] | null;
         };
         /** ProfilePatch */
         ProfilePatch: {
@@ -2046,6 +2100,7 @@ export interface components {
             extra?: {
                 [key: string]: unknown;
             } | null;
+            emergency?: components["schemas"]["EmergencyInfo"] | null;
         };
         /** ProgrammeIn */
         ProgrammeIn: {
@@ -4773,6 +4828,111 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AuditOut"][];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    consent_history_api_v1_patients__patient_id__consents_history_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                patient_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsentEvent"][];
                 };
             };
             /** @description Bad Request */

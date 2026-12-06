@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { collectErrors, expectNoSeriousA11y, horizontalOverflow } from "./helpers";
 
 test("API health and readiness through the HTTPS proxy", async ({ request }) => {

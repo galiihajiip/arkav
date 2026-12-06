@@ -15,6 +15,8 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, select
 
+from app.config import get_settings
+from app.core import ratelimit
 from app.core.audit import record
 from app.core.authz import Perm
 from app.core.deps import Access, CurrentUser, SessionDep, check_access, require
@@ -353,6 +355,7 @@ async def export_csv(
     kind: Literal["sessions", "reps", "symptoms"] = "sessions",
 ) -> Response:
     """CSV exports for analysis (schema: docs/api/CSV_SCHEMA.md). UTF-8 with a header row; timestamps in UTC ISO-8601."""
+    await ratelimit.hit(f"csv:user:{user.id}", get_settings().rl_csv_per_user, 3600)
     perm = Perm.symptoms_read if kind == "symptoms" else Perm.recordings_read
     acc = await check_access(db, user, patient_id, perm)
     buf = io.StringIO()

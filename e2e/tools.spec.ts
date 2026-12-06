@@ -3,7 +3,7 @@
  * session), "use your weak hand" log, on-screen function test by touch, phone-as-sensor with synthetic orientation
  * events, EMG simulator, swallowing & walking education with therapist reminders. Largest text and dark theme.
  */
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { applyPrefs, clippedControls, expectNoSeriousA11y, horizontalOverflow, markOnboarded, registerViaApi } from "./helpers";
 
 const H = { origin: "https://localhost" };

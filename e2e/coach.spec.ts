@@ -3,7 +3,7 @@
  * after strong pain, the Ask screen (emergency → 119, education → source + safety line, medicines → clinician),
  * the weekly summary for a linked family member, and accessibility at the largest text in dark mode.
  */
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { applyPrefs, clippedControls, expectNoSeriousA11y, horizontalOverflow, markOnboarded, registerViaApi } from "./helpers";
 
 const H = { origin: "https://localhost" };

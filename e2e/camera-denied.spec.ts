@@ -2,7 +2,7 @@
  * Camera and microphone failures an elderly user can hit. Headless browsers cannot show a permission prompt, so the
  * browser's own error is simulated exactly as browsers report it (DOMException names from the Media Capture spec).
  */
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 
 async function failMedia(page: Page, name: "NotAllowedError" | "NotReadableError" | "NotFoundError") {
   await page.addInitScript((n) => {

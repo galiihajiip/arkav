@@ -34,6 +34,8 @@ import { enqueue, flush } from "../offline/outbox";
 import { api, ApiError, unwrap } from "@regain/api-client";
 import { loadModel, trainAndSave, type Caution } from "../personal/models";
 import { adviceFor, lighter, loadEntries } from "../tools/journal";
+import { loadDay, mergeAdvice, safetyAdvice } from "../safety/safety";
+import { PostSessionCheck, StandingGate } from "../safety/SafetyUi";
 import { eventForRep, IdleWatch, LinePicker } from "../coach/voiceCoach";
 import { useVision } from "../vision/useVision";
 import { buildSyncBody, type RecordedRep } from "./exerciseRecord";
@@ -92,7 +94,6 @@ export function ExerciseScreen() {
   const [calLeft, setCalLeft] = useState(0);
   const [heard, setHeard] = useState<string | null>(null);
   const [saved, setSaved] = useState<"queued" | "local_only" | null>(null);
-  const [feeling, setFeeling] = useState<number | null>(null);
   const [liveMatch, setLiveMatch] = useState<Five | null>(null);
   const [symmetryShown, setSymmetryShown] = useState<number | null>(null);
   const [refTake, setRefTake] = useState(0);
@@ -117,7 +118,8 @@ export function ExerciseScreen() {
   const [lastRepIdx, setLastRepIdx] = useState<number | null>(null);
   const [calResult, setCalResult] = useState<{ version: number; metrics: TrainMetrics } | { error: string; labelled: number } | null>(null);
   // A tiring or painful day in the journal makes the session lighter (never harder); calibration keeps its count.
-  const advice = adviceFor(loadEntries(user?.id ?? "guest"));
+  // Today's advice: the journal and the symptom check before practice; the lighter one wins (never heavier).
+  const advice = mergeAdvice(adviceFor(loadEntries(user?.id ?? "guest")), safetyAdvice(loadDay(user?.role === "patient" ? user.id : user ? `member.${user.id}` : "guest")));
   // Today's dose from the adaptive plan (Home passes reps × sets), within the therapist's limits.
   const planned = Math.max(0, Math.min(100, (Number(params.get("reps")) || 0) * (Number(params.get("sets")) || 1)));
   const target = calibrating ? Math.min(20, Math.max(4, Number(params.get("n")) || RECOMMENDED_REPS))
@@ -401,7 +403,7 @@ export function ExerciseScreen() {
   }
 
   async function begin(withReference = false, withArmRef = false) {
-    setSaved(null); setFeeling(null); setState(null); setSummary(null); setLiveMatch(null);
+    setSaved(null); setState(null); setSummary(null); setLiveMatch(null);
     setVerdictShown(null); setLabels({}); setLastRepIdx(null); setCalResult(null); setCalSaving(false); finalState.current = null;
     // The patient's personal model for this exercise and side, if the therapist has trained one (cached for offline).
     pmodel.current = null; setModelVersion(null);
@@ -512,17 +514,7 @@ export function ExerciseScreen() {
             <p className="muted">{t("sum.note")}</p>
           </Card>
         )}
-        <ChoiceGroup legend={t("ex.feeling")} value={feeling} columns={1} onChange={(v) => {
-          setFeeling(v);
-          if (v >= 7) say(t("ex.feelingHigh"));
-          if (user?.role === "patient" && consents.cloud_sync) {
-            void enqueue(user.id, { symptom_checks: [{ id: crypto.randomUUID(), context: "post_session", pain: v, recorded_at: new Date().toISOString(),
-              session_id: rec.current?.sessionId ?? null }] });
-          }
-        }} options={[
-          { value: 0, label: t("ex.feeling.none") }, { value: 3, label: t("ex.feeling.some") }, { value: 7, label: t("ex.feeling.high") },
-        ]} />
-        {feeling !== null && feeling >= 7 && <Banner tone="warning" title={t("ex.feelingHighTitle")}>{t("ex.feelingHigh")}</Banner>}
+        {!calibrating && <PostSessionCheck sessionId={rec.current?.sessionId ?? null} onPain={(v) => { if (v >= 7) say(t("ex.feelingHigh")); }} />}
         {gameFor && <Button block icon={Play} onClick={() => setPhase("setup")}>{t("ex.again")}</Button>}
       </Page>
     );
@@ -551,9 +543,10 @@ export function ExerciseScreen() {
           )}
           {def.bestView === "side" && framing === "upper_body" && <Banner tone="info" title={t("ex.sideViewTitle")}>{t("ex.sideView")}</Banner>}
           {def.requiresCaregiver && (
-            <Banner tone="warning" title={t("ex.caregiverTitle")}>
-              <Toggle label={t("ex.caregiverConfirm")} description={t("ex.caregiverDesc")} checked={caregiverOk} onChange={setCaregiverOk} />
-            </Banner>
+            <>
+              <Banner tone="warning" title={t("ex.caregiverTitle")}>{t("ex.caregiverDesc")}</Banner>
+              <StandingGate key={def.id} onReady={setCaregiverOk} />
+            </>
           )}
           {def.module !== "hand" && (
             <Card title={t("ex.optionsTitle")} tone="soft">

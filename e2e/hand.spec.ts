@@ -4,7 +4,7 @@
  * (per-rep table, landmark replay, labels) and prescribes a programme.
  */
 import { existsSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { FAKE_CAMERA } from "./global-setup";
 import { collectErrors, markOnboarded, passFraming, PASSWORD, registerViaApi } from "./helpers";
 

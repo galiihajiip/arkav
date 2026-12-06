@@ -2,11 +2,16 @@
  * Fullscreen camera stage used by every camera module. Owns the visual frame (mirrored video, overlay canvas, top bar,
  * big stop button on the user's strong-hand side) and the problem panel with recovery steps. Modules put their own
  * overlays (counters, cues, targets) in `children`, which render only while the camera is live.
+ * Block 15: Emergency stays one tap away on the stage (it covers the app's top bar), and a rest prompt appears after
+ * every 15 minutes of camera practice (session time cap).
  */
-import { Camera, RefreshCw, X } from "lucide-react";
+import { Camera, Phone, RefreshCw, X } from "lucide-react";
 import type { ReactNode, RefObject } from "react";
 import { useT } from "../app/context";
+import { href } from "../app/router";
 import { Button } from "../components/ui";
+import { RestPrompt } from "../safety/SafetyUi";
+import { exitFullscreen } from "./fullscreen";
 import { permissionFixKey } from "./recovery";
 import type { useCamera } from "./useCamera";
 
@@ -37,6 +42,9 @@ export function CameraStage({ stageRef, videoRef, canvasRef, camera, title, badg
       <div className="stage-top">
         {badge && <span className="stage-badge">{badge}</span>}
         <span className="stage-title">{title}</span>
+        <a className="stage-chip stage-sos" href={href("emergency")} onClick={() => { camera.stop(); void exitFullscreen(); }} data-testid="stage-emergency">
+          <Phone aria-hidden="true" /> {t("stage.emergency")}
+        </a>
         {devices.length > 1 && status === "live" && (
           <button type="button" className="stage-chip" onClick={() => {
             const i = devices.findIndex((d) => d.id === deviceId);
@@ -77,6 +85,7 @@ export function CameraStage({ stageRef, videoRef, canvasRef, camera, title, badg
 
       {status === "live" && !extraError && children}
 
+      <RestPrompt active={!hidden && status === "live"} onFinish={onExit} />
       <button type="button" className="stage-stop" onClick={onExit}>{exitLabel}</button>
       {hud}
     </div>

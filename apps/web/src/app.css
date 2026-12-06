@@ -574,3 +574,49 @@ audio { width: 100%; min-height: var(--tap-min); }
 .triage-green { color: var(--color-ok); }
 .triage-why { font-weight: var(--fw-regular); }
 .notes-form { display: grid; gap: var(--space-1); margin-bottom: var(--space-2); }
+
+/* ---- Block 15: safety ----------------------------------------------------------------------------------------- */
+.stage-sos { background: var(--stage-sos-bg); color: var(--stage-sos-text); border-color: var(--stage-sos-text); text-decoration: none; margin-inline-start: auto; }
+[data-hand="left"] .stage-sos { margin-inline-start: 0; margin-inline-end: auto; }
+.stage-rest { z-index: 5; background: rgb(0 0 0 / 0.8); }
+.stage-rest .btn { color: var(--color-text); }
+.stage-rest .btn-primary { color: var(--color-on-primary); }
+.stage-rest-icon { width: 3rem; height: 3rem; }
+.sc-question { display: grid; gap: var(--space-2); justify-items: start; margin-bottom: var(--space-3); }
+.sc-q-text { font-size: var(--fs-h3); font-weight: var(--fw-bold); max-width: var(--measure); margin: 0; }
+.sc-yesno { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.sc-yesno .btn { min-height: calc(var(--tap-primary) * 1.4); font-size: var(--fs-h3); }
+.sc-faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--tap-gap); margin-bottom: var(--space-2); }
+.sc-faces-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 768px) { .sc-faces { grid-template-columns: repeat(6, minmax(0, 1fr)); } .sc-faces-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.sc-face { display: grid; justify-items: center; text-align: center; gap: 0.25rem; padding-block: var(--space-2); }
+.sc-emoji { font-size: 2.5rem; line-height: 1; }
+.sc-num { font-size: var(--fs-h3); font-weight: var(--fw-heavy); }
+.details { margin-top: var(--space-2); }
+.details > summary { min-height: var(--tap-min); display: flex; align-items: center; cursor: pointer; font-weight: var(--fw-bold); }
+/* Emergency page */
+.sos-stop { border: 3px solid var(--color-danger); border-radius: var(--radius-lg); padding: var(--space-2); margin-bottom: var(--space-2); }
+.sos-actions { display: grid; gap: var(--tap-gap); margin-bottom: var(--space-3); }
+.sos-signs { list-style: none; padding: 0; margin: 0 0 var(--space-2); display: grid; gap: var(--tap-gap); }
+.sos-sign { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--tap-gap); align-items: stretch; }
+.sos-sign-main { min-width: 0; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); text-align: start; min-height: var(--tap-primary); padding: var(--space-1) var(--space-2); }
+.sos-letter { font-size: var(--fs-h1); font-weight: var(--fw-heavy); line-height: 1; display: grid; justify-items: center; gap: 0.25rem; }
+.sos-letter svg { width: 1.6rem; height: 1.6rem; }
+.sos-sign-text { min-width: 0; overflow-wrap: anywhere; }
+.sos-sign-text strong { display: block; }
+.sos-listen { min-width: var(--tap-min); }
+.sos-op dl { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 0.25rem var(--space-2); margin: 0 0 var(--space-2); }
+.sos-op dt { font-weight: var(--fw-bold); }
+.sos-op dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+/* Phones and large text: label above value, one column. */
+@media (max-width: 599px) { .sos-op dl { grid-template-columns: minmax(0, 1fr); } .sos-op dd { margin-bottom: 0.5rem; } }
+.sos-big { position: fixed; inset: 0; z-index: 60; background: var(--color-bg); color: var(--color-text); padding: var(--space-3); overflow-y: auto; font-size: calc(var(--fs-h2) * 1.1); }
+.sos-big dl { grid-template-columns: 1fr; }
+.sos-big dt { font-size: var(--fs-body); }
+.bf-result { list-style: none; padding: 0; display: grid; gap: var(--tap-gap); }
+.bf-result li { display: flex; justify-content: space-between; gap: var(--space-2); padding: var(--space-1) var(--space-2); border: 2px solid var(--color-border-strong); border-radius: var(--radius-md); }
+.bf-result li[data-status="concerning"] { border-color: var(--color-danger); font-weight: var(--fw-bold); }
+.pc-consent { border-top: 1px solid var(--color-border); padding-top: var(--space-2); margin-top: var(--space-2); }
+.pc-consent:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+.pc-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.pc-list li { display: grid; gap: 0.25rem; }

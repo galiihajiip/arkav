@@ -5,7 +5,7 @@
  */
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { applyPrefs, clippedControls, horizontalOverflow, TEXT, THEMES } from "./helpers";
 
 // Real device sizes (portrait for phones/tablets, landscape for laptops/desktops); each is also tested rotated.

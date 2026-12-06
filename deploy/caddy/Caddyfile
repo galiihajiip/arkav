@@ -9,12 +9,19 @@
 	encode zstd gzip
 
 	header {
+		# Security headers (Block 15, docs/security/SECURITY_CHECKLIST.md). Every model, WASM runtime and font is
+		# self-hosted, so connect-src is 'self' only (no CDN).
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
 		Referrer-Policy "strict-origin-when-cross-origin"
-		Permissions-Policy "camera=(self), microphone=(self), geolocation=()"
-		# wasm-unsafe-eval is required by MediaPipe's WebAssembly runtime.
-		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://storage.googleapis.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		# Camera/mic for exercises; motion sensors for "phone as a sensor"; serial/bluetooth for the optional EMG sensor.
+		Permissions-Policy "camera=(self), microphone=(self), accelerometer=(self), gyroscope=(self), magnetometer=(self), serial=(self), bluetooth=(self), geolocation=(), payment=(), usb=()"
+		# wasm-unsafe-eval is required by MediaPipe's and ONNX Runtime's WebAssembly; no 'unsafe-eval', no inline scripts.
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		-Server
 	}
 
 	@api path /api/* /health /ready

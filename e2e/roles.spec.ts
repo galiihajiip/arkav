@@ -4,7 +4,7 @@
  * writes a note, exports a PDF report and a CSV, and adds an exercise to the programme → the patient sees the new plan.
  */
 import { existsSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 import { FAKE_CAMERA } from "./global-setup";
 import { collectErrors, markOnboarded, passFraming, registerViaApi } from "./helpers";
 

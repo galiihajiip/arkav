@@ -1,0 +1,9 @@
+# Secrets scan (Block 15). Default rules, plus one narrow allowlist: SHA-256 digests that pin downloaded model files
+# (apps/web/scripts/prepare-assets.mjs) look like "generic API keys" but are public checksums.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SHA-256 checksums of pinned model files"
+paths = ['''apps/web/scripts/prepare-assets\.mjs''']
+regexes = ['''^[0-9a-f]{64}$''']

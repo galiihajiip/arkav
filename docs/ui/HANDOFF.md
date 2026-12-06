@@ -31,6 +31,11 @@ technical side of the hand-off.
   sizes and cover Indonesian. Put it in `@fontsource` or `public/`, never on a CDN, because the CSP forbids other
   origins.
 
+## 2b. Logo
+The wordmark and icons are in place (`docs/ui/BRAND.md`): which version goes on which surface, clear space, minimum
+size. Colours follow the theme through the `logo` token. To change the artwork, replace the files in `brand/source/`,
+then `make brand-trace && make brand`.
+
 ## 3. Components (where styling is applied)
 - **Presentational components:** `apps/web/src/components/ui.tsx`. These are Button, LinkButton, ChoiceGroup,
   MultiChoice, Toggle, TextField, Card, Page, Banner, Meter, Stat, Empty, Loading and ConfirmDialog.

@@ -673,3 +673,12 @@ audio { width: 100%; min-height: var(--tap-min); }
 .mi-bar { width: 100%; height: 10px; border-radius: 5px; background: rgb(255 255 255 / 0.25); overflow: hidden; }
 .mi-bar > span { display: block; height: 100%; background: #fff; }
 .mi-sub { margin: 0; font-size: var(--fs-lead); }
+
+/* ---- Brand (logo from brand/) ------------------------------------------------------------------------------- */
+.hero { display: grid; justify-items: start; gap: var(--space-1); margin-bottom: var(--space-2); }
+.hero-big { padding: var(--space-3) 0 var(--space-1); }
+.hero-tag { margin: 0; font-size: var(--fs-lead); font-weight: var(--fw-bold); color: var(--color-muted); }
+.logo { max-width: 100%; }
+.stage .logo { color: #fff; }
+.gallery-logos { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.gallery-logo-dark { background: #000; padding: var(--space-1) var(--space-2); border-radius: var(--radius-md); }

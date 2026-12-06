@@ -15,6 +15,7 @@ const PAIRS = [
   ["error", "bg", 4.5, "error text on page"],
   ["borderStrong", "surface", 3, "input outline"], ["borderStrong", "bg", 3, "control outline on page"],
   ["primary", "surface", 3, "selected outline"], ["danger", "bg", 3, "emergency button edge"],
+  ["logo", "bg", 3, "REGAIN wordmark on the page"], ["logo", "surface", 3, "REGAIN wordmark in the top bar and cards"],
   ["focus", "bg", 3, "focus ring"], ["focus", "surface", 3, "focus ring on cards"],
   ["chart1", "surface", 3, "chart series 1"], ["chart2", "surface", 3, "chart series 2"],
   ["chart3", "surface", 3, "chart series 3"], ["chart4", "surface", 3, "chart series 4"],

@@ -9,6 +9,7 @@ import { STORAGE_FULL_EVENT } from "../offline/storage";
 import { useDemoEnabled } from "./demo";
 import { useOutbox } from "../offline/useOutbox";
 import { useOnline, usePwa } from "../pwa/pwa";
+import { Logo } from "../components/Logo";
 import { Banner, Button } from "../components/ui";
 import { useAuth, usePrefs, useT } from "./context";
 import { href, type Route, type RouteName } from "./router";
@@ -52,7 +53,7 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
       <a className="skip-link" href="#main">{t("common.skip")}</a>
       <header className="topbar">
         <a className="brand" href={href(status === "authed" ? "home" : "welcome")} aria-label={t("brand.home")}>
-          <img src="/icons/icon.svg" alt="" width={36} height={36} /> <span>REGAIN</span>
+          <Logo height={26} />
         </a>
         <div className="topbar-actions">
           <button type="button" className="topbar-btn" lang={lang === "id" ? "en" : "id"}

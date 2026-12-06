@@ -7,6 +7,7 @@ import { TEXT_SCALES, palettes, THEMES } from "@regain/ui-tokens";
 import { Camera, Phone, Play, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { usePrefs, useT } from "../app/context";
+import { Logo, LogoMark } from "../components/Logo";
 import {
   Banner, Button, Card, ChoiceGroup, ConfirmDialog, Empty, Loading, Meter, MultiChoice, Page, Stat, TextField, Toggle,
 } from "../components/ui";
@@ -23,6 +24,15 @@ export function GalleryScreen() {
     <Page title={t("gallery.title")} step={t("onb.step", { n: 2, total: 7 })} lead={t("gallery.lead")}
       primary={<Button variant="primary" block icon={Play}>{t("home.start")}</Button>}
       secondary={<Button block>{t("common.back")}</Button>}>
+      <Card title="Logo">
+        <div className="gallery-logos" data-testid="gallery-logos">
+          <Logo height={56} label="REGAIN" />
+          <Logo height={28} />
+          <LogoMark size={48} />
+          <span className="gallery-logo-dark"><Logo height={40} tone="white" /></span>
+        </div>
+        <p className="muted">Wordmark (theme colour) · small · monogram · always-dark surface (camera stage).</p>
+      </Card>
       <Card title={t("gallery.controls")} tone="soft">
         <ChoiceGroup legend={t("settings.theme")} value={prefs.theme} onChange={(v) => update({ theme: v })}
           options={(["system", ...THEMES] as const).map((x) => ({ value: x, label: x }))} />

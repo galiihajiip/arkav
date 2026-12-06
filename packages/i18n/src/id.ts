@@ -1843,4 +1843,5 @@ export const id = {
   "mirror.prepare.close_up": "Letakkan kedua tangan di meja, di depan kamera",
   "mirror.prepare.upper_body": "Duduk di tengah layar, kedua lengan terlihat",
   "mirror.seamHint": "Garis putus-putus harus di tengah badan",
+  "brand.tagline": "Regain what matters.",
 } as const;

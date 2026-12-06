@@ -1845,4 +1845,5 @@ export const en: Record<keyof typeof id, string> = {
   "mirror.prepare.close_up": "Put both hands on the table in front of the camera",
   "mirror.prepare.upper_body": "Sit in the middle, both arms in view",
   "mirror.seamHint": "The dashed line should be in the middle of your body",
+  "brand.tagline": "Regain what matters.",
 };

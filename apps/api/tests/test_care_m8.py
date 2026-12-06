@@ -207,3 +207,23 @@ async def test_pdf_and_csv_exports(client):
         assert len(rows[0]) == n_cols and len(rows) >= 2 and all(len(x) == n_cols for x in rows)
     stranger = await make_actor(client, "therapist", verified=True)
     assert (await client.get(f"/api/v1/reports/{rep['id']}/pdf", headers=stranger.h)).status_code == 404
+
+
+def test_pdf_report_carries_the_logo():
+    """The report header embeds the REGAIN wordmark (a PNG image object), in both languages."""
+    from app.services.pdf import _LOGO, build_pdf
+
+    assert _LOGO.exists(), "run `make brand`"
+    data = {
+        "period": {"start": "2026-11-01", "end": "2026-11-28", "days": 28},
+        "sessions": 0,
+        "active_days": [],
+        "planned_days": 0,
+        "total_reps": 0,
+        "symptoms": {},
+        "alerts": {},
+        "exercises": {},
+    }
+    for lang in ("id", "en"):
+        pdf = build_pdf(data, patient_name="Demo", lang=lang, plan=[], versions=[])
+        assert pdf[:5] == b"%PDF-" and b"/Subtype /Image" in pdf

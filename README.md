@@ -1,3 +1,5 @@
+<p align="center"><img src="apps/web/public/brand/regain-wordmark-green-on-cream.svg" alt="REGAIN" width="420"></p>
+
 # REGAIN
 
 *Rehabilitation with Exercise Guidance and AI for Neuro-recovery* · **Regain what matters.**

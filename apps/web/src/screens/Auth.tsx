@@ -3,12 +3,24 @@ import { Eye, EyeOff, LogIn, Play, UserPlus } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useAuth, useT } from "../app/context";
 import { href, navigate } from "../app/router";
+import { Logo } from "../components/Logo";
 import { Banner, Button, ChoiceGroup, LinkButton, Page, TextField } from "../components/ui";
+
+/** Brand block at the top of the first screens: the wordmark and the tagline. */
+function Hero({ big }: { big?: boolean }) {
+  const { t } = useT();
+  return (
+    <div className={`hero ${big ? "hero-big" : ""}`} data-testid="hero">
+      <Logo height={big ? 64 : 40} label="REGAIN" />
+      {big && <p className="hero-tag">{t("brand.tagline")}</p>}
+    </div>
+  );
+}
 
 export function WelcomeScreen() {
   const { t } = useT();
   return (
-    <Page title={t("welcome.title")} lead={t("welcome.lead")}
+    <Page hero={<Hero big />} title={t("welcome.title")} lead={t("welcome.lead")}
       primary={<LinkButton variant="primary" block icon={UserPlus} href={href("register")}>{t("welcome.create")}</LinkButton>}
       secondary={<LinkButton block icon={LogIn} href={href("login")}>{t("welcome.login")}</LinkButton>}>
       <ul className="bullets">
@@ -58,7 +70,7 @@ export function LoginScreen() {
   }
   return (
     <form onSubmit={submit} noValidate>
-      <Page title={t("auth.loginTitle")} lead={t("auth.loginLead")}
+      <Page hero={<Hero />} title={t("auth.loginTitle")} lead={t("auth.loginLead")}
         primary={<Button variant="primary" block type="submit" busy={busy} icon={LogIn}>{t(busy ? "common.wait" : "auth.loginButton")}</Button>}
         secondary={<LinkButton block href={href("register")}>{t("auth.noAccount")}</LinkButton>}>
         {err && <Banner tone="error">{tAny(err, "errors.unexpected_response")}</Banner>}
@@ -106,7 +118,7 @@ export function RegisterScreen() {
 
   return (
     <form onSubmit={submit} noValidate>
-      <Page title={t("auth.registerTitle")} lead={t("auth.registerLead")}
+      <Page hero={<Hero />} title={t("auth.registerTitle")} lead={t("auth.registerLead")}
         primary={<Button variant="primary" block type="submit" busy={busy} icon={UserPlus}>{t(busy ? "common.wait" : "auth.registerButton")}</Button>}
         secondary={<LinkButton block href={href("login")}>{t("auth.haveAccount")}</LinkButton>}>
         {err && <Banner tone="error">{tAny(err, "errors.unexpected_response")}</Banner>}

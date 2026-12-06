@@ -60,7 +60,7 @@ self.addEventListener("push", (e: PushEvent) => {
   let d: { title?: string; body?: string; url?: string; tag?: string } = {};
   try { d = e.data?.json() ?? {}; } catch { d = { body: e.data?.text() }; }
   e.waitUntil(self.registration.showNotification(d.title ?? "REGAIN", {
-    body: d.body ?? "", icon: "/icons/icon-192.png", badge: "/icons/icon-192.png", tag: d.tag, data: { url: d.url ?? "/#/" },
+    body: d.body ?? "", icon: "/icons/icon-192.png", badge: "/icons/badge-96.png", tag: d.tag, data: { url: d.url ?? "/#/" },
   }));
 });
 self.addEventListener("notificationclick", (e: NotificationEvent) => {

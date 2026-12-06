@@ -37,7 +37,7 @@ export async function notify(title: string, body: string): Promise<boolean> {
   if (typeof Notification === "undefined" || Notification.permission !== "granted") return false;
   try {
     const reg = await navigator.serviceWorker?.getRegistration();
-    if (reg) await reg.showNotification(title, { body, icon: "/icons/icon-192.png", tag: `regain-${title}` });
+    if (reg) await reg.showNotification(title, { body, icon: "/icons/icon-192.png", badge: "/icons/badge-96.png", tag: `regain-${title}` });
     else new Notification(title, { body });
     return true;
   } catch { return false; }

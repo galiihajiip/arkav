@@ -15,7 +15,7 @@ export default defineConfig({
       filename: "sw.ts",
       registerType: "prompt",
       injectRegister: false,
-      includeAssets: ["icons/icon.svg"],
+      includeAssets: ["icons/icon.svg", "icons/apple-touch-icon.png", "icons/badge-96.png", "favicon.ico", "brand/regain-wordmark-green.svg"],
       injectManifest: {
         // The large MediaPipe runtime (~15 MB), models (5–40 MB) and ONNX Runtime are cached on first use instead.
         globIgnores: ["mediapipe/**", "models/**", "ort/**"],
@@ -28,7 +28,7 @@ export default defineConfig({
         description: "Pendamping latihan pemulihan pasca-stroke di rumah, dengan AI di perangkat Anda.",
         lang: "id",
         dir: "ltr",
-        theme_color: "#0f5c4d",
+        theme_color: "#366452",
         background_color: "#fbfaf7",
         display: "standalone",
         orientation: "any",
@@ -36,6 +36,7 @@ export default defineConfig({
         scope: "/",
         categories: ["health", "medical", "lifestyle"],
         icons: [
+          { src: "/icons/icon.svg", sizes: "any", type: "image/svg+xml" },
           { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
           { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
           { src: "/icons/icon-512-maskable.png", sizes: "512x512", type: "image/png", purpose: "maskable" },

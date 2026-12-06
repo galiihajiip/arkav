@@ -8,13 +8,14 @@ from __future__ import annotations
 
 import io
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 T = {
     "id": {
@@ -98,6 +99,20 @@ def _fmt(v: Any) -> str:
     return str(v)
 
 
+_LOGO = Path(__file__).resolve().parent.parent / "assets" / "regain-wordmark.png"
+
+
+def _logo() -> Image | None:
+    """The REGAIN wordmark (brand/, 1000x208 PNG, the logo's own green), 38 mm wide; the report works without it."""
+    try:
+        w = 38 * mm
+        img = Image(str(_LOGO), width=w, height=w * 208 / 1000)
+        img.hAlign = "LEFT"
+        return img
+    except Exception:
+        return None
+
+
 def build_pdf(
     data: dict[str, Any], *, patient_name: str, lang: str, plan: list[dict], versions: list[str]
 ) -> bytes:
@@ -143,7 +158,9 @@ def build_pdf(
 
     p = data["period"]
     s = data["symptoms"]
+    logo = _logo()
     story: list[Any] = [
+        *([logo, Spacer(1, 4 * mm)] if logo else []),
         Paragraph(t["title"], h1),
         table(
             [

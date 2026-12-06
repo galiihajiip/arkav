@@ -144,11 +144,14 @@ export function Card({ title, children, actions, tone }: { title?: ReactNode; ch
 }
 
 /** Page frame: one heading (focused on navigation), optional step indicator, content, sticky primary action. */
-export function Page({ title, step, lead, children, primary, secondary }: {
+export function Page({ title, step, lead, children, primary, secondary, hero }: {
   title: ReactNode; step?: ReactNode; lead?: ReactNode; children?: ReactNode; primary?: ReactNode; secondary?: ReactNode;
+  /** Brand block above the title (first screens only). */
+  hero?: ReactNode;
 }) {
   return (
     <div className="page">
+      {hero}
       {step && <p className="page-step">{step}</p>}
       <h1 tabIndex={-1} className="page-title">{title}</h1>
       {lead && <p className="page-lead">{lead}</p>}

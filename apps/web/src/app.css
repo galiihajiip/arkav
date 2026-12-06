@@ -620,3 +620,9 @@ audio { width: 100%; min-height: var(--tap-min); }
 .pc-consent:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
 .pc-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
 .pc-list li { display: grid; gap: 0.25rem; }
+
+/* ---- Block 17: demo mode ----------------------------------------------------------------------------------- */
+.demo-strip { display: flex; align-items: center; justify-content: center; min-height: var(--tap-min); margin-bottom: var(--space-2); background: var(--stage-badge-bg); color: var(--stage-badge-text); font-weight: var(--fw-heavy); border-radius: var(--radius-md); text-decoration: none; text-align: center; padding: 0 var(--space-2); }
+.demo-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); counter-reset: step; }
+.demo-steps li { display: grid; gap: var(--space-1); border: 2px solid var(--color-border-strong); border-radius: var(--radius-md); padding: var(--space-2); }
+.demo-steps li h2 { margin: 0; font-size: var(--fs-h3); }

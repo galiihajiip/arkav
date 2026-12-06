@@ -4,6 +4,7 @@
  * permission revoked mid-session, insecure page, unsupported browser. Pauses when the app is hidden (incoming call,
  * app switch) and resumes or restarts the camera when it comes back. Keeps the screen awake while live.
  */
+import { demoCameraOn, demoStream } from "./demoCamera";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 
 export type CameraError = "denied" | "no_camera" | "busy" | "ended" | "insecure" | "unsupported" | "unknown";
@@ -25,6 +26,7 @@ export function useCamera(videoRef: RefObject<HTMLVideoElement | null>, opts: { 
   const [devices, setDevices] = useState<CameraDevice[]>([]);
   const [deviceId, setDeviceId] = useState<string | null>(opts.preferredId ?? null);
   const stream = useRef<MediaStream | null>(null);
+  const demoStop = useRef<(() => void) | null>(null);
   const wanted = useRef(false); // the user wants the camera on (survives hide/show)
   const statusRef = useRef(status);
   statusRef.current = status;
@@ -43,6 +45,7 @@ export function useCamera(videoRef: RefObject<HTMLVideoElement | null>, opts: { 
   const release = useCallback(() => {
     stream.current?.getTracks().forEach((t) => { t.onended = null; t.stop(); });
     stream.current = null;
+    demoStop.current?.(); demoStop.current = null;
     if (videoRef.current) videoRef.current.srcObject = null;
   }, [videoRef]);
 
@@ -52,9 +55,20 @@ export function useCamera(videoRef: RefObject<HTMLVideoElement | null>, opts: { 
     wanted.current = true;
     setError(null);
     if (!window.isSecureContext) return fail("insecure");
-    if (!navigator.mediaDevices?.getUserMedia) return fail("unsupported");
     setStatus("starting");
     release();
+    if (demoCameraOn()) {
+      // Demo camera: an example clip instead of the webcam (pitch fallback; see demoCamera.ts).
+      try {
+        const d = await demoStream();
+        stream.current = d.stream; demoStop.current = d.stop;
+        const v = videoRef.current;
+        if (v) { v.srcObject = d.stream; v.muted = true; v.playsInline = true; await v.play().catch(() => undefined); }
+        setStatus("live");
+      } catch { fail("no_camera"); }
+      return;
+    }
+    if (!navigator.mediaDevices?.getUserMedia) return fail("unsupported");
     const video: MediaTrackConstraints = { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } };
     try {
       let s: MediaStream;

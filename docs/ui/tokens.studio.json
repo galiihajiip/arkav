@@ -1,0 +1,525 @@
+{
+  "light": {
+    "color": {
+      "bg": {
+        "value": "#fbfaf7",
+        "type": "color"
+      },
+      "surface": {
+        "value": "#ffffff",
+        "type": "color"
+      },
+      "surface2": {
+        "value": "#eef3f0",
+        "type": "color"
+      },
+      "text": {
+        "value": "#1d1f1e",
+        "type": "color"
+      },
+      "muted": {
+        "value": "#4a514e",
+        "type": "color"
+      },
+      "border": {
+        "value": "#d9dcd8",
+        "type": "color"
+      },
+      "borderStrong": {
+        "value": "#6b7470",
+        "type": "color"
+      },
+      "primary": {
+        "value": "#0f5c4d",
+        "type": "color"
+      },
+      "onPrimary": {
+        "value": "#ffffff",
+        "type": "color"
+      },
+      "primarySoft": {
+        "value": "#d6efe7",
+        "type": "color"
+      },
+      "onPrimarySoft": {
+        "value": "#0b3d33",
+        "type": "color"
+      },
+      "danger": {
+        "value": "#b3261e",
+        "type": "color"
+      },
+      "onDanger": {
+        "value": "#ffffff",
+        "type": "color"
+      },
+      "ok": {
+        "value": "#1f6f3a",
+        "type": "color"
+      },
+      "warning": {
+        "value": "#8a4b00",
+        "type": "color"
+      },
+      "error": {
+        "value": "#a3241b",
+        "type": "color"
+      },
+      "focus": {
+        "value": "#b35c00",
+        "type": "color"
+      },
+      "chart1": {
+        "value": "#0072b2",
+        "type": "color"
+      },
+      "chart2": {
+        "value": "#b35900",
+        "type": "color"
+      },
+      "chart3": {
+        "value": "#00795a",
+        "type": "color"
+      },
+      "chart4": {
+        "value": "#8e4585",
+        "type": "color"
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "bg": {
+        "value": "#121614",
+        "type": "color"
+      },
+      "surface": {
+        "value": "#1c221f",
+        "type": "color"
+      },
+      "surface2": {
+        "value": "#26302b",
+        "type": "color"
+      },
+      "text": {
+        "value": "#eef1ef",
+        "type": "color"
+      },
+      "muted": {
+        "value": "#b9c2bd",
+        "type": "color"
+      },
+      "border": {
+        "value": "#36403b",
+        "type": "color"
+      },
+      "borderStrong": {
+        "value": "#8b9690",
+        "type": "color"
+      },
+      "primary": {
+        "value": "#6fd1b5",
+        "type": "color"
+      },
+      "onPrimary": {
+        "value": "#08261f",
+        "type": "color"
+      },
+      "primarySoft": {
+        "value": "#1f4a3f",
+        "type": "color"
+      },
+      "onPrimarySoft": {
+        "value": "#d6f5ea",
+        "type": "color"
+      },
+      "danger": {
+        "value": "#ff8a80",
+        "type": "color"
+      },
+      "onDanger": {
+        "value": "#3b0906",
+        "type": "color"
+      },
+      "ok": {
+        "value": "#7fd49a",
+        "type": "color"
+      },
+      "warning": {
+        "value": "#ffc46b",
+        "type": "color"
+      },
+      "error": {
+        "value": "#ff8a80",
+        "type": "color"
+      },
+      "focus": {
+        "value": "#ffb35c",
+        "type": "color"
+      },
+      "chart1": {
+        "value": "#56b4e9",
+        "type": "color"
+      },
+      "chart2": {
+        "value": "#e69f00",
+        "type": "color"
+      },
+      "chart3": {
+        "value": "#2bd19c",
+        "type": "color"
+      },
+      "chart4": {
+        "value": "#d68cbc",
+        "type": "color"
+      }
+    }
+  },
+  "contrast": {
+    "color": {
+      "bg": {
+        "value": "#000000",
+        "type": "color"
+      },
+      "surface": {
+        "value": "#000000",
+        "type": "color"
+      },
+      "surface2": {
+        "value": "#1a1a1a",
+        "type": "color"
+      },
+      "text": {
+        "value": "#ffffff",
+        "type": "color"
+      },
+      "muted": {
+        "value": "#ffffff",
+        "type": "color"
+      },
+      "border": {
+        "value": "#ffffff",
+        "type": "color"
+      },
+      "borderStrong": {
+        "value": "#ffffff",
+        "type": "color"
+      },
+      "primary": {
+        "value": "#ffff00",
+        "type": "color"
+      },
+      "onPrimary": {
+        "value": "#000000",
+        "type": "color"
+      },
+      "primarySoft": {
+        "value": "#333300",
+        "type": "color"
+      },
+      "onPrimarySoft": {
+        "value": "#ffff00",
+        "type": "color"
+      },
+      "danger": {
+        "value": "#ff6b6b",
+        "type": "color"
+      },
+      "onDanger": {
+        "value": "#000000",
+        "type": "color"
+      },
+      "ok": {
+        "value": "#00ff66",
+        "type": "color"
+      },
+      "warning": {
+        "value": "#ffd400",
+        "type": "color"
+      },
+      "error": {
+        "value": "#ff8080",
+        "type": "color"
+      },
+      "focus": {
+        "value": "#00ffff",
+        "type": "color"
+      },
+      "chart1": {
+        "value": "#00bfff",
+        "type": "color"
+      },
+      "chart2": {
+        "value": "#ffb000",
+        "type": "color"
+      },
+      "chart3": {
+        "value": "#00ff99",
+        "type": "color"
+      },
+      "chart4": {
+        "value": "#ff77ff",
+        "type": "color"
+      }
+    }
+  },
+  "global": {
+    "fontFamily": {
+      "body": {
+        "value": "\"Atkinson Hyperlegible Next\", \"Atkinson Hyperlegible\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+        "type": "fontFamilies"
+      }
+    },
+    "fontSize": {
+      "small": {
+        "value": "18px",
+        "type": "fontSizes",
+        "description": "1.125rem at text scale 1 (×0.9, ×1, ×1.2, ×1.4, ×1.6)"
+      },
+      "body": {
+        "value": "20px",
+        "type": "fontSizes",
+        "description": "1.25rem at text scale 1 (×0.9, ×1, ×1.2, ×1.4, ×1.6)"
+      },
+      "lead": {
+        "value": "22.4px",
+        "type": "fontSizes",
+        "description": "1.4rem at text scale 1 (×0.9, ×1, ×1.2, ×1.4, ×1.6)"
+      },
+      "h3": {
+        "value": "22.4px",
+        "type": "fontSizes",
+        "description": "1.4rem at text scale 1 (×0.9, ×1, ×1.2, ×1.4, ×1.6)"
+      },
+      "h2": {
+        "value": "25.6px",
+        "type": "fontSizes",
+        "description": "1.6rem at text scale 1 (×0.9, ×1, ×1.2, ×1.4, ×1.6)"
+      },
+      "h1": {
+        "value": "32px",
+        "type": "fontSizes",
+        "description": "2rem at text scale 1 (×0.9, ×1, ×1.2, ×1.4, ×1.6)"
+      },
+      "display": {
+        "value": "56px",
+        "type": "fontSizes",
+        "description": "3.5rem at text scale 1 (×0.9, ×1, ×1.2, ×1.4, ×1.6)"
+      }
+    },
+    "fontWeight": {
+      "regular": {
+        "value": 400,
+        "type": "fontWeights"
+      },
+      "bold": {
+        "value": 700,
+        "type": "fontWeights"
+      },
+      "heavy": {
+        "value": 800,
+        "type": "fontWeights"
+      }
+    },
+    "lineHeight": {
+      "body": {
+        "value": 1.55,
+        "type": "lineHeights"
+      },
+      "heading": {
+        "value": 1.25,
+        "type": "lineHeights"
+      }
+    },
+    "spacing": {
+      "1": {
+        "value": "0.5rem",
+        "type": "spacing"
+      },
+      "2": {
+        "value": "1rem",
+        "type": "spacing"
+      },
+      "3": {
+        "value": "1.5rem",
+        "type": "spacing"
+      },
+      "4": {
+        "value": "2.5rem",
+        "type": "spacing"
+      },
+      "5": {
+        "value": "4rem",
+        "type": "spacing"
+      }
+    },
+    "borderRadius": {
+      "sm": {
+        "value": "10px",
+        "type": "borderRadius"
+      },
+      "md": {
+        "value": "16px",
+        "type": "borderRadius"
+      },
+      "lg": {
+        "value": "24px",
+        "type": "borderRadius"
+      },
+      "pill": {
+        "value": "999px",
+        "type": "borderRadius"
+      }
+    },
+    "boxShadow": {
+      "1": {
+        "value": "0 1px 2px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.06)",
+        "type": "boxShadow"
+      },
+      "2": {
+        "value": "0 4px 12px rgb(0 0 0 / 0.12)",
+        "type": "boxShadow"
+      },
+      "3": {
+        "value": "0 12px 32px rgb(0 0 0 / 0.2)",
+        "type": "boxShadow"
+      }
+    },
+    "motion": {
+      "fast": {
+        "value": "120ms",
+        "type": "other"
+      },
+      "base": {
+        "value": "200ms",
+        "type": "other"
+      },
+      "slow": {
+        "value": "320ms",
+        "type": "other"
+      },
+      "easing": {
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "type": "other"
+      }
+    },
+    "touch": {
+      "min": {
+        "value": "56px",
+        "type": "sizing",
+        "description": "minimum touch target; do not go below"
+      },
+      "primary": {
+        "value": "64px",
+        "type": "sizing",
+        "description": "minimum touch target; do not go below"
+      },
+      "gap": {
+        "value": "8px",
+        "type": "sizing",
+        "description": "minimum touch target; do not go below"
+      }
+    },
+    "breakpoint": {
+      "tablet": {
+        "value": "768px",
+        "type": "sizing"
+      },
+      "desktop": {
+        "value": "1180px",
+        "type": "sizing"
+      }
+    },
+    "stage": {
+      "bg": {
+        "value": "#000000",
+        "type": "color",
+        "description": "camera stage (always dark)"
+      },
+      "text": {
+        "value": "#ffffff",
+        "type": "color",
+        "description": "camera stage (always dark)"
+      },
+      "scrim": {
+        "value": "rgb(0 0 0 / 0.55)",
+        "type": "color",
+        "description": "camera stage (always dark)"
+      },
+      "accent": {
+        "value": "#6fd1b5",
+        "type": "color",
+        "description": "camera stage (always dark)"
+      },
+      "badgeBg": {
+        "value": "#ffd54a",
+        "type": "color",
+        "description": "camera stage (always dark)"
+      },
+      "badgeText": {
+        "value": "#000000",
+        "type": "color",
+        "description": "camera stage (always dark)"
+      },
+      "skeletonHand": {
+        "value": "rgb(0 230 180 / 0.95)",
+        "type": "color",
+        "description": "camera stage (always dark)"
+      },
+      "skeletonArm": {
+        "value": "rgb(255 200 0 / 0.9)",
+        "type": "color",
+        "description": "camera stage (always dark)"
+      },
+      "minTextPx": {
+        "value": "24px",
+        "type": "sizing",
+        "description": "camera stage (always dark)"
+      },
+      "sosBg": {
+        "value": "#b3261e",
+        "type": "color",
+        "description": "camera stage (always dark)"
+      },
+      "sosText": {
+        "value": "#ffffff",
+        "type": "color",
+        "description": "camera stage (always dark)"
+      }
+    }
+  },
+  "$themes": [
+    {
+      "id": "light",
+      "name": "light",
+      "selectedTokenSets": {
+        "global": "source",
+        "light": "enabled"
+      }
+    },
+    {
+      "id": "dark",
+      "name": "dark",
+      "selectedTokenSets": {
+        "global": "source",
+        "dark": "enabled"
+      }
+    },
+    {
+      "id": "contrast",
+      "name": "contrast",
+      "selectedTokenSets": {
+        "global": "source",
+        "contrast": "enabled"
+      }
+    }
+  ],
+  "$metadata": {
+    "tokenSetOrder": [
+      "global",
+      "light",
+      "dark",
+      "contrast"
+    ]
+  }
+}

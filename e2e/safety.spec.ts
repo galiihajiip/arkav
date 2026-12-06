@@ -99,7 +99,8 @@ test("pain 8 means rest today; tiredness means a lighter session", async ({ page
   await expect(page.getByText("Hari ini latihan lebih ringan")).toBeVisible();
 });
 
-test("after practice: a fall reported on the result page stops and escalates", async ({ page }) => {
+test("the fullscreen camera stage always offers Emergency, and leaving through it stops the camera", async ({ page }) => {
+  test.setTimeout(120_000); // starts the camera stage twice (model loading is slow under full-suite load)
   await page.addInitScript(() => { (window as unknown as { __REGAIN_SAFETY_CHECKED__: boolean }).__REGAIN_SAFETY_CHECKED__ = true; });
   await page.goto("/#/latihan?ex=open_hand&side=right&autocal=1");
   await page.getByRole("button", { name: /^(Mulai|Start)$/ }).click();
@@ -118,7 +119,7 @@ test("after practice: a fall reported on the result page stops and escalates", a
 test("Emergency is one tap away on every route, for guests and patients", async ({ page }) => {
   const routes = ["/", "/darurat", "/selamat-datang", "/masuk", "/daftar", "/mulai", "/progres", "/pengaturan", "/bantuan", "/tautkan", "/permainan",
     "/wajah", "/bicara", "/otak", "/cermin", "/amati", "/sehari-hari", "/papan", "/tangan-lemah", "/tes-fungsi", "/sensor", "/otot",
-    "/jurnal", "/belajar", "/tanya", "/latihan", "/cek-befast", "/persetujuan", "/galeri", "/tidak-ada"];
+    "/jurnal", "/belajar", "/tanya", "/latihan", "/cek-befast", "/persetujuan", "/galeri", "/demo", "/tidak-ada"];
   // The router must not gain a screen this sweep does not know about (parameter routes are covered by their parents).
   const src = readFileSync(join(__dirname, "../apps/web/src/app/router.ts"), "utf8");
   const declared = [...src.matchAll(/^\s+\w+: "(\/[^"]*)",$/gm)].map((m) => m[1]!).filter((p) => !p.includes(":"));

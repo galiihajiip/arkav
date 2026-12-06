@@ -3,7 +3,7 @@ COMPOSE := docker compose
 TEST_DB := postgresql+asyncpg://regain:regain@db:5432/regain_test
 API_RUN := $(COMPOSE) run --rm --no-deps -T -v $(CURDIR)/apps/api:/app api
 
-.PHONY: up down logs ps test test-api test-web lint security backup restore e2e bench reset certs lan-ip seed-demo api-client authz-doc load lighthouse screenshots exemplars lighthouse screenshots
+.PHONY: up demo down logs ps test test-api test-web lint security backup restore e2e bench reset certs lan-ip seed-demo api-client authz-doc load lighthouse screenshots exemplars lighthouse screenshots
 
 up:            ## Build and start the full stack, wait until healthy
 	@[ -f .env ] || cp .env.example .env
@@ -72,6 +72,13 @@ certs:         ## Export Caddy's local root CA (install it on phones/tablets to 
 
 lan-ip:
 	@ipconfig getifaddr en0 2>/dev/null || hostname -I | awk '{print $$1}'
+
+demo:          ## Pitch/video demo: stack in demo mode + synthetic accounts and story → https://localhost/#/demo
+	@[ -f .env ] || cp .env.example .env
+	-node scripts/make-exemplars.mjs   # demo camera clips (needs the local dataset; skipped if missing)
+	REGAIN_DEMO_MODE=true $(COMPOSE) up -d --build --wait
+	$(COMPOSE) exec api python -m app.seed --demo
+	@echo "Demo ready: https://localhost/#/demo  (stop with: make up, which turns demo mode off)"
 
 seed-demo:     ## Add SYNTHETIC demo accounts + 3 weeks of practice to the running stack (password in apps/api/app/seed.py)
 	$(COMPOSE) exec api python -m app.seed --demo

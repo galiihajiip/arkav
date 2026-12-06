@@ -34,6 +34,7 @@ export const ROUTES = {
   session: "/sesi/:id",
   patient: "/pasien/:id",
   gallery: "/galeri",
+  demo: "/demo",
 } as const;
 export type RouteName = keyof typeof ROUTES;
 

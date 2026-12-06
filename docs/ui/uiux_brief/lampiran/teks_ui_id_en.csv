@@ -1,0 +1,1505 @@
+﻿key,grup,bahasa_indonesia,english
+errors.validation_error,errors,"Ada isian yang belum sesuai. Periksa lagi, ya.",Some details are not quite right. Please check them.
+errors.not_authenticated,errors,Silakan masuk dulu.,Please sign in first.
+errors.invalid_credentials,errors,Email/nomor HP atau kata sandi belum cocok.,The email/phone number or password does not match.
+errors.account_exists,errors,Akun dengan email/nomor HP ini sudah ada. Silakan masuk.,An account with this email/phone number already exists. Please sign in.
+errors.forbidden,errors,Anda tidak punya izin untuk tindakan ini.,You do not have permission to do this.
+errors.csrf_origin,errors,Permintaan ditolak demi keamanan. Buka REGAIN dari alamat resminya.,Request refused for your safety. Open REGAIN from its official address.
+errors.not_found,errors,Data tidak ditemukan.,Not found.
+errors.patient_not_found,errors,Data pasien tidak ditemukan atau akses sudah dicabut.,"Patient not found, or access was withdrawn."
+errors.method_not_allowed,errors,Tindakan ini tidak tersedia.,This action is not available.
+errors.conflict,errors,Data sedang diubah di tempat lain. Coba lagi.,This was changed somewhere else. Please try again.
+errors.consent_required,errors,Pasien belum mengizinkan data latihan disimpan di server. Latihan tetap tersimpan di perangkat ini.,The patient has not allowed practice data to be stored on the server. Practice is still saved on this device.
+errors.invite_invalid,errors,Kode undangan salah atau sudah kedaluwarsa. Minta kode baru.,The invite code is wrong or has expired. Ask for a new one.
+errors.invite_role_mismatch,errors,Kode ini untuk peran lain (keluarga atau terapis).,This code is for a different role (family or therapist).
+errors.already_linked,errors,Anda sudah terhubung dengan pasien ini.,You are already connected to this patient.
+errors.exercise_unknown,errors,Latihan tidak dikenal.,Unknown exercise.
+errors.rate_limited,errors,"Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.","Too many attempts. Wait a moment, then try again."
+errors.payload_too_large,errors,Data terlalu besar untuk dikirim sekaligus.,Too much data to send at once.
+errors.queue_unavailable,errors,Server sedang sibuk. Coba lagi beberapa menit lagi.,The server is busy. Try again in a few minutes.
+errors.internal_error,errors,Terjadi gangguan di server. Data Anda aman; coba lagi nanti.,Something went wrong on the server. Your data is safe; please try later.
+errors.network_error,errors,Tidak ada koneksi internet. Latihan tetap bisa dilakukan dan akan dikirim nanti.,No internet connection. You can still practise; results will be sent later.
+errors.timeout,errors,"Server lama menjawab. Periksa koneksi, lalu coba lagi.",The server is slow to answer. Check your connection and try again.
+errors.unexpected_response,errors,Jawaban server tidak terduga. Coba lagi nanti.,Unexpected answer from the server. Please try later.
+alerts.red_flag,alerts,"Tanda bahaya dilaporkan. Jika gejala mendadak, segera telepon 119.","A warning sign was reported. If symptoms are sudden, call 119 now."
+alerts.befast,alerts,Pemeriksaan BE-FAST menunjukkan tanda stroke. Segera telepon 119.,The BE-FAST check shows stroke warning signs. Call 119 now.
+alerts.high_pain,alerts,Nyeri tinggi dilaporkan setelah latihan.,High pain was reported after practice.
+alerts.inactivity,alerts,Belum ada latihan beberapa hari terakhir.,No practice in the last few days.
+alerts.performance_drop,alerts,Hasil latihan menurun dibanding minggu sebelumnya.,Practice results dropped compared with the week before.
+report.summary,report,"{sessions} sesi latihan pada {days} hari, total {reps} gerakan lengkap.","{sessions} practice sessions on {days} days, {reps} complete movements in total."
+report.not_diagnosis,report,"Laporan ini catatan latihan, bukan diagnosis medis.","This report is a practice record, not a medical diagnosis."
+app.tagline,app,Raih kembali yang berarti.,Regain what matters.
+hello.title,hello,Cek koneksi sistem,System connection check
+hello.body,hello,"Tombol ini memastikan aplikasi, server, dan database sudah tersambung.","This button confirms the app, server and database are connected."
+hello.button,hello,Cek koneksi,Check connection
+hello.checking,hello,Sedang mengecek…,Checking…
+hello.connected,hello,Tersambung. Total pengecekan: {count}.,Connected. Total checks: {count}.
+hello.failed,hello,Belum tersambung ke server. Coba lagi sebentar lagi.,Not connected to the server yet. Please try again shortly.
+settings.language,settings,Bahasa,Language
+settings.textSize,settings,Ukuran teks,Text size
+settings.theme,settings,Tema,Theme
+theme.system,theme,Ikuti perangkat,Follow device
+theme.light,theme,Terang,Light
+theme.dark,theme,Gelap,Dark
+theme.contrast,theme,Kontras tinggi,High contrast
+ex.title,ex,Latihan hari ini,Today's exercise
+ex.choose,ex,Pilih latihan,Choose an exercise
+ex.side,ex,Tangan yang dilatih,Hand to train
+ex.framing.close,ex,Letakkan HP sehingga lengan bawah dan tangan terlihat di atas meja.,Place the phone so your forearm and hand on the table are visible.
+ex.framing.body,ex,Letakkan HP sehingga kepala sampai pinggang terlihat.,Place the phone so you are visible from head to waist.
+ex.start,ex,Mulai,Start
+ex.back,ex,Kembali,Back
+ex.stop,ex,Berhenti,Stop
+ex.finish,ex,Selesai,Finish
+ex.loading,ex,Menyiapkan kamera…,Preparing the camera…
+ex.demoBadge,ex,Mode demo,Demo mode
+ex.autocal,ex,Lakukan gerakan beberapa kali. Kami menyesuaikan target dengan kemampuan Anda.,Do the movement a few times. We adjust the target to your ability.
+ex.calRest,ex,Posisi awal. Tahan sebentar.,Starting position. Hold for a moment.
+ex.calTarget,ex,"Sekarang gerakkan sejauh yang nyaman, lalu tahan.","Now move as far as is comfortable, and hold."
+ex.calRetry,ex,"Tangan belum terlihat jelas. Kita ulangi, ya.",Your hand was not clear yet. Let's try again.
+ex.done,ex,Selesai! {reps} gerakan. Hebat sekali.,Done! {reps} movements. Excellent work.
+ex.doneSpeak,ex,Selesai. {reps} gerakan. Hebat sekali.,Done. {reps} movements. Excellent work.
+cam.denied,cam,"Izin kamera ditolak. Buka pengaturan browser, izinkan kamera untuk situs ini, lalu coba lagi.","Camera permission was denied. Open browser settings, allow the camera for this site, then try again."
+cam.no_camera,cam,Kamera tidak ditemukan. Pastikan perangkat punya kamera depan.,No camera found. Make sure the device has a front camera.
+cam.busy,cam,"Kamera sedang dipakai aplikasi lain. Tutup aplikasi itu, lalu coba lagi.","Another app is using the camera. Close it, then try again."
+cam.insecure,cam,Kamera hanya bisa dipakai lewat alamat aman (https).,The camera only works on a secure (https) address.
+cam.unsupported,cam,Browser ini belum mendukung kamera. Coba Chrome atau Safari terbaru.,This browser does not support the camera yet. Try the latest Chrome or Safari.
+cam.model_load_failed,cam,"Model AI gagal dimuat. Periksa koneksi, lalu coba lagi.",The AI model could not load. Check your connection and try again.
+cam.unknown,cam,Kamera belum bisa dibuka. Coba lagi sebentar.,The camera could not open yet. Please try again shortly.
+quality.no_hand,quality,Tangan belum terlihat. Arahkan tangan ke kamera.,Your hand is not visible yet. Point it at the camera.
+quality.no_body,quality,Badan belum terlihat. Mundur sedikit.,Your body is not visible yet. Move back a little.
+quality.out_of_frame,quality,Sebagian tubuh keluar layar. Mundur sedikit.,Part of you is off screen. Move back a little.
+quality.low_visibility,quality,Kurang terang atau tertutup. Cari tempat lebih terang.,Too dark or covered. Find a brighter spot.
+common.back,common,Kembali,Back
+common.next,common,Lanjut,Next
+common.cancel,common,Batal,Cancel
+common.loading,common,Sedang memuat…,Loading…
+common.wait,common,Mohon tunggu…,Please wait…
+common.tryAgain,common,Coba lagi,Try again
+common.skip,common,Lewati ke isi utama,Skip to main content
+common.toHome,common,Ke beranda,Go to home
+common.notMedical,common,"REGAIN adalah pendamping latihan, bukan alat medis dan tidak memberi diagnosis. Dalam keadaan darurat, telepon 119.","REGAIN is a practice companion, not a medical device, and does not diagnose. In an emergency, call 119."
+brand.home,brand,"REGAIN, ke beranda","REGAIN, go to home"
+nav.label,nav,Navigasi utama,Main navigation
+nav.home,nav,Beranda,Home
+nav.patients,nav,Pasien,Patients
+nav.progress,nav,Progres,Progress
+nav.help,nav,Bantuan,Help
+nav.settings,nav,Pengaturan,Settings
+nav.emergency,nav,Darurat,Emergency
+notFound.title,notFound,Halaman tidak ditemukan,Page not found
+notFound.body,notFound,Alamat ini tidak ada di REGAIN.,This address does not exist in REGAIN.
+offline.title,offline,Tidak ada internet,No internet
+offline.body,offline,Latihan tetap bisa dilakukan. Hasil disimpan di perangkat dan dikirim saat internet kembali.,You can still practise. Results are saved on this device and sent when the internet is back.
+pwa.updateTitle,pwa,Versi baru REGAIN tersedia,A new version of REGAIN is available
+pwa.updateBody,pwa,Perbarui sekarang atau nanti. Latihan yang sedang berjalan tidak akan terganggu.,Update now or later. A running exercise is never interrupted.
+pwa.updateNow,pwa,Perbarui,Update
+pwa.later,pwa,Nanti,Later
+outbox.title.one,outbox,{count} latihan menunggu dikirim,{count} practice session waiting to be sent
+outbox.title.other,outbox,{count} latihan menunggu dikirim,{count} practice sessions waiting to be sent
+outbox.body,outbox,Tersimpan aman di perangkat ini. Akan dikirim otomatis saat tersambung.,Saved safely on this device. It will be sent automatically when connected.
+outbox.noConsent,outbox,Belum bisa dikirim karena izin simpan data di server belum diberikan. Ubah di Pengaturan → Privasi.,Not sent yet because permission to store data on the server is off. Change it in Settings → Privacy.
+outbox.sendNow,outbox,Kirim sekarang,Send now
+side.left,side,Kiri,Left
+side.right,side,Kanan,Right
+welcome.title,welcome,Selamat datang di REGAIN,Welcome to REGAIN
+welcome.lead,welcome,"Latihan pemulihan setelah stroke di rumah, dipandu kamera dan suara.","Recovery exercises at home after a stroke, guided by camera and voice."
+welcome.point1,welcome,"Latihan tangan, lengan, wajah, bicara, dan daya ingat.","Exercises for hand, arm, face, speech and memory."
+welcome.point2,welcome,Video tidak dikirim ke mana pun. AI bekerja di perangkat Anda.,Video is never sent anywhere. The AI works on your device.
+welcome.point3,welcome,"Keluarga dan terapis bisa ikut memantau, jika Anda izinkan.","Family and therapists can follow along, if you allow it."
+welcome.create,welcome,Buat akun,Create an account
+welcome.login,welcome,Saya sudah punya akun,I already have an account
+welcome.tryTitle,welcome,Ingin mencoba dulu?,Want to try first?
+welcome.tryBody,welcome,Coba satu latihan tanpa akun. Hasilnya hanya tersimpan di perangkat ini.,Try one exercise without an account. Results stay on this device only.
+welcome.try,welcome,Coba latihan,Try an exercise
+auth.loginTitle,auth,Masuk,Sign in
+auth.loginLead,auth,Masukkan email atau nomor HP dan kata sandi Anda.,Enter your email or phone number and your password.
+auth.login,auth,Email atau nomor HP,Email or phone number
+auth.loginHint,auth,Contoh: 0812 3456 7890 atau nama@email.com,Example: 0812 3456 7890 or name@email.com
+auth.password,auth,Kata sandi,Password
+auth.passwordHint,auth,Minimal 8 huruf atau angka. Boleh berupa kalimat yang mudah diingat.,At least 8 characters. A sentence you can remember is fine.
+auth.showPassword,auth,Tampilkan kata sandi,Show password
+auth.hidePassword,auth,Sembunyikan kata sandi,Hide password
+auth.loginButton,auth,Masuk,Sign in
+auth.noAccount,auth,Belum punya akun? Daftar,No account yet? Register
+auth.registerTitle,auth,Buat akun,Create an account
+auth.registerLead,auth,Hanya butuh satu menit.,It only takes a minute.
+auth.role,auth,Siapa Anda?,Who are you?
+role.patient,role,Saya yang berlatih,I am the one practising
+role.patient.desc,role,Penyintas stroke yang ingin berlatih di rumah.,A stroke survivor practising at home.
+role.caregiver,role,Saya keluarga atau pendamping,I am family or a caregiver
+role.caregiver.desc,role,Membantu dan memantau latihan orang terdekat.,Helping and following a loved one's practice.
+role.therapist,role,Saya terapis,I am a therapist
+role.therapist.desc,role,"Fisioterapis, terapis okupasi, atau terapis wicara.","Physiotherapist, occupational or speech therapist."
+auth.name,auth,Nama panggilan,Name you like to be called
+auth.registerButton,auth,Buat akun,Create account
+auth.haveAccount,auth,Sudah punya akun? Masuk,Already have an account? Sign in
+auth.privacy,auth,"Dengan membuat akun, Anda setuju data latihan diproses sesuai pilihan privasi Anda. Video tidak pernah dikirim.",By creating an account you agree that practice data is processed according to your privacy choices. Video is never sent.
+auth.err.role,auth,Pilih salah satu peran.,Choose one role.
+auth.err.name,auth,Isi nama Anda.,Enter your name.
+auth.err.contact,auth,Isi email atau nomor HP.,Enter an email or phone number.
+auth.err.contactInvalid,auth,Email atau nomor HP belum benar. Contoh: 0812 3456 7890.,The email or phone number is not valid. Example: 0812 3456 7890.
+auth.err.password,auth,Kata sandi minimal 8 huruf atau angka.,The password needs at least 8 characters.
+onb.step,onb,Langkah {n} dari {total},Step {n} of {total}
+onb.skip,onb,Lewati,Skip
+onb.optional,onb,Boleh dikosongkan.,Optional.
+onb.about.title,onb,"Halo, {name}","Hello, {name}"
+onb.about.lead,onb,Ceritakan sedikit tentang Anda supaya latihannya pas.,Tell us a little about yourself so the exercises fit.
+onb.side,onb,Sisi tubuh mana yang paling lemah?,Which side of your body is weakest?
+onb.sideHint,onb,Tombol besar akan ditaruh di sisi yang kuat.,Big buttons go on your strong side.
+onb.side.right,onb,Kanan,Right
+onb.side.left,onb,Kiri,Left
+onb.side.both,onb,Keduanya,Both
+onb.side.unknown,onb,Belum tahu,Not sure
+onb.birthYear,onb,Tahun lahir,Year of birth
+onb.birthYearInvalid,onb,"Tulis 4 angka tahun, misalnya 1958.","Write the 4-digit year, for example 1958."
+onb.diff.title,onb,Apa yang ingin dilatih?,What would you like to practise?
+onb.diff.lead,onb,Pilih semua yang sesuai. Bisa diubah nanti.,Choose all that apply. You can change this later.
+onb.diff.legend,onb,Bagian yang sulit sejak stroke,What has been hard since the stroke
+impairment.hand,impairment,Tangan dan jari,Hand and fingers
+impairment.upper_limb,impairment,Lengan dan bahu,Arm and shoulder
+impairment.face,impairment,Wajah,Face
+impairment.speech,impairment,Bicara,Speech
+impairment.cognition,impairment,Daya ingat dan konsentrasi,Memory and focus
+impairment.balance,impairment,Keseimbangan,Balance
+impairment.vision,impairment,Penglihatan,Vision
+impairment.swallowing,impairment,Menelan,Swallowing
+onb.display.title,onb,Tampilan yang nyaman,Comfortable display
+onb.display.lead,onb,"Atur bahasa, ukuran huruf, dan warna. Perubahan langsung terlihat.","Set language, text size and colours. Changes show right away."
+onb.privacy.title,onb,Privasi Anda,Your privacy
+onb.privacy.lead,onb,Video selalu tetap di perangkat ini. Anda memilih apa yang boleh dikirim.,Video always stays on this device. You choose what may be sent.
+onb.privacy.change,onb,Anda bisa mengubah pilihan ini kapan saja di Pengaturan → Privasi.,You can change these choices any time in Settings → Privacy.
+onb.family.title,onb,Ajak keluarga,Invite your family
+onb.family.lead,onb,Buat kode undangan agar keluarga bisa melihat latihan dan menerima tanda bahaya.,Create an invite code so your family can see your practice and get warning alerts.
+onb.family.create,onb,Buat kode undangan,Create an invite code
+onb.device.title,onb,Cek kamera dan mikrofon,Check camera and microphone
+onb.device.lead,onb,Browser akan meminta izin. Pilih Izinkan.,The browser will ask for permission. Choose Allow.
+onb.done.title,onb,Siap berlatih!,Ready to practise!
+onb.done.lead,onb,Mulai dengan satu latihan ringan. Pelan-pelan saja.,Start with one gentle exercise. Take it slowly.
+onb.firstExercise,onb,Mulai latihan pertama,Start the first exercise
+onb.toHome,onb,"Nanti saja, ke beranda","Later, go to home"
+consent.cloud_sync,consent,Simpan hasil latihan di server,Store practice results on the server
+consent.cloud_sync.desc,consent,"Hanya angka hasil latihan (bukan video), agar terapis dan keluarga bisa melihat progres.","Only practice numbers (never video), so your therapist and family can see progress."
+consent.caregiver_alerts,consent,Beri tahu keluarga jika ada tanda bahaya,Tell my family about warning signs
+consent.caregiver_alerts.desc,consent,Misalnya nyeri tinggi atau tanda stroke yang Anda laporkan.,For example high pain or stroke signs you report.
+consent.ai_summary,consent,Ringkasan mingguan dengan AI,Weekly summary written by AI
+consent.ai_summary.desc,consent,Angka latihan diringkas menjadi kalimat sederhana untuk keluarga.,Practice numbers are summarised in simple sentences for your family.
+consent.research,consent,Bantu penelitian,Help research
+consent.research.desc,consent,Angka tanpa nama dipakai untuk memperbaiki REGAIN.,Anonymous numbers are used to improve REGAIN.
+invite.yourCode,invite,Kode undangan,Invite code
+invite.expires,invite,Berlaku sampai {date}. Hanya bisa dipakai sekali.,Valid until {date}. Can be used once.
+invite.copy,invite,Salin kode,Copy code
+invite.copied,invite,Kode disalin,Code copied
+invite.share,invite,Bagikan,Share
+invite.shareText,invite,Ayo pantau latihan saya di REGAIN. Kode undangan: {code},Follow my practice on REGAIN. Invite code: {code}
+check.camera,check,Kamera,Camera
+check.preview,check,Pratinjau kamera,Camera preview
+check.startCamera,check,Nyalakan kamera,Turn on camera
+check.stopCamera,check,Matikan kamera,Turn off camera
+check.cameraOk,check,Kamera berfungsi. Anda terlihat di layar.,The camera works. You can see yourself.
+check.cameraPrivacy,check,Gambar kamera tidak disimpan dan tidak dikirim.,Camera images are not stored or sent.
+check.mic,check,Mikrofon,Microphone
+check.micLevel,check,Volume suara,Sound level
+check.micIntro,check,"Tekan tombol, lalu ucapkan nama Anda.","Press the button, then say your name."
+check.speakNow,check,Silakan bicara.,Please speak.
+check.hearing,check,Suara terdengar.,Sound heard.
+check.quiet,check,Sunyi.,Quiet.
+check.recordTest,check,Rekam percobaan,Record a test
+check.recording,check,Merekam… berhenti otomatis saat Anda diam,Recording… stops when you are quiet
+check.stopRecording,check,Berhenti merekam,Stop recording
+check.playback,check,Dengarkan rekaman Anda,Listen to your recording
+cam.switch,cam,Ganti kamera,Switch camera
+cam.choose,cam,Pilih kamera,Choose a camera
+cam.paused,cam,Dijeda. Kembali ke REGAIN untuk melanjutkan.,Paused. Come back to REGAIN to continue.
+cam.ended,cam,"Kamera terputus atau izinnya dicabut. Sambungkan lagi, lalu tekan Coba lagi.","The camera was disconnected or its permission was removed. Reconnect it, then press Try again."
+mic.denied,mic,Izin mikrofon ditolak.,Microphone permission was denied.
+mic.no_mic,mic,Mikrofon tidak ditemukan atau terputus.,"No microphone found, or it was disconnected."
+mic.busy,mic,"Mikrofon sedang dipakai aplikasi lain. Tutup aplikasi itu, lalu coba lagi.","Another app is using the microphone. Close it, then try again."
+mic.insecure,mic,Mikrofon hanya bisa dipakai lewat alamat aman (https).,The microphone only works on a secure (https) address.
+mic.unsupported,mic,Browser ini belum mendukung mikrofon. Coba Chrome atau Safari terbaru.,This browser does not support the microphone yet. Try the latest Chrome or Safari.
+mic.unknown,mic,Mikrofon belum bisa dibuka. Coba lagi sebentar.,The microphone could not open yet. Please try again shortly.
+media.camera,media,kamera,camera
+media.mic,media,mikrofon,microphone
+media.cameraAndMic,media,kamera dan mikrofon,camera and microphone
+media.fix.title,media,Cara mengizinkan {device}:,How to allow the {device}:
+media.fix.ios,media,"Buka Pengaturan iPhone → Safari → Kamera/Mikrofon → pilih Izinkan. Lalu kembali ke sini dan muat ulang halaman. Untuk {device} di aplikasi REGAIN yang dipasang, buka Pengaturan → REGAIN.","Open iPhone Settings → Safari → Camera/Microphone → choose Allow. Then come back and reload the page. For the {device} in the installed REGAIN app, open Settings → REGAIN."
+media.fix.android,media,Ketuk ikon gembok di sebelah alamat → Izin → izinkan {device}. Lalu muat ulang halaman.,Tap the lock icon next to the address → Permissions → allow the {device}. Then reload the page.
+media.fix.samsung,media,Buka menu ☰ → Pengaturan → Situs dan unduhan → Izin situs → izinkan {device} untuk situs ini.,Open menu ☰ → Settings → Sites and downloads → Site permissions → allow the {device} for this site.
+media.fix.chrome,media,Klik ikon di kiri alamat situs → izinkan {device} → muat ulang halaman.,Click the icon left of the site address → allow the {device} → reload the page.
+media.fix.edge,media,Klik ikon gembok di kiri alamat → Izin untuk situs ini → izinkan {device} → muat ulang.,Click the lock icon left of the address → Permissions for this site → allow the {device} → reload.
+media.fix.safari_mac,media,Menu Safari → Pengaturan → Situs web → {device} → pilih Izinkan untuk situs ini.,Safari menu → Settings → Websites → {device} → choose Allow for this site.
+media.fix.firefox,media,Klik ikon {device} yang dicoret di kiri alamat → hapus blokir → muat ulang halaman.,Click the crossed-out {device} icon left of the address → remove the block → reload the page.
+media.fix.generic,media,"Buka pengaturan izin situs di browser Anda, izinkan {device}, lalu muat ulang halaman.","Open your browser's site permission settings, allow the {device}, then reload the page."
+browser.ios,browser,iPhone / iPad,iPhone / iPad
+browser.android,browser,Android (Chrome),Android (Chrome)
+browser.samsung,browser,Samsung Internet,Samsung Internet
+browser.chrome,browser,Chrome (komputer),Chrome (computer)
+browser.edge,browser,Microsoft Edge,Microsoft Edge
+browser.safari_mac,browser,Safari (Mac),Safari (Mac)
+browser.firefox,browser,Firefox,Firefox
+ex.loadingAi,ex,Menyiapkan AI di perangkat Anda…,Preparing the AI on your device…
+ex.framing.hold,ex,"Bagus, tahan posisi ini sebentar…","Good, hold this position for a moment…"
+ex.framing.ready,ex,Saya sudah siap,I am ready
+ex.safetyTitle,ex,Keselamatan,Safety
+ex.setupTitle,ex,Persiapan,Getting ready
+ex.progress,ex,Seberapa jauh gerakan,How far the movement is
+ex.doneTitle,ex,Latihan selesai,Exercise finished
+ex.again,ex,Latihan lagi,Practise again
+ex.toHome,ex,Ke beranda,Go to home
+ex.savedQueued,ex,Hasil tersimpan dan akan dikirim ke terapis/keluarga.,Results saved and will be sent to your therapist/family.
+ex.savedLocalNoConsent,ex,Hasil tersimpan di perangkat ini saja (izin simpan di server belum aktif).,Results saved on this device only (server storage is not allowed yet).
+ex.savedLocalGuest,ex,Hasil tersimpan di perangkat ini. Buat akun agar terapis bisa melihatnya.,Results saved on this device. Create an account so a therapist can see them.
+ex.feeling,ex,Bagaimana rasanya sekarang?,How do you feel now?
+ex.feeling.none,ex,"Nyaman, tidak nyeri","Comfortable, no pain"
+ex.feeling.some,ex,Sedikit nyeri atau lelah,A little pain or tired
+ex.feeling.high,ex,Nyeri sekali,Very painful
+ex.feelingHighTitle,ex,Istirahat dulu,Rest first
+ex.feelingHigh,ex,"Istirahat dulu. Jika nyeri tidak hilang, hubungi terapis. Jika muncul gejala mendadak, telepon 119.","Please rest. If the pain does not go away, contact your therapist. If sudden symptoms appear, call 119."
+voice.heard,voice,Saya dengar: “{text}”,I heard: “{text}”
+voice.duringExercise,voice,"Anda bisa bilang “berhenti”, “ulangi”, atau “bantuan”.","You can say “stop”, “repeat” or “help”."
+voice.helpSpoken,voice,"Ucapkan berhenti untuk selesai, ulangi untuk mendengar lagi. Untuk darurat, telepon 119.","Say stop to finish, repeat to hear it again. In an emergency, call 119."
+home.greeting,home,"Halo, {name}","Hello, {name}"
+home.start,home,Mulai latihan,Start exercise
+home.today,home,Latihan hari ini,Today's exercises
+home.defaultPlan,home,Belum ada program dari terapis. Ini latihan awal yang aman.,No programme from a therapist yet. These are safe starter exercises.
+home.dose,home,{sets} set × {reps} gerakan,{sets} sets × {reps} movements
+home.do,home,Mulai,Start
+home.comingSoon,home,Segera hadir,Coming soon
+home.thisWeek,home,Minggu ini,This week
+home.days,home,hari latihan,practice days
+home.sessions,home,sesi,sessions
+home.reps,home,gerakan lengkap,complete movements
+home.encourage,home,Setiap gerakan berarti. Terus semangat!,Every movement counts. Keep going!
+home.firstOfWeek,home,Belum ada latihan minggu ini. Satu latihan singkat sudah bagus.,No practice yet this week. One short session is already great.
+home.offlineAccount,home,Server belum tersambung. Anda tetap bisa berlatih; data disimpan di perangkat.,Not connected to the server. You can still practise; data is kept on this device.
+install.title,install,Pasang REGAIN di layar utama,Add REGAIN to your home screen
+install.body,install,"Buka REGAIN seperti aplikasi biasa, juga saat offline.","Open REGAIN like a normal app, even offline."
+install.button,install,Pasang aplikasi,Install app
+install.ios,install,Di Safari: ketuk tombol Bagikan (kotak dengan panah ke atas) → Tambah ke Layar Utama.,In Safari: tap the Share button (square with an up arrow) → Add to Home Screen.
+progress.title,progress,Progres saya,My progress
+progress.lead,progress,"Bandingkan dengan minggu pertama Anda, bukan dengan orang lain.","Compare with your own first week, not with anyone else."
+progress.empty,progress,Belum ada latihan. Ayo mulai yang pertama!,No practice yet. Let's start the first one!
+progress.compare,progress,Minggu pertama vs minggu ini,First week vs this week
+progress.firstWeek,progress,Minggu pertama,First week
+progress.thisWeek,progress,Minggu ini,This week
+progress.recent,progress,Latihan terakhir,Recent practice
+progress.reps,progress,{reps} dari {target} gerakan,{reps} of {target} movements
+progress.synced,progress,dikirim/antre,sent/queued
+progress.deviceOnly,progress,hanya di perangkat,device only
+member.title,member,Pasien saya,My patients
+member.leadCaregiver,member,Lihat latihan dan tanda bahaya orang terdekat Anda.,See your loved one's practice and warning signs.
+member.leadTherapist,member,Pasien yang menautkan Anda dengan kode undangan.,Patients who linked you with an invite code.
+member.add,member,Masukkan kode undangan,Enter an invite code
+member.unverified,member,Akun terapis Anda belum diverifikasi admin. Sementara hanya bisa melihat.,Your therapist account is not verified yet. For now you can only view.
+member.empty,member,Belum ada pasien,No patients yet
+member.emptyBody,member,"Minta pasien membuat kode undangan di REGAIN, lalu masukkan kodenya di sini.","Ask the patient to create an invite code in REGAIN, then enter it here."
+member.lastSession,member,Latihan terakhir {when},Last practice {when}
+member.noSession,member,Belum ada latihan,No practice yet
+member.alerts.one,member,{count} tanda perlu dilihat,{count} alert to review
+member.alerts.other,member,{count} tanda perlu dilihat,{count} alerts to review
+member.openAlerts,member,Tanda yang perlu dilihat,Alerts to review
+member.noAlerts,member,Tidak ada tanda bahaya terbuka.,No open alerts.
+member.ack,member,Sudah saya lihat,I have seen this
+member.repsDone,member,{reps} gerakan lengkap,{reps} complete movements
+member.synthetic,member,Data contoh (sintetis) untuk demo.,Sample (synthetic) data for demos.
+link.title,link,Tautkan ke pasien,Link to a patient
+link.lead,link,Masukkan kode 8 huruf dari pasien.,Enter the 8-letter code from the patient.
+link.code,link,Kode undangan,Invite code
+link.codeHint,link,Contoh: ABCD-EFGH. Huruf besar/kecil tidak masalah.,Example: ABCD-EFGH. Upper or lower case is fine.
+link.button,link,Tautkan,Link
+link.later,link,Nanti saja,Later
+link.doneTitle,link,Berhasil ditautkan,Linked
+link.done,link,Anda sekarang terhubung dengan {name}.,You are now connected with {name}.
+settings.title,settings,Pengaturan,Settings
+settings.display,settings,Tampilan dan suara,Display and sound
+settings.auto,settings,Otomatis,Automatic
+settings.langAutoDesc,settings,Mengikuti bahasa perangkat,Follows the device language
+settings.textSizeHint,settings,Pilih ukuran yang paling mudah dibaca.,Choose the size that is easiest to read.
+settings.textAutoDesc,settings,Mengikuti ukuran huruf perangkat,Follows the device text size
+settings.voice,settings,Instruksi suara,Spoken instructions
+settings.voiceDesc,settings,REGAIN membacakan petunjuk latihan.,REGAIN reads the exercise instructions aloud.
+settings.voiceUnsupported,settings,Browser ini belum bisa membacakan teks.,This browser cannot read text aloud yet.
+settings.voiceSample,settings,Suara aktif. Saya akan memandu latihan Anda.,Voice is on. I will guide your exercises.
+settings.voiceCommands,settings,Perintah suara,Voice commands
+settings.voiceCommandsDesc,settings,"Saat latihan, ucapkan “berhenti”, “ulangi”, atau “bantuan”. Mikrofon aktif selama latihan; di Chrome, pengenalan suara diproses oleh layanan Google.","During exercises, say “stop”, “repeat” or “help”. The microphone is on during exercises; in Chrome, speech recognition is processed by a Google service."
+settings.voiceCommandsUnsupported,settings,"Perintah suara belum didukung browser ini (coba Chrome, Edge, atau Safari).","Voice commands are not supported in this browser (try Chrome, Edge or Safari)."
+settings.controls,settings,Posisi tombol besar,Where big buttons go
+settings.controlsHint,settings,Taruh tombol di sisi tangan yang kuat.,Put buttons on the side of your strong hand.
+settings.controlsAutoDesc,settings,Di sisi yang tidak lemah,On the side that is not weak
+settings.controlsLeft,settings,Kiri,Left
+settings.controlsRight,settings,Kanan,Right
+settings.devices,settings,Kamera dan mikrofon,Camera and microphone
+settings.privacy,settings,Privasi,Privacy
+settings.family,settings,Keluarga dan terapis,Family and therapist
+settings.familyBody,settings,Buat kode undangan untuk keluarga. Akses bisa dicabut kapan saja.,Create an invite code for your family. Access can be removed at any time.
+settings.account,settings,Akun,Account
+settings.signedInAs,settings,Masuk sebagai {name} ({login}).,Signed in as {name} ({login}).
+settings.export,settings,Unduh data saya,Download my data
+settings.logout,settings,Keluar,Sign out
+settings.delete,settings,Hapus akun,Delete account
+settings.deleteTitle,settings,Hapus akun?,Delete account?
+settings.deleteBody,settings,Akun Anda akan dihapus. Tindakan ini tidak bisa dibatalkan.,Your account will be deleted. This cannot be undone.
+settings.deleteBodyPatient,settings,Akun dan semua data latihan Anda akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.,Your account and all your practice data will be permanently deleted. This cannot be undone.
+settings.deleteConfirm,settings,"Ya, hapus permanen","Yes, delete permanently"
+settings.version,settings,Versi {version},Version {version}
+help.title,help,Bantuan,Help
+help.lead,help,Jawaban singkat untuk masalah yang sering terjadi.,Short answers to common problems.
+help.emergency,help,Darurat: telepon 119,Emergency: call 119
+help.placeTitle,help,Cara menaruh HP,How to place the phone
+help.place1,help,"Sandarkan HP pada gelas atau buku, jangan dipegang.",Lean the phone against a glass or books; do not hold it.
+help.place2,help,"Duduk di kursi yang stabil, di tempat yang terang.",Sit on a steady chair in a bright place.
+help.place3,help,"Untuk latihan tangan: letakkan lengan bawah di meja, tangan terlihat di layar.",For hand exercises: rest your forearm on the table with your hand on screen.
+help.place4,help,Untuk latihan lengan: mundur sampai kepala hingga pinggang terlihat.,For arm exercises: move back until you are visible from head to waist.
+help.permTitle,help,Kamera atau mikrofon tidak bisa dibuka,Camera or microphone will not open
+help.otherBrowsers,help,Petunjuk untuk browser lain,Instructions for other browsers
+help.voiceTitle,help,Perintah suara,Voice commands
+help.voiceBody,help,"Aktifkan di Pengaturan. Saat latihan, ucapkan:","Turn them on in Settings. During exercises, say:"
+help.voiceStart,help,“Mulai” untuk mulai saat posisi sudah pas,“Start” to begin once you are in position
+help.voiceStop,help,“Berhenti” untuk selesai,“Stop” to finish
+help.voiceRepeat,help,“Ulangi” untuk mendengar instruksi lagi,“Repeat” to hear the instruction again
+help.voiceHelp,help,“Bantuan” untuk petunjuk singkat,“Help” for a short tip
+help.offlineTitle,help,Tanpa internet,Without internet
+help.offlineBody,help,"Setelah dibuka sekali, latihan tetap bisa dipakai tanpa internet. Hasil dikirim otomatis saat tersambung lagi.","After opening once, exercises work without internet. Results are sent automatically when you are connected again."
+help.aboutTitle,help,Tentang REGAIN,About REGAIN
+help.privacy,help,"Video diproses di perangkat Anda dan tidak pernah dikirim. Hanya angka hasil latihan yang dikirim, jika Anda izinkan.","Video is processed on your device and never sent. Only practice numbers are sent, if you allow it."
+sos.title,sos,Darurat,Emergency
+sos.lead,sos,"Jika muncul tanda stroke mendadak, segera telepon 119. Setiap menit berharga.","If sudden stroke signs appear, call 119 immediately. Every minute counts."
+sos.call,sos,Telepon 119,Call 119
+sos.whenTitle,sos,Kapan harus menelepon?,When to call?
+sos.when,sos,"Jika ada SATU saja tanda di bawah ini yang muncul tiba-tiba, jangan menunggu.","If even ONE sign below appears suddenly, do not wait."
+sos.checklist,sos,Periksa tanda BE-FAST,Check the BE-FAST signs
+sos.checklistHint,sos,Ketuk tanda yang terlihat sekarang. Ini membantu saat menjelaskan ke petugas.,Tap the signs you see now. This helps when you talk to the operator.
+sos.balance.letter,sos,B,B
+sos.balance,sos,"Keseimbangan: tiba-tiba pusing, sempoyongan, sulit berjalan","Balance: sudden dizziness, unsteady, trouble walking"
+sos.eyes.letter,sos,E,E
+sos.eyes,sos,"Mata: tiba-tiba penglihatan kabur, ganda, atau hilang","Eyes: sudden blurred, double or lost vision"
+sos.face.letter,sos,F,F
+sos.face,sos,Wajah: wajah mencong saat tersenyum,Face: one side droops when smiling
+sos.arm.letter,sos,A,A
+sos.arm,sos,Lengan: satu lengan lemah atau turun saat diangkat,Arm: one arm weak or drifts down when raised
+sos.speech.letter,sos,S,S
+sos.speech,sos,"Bicara: pelo, sulit bicara, atau sulit mengerti","Speech: slurred, hard to speak or understand"
+sos.positiveTitle,sos,Segera telepon 119,Call 119 now
+sos.positive,sos,Tanda stroke terlihat. Telepon 119 sekarang dan catat jam gejala mulai.,Stroke signs are present. Call 119 now and note when the symptoms started.
+sos.timeTitle,sos,T · Waktu,T · Time
+sos.timeBody,sos,Catat jam gejala mulai. Dokter membutuhkannya untuk memilih pengobatan.,Note the time the symptoms started. Doctors need it to choose treatment.
+sos.onsetNow,sos,Catat waktu sekarang,Record the time now
+sos.onsetUpdate,sos,Perbarui waktu,Update the time
+sos.onsetAt,sos,"Gejala dicatat mulai pukul {time}, {date}.","Symptoms recorded as starting at {time}, {date}."
+sos.readAloud,sos,Bacakan,Read aloud
+sos.spoken,sos,"Jika ada tanda stroke mendadak, segera telepon satu satu sembilan.","If sudden stroke signs appear, call one one nine immediately."
+sos.notify,sos,Kabari keluarga dan terapis,Notify family and therapist
+sos.notified,sos,Keluarga dan terapis sudah diberi tanda bahaya.,Family and therapist have been alerted.
+sos.noConsent,sos,Keluarga belum bisa diberi tahu otomatis karena izin simpan data belum aktif. Telepon mereka langsung.,Family cannot be alerted automatically because data storage is not allowed. Call them directly.
+gallery.title,gallery,Galeri komponen,Component gallery
+gallery.lead,gallery,Semua komponen tampilan dalam tema dan ukuran huruf yang dipilih.,Every interface component in the chosen theme and text size.
+gallery.controls,gallery,Tema dan ukuran,Theme and size
+ex.sideHint,ex,Pilih tangan yang sedang dilatih. Kami tidak menebak dari kamera.,Choose the hand you are training. We do not guess it from the camera.
+ex.playGame,ex,Main game tangan,Play a hand game
+ex.thumbNext,ex,Bagus! Sekarang ke {finger}.,Well done! Now the {finger}.
+ex.thumbTarget,ex,Sentuh {finger},Touch the {finger}
+finger.thumb,finger,ibu jari,thumb
+finger.index,finger,telunjuk,index finger
+finger.middle,finger,jari tengah,middle finger
+finger.ring,finger,jari manis,ring finger
+finger.pinky,finger,kelingking,little finger
+ref.title,ref,Rekam tangan yang sehat,Record your healthy hand
+ref.why,ref,Tangan {side} Anda menunjukkan seberapa lebar tangan bisa membuka. Kami membandingkan tiap jari dengan itu. Butuh sekitar 15 detik.,Your {side} hand shows how wide a hand can open. We compare each finger with it. It takes about 15 seconds.
+ref.have,ref,Tangan {side} sudah direkam ({date}).,Your {side} hand was recorded ({date}).
+ref.record,ref,Rekam tangan sehat,Record the healthy hand
+ref.redo,ref,Rekam ulang,Record again
+ref.instruction,ref,Tunjukkan tangan {side} ke kamera dan buka jari selebar mungkin. Tahan.,Show your {side} hand to the camera and open your fingers as wide as you can. Hold.
+ref.take,ref,Rekaman {n} dari {total},Take {n} of {total}
+ref.done,ref,Tangan sehat sudah direkam. Sekarang tangan yang dilatih.,Healthy hand recorded. Now the hand you are training.
+ref.failed,ref,Tangan sehat belum terlihat jelas. Kita lanjut tanpa perbandingan; bisa dicoba lagi nanti.,The healthy hand was not clear. We continue without the comparison; you can try again later.
+ref.live,ref,Seberapa jauh tiap jari terbuka,How far each finger opens
+sum.title,sum,Hasil latihan,Results
+sum.match,sum,Rata-rata {pct} dibanding tangan sehat,On average {pct} of your healthy hand
+sum.reps,sum,gerakan lengkap,complete movements
+sum.partials.one,sum,{count} hampir,{count} almost there
+sum.partials.other,sum,{count} hampir,{count} almost there
+sum.movement,sum,gerakan,movement
+sum.smooth.smooth,sum,Mulus,Smooth
+sum.smooth.ok,sum,Cukup mulus,Fairly smooth
+sum.smooth.jerky,sum,Masih tersendat,Still jerky
+sum.steadiness,sum,ketenangan tangan,steadiness
+sum.steady.steady,sum,Tenang,Steady
+sum.steady.some,sum,Sedikit gemetar,A little shaky
+sum.steady.shaky,sum,Banyak gemetar,Quite shaky
+sum.hold,sum,lama menahan,hold time
+sum.seconds,sum,{s} detik,{s} s
+sum.tapRate,sum,kecepatan ketukan,tapping speed
+sum.perSecond,sum,{n} per detik,{n} per second
+sum.note,sum,Bandingkan dengan diri Anda sendiri dari hari ke hari. Terapis Anda melihat angka lengkapnya.,Compare with yourself from day to day. Your therapist sees the full numbers.
+home.games,home,Permainan tangan,Hand games
+home.gamesBody,home,Latihan yang terasa seperti bermain: buat bunga mekar atau tangkap kupu-kupu.,Practice that feels like play: make a flower bloom or catch a butterfly.
+home.playGames,home,Main,Play
+game.title,game,Permainan tangan,Hand games
+game.lead,game,Pelan-pelan saja. Game menyesuaikan diri dengan kemampuan Anda.,Take it slowly. The game adjusts to what you can do.
+game.choose,game,Pilih permainan,Choose a game
+game.bloom,game,Bunga Mekar,Blooming Flower
+game.bloom.desc,game,"Buka tangan untuk membuat bunga mekar, lalu tahan.","Open your hand to make the flower bloom, then hold."
+game.catch,game,Tangkap Kupu-kupu,Catch the Butterfly
+game.catch.desc,game,"Raih kupu-kupu, cubit untuk menangkap, bawa ke bunga, lalu lepaskan.","Reach the butterfly, pinch to catch it, carry it to the flower, then let go."
+game.startLevel,game,Mulai dari level,Start at level
+game.levelHint,game,Level naik atau turun sendiri sesuai hasil Anda.,The level goes up or down by itself based on how you do.
+game.level1,game,1 · Mudah,1 · Easy
+game.level2,game,2 · Sedang,2 · Medium
+game.level3,game,3 · Menantang,3 · Challenging
+game.start,game,Mulai bermain,Start playing
+game.finish,game,Selesai bermain,Finish
+game.bloom.calibrate,game,"Buka dan tutup tangan beberapa kali, supaya bunga tahu ukuran tangan Anda.",Open and close your hand a few times so the flower knows your hand.
+game.bloom.go,game,Buka tangan pelan-pelan dan buat bunganya mekar.,Slowly open your hand and make the flower bloom.
+game.bloom.open,game,Buka tangan dan tahan…,Open your hand and hold…
+game.bloom.close,game,Mekar! Kepalkan lagi untuk bunga berikutnya.,It bloomed! Make a fist for the next flower.
+game.bloom.yes,game,Bunga mekar! Sudah {count}.,It bloomed! That's {count}.
+game.bloom.count,game,bunga mekar,flowers bloomed
+game.catch.go,game,"Arahkan jari ke kupu-kupu, lalu cubit untuk menangkap.","Move your fingers to the butterfly, then pinch to catch it."
+game.catch.reach,game,"Raih kupu-kupu, lalu cubit.","Reach the butterfly, then pinch."
+game.catch.carry,game,"Bawa ke bunga, lalu buka jari.","Carry it to the flower, then open your fingers."
+game.catch.caught,game,Tertangkap!,Caught!
+game.catch.yes,game,Kupu-kupu hinggap di bunga! Sudah {count}.,The butterfly is on the flower! That's {count}.
+game.catch.dropped,game,"Terlepas. Tidak apa-apa, coba lagi.","It flew off. That's fine, try again."
+game.catch.count,game,kupu-kupu ditangkap,butterflies caught
+game.levelUp,game,Hebat! Naik ke level {level}.,Great! Up to level {level}.
+game.levelDown,game,Kita buat sedikit lebih mudah: level {level}.,Let's make it a little easier: level {level}.
+game.doneTitle,game,Permainan selesai,Game finished
+game.doneLead,game,Anda berhasil {count} kali. Bagus sekali!,You did it {count} times. Wonderful!
+game.doneLeadNone,game,Terima kasih sudah mencoba. Setiap gerakan melatih tangan Anda.,Thank you for trying. Every movement trains your hand.
+game.doneSpoken,game,Selesai. {count} kali berhasil.,Finished. {count} successes.
+game.level,game,level,level
+game.again,game,Main lagi,Play again
+session.title,session,Detail latihan,Session detail
+session.counts,session,"{reps} lengkap, {partial} hampir","{reps} complete, {partial} almost"
+session.match,session,kecocokan dengan tangan sehat {pct},match with healthy hand {pct}
+session.tapRate,session,"ketukan {rate}/detik, variasi {cv}","taps {rate}/s, variation {cv}"
+session.level,session,level {from} → {to},level {from} → {to}
+session.repsTable,session,Tabel per gerakan,Per-movement table
+session.col.outcome,session,Hasil,Outcome
+session.col.hold,session,Tahan,Hold
+session.col.tremor,session,Tremor,Tremor
+session.col.match,session,Kecocokan / jari,Match / finger
+session.col.score,session,Skor personal,Personal score
+session.col.label,session,Label terapis,Therapist label
+session.outcome.rep,session,lengkap,complete
+session.outcome.partial,session,hampir,almost
+session.outcome.aborted,session,terputus,interrupted
+session.labelFor,session,Label gerakan {n},Label for movement {n}
+session.replay,session,"Rekaman gerakan tangan (titik-titik tangan, bukan video)","Hand movement replay (hand landmarks, not video)"
+session.play,session,Putar,Play
+session.pause,session,Jeda,Pause
+session.position,session,Posisi rekaman,Replay position
+session.note,session,"Angka adalah indikator latihan untuk terapis, bukan diagnosis. LDLJ: makin mendekati 0 makin mulus.","Numbers are practice indicators for the therapist, not a diagnosis. LDLJ: closer to 0 is smoother."
+label.complete,label,Lengkap,Complete
+label.incomplete,label,Belum lengkap,Incomplete
+label.compensation,label,Kompensasi,Compensation
+prog.title,prog,Program latihan (resep terapis),Exercise programme (therapist prescription)
+prog.version,prog,Versi aktif: {version},Active version: {version}
+prog.none,prog,Belum ada program; pasien memakai latihan awal.,No programme yet; the patient uses starter exercises.
+prog.sets,prog,Set,Sets
+prog.reps,prog,Gerakan,Reps
+prog.level,prog,Level,Level
+prog.days,prog,Hari/minggu,Days/week
+prog.remove,prog,Hapus,Remove
+prog.add,prog,Tambah latihan,Add an exercise
+prog.choose,prog,Pilih latihan…,Choose an exercise…
+prog.notes,prog,Catatan untuk pasien,Notes for the patient
+prog.save,prog,Simpan sebagai versi baru,Save as a new version
+prog.saved,prog,Tersimpan sebagai versi {version}.,Saved as version {version}.
+ex.chooseHand,ex,Latihan tangan,Hand exercises
+ex.chooseArm,ex,Latihan lengan dan aktivitas,Arm and activity exercises
+ex.framingChoice,ex,Posisi kamera,Camera position
+ex.framingClose,ex,Tangan di meja (dekat),Hand on the table (close)
+ex.framingBody,ex,Badan terlihat (duduk),Upper body visible (seated)
+ex.sideViewTitle,ex,Kamera dari samping lebih baik,A side view works best
+ex.sideView,ex,"Gerakan ini sebagian ke depan. Dari depan, kamera tidak bisa mengukur seberapa jauh ke depan; hitungan tetap jalan, tapi letakkan kamera di samping untuk hasil terbaik.","Part of this movement goes forward. From the front the camera cannot measure how far forward; counting still works, but place the camera to your side for the best results."
+ex.caregiverTitle,ex,Latihan berdiri: perlu pendamping,Standing exercise: a helper is needed
+ex.caregiverConfirm,ex,Ada pendamping di samping saya,A helper is next to me
+ex.caregiverDesc,ex,"Latihan ini hanya boleh dilakukan dengan pendamping yang siap menjaga, dan kursi kokoh tanpa roda.","Only do this with a helper ready to steady you, on a sturdy chair without wheels."
+ex.optionsTitle,ex,Pilihan latihan,Exercise options
+ex.postureCues,ex,Pengingat postur (uji coba),Posture reminders (trial)
+ex.postureCuesDesc,ex,"REGAIN mengingatkan bila badan condong atau bahu terangkat. Dari kamera depan ini belum selalu tepat, jadi bisa salah; nyalakan bila terapis menyarankan.",REGAIN reminds you if you lean or lift your shoulder. From a front camera this is not always right; turn it on if your therapist suggests it.
+ex.amplify,ex,Bantu gerakan kecil terlihat lebih besar,Make small movements look bigger
+ex.amplifyHint,ex,"Untuk lengan yang masih sangat lemah. Ini alat bantu latihan, bukan pengukuran; tercatat di hasil.","For a very weak arm. This is a training aid, not a measurement; it is noted in the results."
+ex.amplifyOff,ex,Tidak,Off
+ex.amplifyBadge,ex,Dibantu {x}×,Boosted {x}×
+comp.lean,comp,Coba punggung tetap bersandar ke kursi.,Try to keep your back against the chair.
+comp.hiking,comp,Turunkan bahu dan buat rileks.,Drop your shoulder and relax it.
+comp.rotation,comp,Coba badan tetap menghadap ke depan.,Try to keep your body facing forward.
+armRef.title,armRef,Rekam lengan yang sehat,Record your healthy arm
+armRef.why,armRef,Gerakkan lengan {side} dulu beberapa kali agar kami bisa membandingkan kedua sisi (simetri).,Move your {side} arm a few times first so we can compare both sides (symmetry).
+armRef.have,armRef,Lengan {side} sudah direkam untuk perbandingan.,Your {side} arm is recorded for comparison.
+armRef.record,armRef,Rekam lengan sehat,Record the healthy arm
+armRef.instruction,armRef,"Gerakkan lengan {side} dengan gerakan yang sama, beberapa kali, senyaman mungkin.","Do the same movement with your {side} arm a few times, as comfortably as you can."
+armRef.done,armRef,Lengan sehat sudah direkam. Sekarang lengan yang dilatih.,Healthy arm recorded. Now the arm you are training.
+sum.symmetry,sum,dibanding lengan sehat,of your healthy arm
+sum.symmetryHint,sum,jangkauan gerak,range of movement
+game.chooseHand,game,Permainan tangan,Hand games
+game.chooseArm,game,Permainan lengan,Arm games
+game.pop,game,Pecahkan Gelembung,Pop the Bubbles
+game.pop.desc,game,Raih gelembung dengan tangan dan tahan sebentar untuk memecahkannya.,Reach a bubble with your hand and hold for a moment to pop it.
+game.pop.go,game,Raih gelembung dengan tangan Anda.,Reach the bubble with your hand.
+game.pop.reach,game,"Raih gelembung, tahan sebentar.","Reach the bubble, hold a moment."
+game.pop.yes,game,Pecah! Sudah {count}.,Pop! That's {count}.
+game.pop.count,game,gelembung pecah,bubbles popped
+game.balloon,game,Naikkan Balon,Raise the Balloon
+game.balloon.desc,game,"Angkat lengan ke samping untuk menaikkan balon sampai garis, lalu tahan.","Raise your arm to the side to lift the balloon to the line, then hold."
+game.balloon.calibrate,game,"Angkat dan turunkan lengan ke samping beberapa kali, supaya balon tahu jangkauan Anda.",Raise and lower your arm to the side a few times so the balloon knows your range.
+game.balloon.go,game,Angkat lengan pelan-pelan untuk menaikkan balon.,Slowly raise your arm to lift the balloon.
+game.balloon.raise,game,"Angkat lengan sampai balon menyentuh garis, tahan…","Raise your arm until the balloon reaches the line, hold…"
+game.balloon.lower,game,Berhasil! Turunkan lengan untuk balon berikutnya.,Done! Lower your arm for the next balloon.
+game.balloon.yes,game,Balon naik! Sudah {count}.,Balloon up! That's {count}.
+game.balloon.count,game,balon dinaikkan,balloons raised
+prog.amplify,prog,Bantu gerakan,Movement boost
+prog.postureCues,prog,Pengingat postur,Posture reminders
+prog.postureCuesDesc,prog,Nyalakan hanya bila pengingat terbukti tepat untuk pasien ini (presisi terbatas dari kamera depan).,Turn on only if the reminders prove right for this patient (limited precision from a front camera).
+home.play,home,Main,Play
+ex.exemplar,ex,Contoh gerakan,Example movement
+ex.exemplarCaption,ex,Contoh dari relawan (dataset video latihan). Lakukan sesuai kemampuan Anda.,Example by a volunteer (exercise video dataset). Do it as far as you comfortably can.
+quality.lost_person,quality,"Kami kehilangan Anda di kamera. Tetap di tengah layar, ya.",We lost you on camera. Please stay in the middle of the screen.
+home.face,home,Wajah,Face
+home.faceBody,home,"Cek wajah singkat dibanding wajah Anda sendiri, dan latihan otot wajah dengan cermin.","A quick face check compared with your own face, and facial exercises with a mirror."
+home.faceOpen,home,Buka,Open
+face.title,face,Wajah,Face
+face.lead,face,Pilih cek wajah atau latihan wajah.,Choose a face check or face exercises.
+face.check.title,face,Cek wajah,Face check
+face.check.body,face,"Enam ekspresi singkat. Hasilnya dibandingkan dengan wajah Anda sendiri dari cek sebelumnya, bukan dengan orang lain.","Six short expressions. The result is compared with your own face from earlier checks, not with anyone else."
+face.check.privacy,face,Gambar wajah tidak disimpan dan tidak dikirim. Hanya angka ukuran yang disimpan.,Face images are not stored or sent. Only measurement numbers are kept.
+face.check.start,face,Mulai cek wajah,Start face check
+face.exercise.title,face,Latihan wajah,Face exercises
+face.exercise.body,face,Latih otot wajah dengan cermin. Meteran menunjukkan seberapa sisi yang lemah mengikuti sisi yang lebih kuat.,Train your face muscles with a mirror. A meter shows how well the weaker side keeps up with the stronger side.
+face.exercise.choose,face,Pilih latihan wajah,Choose a face exercise
+face.exercise.lead,face,Lihat layar seperti melihat cermin. Gerakkan pelan dan tahan sebentar.,Look at the screen like a mirror. Move slowly and hold for a moment.
+face.exercise.move,face,Gerakan,Movement
+face.exercise.weak,face,Sisi wajah yang lebih lemah,Weaker side of the face
+face.exercise.weakHint,face,Sisi yang lebih kuat menjadi target.,The stronger side sets the target.
+face.exercise.mirror,face,Tampilan dicerminkan seperti cermin; kiri dan kanan tetap dicatat sesuai wajah Anda.,The view is mirrored like a mirror; left and right are still recorded as on your face.
+face.urgentTitle,face,Wajah tiba-tiba mencong?,Sudden facial droop?
+face.urgent,face,Jangan menunggu cek ini. Telepon 119 sekarang.,Do not wait for this check. Call 119 now.
+face.step,face,Langkah {n} dari {total},Step {n} of {total}
+face.capturing,face,Merekam ekspresi,Recording the expression
+face.ex.neutral,face,"Wajah santai, lihat lurus ke kamera.",Relax your face and look straight at the camera.
+face.ex.brows,face,Angkat kedua alis setinggi mungkin.,Raise both eyebrows as high as you can.
+face.ex.eyes,face,Pejamkan mata rapat-rapat.,Close your eyes tightly.
+face.ex.smile,face,Tersenyum lebar sampai gigi terlihat.,"Smile widely, showing your teeth."
+face.ex.cheeks,face,Gembungkan pipi dan tahan.,Puff out your cheeks and hold.
+face.ex.pucker,face,Monyongkan bibir seperti mau bersiul.,Pucker your lips as if to whistle.
+face.quality.no_face,face,Wajah belum terlihat. Hadap ke kamera.,Your face is not visible yet. Face the camera.
+face.quality.multi_face,face,Ada lebih dari satu wajah. Pastikan hanya Anda di depan kamera.,There is more than one face. Make sure only you are in front of the camera.
+face.quality.face_out_of_frame,face,Sebagian wajah tertutup atau keluar layar. Mundur sedikit dan rapikan rambut/kerudung dari wajah.,Part of your face is covered or off screen. Move back a little and keep hair or headscarf off your face.
+face.quality.turn_head,face,Hadapkan wajah lurus ke kamera.,Turn your face straight to the camera.
+face.quality.tilt_head,face,"Tegakkan kepala, jangan dimiringkan.","Hold your head straight, not tilted."
+face.quality.too_dark,face,"Terlalu gelap. Cari tempat lebih terang, cahaya dari depan.","Too dark. Find a brighter place, with light from the front."
+face.quality.blurry,face,Gambar buram. Tahan HP agar diam atau bersihkan kamera.,The picture is blurry. Keep the phone still or wipe the camera.
+face.result.title,face,Hasil cek wajah,Face check result
+face.result.first,face,Data awal wajah Anda sudah tersimpan. Ulangi cek ini di hari lain agar bisa dibandingkan.,Your face has been recorded as a starting point. Repeat this check on another day so it can be compared.
+face.result.first.spoken,face,Data awal tersimpan.,Starting point recorded.
+face.result.similar,face,Wajah Anda mirip dengan cek sebelumnya.,Your face looks similar to your earlier checks.
+face.result.similar.spoken,face,Mirip dengan cek sebelumnya.,Similar to your earlier checks.
+face.result.different,face,Ada sedikit perbedaan dibanding biasanya.,There is a small difference from usual.
+face.result.different.spoken,face,Ada sedikit perbedaan dibanding biasanya.,There is a small difference from usual.
+face.result.differentBody,face,"Bisa karena cahaya, posisi, atau kelelahan. Jika perbedaannya baru muncul tiba-tiba, atau ada gejala lain, periksa tanda BE-FAST.","It can be due to light, position or tiredness. If it appeared suddenly, or with other symptoms, check the BE-FAST signs."
+face.result.much_different,face,Wajah Anda tampak sangat berbeda dari biasanya.,Your face looks very different from usual.
+face.result.much_different.spoken,face,"Wajah tampak sangat berbeda dari biasanya. Jika ini baru terjadi, telepon satu satu sembilan sekarang.","Your face looks very different from usual. If this is new, call one one nine now."
+face.result.urgentTitle,face,"Jika ini baru terjadi, telepon 119 sekarang","If this is new, call 119 now"
+face.result.urgentBody,face,Wajah yang tiba-tiba mencong bisa menjadi tanda stroke. Jangan menunggu. Catat jam gejala mulai.,A sudden facial droop can be a stroke sign. Do not wait. Note the time it started.
+face.result.befast,face,Buka panduan BE-FAST,Open the BE-FAST guide
+face.result.where,face,Bagian yang paling berubah,Where it changed most
+face.result.checks.one,face,Dibandingkan dengan {count} cek sebelumnya.,Compared with {count} earlier check.
+face.result.checks.other,face,Dibandingkan dengan {count} cek sebelumnya.,Compared with {count} earlier checks.
+face.result.disclaimer,face,Ini bukan diagnosis. Cek ini tidak bisa memastikan ada atau tidaknya stroke.,This is not a diagnosis. This check cannot tell whether there is or is not a stroke.
+face.region.mouth_v,face,Tinggi sudut mulut kiri dan kanan,Height of the left and right mouth corners
+face.region.eye,face,Bukaan mata kiri dan kanan,Opening of the left and right eyes
+face.region.brow,face,Tinggi alis kiri dan kanan,Height of the left and right eyebrows
+face.region.bs_frown,face,Gerak sudut mulut ke bawah,Downward pull of the mouth corners
+face.region.bs_cheek,face,Gerak pipi,Cheek movement
+face.calibrate,face,"Lakukan gerakan beberapa kali, supaya kami tahu jangkauan wajah Anda.",Do the movement a few times so we know your range.
+face.go,face,Sekarang ulangi pelan-pelan dan tahan sebentar.,Now repeat slowly and hold for a moment.
+face.goodRep,face,Bagus.,Good.
+face.symmetry,face,Kesamaan kiri–kanan,Left–right evenness
+face.symmetryHint,face,sisi lemah dibanding sisi kuat,weaker side compared with the stronger side
+face.move.face_smile,face,Tersenyum,Smile
+face.move.face_smile.desc,face,"Tersenyum lebar, tahan, lalu santai.","Smile widely, hold, then relax."
+face.move.face_smile.cue,face,"Tersenyum lebar, usahakan kedua sisi sama tinggi.","Smile widely, try to lift both sides evenly."
+face.move.face_eyebrows,face,Mengangkat alis,Raising the eyebrows
+face.move.face_eyebrows.desc,face,"Angkat kedua alis, tahan, lalu turunkan.","Raise both eyebrows, hold, then lower."
+face.move.face_eyebrows.cue,face,Angkat alis setinggi mungkin.,Raise your eyebrows as high as you can.
+face.move.face_close_eyes,face,Memejamkan mata rapat,Closing the eyes tightly
+face.move.face_close_eyes.desc,face,"Pejamkan mata rapat-rapat, tahan, lalu buka.","Close your eyes tightly, hold, then open."
+face.move.face_close_eyes.cue,face,"Pejamkan rapat, lalu buka perlahan.","Close tightly, then open slowly."
+face.move.face_puff_cheeks,face,Menggembungkan pipi,Puffing the cheeks
+face.move.face_puff_cheeks.desc,face,"Gembungkan pipi, tahan udara, lalu lepas.","Puff your cheeks, hold the air, then let go."
+face.move.face_puff_cheeks.cue,face,"Tahan udaranya, jangan bocor.","Hold the air in, don't let it escape."
+face.move.face_lips_side,face,Bibir ke samping,Lips to the side
+face.move.face_lips_side.desc,face,"Geser bibir ke arah sisi yang lemah, tahan, lalu kembali.","Move your lips toward the weaker side, hold, then come back."
+face.move.face_lips_side.cue,face,Geser bibir ke samping dan tahan.,Move your lips to the side and hold.
+alerts.face_change,alerts,"Cek wajah menunjukkan perubahan besar dibanding biasanya. Jika baru terjadi, telepon 119.","The face check showed a large change from usual. If this is new, call 119."
+home.speech,home,Bicara,Speech
+home.speechBody,home,"Latihan suara dan kata: ""aaa"", ""pa-ta-ka"", membaca, kalimat bermakna, dan menyebut gambar.","Voice and word practice: ""aaa"", ""pa-ta-ka"", reading, meaningful phrases and naming pictures."
+home.speechOpen,home,Buka,Open
+speech.title,speech,Latihan bicara,Speech practice
+speech.lead,speech,"Bicara dengan suara biasa, di tempat yang tenang. Tidak ada jawaban yang salah: setiap percobaan melatih otot bicara.","Speak in your normal voice, somewhere quiet. There are no wrong answers: every try trains your speech muscles."
+speech.startSession,speech,Mulai sesi bicara,Start a speech session
+speech.sessionTitle,speech,Sesi lengkap (sekitar 5 menit),Full session (about 5 minutes)
+speech.sessionBody,speech,"""aaa"" panjang, ""pa-ta-ka"", membaca kalimat, kalimat bermakna, menyebut gambar, dan bernyanyi kalimat.","Long ""aaa"", ""pa-ta-ka"", reading sentences, meaningful phrases, naming pictures and singing a phrase."
+speech.privacy,speech,Rekaman suara tetap di perangkat ini dan tidak dikirim. Pengenalan kata juga berjalan di perangkat. Yang disimpan hanya angka hasil latihan.,Voice recordings stay on this device and are not sent. Word recognition also runs on the device. Only practice numbers are kept.
+speech.oneTask,speech,Atau latih satu bagian saja,Or practise one part
+speech.notDiagnosis,speech,"Angka ini untuk melihat kemajuan Anda sendiri, bukan diagnosis. Jika bicara tiba-tiba pelo atau sulit, telepon 119.","These numbers show your own progress; they are not a diagnosis. If speech suddenly becomes slurred or hard, call 119."
+speech.task.speech_vowel,speech,"""aaa"" panjang","Long ""aaa"""
+speech.task.speech_pataka,speech,"""pa-ta-ka""","""pa-ta-ka"""
+speech.task.speech_read,speech,Membaca kalimat,Reading aloud
+speech.task.speech_phrase,speech,Kalimat bermakna,Meaningful phrase
+speech.task.speech_naming,speech,Menyebut nama gambar,Naming pictures
+speech.task.speech_melody,speech,Bernyanyi kalimat,Sing the phrase
+speech.task.speech_free,speech,Bercerita singkat,Tell us about today
+speech.instr.speech_vowel,speech,"Tarik napas, tekan Rekam, lalu ucapkan ""aaa"" selama mungkin dengan suara yang nyaman.","Take a breath, press Record, then say ""aaa"" for as long as you comfortably can."
+speech.instr.speech_pataka,speech,"Tekan Rekam, lalu ucapkan ""pa-ta-ka"" berulang-ulang, secepat dan sejelas mungkin, selama beberapa detik.","Press Record, then repeat ""pa-ta-ka"" as fast and clearly as you can for a few seconds."
+speech.instr.speech_read,speech,"Tekan Rekam, lalu bacalah kalimat ini dengan jelas.","Press Record, then read this sentence clearly."
+speech.instr.speech_phrase,speech,"Tekan Rekam, lalu ucapkan kalimat ini. Dengarkan contohnya dulu jika perlu.","Press Record, then say this phrase. Listen to the example first if you like."
+speech.instr.speech_naming,speech,"Tekan Rekam, lalu sebutkan nama benda di gambar.","Press Record, then say the name of the thing in the picture."
+speech.instr.speech_melody,speech,"Ucapkan setiap suku kata pada ketukannya: kotak tinggi dengan nada tinggi, kotak rendah dengan nada rendah. Kotak yang menyala menunjukkan ketukan.","Say each syllable on its beat: high boxes with a high note, low boxes with a low note. The lit box shows the beat."
+speech.instr.speech_free,speech,"Tekan Rekam, lalu ceritakan satu kalimat tentang hari ini.","Press Record, then say one sentence about your day."
+speech.free.prompt,speech,Apa yang Anda lakukan hari ini?,What did you do today?
+speech.free.heard,speech,Yang terdengar,What we heard
+speech.free.private,speech,"Hanya ditampilkan di sini, tidak disimpan.","Shown here only, not stored."
+speech.step,speech,Bagian {n} dari {total},Part {n} of {total}
+speech.record,speech,Rekam,Record
+speech.stop,speech,Selesai bicara,Done speaking
+speech.quit,speech,Keluar,Leave
+speech.next,speech,Lanjut,Next
+speech.finish,speech,Selesai,Finish
+speech.listen,speech,Dengarkan contoh,Listen to an example
+speech.vowel.example,speech,aaaaaaaaaa,aaaaaaaaaa
+speech.pataka.example,speech,"pa ta ka, pa ta ka, pa ta ka","pa ta ka, pa ta ka, pa ta ka"
+speech.asrLoading,speech,Menyiapkan pengenal kata di perangkat Anda (sekali saja): {pct}%,Preparing word recognition on your device (once only): {pct}%
+speech.asrFailed,speech,"Pengenal kata belum bisa dimuat. Latihan tetap bisa: kami mengukur suara Anda, tetapi belum bisa memeriksa kata-katanya.",Word recognition could not load. You can still practise: we measure your voice but cannot check the words yet.
+speech.micProblem,speech,Mikrofon bermasalah,Microphone problem
+speech.recording,speech,Merekam,Recording
+speech.level,speech,Kekerasan suara,Voice level
+speech.levelQuiet,speech,pelan,quiet
+speech.levelGood,speech,pas,good
+speech.levelLoud,speech,keras,loud
+speech.autoStop,speech,Rekaman berhenti sendiri saat Anda selesai.,Recording stops by itself when you finish.
+speech.analysing,speech,Menganalisis suara…,Analysing your voice…
+speech.analysisFailed,speech,Rekaman belum bisa dianalisis. Silakan ulangi.,The recording could not be analysed. Please try again.
+speech.resultTitle,speech,Hasil,Result
+speech.noSpeech,speech,Kami belum mendengar suara. Dekatkan perangkat ke mulut dan bicara sedikit lebih keras.,We did not hear your voice. Hold the device closer and speak a little louder.
+speech.noisy,speech,Ruangan agak bising. Hasil lebih akurat di tempat yang tenang.,The room is a bit noisy. Results are more accurate somewhere quiet.
+speech.clipped,speech,Suara terlalu keras atau terlalu dekat. Jauhkan perangkat sedikit.,Too loud or too close. Hold the device a little further away.
+speech.playMine,speech,Dengar rekaman saya,Play my recording
+speech.playModel,speech,Dengar contoh,Play the example
+speech.retry,speech,Ulangi,Try again
+speech.retryNoPenalty,speech,Mengulang tidak mengurangi nilai: yang disimpan adalah percobaan terakhir.,Trying again costs nothing: your last try is the one kept.
+speech.best,speech,Terbaik Anda: {v},Your best: {v}
+speech.unit.seconds,speech,{n} detik,{n} s
+speech.unit.perSecond,speech,{n} per detik,{n} per second
+speech.unit.sylPerSecond,speech,{n} suku kata/detik,{n} syllables/s
+speech.vowel.mpt,speech,Lama suara,How long you held it
+speech.vowel.steady,speech,Kestabilan nada,Pitch steadiness
+speech.steady.very,speech,sangat stabil,very steady
+speech.steady.ok,speech,cukup stabil,fairly steady
+speech.steady.wobbly,speech,berubah-ubah,changing
+speech.pataka.syllables,speech,Suku kata,Syllables
+speech.pataka.rate,speech,Kecepatan,Speed
+speech.pataka.rhythm,speech,Irama,Rhythm
+speech.read.clear,speech,Kata yang terdengar jelas: {n} dari {total},Words heard clearly: {n} of {total}
+speech.read.clearCount,speech,{n} dari {total} kata jelas,{n} of {total} words clear
+speech.acousticOnly,speech,Suara Anda sudah direkam dan diukur. Pemeriksaan kata belum tersedia.,Your voice was recorded and measured. Word checking is not available yet.
+speech.rate,speech,Kecepatan bicara,Speaking rate
+speech.pauses,speech,Waktu jeda,Time in pauses
+speech.clearWord,speech,jelas,clear
+speech.unclearWord,speech,kurang jelas,not clear yet
+speech.phrase.score,speech,Kejelasan kalimat: {pct},Phrase clarity: {pct}
+speech.phrase.practise,speech,Coba latih lagi kata: {words},Practise these words again: {words}
+speech.phrase.allClear,speech,Semua kata terdengar jelas. Bagus!,Every word was clear. Well done!
+speech.naming.pictureLabel,speech,Gambar untuk disebutkan namanya,Picture to name
+speech.naming.correct,speech,"Ya, ""{word}"". Bagus!","Yes, ""{word}"". Well done!"
+speech.naming.hint,speech,"Belum terdengar. Namanya ""{word}"". Coba ucapkan sekali lagi.","We didn't catch it. It is ""{word}"". Try saying it once more."
+speech.naming.answerIs,speech,"Namanya ""{word}"".","It is ""{word}""."
+speech.naming.yes,speech,disebut,named
+speech.naming.notYet,speech,belum,not yet
+speech.melody.label,speech,Pola nada: tinggi dan rendah,Note pattern: high and low
+speech.melody.high,speech,nada tinggi,high note
+speech.melody.low,speech,nada rendah,low note
+speech.melody.result,speech,Nada sesuai: {pct} · Tepat ketukan: {beat},Notes matched: {pct} · On the beat: {beat}
+speech.melody.matched,speech,sesuai,matched
+speech.melody.notMatched,speech,belum sesuai,not matched yet
+speech.recorded,speech,direkam,recorded
+speech.doneTitle,speech,Sesi bicara selesai,Speech session finished
+speech.doneLead.one,speech,Anda menyelesaikan {count} latihan. Terima kasih!,You completed {count} exercise. Thank you!
+speech.doneLead.other,speech,Anda menyelesaikan {count} latihan. Terima kasih!,You completed {count} exercises. Thank you!
+speech.again,speech,Sesi lagi,Another session
+home.cog,home,Latihan otak,Brain practice
+home.cogBody,home,"Permainan singkat untuk ingatan dan perhatian: mengingat pola, mencari gambar, dan urutan kegiatan sehari-hari.","Short games for memory and attention: remembering patterns, finding pictures and putting daily tasks in order."
+home.cogOpen,home,Buka,Open
+cog.title,cog,Latihan otak,Brain practice
+cog.lead,cog,Permainan singkat dengan tombol besar. Tidak ada batas waktu: kerjakan dengan tenang.,Short games with big buttons. There is no time limit: take it calmly.
+cog.startSession,cog,Mulai latihan otak,Start brain practice
+cog.sessionTitle,cog,Sesi lengkap (sekitar 8 menit),Full session (about 8 minutes)
+cog.sessionBody,cog,"Mengingat pola, mencari gambar, mengingat urutan, dan urutan kegiatan sehari-hari. Tingkat kesulitan menyesuaikan sendiri.","Pattern memory, finding pictures, remembering an order, and daily task order. The difficulty adjusts by itself."
+cog.oneGame,cog,Atau pilih satu permainan,Or choose one game
+cog.harder,cog,lebih sulit,harder
+cog.pointer.title,cog,Pilih dengan tangan,Choose with your hand
+cog.pointer.toggle,cog,Tunjuk dengan jari di depan kamera,Point with a finger in front of the camera
+cog.pointer.body,cog,Arahkan jari telunjuk ke pilihan dan tahan sebentar. Sekaligus melatih lengan. Gambar kamera tetap di perangkat ini.,Point your index finger at a choice and hold it there for a moment. It also exercises your arm. Camera images stay on this device.
+cog.pointer.seen,cog,Tangan terlihat,Hand seen
+cog.pointer.show,cog,Angkat tangan ke depan kamera,Raise your hand in front of the camera
+cog.pointer.fallback,cog,Anda tetap bisa menyentuh layar.,You can still touch the screen.
+cog.notDiagnosis,cog,"Ini latihan, bukan tes kesehatan. Hasilnya tidak menentukan diagnosis.","This is practice, not a health test. The results are not a diagnosis."
+cog.doneTitle,cog,Latihan otak selesai,Brain practice finished
+cog.doneLead,cog,"Terima kasih! Otak juga perlu berlatih, sama seperti otot.","Thank you! The brain needs practice too, just like muscles."
+cog.again,cog,Kembali ke menu,Back to the menu
+cog.levelNow,cog,Tingkat {level},Level {level}
+cog.side.title,cog,Catatan untuk Anda dan terapis,A note for you and your therapist
+cog.side.left,cog,"Gambar di sisi kiri lebih sering terlewat. Coba mulai mencari dari garis berwarna di kiri, lalu lihat pelan-pelan ke kanan.","Pictures on the left side were missed more often. Try starting from the coloured line on the left, then look slowly to the right."
+cog.side.right,cog,"Gambar di sisi kanan lebih sering terlewat. Coba mulai mencari dari garis berwarna di kanan, lalu lihat pelan-pelan ke kiri.","Pictures on the right side were missed more often. Try starting from the coloured line on the right, then look slowly to the left."
+cog.saved,cog,Hasil tersimpan dan akan dikirim ke terapis.,Results saved and will be sent to your therapist.
+cog.savedLocal,cog,Hasil tersimpan di perangkat ini.,Results saved on this device.
+cog.step,cog,Permainan {n} dari {total},Game {n} of {total}
+cog.round,cog,Ronde {n} dari {total},Round {n} of {total}
+cog.level,cog,Tingkat {level},Level {level}
+cog.listen,cog,Dengarkan,Listen
+cog.stop,cog,Berhenti,Stop
+cog.go,cog,Mulai,Start
+cog.fb.pass,cog,Bagus sekali!,Very good!
+cog.fb.fail,cog,Tidak apa-apa. Kita coba lagi.,That's all right. Let's try again.
+cog.fb.up,cog,Naik ke tingkat {level}.,Up to level {level}.
+cog.fb.down,cog,Kita kembali ke tingkat {level} dulu.,Back to level {level} for now.
+cog.anchor,cog,Mulai dari sini,Start here
+cog.cell,cog,Kotak {n},Square {n}
+cog.finished,cog,Sudah,Done
+cog.left.one,cog,{count} lagi,{count} more
+cog.left.other,cog,{count} lagi,{count} more
+cog.noMore,cog,Saya tidak menemukan lagi,I can't find any more
+cog.yourOrder,cog,Urutan Anda,Your order
+cog.undo,cog,Hapus yang terakhir,Remove the last one
+cog.trial,cog,{n} dari {total},{n} of {total}
+cog.cog_pattern_memory.title,cog,Mengingat pola,Pattern memory
+cog.cog_pattern_memory.how,cog,"Perhatikan kotak yang menyala. Setelah padam, sentuh kotak-kotak itu.","Watch the squares that light up. When they go dark, touch those squares."
+cog.cog_pattern_memory.watch,cog,Perhatikan kotak yang menyala…,Watch the lit squares…
+cog.cog_pattern_memory.now,cog,Sekarang sentuh kotak yang tadi menyala.,Now touch the squares that were lit.
+cog.cog_visual_search.title,cog,Mencari gambar,Finding pictures
+cog.cog_visual_search.how,cog,"Temukan dan sentuh semua gambar yang sama dengan contoh. Lihat seluruh layar, dari kiri ke kanan.","Find and touch every picture that matches the example. Look over the whole screen, from left to right."
+cog.cog_visual_search.find,cog,Cari semua {name},Find every {name}
+cog.cog_sequence_memory.title,cog,Mengingat urutan,Remembering an order
+cog.cog_sequence_memory.how,cog,"Gambar muncul satu per satu. Ingat urutannya, lalu sentuh dengan urutan yang sama.","Pictures appear one at a time. Remember the order, then touch them in the same order."
+cog.cog_sequence_memory.watch,cog,Ingat gambar ini ({n} dari {total}),Remember this picture ({n} of {total})
+cog.cog_sequence_memory.now,cog,Sentuh gambar dengan urutan yang sama.,Touch the pictures in the same order.
+cog.cog_daily_sequence.title,cog,Urutan kegiatan,Daily task order
+cog.cog_daily_sequence.how,cog,Sentuh langkah-langkah kegiatan sehari-hari sesuai urutan yang benar.,Touch the steps of an everyday task in the right order.
+cog.cog_daily_sequence.task,cog,{task}: sentuh langkahnya sesuai urutan.,{task}: touch the steps in order.
+cog.cog_daily_sequence.early,cog,Belum. Ada langkah yang perlu dilakukan dulu.,Not yet. Something needs to happen first.
+cog.cog_daily_sequence.notInTask,cog,Itu bukan bagian dari {task}.,That is not part of {task}.
+cog.cog_stroop.title,cog,Warna dan kata,Colours and words
+cog.cog_stroop.how,cog,"Sebuah kata warna muncul. Sentuh WARNA HURUFNYA, bukan bacaan katanya.","A colour word appears. Touch the COLOUR OF THE LETTERS, not what the word says."
+cog.cog_stroop.note,cog,Permainan ini lebih sulit. Boleh dilewati.,This game is harder. You may skip it.
+cog.cog_stroop.ask,cog,Apa warna hurufnya?,What colour are the letters?
+cog.cog_stroop.aria,cog,"Kata {word}, ditulis dengan warna {ink}","The word {word}, written in {ink}"
+home.mirror,home,Terapi cermin,Mirror therapy
+home.mirrorBody,home,"Gerakkan sisi yang sehat, layar menampilkannya sebagai sisi yang sakit. Juga: lihat contoh gerakan, bayangkan, lalu tirukan.","Move your healthy side and the screen shows it as your affected side. Also: watch an example movement, imagine it, then copy it."
+home.mirrorOpen,home,Cermin,Mirror
+home.observeOpen,home,Lihat contoh,Watch examples
+mirror.title,mirror,Terapi cermin,Mirror therapy
+mirror.lead,mirror,Layar memantulkan sisi tubuh yang sehat ke sisi yang sakit. Otak melihat kedua sisi bergerak dengan baik.,"The screen reflects your healthy side onto your affected side, so your brain sees both sides moving well."
+mirror.start,mirror,Mulai terapi cermin,Start mirror therapy
+mirror.howTitle,mirror,Cara berlatih,How to practise
+mirror.how1,mirror,"Duduk tegak menghadap kamera. Untuk gerakan tangan, letakkan kedua tangan di meja di depan kamera.","Sit up straight facing the camera. For hand movements, rest both hands on a table in front of the camera."
+mirror.how2,mirror,Gerakkan sisi yang sehat mengikuti bunyi ketukan. Lihat pantulannya dan bayangkan sisi yang sakit yang bergerak. Gerakkan juga sisi yang sakit semampunya.,"Move your healthy side with the beat. Watch the reflection and imagine your affected side moving. Move your affected side too, as much as you can."
+mirror.how3,mirror,"Di akhir, cermin dimatikan. Giliran Anda: gerakkan sisi yang sakit sendiri.",At the end the mirror turns off. Your turn: move your affected side on its own.
+mirror.chooseHand,mirror,Gerakan tangan (kamera dekat),Hand movements (camera close)
+mirror.chooseArm,mirror,Gerakan lengan (kamera setengah badan),Arm movements (camera at half body)
+mirror.affected,mirror,Sisi yang sakit,Affected side
+mirror.framing.close_up,mirror,Letakkan perangkat agar kedua tangan terlihat di layar.,Place the device so both hands are on the screen.
+mirror.framing.upper_body,mirror,"Letakkan perangkat agar kepala, bahu, dan kedua lengan terlihat di layar.","Place the device so your head, shoulders and both arms are on the screen."
+mirror.safety,mirror,"Berhenti jika pusing, mual, atau tidak nyaman. Melihat pantulan bisa terasa aneh di awal, itu wajar.","Stop if you feel dizzy, sick or uncomfortable. Watching the reflection can feel strange at first; that is normal."
+mirror.move.mirror_open_hand,mirror,Membuka dan menutup tangan,Opening and closing the hand
+mirror.move.mirror_wrist_lift,mirror,Mengangkat pergelangan tangan,Lifting the wrist
+mirror.move.mirror_thumb_touch,mirror,Menyentuhkan ibu jari ke jari,Touching the thumb to a finger
+mirror.move.mirror_arm_raise,mirror,Mengangkat lengan ke samping,Raising the arm to the side
+mirror.move.mirror_elbow_bend,mirror,Menekuk dan meluruskan siku,Bending and straightening the elbow
+mirror.move.mirror_reach_side,mirror,Meraih ke samping,Reaching to the side
+mirror.cue.mirror_open_hand,mirror,"Buka tangan lebar, lalu kepalkan, mengikuti bunyi.","Open your hand wide, then make a fist, with the beat."
+mirror.cue.mirror_wrist_lift,mirror,"Angkat pergelangan tangan, lalu turunkan, mengikuti bunyi.","Lift your wrist, then lower it, with the beat."
+mirror.cue.mirror_thumb_touch,mirror,"Sentuhkan ibu jari ke jari telunjuk, lalu lepas, mengikuti bunyi.","Touch your thumb to your index finger, then let go, with the beat."
+mirror.cue.mirror_arm_raise,mirror,"Angkat lengan ke samping, lalu turunkan, mengikuti bunyi.","Raise your arm to the side, then lower it, with the beat."
+mirror.cue.mirror_elbow_bend,mirror,"Tekuk siku, lalu luruskan, mengikuti bunyi.","Bend your elbow, then straighten it, with the beat."
+mirror.cue.mirror_reach_side,mirror,"Raih ke samping sejauh nyaman, lalu kembali, mengikuti bunyi.","Reach to the side as far as is comfortable, then come back, with the beat."
+mirror.out.mirror_open_hand,mirror,Buka,Open
+mirror.back.mirror_open_hand,mirror,Tutup,Close
+mirror.out.mirror_wrist_lift,mirror,Angkat,Lift
+mirror.back.mirror_wrist_lift,mirror,Turun,Lower
+mirror.out.mirror_thumb_touch,mirror,Sentuh,Touch
+mirror.back.mirror_thumb_touch,mirror,Lepas,Release
+mirror.out.mirror_arm_raise,mirror,Angkat,Raise
+mirror.back.mirror_arm_raise,mirror,Turun,Lower
+mirror.out.mirror_elbow_bend,mirror,Tekuk,Bend
+mirror.back.mirror_elbow_bend,mirror,Lurus,Straighten
+mirror.out.mirror_reach_side,mirror,Raih,Reach
+mirror.back.mirror_reach_side,mirror,Kembali,Back
+mirror.sideWord.left,mirror,kiri,left
+mirror.sideWord.right,mirror,kanan,right
+mirror.intro,mirror,Gerakkan sisi {side} Anda. Lihat pantulannya di layar.,Move your {side} side. Watch its reflection on the screen.
+mirror.rest,mirror,Istirahat sebentar.,Rest for a moment.
+mirror.ownStart,mirror,"Sekarang giliran Anda. Cermin dimatikan. Gerakkan sisi {side} Anda sendiri, semampunya.","Now it is your turn. The mirror is off. Move your {side} side on its own, as much as you can."
+mirror.done,mirror,Selesai. Terima kasih!,Finished. Thank you!
+mirror.badge,mirror,Cermin,Mirror
+mirror.badgeOwn,mirror,Giliran Anda,Your turn
+mirror.stop,mirror,Berhenti,Stop
+mirror.setRep,mirror,Set {set} dari {sets} · {rep}/{reps},Set {set} of {sets} · {rep}/{reps}
+mirror.restLeft,mirror,Istirahat · {s},Rest · {s}
+mirror.own,mirror,Giliran Anda: sisi {side} · {rep}/{reps},Your turn: {side} side · {rep}/{reps}
+mirror.showAffected,mirror,Sisi {side} belum terlihat kamera,The camera cannot see your {side} side yet
+mirror.seam,mirror,Garis cermin,Mirror line
+mirror.seamLeft,mirror,Geser garis cermin ke kiri,Move the mirror line left
+mirror.seamRight,mirror,Geser garis cermin ke kanan,Move the mirror line right
+mirror.resultTitle,mirror,Terapi cermin selesai,Mirror therapy finished
+mirror.resultLead,mirror,"Anda menyelesaikan {sets} set dengan cermin, lalu giliran Anda sendiri.","You finished {sets} sets with the mirror, then your own turn."
+mirror.beats,mirror,Ikut irama,With the beat
+mirror.beatsHint,mirror,Ketukan saat sisi {side} bergerak jelas,Beats where your {side} side clearly moved
+mirror.ownLabel,mirror,Giliran sisi {side},Your {side} side's turn
+mirror.ownHint,mirror,Seberapa jauh dibanding sisi {side} tadi,"How far, compared with your {side} side earlier"
+mirror.ownUnseen,mirror,Belum terlihat kamera. Tidak apa-apa.,The camera did not see it. That's all right.
+mirror.fps,mirror,Kelancaran cermin: {fps} gambar per detik.,Mirror smoothness: {fps} frames per second.
+mirror.feelQ,mirror,Bagaimana rasanya?,How did that feel?
+mirror.feel.fine,mirror,Nyaman,Comfortable
+mirror.feel.sore,mirror,Agak pegal,A bit sore
+mirror.feel.painful,mirror,Nyeri,Painful
+mirror.painful,mirror,Istirahat dulu. Ceritakan pada terapis sebelum berlatih lagi.,Rest for now. Tell your therapist before you practise again.
+mirror.saved,mirror,Hasil tersimpan dan akan dikirim ke terapis.,Results saved and will be sent to your therapist.
+mirror.savedLocal,mirror,Hasil tersimpan di perangkat ini.,Results saved on this device.
+mirror.again,mirror,Latihan cermin lagi,Mirror therapy again
+aot.title,aot,"Lihat, bayangkan, lakukan","Watch, imagine, do"
+aot.lead,aot,"Lihat contoh gerakan, bayangkan Anda melakukannya, lalu tirukan di depan kamera.","Watch an example movement, imagine doing it, then copy it in front of the camera."
+aot.howTitle,aot,Cara berlatih,How to practise
+aot.how1,aot,Lihat contoh beberapa kali. Perhatikan lengan dan tangannya.,Watch the example a few times. Notice the arm and the hand.
+aot.how2,aot,Pejamkan mata dan bayangkan Anda sendiri yang melakukannya.,Close your eyes and imagine doing it yourself.
+aot.how3,aot,Lakukan di depan kamera. Kami tunjukkan seberapa mirip gerakan Anda dengan contoh.,Do it in front of the camera. We show how alike your movement is to the example.
+aot.chooseArm,aot,Gerakan lengan sehari-hari,Everyday arm movements
+aot.chooseHand,aot,Gerakan tangan,Hand movements
+aot.side,aot,Sisi yang dilatih,Side to practise
+aot.sources,aot,Contoh gerakan lengan dari dataset VR-AOT (dipilih bersama fisioterapis; CC BY 4.0). Gerakan tangan dari dataset video latihan stroke (gambar garis).,Arm examples from the VR-AOT dataset (chosen with physiotherapists; CC BY 4.0). Hand examples from a stroke exercise video dataset (line drawing).
+aot.watch,aot,Lihat contoh,Watch the example
+aot.watchLead,aot,Lihat beberapa kali. Contoh ditampilkan seperti cermin: lengan {side} Anda ada di sisi yang sama.,Watch a few times. The example is shown like a mirror: your {side} arm is on the same side.
+aot.watched,aot,Saya sudah melihat,I have watched it
+aot.source,aot,Sumber: {source} ({licence}),Source: {source} ({licence})
+aot.videoLabel,aot,Video contoh gerakan,Example movement video
+aot.figureLabel,aot,Gambar garis contoh gerakan,Line drawing of the example movement
+aot.showVideo,aot,Tampilkan video,Show the video
+aot.showFigure,aot,Tampilkan gambar garis,Show the line drawing
+aot.imagineTitle,aot,Bayangkan,Imagine
+aot.imagineLead,aot,Pejamkan mata bila nyaman. Kamera belum menyala.,Close your eyes if you like. The camera is not on yet.
+aot.imagineScript,aot,"Pejamkan mata. Bayangkan lengan {side} Anda melakukan gerakan {move}, pelan dan lancar, seperti di contoh. Rasakan bahu, siku, dan jari Anda bergerak.","Close your eyes. Imagine your {side} arm doing the movement {move}, slowly and smoothly, as in the example. Feel your shoulder, elbow and fingers move."
+aot.ready,aot,Saya siap,I'm ready
+aot.doNow,aot,Sekarang lakukan dengan lengan {side} Anda.,Now do it with your {side} arm.
+aot.badge,aot,Lakukan,Do
+aot.countIn,aot,Mulai dalam {s},Starting in {s}
+aot.go,aot,Mulai,Go
+aot.recording,aot,Lakukan gerakannya · {s},Do the movement · {s}
+aot.getReady,aot,Bersiap…,Get ready…
+aot.doneEarly,aot,Selesai,Done
+aot.resultTitle,aot,Hasil gerakan,Your movement
+aot.resultLead,aot,Dibandingkan dengan contoh. Setiap percobaan melatih otak dan otot.,Compared with the example. Every try trains your brain and muscles.
+aot.alike,aot,Mirip contoh,Like the example
+aot.size,aot,Besar gerakan,Movement size
+aot.sizeHint,aot,Dibanding contoh,Compared with the example
+aot.tries,aot,Percobaan,Tries
+aot.pathLabel,aot,"Jalur gerakan: garis putus-putus contoh, garis penuh gerakan Anda","Movement path: dashed line the example, solid line your movement"
+aot.encourage,aot,Gerakan yang lebih kecil dari contoh tetap berarti. Ulangi pelan-pelan.,A movement smaller than the example still counts. Repeat it slowly.
+aot.sim.high,aot,Sangat mirip,Very alike
+aot.sim.mid,aot,Cukup mirip,Fairly alike
+aot.sim.low,aot,"Masih berbeda, coba lagi pelan-pelan","Still different, try again slowly"
+aot.noMove,aot,"Gerakan belum terlihat. Coba lagi, gerakkan sejauh nyaman.","No movement seen yet. Try again, moving as far as is comfortable."
+aot.notSeen,aot,"Kamera belum melihat lengan atau tangan Anda. Pastikan terlihat di layar, lalu coba lagi.","The camera could not see your arm or hand. Make sure it is on the screen, then try again."
+aot.resultSay,aot,Gerakan Anda {pct} persen mirip contoh.,Your movement was {pct} percent like the example.
+aot.tryAgain,aot,Coba lagi,Try again
+aot.watchAgain,aot,Lihat contoh lagi,Watch the example again
+aot.finish,aot,Selesai dan simpan,Finish and save
+aot.notGrade,aot,"Angka ini penyemangat, bukan nilai atau diagnosis.","This number is encouragement, not a grade or a diagnosis."
+aot.loadFailed,aot,"Contoh gerakan gagal dimuat. Periksa koneksi, lalu buka lagi halaman ini.","The example movements could not be loaded. Check the connection, then open this page again."
+aot.ex.aot_reach_table,aot,Meraih ke meja,Reaching to the table
+aot.ex.aot_reach_high,aot,Meraih ke atas,Reaching up high
+aot.ex.aot_elbow_flex,aot,Menekuk siku,Bending the elbow
+aot.ex.aot_bring_soap,aot,Mengangkat sabun,Lifting the soap
+aot.ex.aot_pour,aot,Menuang dari botol,Pouring from a bottle
+aot.ex.aot_clean_table,aot,Mengelap meja,Wiping the table
+aot.ex.aot_hammer,aot,Memalu,Hammering
+aot.ex.aot_toothbrush,aot,Menggosok gigi,Brushing teeth
+aot.ex.aot_open_hand,aot,Membuka tangan,Opening the hand
+aot.ex.aot_lift_wrist,aot,Mengangkat pergelangan,Lifting the wrist
+aot.ex.aot_extend_elbow,aot,Meluruskan siku,Straightening the elbow
+aot.ex.aot_lift_object,aot,Mengangkat benda,Lifting an object
+session.col.value,session,Nilai,Value
+session.sideNone,session,kedua sisi / tidak berlaku,both sides / not applicable
+session.sideFlag.left,session,"Lebih banyak terlewat di sisi kiri (kiri {l}, kanan {r})","More misses on the left (left {l}, right {r})"
+session.sideFlag.right,session,"Lebih banyak terlewat di sisi kanan (kiri {l}, kanan {r})","More misses on the right (left {l}, right {r})"
+session.comfort,session,Rasanya: {c},Felt: {c}
+session.bestSim,session,Paling mirip contoh: {pct},Most like the example: {pct}
+feat.articulation_rate,feat,Kecepatan artikulasi (suku kata/dtk),Articulation rate (syll/s)
+feat.ddk_cv,feat,Ketidakteraturan DDK (CV),DDK irregularity (CV)
+feat.ddk_rate,feat,Kecepatan DDK (suku kata/dtk),DDK rate (syll/s)
+feat.f0_median,feat,Nada median (Hz),Median pitch (Hz)
+feat.f0_sd_st,feat,Variasi nada (semiton),Pitch variation (semitones)
+feat.hnr,feat,HNR (dB),HNR (dB)
+feat.intensity_sd,feat,Variasi kekerasan (dB),Loudness variation (dB)
+feat.latency_s,feat,Waktu mulai bicara (dtk),Time to start speaking (s)
+feat.mpt,feat,Lama vokal (dtk),Vowel length (s)
+feat.name_share,feat,Porsi skor nama,Name score share
+feat.named,feat,Nama disebut,Named
+feat.on_beat,feat,Tepat ketukan,On the beat
+feat.pause_ratio,feat,Rasio jeda,Pause ratio
+feat.phrase_score,feat,Kejelasan frasa,Phrase clarity
+feat.pitch_match,feat,Kecocokan nada,Pitch match
+feat.speech_rate,feat,Kecepatan bicara (suku kata/dtk),Speech rate (syll/s)
+feat.syllables,feat,Suku kata,Syllables
+feat.wer,feat,WER,WER
+feat.words_clear,feat,Kata jelas,Clear words
+feat.words_heard,feat,Kata terdengar,Words heard
+feat.words_total,feat,Jumlah kata,Total words
+feat.words_unclear,feat,Kata belum jelas,Unclear words
+feat.accuracy,feat,Ketepatan,Accuracy
+feat.distractor_taps,feat,Sentuhan kartu lain,Other-task cards touched
+feat.errors,feat,Kesalahan,Errors
+feat.false_taps,feat,Sentuhan salah,Wrong touches
+feat.first_x,feat,Mulai mencari (0 kiri – 1 kanan),Search start (0 left – 1 right)
+feat.hits,feat,Ditemukan,Found
+feat.in_order,feat,Sesuai urutan,In order
+feat.interference_ms,feat,Efek Stroop (ms),Stroop effect (ms)
+feat.left_misses,feat,Terlewat kiri,Left misses
+feat.left_targets,feat,Target kiri,Left targets
+feat.level,feat,Tingkat,Level
+feat.misses,feat,Terlewat,Missed
+feat.pass,feat,Berhasil,Passed
+feat.right_misses,feat,Terlewat kanan,Right misses
+feat.right_targets,feat,Target kanan,Right targets
+feat.rt_congruent_ms,feat,"Waktu respons, kata = warna (ms)","Response time, word = colour (ms)"
+feat.rt_incongruent_ms,feat,"Waktu respons, kata ≠ warna (ms)","Response time, word ≠ colour (ms)"
+feat.rt_ms,feat,Waktu respons median (ms),Median response time (ms)
+feat.span,feat,Rentang ingatan,Memory span
+feat.steps,feat,Langkah,Steps
+feat.segment,feat,"Bagian (0 cermin, 1 giliran sendiri)","Part (0 mirror, 1 own turn)"
+feat.beats,feat,Ketukan,Beats
+feat.beats_followed,feat,Ketukan diikuti,Beats followed
+feat.healthy_range,feat,Jangkauan sisi sehat,Healthy side range
+feat.affected_range_mirror,feat,Jangkauan sisi sakit saat cermin,Affected side range with mirror
+feat.affected_range_own,feat,"Jangkauan sisi sakit, giliran sendiri","Affected side range, own turn"
+feat.own_vs_healthy,feat,Sisi sakit ÷ sisi sehat,Affected ÷ healthy
+feat.affected_seen_share,feat,Sisi sakit terlihat kamera,Affected side seen by camera
+feat.similarity,feat,Mirip contoh,Like the example
+feat.extent_ratio,feat,Besar gerakan ÷ contoh,Movement size ÷ example
+feat.dtw,feat,Jarak DTW,DTW distance
+session.noReplay,session,Rekaman titik gerakan tidak dapat dimuat. Coba lagi nanti.,The movement replay could not be loaded. Please try again later.
+session.replayArm,session,"Rekaman gerakan lengan dan bahu (titik-titik tubuh, bukan video)","Arm and shoulder movement replay (body points, not video)"
+pm.title,pm,Model pribadi (dikalibrasi terapis),Personal models (therapist-calibrated)
+pm.intro,pm,"Anda memberi label pada beberapa gerakan pasien; aplikasi belajar dari label itu untuk pasien ini saja. Jika ragu, aplikasi tidak memberi nilai dan meminta Anda meninjau.","You label a few of the patient's movements; the app learns from those labels for this patient only. When unsure, it gives no score and asks you to review."
+pm.none,pm,Belum ada gerakan yang bisa dipakai untuk model. Mulai dengan sesi kalibrasi di bawah.,No movements usable for a model yet. Start with a calibration session below.
+pm.noModel,pm,Belum ada model,No model yet
+pm.modelLine,pm,Model v{v}: {n} gerakan berlabel · tepat {acc} pada gerakannya sendiri · tanpa nilai {abst},Model v{v}: {n} labelled movements · {acc} right on their own movements · no score {abst}
+pm.labelledCount,pm,{n} berlabel,{n} labelled
+pm.withPrior,pm,Digabung dengan model populasi (bobot pribadi {pct}); bobot pribadi naik seiring label bertambah.,Blended with a population model (personal weight {pct}); the personal weight grows with more labels.
+pm.drift.stable,pm,Gerakan terbaru masih mirip gerakan kalibrasi.,Recent movements still look like the calibration movements.
+pm.drift.better,pm,"Gerakan terbaru berbeda dari kalibrasi, tampaknya ke arah lebih baik. Sebaiknya kalibrasi ulang.","Recent movements differ from calibration, apparently for the better. Consider recalibrating."
+pm.drift.worse,pm,"Gerakan terbaru berbeda dari kalibrasi, tampaknya menurun. Sebaiknya kalibrasi ulang dan periksa pasien.",Recent movements differ from calibration and seem to have declined. Consider recalibrating and checking on the patient.
+pm.drift.unclear,pm,Gerakan terbaru berbeda dari kalibrasi. Sebaiknya kalibrasi ulang.,Recent movements differ from calibration. Consider recalibrating.
+pm.train,pm,Latih model,Train model
+pm.retrain,pm,Latih ulang,Retrain
+pm.training,pm,Melatih model…,Training the model…
+pm.calibrate,pm,Sesi kalibrasi,Calibration session
+pm.reviewOpen,pm,Tinjau gerakan ({n}),Review movements ({n})
+pm.caution,pm,Seberapa hati-hati model memberi nilai,How cautious the model is before scoring
+pm.cautionHint,pm,"Lebih hati-hati: lebih sering diam dan meminta tinjauan Anda, tetapi lebih jarang salah.","More careful: stays silent and asks for your review more often, but is wrong less often."
+pm.caution.normal,pm,Biasa,Normal
+pm.caution.careful,pm,Lebih hati-hati,More careful
+pm.newCal,pm,Kalibrasi latihan lain,Calibrate another exercise
+pm.note,pm,"Model pribadi adalah alat bantu latihan, bukan alat diagnosis. Diuji pada relawan sehat dan data publik; belum divalidasi pada pasien stroke.","Personal models are a practice aid, not a diagnostic tool. Tested on healthy volunteers and public data; not yet validated on stroke patients."
+pm.saved,pm,Model versi {v} tersimpan.,Model version {v} saved.
+pm.savedBody,pm,"Dari {n} gerakan berlabel. Diuji pada gerakan pasien sendiri (satu per satu disisihkan): tepat {acc} saat memberi nilai, tanpa nilai {abst}.","From {n} labelled movements. Tested on the patient's own movements (each left out in turn): {acc} right when it scored, no score {abst}."
+pm.needMore,pm,"Belum cukup label untuk melatih model: perlu sedikitnya 2 gerakan ""Lengkap"" dan 2 gerakan lain (belum lengkap atau kompensasi).","Not enough labels to train a model yet: it needs at least 2 ""Complete"" movements and 2 others (incomplete or compensation)."
+pm.uploadFailed,pm,Gerakan belum terkirim ke server (mungkin sedang offline). Label {n} gerakan belum tersimpan; Anda bisa memberi label lagi di halaman sesi setelah tersambung.,The movements have not reached the server (perhaps offline). Labels for {n} movements are not saved yet; you can label them on the session page once connected.
+pm.trainFailed,pm,Model tidak dapat dilatih atau disimpan sekarang. Coba lagi dari halaman pasien.,The model could not be trained or saved right now. Try again from the patient page.
+pm.calTitle,pm,Sesi kalibrasi model pribadi,Personal-model calibration session
+pm.calIntro,pm,"Pasien melakukan {n} gerakan di depan kamera perangkat ini. Setelah setiap gerakan, tekan label yang sesuai. Sertakan beberapa gerakan yang belum lengkap atau dengan kompensasi agar model belajar perbedaannya.","The patient does {n} movements in front of this device's camera. After each movement, tap the right label. Include some incomplete or compensated movements so the model learns the difference."
+pm.noPatient,pm,Pasien tidak diketahui. Buka sesi kalibrasi dari halaman pasien.,Unknown patient. Open the calibration session from the patient page.
+pm.calDone,pm,Kalibrasi selesai,Calibration finished
+pm.calLabelled,pm,{n} gerakan diberi label.,{n} movements labelled.
+pm.toPatient,pm,Ke halaman pasien,To the patient page
+pm.labelThis,pm,Gerakan {n}: bagaimana?,Movement {n}: how was it?
+pm.skip,pm,Lewati,Skip
+pm.verdict.good,pm,Sesuai gerakan yang dilatih bersama terapis,Like the movement practised with your therapist
+pm.verdict.again,pm,Coba lagi seperti yang dilatih bersama terapis,Try again as practised with your therapist
+pm.verdict.abstain,pm,Terima kasih. Terapis akan melihat gerakan ini.,Thank you. Your therapist will look at this movement.
+pm.abstainSpoken,pm,Terima kasih. Terapis akan melihat gerakan ini.,Thank you. Your therapist will look at this one.
+pm.usedModel,pm,Penilaian memakai model pribadi versi {v} dari terapis Anda.,Scored with personal model version {v} from your therapist.
+pm.abstainShort,pm,Ditinjau terapis,For review
+pm.reviewTitle,pm,Tinjau gerakan,Review movements
+pm.reviewLead,pm,Gerakan yang paling membuat model ragu ditampilkan lebih dulu. Label Anda dipakai saat model dilatih ulang.,The movements the model was least sure about come first. Your labels are used when the model is retrained.
+pm.reviewEmpty,pm,Tidak ada gerakan yang menunggu tinjauan.,No movements waiting for review.
+pm.retrainAfter,pm,Latih ulang dengan {n} label baru,Retrain with {n} new labels
+pm.watch,pm,Lihat gerakan,Watch
+pm.hide,pm,Tutup,Close
+pm.notComplete,pm,belum lengkap/kompensasi,incomplete/compensation
+pm.why.uncertain,pm,"Model ragu ({pct} kemungkinan lengkap), jadi tidak memberi nilai.","The model was unsure ({pct} likely complete), so it gave no score."
+pm.why.unfamiliar,pm,"Gerakan ini jauh berbeda dari semua gerakan kalibrasi, jadi model tidak memberi nilai.","This movement is far from every calibration movement, so the model gave no score."
+pm.why.scored,pm,Nilai model: {pct} kemungkinan lengkap.,Model score: {pct} likely complete.
+pm.why.noModel,pm,Belum ada model untuk latihan ini.,No model for this exercise yet.
+pm.why.nearest,pm,Paling mirip dengan gerakan berlabel: {list}.,Closest labelled movements: {list}.
+pm.why.features,pm,Paling berpengaruh: {list} (↑ ke arah lengkap).,Most influential: {list} (↑ towards complete).
+pmfeat.elbow_rng,pmfeat,Rentang tekuk siku,Elbow bend range
+pmfeat.elbow_max,pmfeat,Lurus siku maksimal,Maximum elbow straightening
+pmfeat.shflex_rng,pmfeat,Rentang angkat bahu,Shoulder raise range
+pmfeat.shflex_max,pmfeat,Angkat bahu maksimal,Maximum shoulder raise
+pmfeat.wrist_rise_rng,pmfeat,Rentang naik pergelangan,Wrist rise range
+pmfeat.wrist_rise_max,pmfeat,Naik pergelangan maksimal,Maximum wrist rise
+pmfeat.trunk_disp_max,pmfeat,Pergeseran badan,Trunk shift
+pmfeat.wrist_speed_mean,pmfeat,Kecepatan pergelangan,Wrist speed
+pmfeat.open_rng,pmfeat,Rentang buka tangan,Hand opening range
+pmfeat.open_max,pmfeat,Buka tangan maksimal,Maximum hand opening
+pmfeat.spread_rng,pmfeat,Rentang renggang jari,Finger spread range
+pmfeat.thumb_pinky_rng,pmfeat,Rentang ibu jari–kelingking,Thumb–little finger range
+pmfeat.wrist_ext_rng,pmfeat,Rentang tekuk pergelangan,Wrist bend range
+pmfeat.wrist_ext_min,pmfeat,Tekuk pergelangan terkecil,Smallest wrist angle
+adl.title,adl,Latihan kegiatan sehari-hari,Daily-activity practice
+adl.lead,adl,"Berlatih dengan benda sungguhan di rumah: gelas, sendok dan mangkuk, atau benda ringan lain.","Practise with real things at home: a cup, a spoon and bowl, or another light object."
+adl.chooseTask,adl,Pilih kegiatan,Choose an activity
+adl.prepare,adl,Persiapan,Get ready
+adl.camera,adl,"Letakkan kamera di depan Anda, setinggi dada, sehingga kepala, bahu, tangan, dan meja terlihat.","Put the camera in front of you at chest height so your head, shoulders, hands and the table are in view."
+adl.seated,adl,Saya duduk di kursi yang stabil,I am sitting on a stable chair
+adl.companion,adl,Pendamping ada di dekat saya,A companion is nearby
+adl.companionEarly,adl,Wajib untuk {n} sesi pertama.,Required for the first {n} sessions.
+adl.companionLater,adl,"Dianjurkan, terutama saat lelah.","Recommended, especially when tired."
+adl.note,adl,"Waktu dan kelancaran gerakan dicatat untuk Anda dan terapis. Ini alat bantu latihan, bukan penilaian medis.","Times and smoothness are recorded for you and your therapist. This is a practice aid, not a medical assessment."
+adl.start,adl,Mulai,Start
+adl.obj.adl_cup_to_mouth,adl,gelas,cup
+adl.obj.adl_spoon_scoop,adl,mangkuk,bowl
+adl.obj.adl_move_object,adl,benda,object
+adl.locateSpoken,adl,Letakkan {what} di meja dan diamkan tangan sebentar.,Put the {what} on the table and keep your hand still for a moment.
+adl.locating,adl,Mencari {what} di meja…,Looking for the {what} on the table…
+adl.tapInstead,adl,Tunjukkan sendiri letaknya,Show where it is myself
+adl.tapPrompt,adl,"{what} belum terlihat oleh kamera. Ketuk letaknya di layar, atau letakkan tangan di {what} lalu tekan tombol.","The camera cannot see the {what} yet. Tap where it is on the screen, or rest your hand on the {what} and press the button."
+adl.useHand,adl,Tangan saya ada di {what},My hand is on the {what}
+adl.go.adl_cup_to_mouth,adl,"Gelas ditemukan. Raih gelas, angkat ke mulut, lalu letakkan kembali.","Cup found. Reach for the cup, lift it to your mouth, then put it back."
+adl.go.adl_spoon_scoop,adl,"Mangkuk ditemukan. Sendok dari mangkuk, bawa ke mulut, lalu kembali.","Bowl found. Scoop from the bowl, bring the spoon to your mouth, then back."
+adl.go.adl_move_object,adl,"Benda ditemukan. Pindahkan ke tempat lain di meja, lalu kembalikan.","Object found. Move it to another place on the table, then move it back."
+adl.cue.toMouth,adl,"Angkat ke mulut, pelan-pelan.","Lift it to your mouth, slowly."
+adl.cue.toMouthSpoon,adl,Bawa sendok ke mulut.,Bring the spoon to your mouth.
+adl.cue.move,adl,Pindahkan ke tempat lain.,Move it to another place.
+adl.cue.good,adl,Bagus!,Well done!
+adl.cue.almost,adl,Hampir. Coba sedikit lebih jauh lain kali.,Almost. Try a little further next time.
+adl.phase.rest,adl,Siap. Mulailah saat nyaman.,Ready. Start when you are comfortable.
+adl.phase.reach,adl,Raih,Reach
+adl.phase.grasp,adl,Genggam,Grasp
+adl.phase.transport,adl,Bawa,Carry
+adl.phase.goal,adl,Sampai! Tahan sebentar,There! Hold for a moment
+adl.phase.return,adl,Kembalikan dan lepaskan,Bring it back and let go
+adl.objFound,adl,Letak benda: {how},Object position: {how}
+adl.byCamera,adl,ditemukan kamera,found by the camera
+adl.byTap,adl,ditunjukkan sendiri,shown by you
+adl.doneTitle,adl,Kegiatan selesai,Activity finished
+adl.done,adl,{ok} dari {n} gerakan sampai tujuan.,{ok} of {n} movements reached the goal.
+adl.none,adl,"Belum ada gerakan yang tercatat. Pastikan tangan, kepala, dan benda terlihat kamera, lalu coba lagi.","No movements were recorded. Make sure your hand, head and the object are in view, then try again."
+adl.stat.done,adl,Sampai tujuan,Reached the goal
+adl.stat.time,adl,Waktu per gerakan,Time per movement
+adl.stat.transport,adl,Waktu membawa,Carrying time
+home.adl,home,Kegiatan sehari-hari,Daily activities
+home.adlBody,home,"Gelas ke mulut, menyendok, memindahkan benda dengan barang sungguhan.","Cup to mouth, spoon, moving things with real objects."
+home.adlOpen,home,Latihan kegiatan,Practise activities
+feat.success,feat,Sampai tujuan,Reached the goal
+feat.reach_ms,feat,Meraih (ms),Reach (ms)
+feat.grasp_ms,feat,Menggenggam (ms),Grasp (ms)
+feat.transport_ms,feat,Membawa (ms),Carry (ms)
+feat.goal_ms,feat,Di tujuan (ms),At goal (ms)
+feat.return_ms,feat,Kembali (ms),Return (ms)
+feat.total_ms,feat,Total (ms),Total (ms)
+feat.path_ratio,feat,Kelurusan jalur (1 = lurus),Path straightness (1 = straight)
+feat.peaks,feat,Jumlah sentakan gerak,Sub-movements
+feat.ldlj,feat,Kelancaran (LDLJ),Smoothness (LDLJ)
+feat.trunk_shift,feat,Pergeseran badan (lebar bahu),Trunk shift (shoulder widths)
+home.tools,home,Alat bantu lainnya,More tools
+home.ftDue,home,Tes fungsi mingguan,Weekly function test
+alerts.low_mood,alerts,Suasana hati sedang rendah 3 hari berturut-turut. Ajak bicara dengan lembut; hubungi tenaga kesehatan bila perlu.,Mood has been low for 3 days in a row. Talk gently together; contact a health worker if needed.
+rem.allow,rem,Izinkan pengingat,Allow reminders
+rem.denied,rem,Pengingat diblokir di pengaturan browser. Anda tetap melihat pengingat yang terlewat saat membuka aplikasi.,Reminders are blocked in the browser settings. You will still see missed reminders when you open the app.
+rem.unsupported,rem,Perangkat ini tidak mendukung pemberitahuan. Pengingat yang terlewat muncul saat aplikasi dibuka.,This device does not support notifications. Missed reminders appear when you open the app.
+rem.localNote,rem,"Pengingat muncul saat aplikasi terbuka atau terpasang dan berjalan. Jika aplikasi tertutup, pengingat yang terlewat ditampilkan saat dibuka.","Reminders appear while the app is open or installed and running. If it was closed, missed reminders are shown when you open it."
+rem.missedTitle,rem,Pengingat hari ini,Today's reminders
+aac.title,aac,Papan komunikasi,Communication board
+aac.lead,aac,Ketuk gambar dan aplikasi akan mengucapkannya.,Tap a picture and the app says it out loud.
+aac.tapHint,aac,Ketuk salah satu gambar.,Tap one of the pictures.
+aac.repeat,aac,Ucapkan lagi,Say it again
+aac.speak,aac,Ucapkan sebuah kata,Say a word
+aac.listening,aac,Mendengarkan…,Listening…
+aac.noVoice,aac,Perintah suara tidak tersedia di browser ini; ketuk gambar saja.,Voice input is not available in this browser; tap the pictures instead.
+aac.noTts,aac,Browser ini tidak dapat berbicara. Tunjukkan tulisan di layar kepada orang di dekat Anda.,This browser cannot speak. Show the text on the screen to the person near you.
+aac.edit,aac,Ubah papan,Edit the board
+aac.doneEditing,aac,Selesai mengubah,Done editing
+aac.remove,aac,"Hapus ""{text}""","Remove ""{text}"""
+aac.addTitle,aac,Tambah gambar baru,Add a new picture
+aac.addText,aac,Kalimat yang diucapkan,Words to say
+aac.addPicture,aac,Pilih gambar,Choose a picture
+aac.picture,aac,Gambar {e},Picture {e}
+aac.add,aac,Tambahkan,Add
+aac.restore,aac,Tampilkan lagi gambar bawaan,Show the built-in pictures again
+aac.familyNote,aac,Keluarga dapat menyesuaikan papan ini. Disimpan di perangkat dan tetap berfungsi tanpa internet.,Family members can adjust this board. It is stored on the device and works without internet.
+weak.title,weak,Pakai tangan yang lemah,Use your weak hand
+weak.lead,weak,"Lakukan kegiatan sehari-hari ini dengan tangan {side}. Sedikit demi sedikit, setiap hari.","Do these everyday tasks with your {side} hand. A little, every day."
+weak.side.left,weak,kiri,left
+weak.side.right,weak,kanan,right
+weak.side.unknown,weak,yang lemah,weaker
+weak.todayScore,weak,Dengan tangan lemah hari ini,With the weak hand today
+weak.scoreHint,weak,"Sendiri = penuh, dibantu tangan lain = setengah","Alone = full, helped by the other hand = half"
+weak.doneCount,weak,Tugas selesai,Tasks done
+weak.today,weak,Tugas hari ini,Today's tasks
+weak.choose,weak,Pilih tugas,Choose tasks
+weak.chooseDone,weak,Selesai memilih,Done choosing
+weak.didIt,weak,Sudah saya lakukan,I did it
+weak.change,weak,Ubah,Change
+weak.whichHand,weak,Dengan tangan mana?,Which hand?
+weak.hand.weak,weak,Tangan yang lemah,The weak hand
+weak.hand.both,weak,Dua tangan,Both hands
+weak.hand.strong,weak,Tangan yang kuat,The strong hand
+weak.howHard,weak,Seberapa sulit?,How hard was it?
+weak.effort.easy,weak,Mudah,Easy
+weak.effort.ok,weak,Cukup,OK
+weak.effort.hard,weak,Sulit,Hard
+weak.remindersTitle,weak,Pengingat,Reminders
+weak.reminders,weak,Ingatkan saya pukul 10.00 dan 15.00,Remind me at 10:00 and 15:00
+weak.remindersDesc,weak,Ajakan singkat untuk memakai tangan yang lemah.,A short nudge to use the weak hand.
+weak.reminderBody,weak,Waktunya memakai tangan yang lemah untuk satu kegiatan.,Time to use your weak hand for one task.
+weak.past,weak,Hari-hari sebelumnya,Previous days
+weak.note,weak,Jangan memaksakan gerakan yang nyeri. Catatan ini dibagikan kepada terapis Anda.,Do not force painful movements. This log is shared with your therapist.
+journal.title,journal,Jurnal suasana hati & lelah,Mood & tiredness journal
+journal.lead,journal,Bagaimana perasaan Anda hari ini? Pilih gambar yang paling sesuai.,How do you feel today? Pick the pictures that fit best.
+journal.mood,journal,Suasana hati,Mood
+journal.mood.0,journal,Sangat sedih,Very low
+journal.mood.1,journal,Sedih,Low
+journal.mood.2,journal,Biasa,OK
+journal.mood.3,journal,Senang,Good
+journal.mood.4,journal,Sangat senang,Very good
+journal.fatigue,journal,Rasa lelah,Tiredness
+journal.fatigue.0,journal,Segar,Fresh
+journal.fatigue.1,journal,Sedikit lelah,A little tired
+journal.fatigue.2,journal,Lelah,Tired
+journal.fatigue.3,journal,Sangat lelah,Very tired
+journal.fatigue.4,journal,Kehabisan tenaga,Exhausted
+journal.pain,journal,Rasa nyeri,Pain
+journal.pain.0,journal,Tidak nyeri,No pain
+journal.pain.1,journal,Sedikit,A little
+journal.pain.2,journal,Sedang,Moderate
+journal.pain.3,journal,Berat,Bad
+journal.pain.4,journal,Sangat berat,Very bad
+journal.note,journal,Catatan (boleh kosong),Note (optional)
+journal.noteHint,journal,"Misalnya: tidur kurang nyenyak, ada tamu, minum obat baru.","For example: slept badly, had visitors, a new medicine."
+journal.save,journal,Simpan,Save
+journal.savedShared,journal,Tersimpan dan dibagikan kepada keluarga dan terapis.,Saved and shared with your family and therapist.
+journal.savedLocal,journal,Tersimpan di perangkat ini.,Saved on this device.
+journal.lightTitle,journal,Hari ini latihan lebih ringan,A lighter session today
+journal.lightTired,journal,"Anda mencatat sangat lelah, jadi latihan hari ini dibuat lebih sedikit. Istirahat juga bagian dari pemulihan.","You noted you are very tired, so today's practice is shorter. Rest is part of recovery too."
+journal.lightPain,journal,"Anda mencatat nyeri berat, jadi latihan hari ini dibuat lebih sedikit. Bila nyeri tidak membaik, hubungi tenaga kesehatan.","You noted bad pain, so today's practice is shorter. If the pain does not ease, contact a health worker."
+journal.lighterHere,journal,"Hari ini {n} gerakan saja (biasanya {full}), sesuai jurnal Anda.","Just {n} movements today (usually {full}), following your journal."
+journal.talkTitle,journal,Tidak apa-apa merasa sedih,It is all right to feel low
+journal.talk,journal,"Ceritakan perasaan Anda kepada keluarga atau orang terdekat. Bila sedih terus berhari-hari, bicarakan dengan tenaga kesehatan.","Tell your family or someone close how you feel. If the sadness lasts for days, talk to a health worker."
+journal.recent,journal,Catatan terakhir,Recent entries
+journal.entryLabel,journal,Suasana hati: {mood},Mood: {mood}
+journal.note2,journal,Jurnal ini membantu keluarga dan terapis memahami hari Anda. Ini bukan alat diagnosis.,This journal helps your family and therapist understand your day. It is not a diagnostic tool.
+journal.fatigueShort,journal,lelah {v}/10,tired {v}/10
+journal.painShort,journal,nyeri {v}/10,pain {v}/10
+ft.title,ft,Tes fungsi tangan,Hand function tests
+ft.lead,ft,Tes singkat mingguan untuk melihat perubahan dari waktu ke waktu.,A short weekly test to follow change over time.
+ft.due,ft,Waktunya tes minggu ini.,This week's test is due.
+ft.notDue,ft,Tes terakhir: {date}. Tes berikutnya minggu depan.,Last test: {date}. The next one is due next week.
+ft.choose,ft,Pilih tes,Choose a test
+ft.blocks,ft,Pindahkan balok,Move the blocks
+ft.blocksDesc,ft,Sebanyak mungkin balok melewati sekat dalam 60 detik.,As many blocks as possible over the divider in 60 seconds.
+ft.pegs,ft,Pasang pasak,Place the pegs
+ft.pegsDesc,ft,Masukkan 9 pasak ke 9 lubang secepat yang nyaman.,Put 9 pegs into 9 holes as quickly as is comfortable.
+ft.input,ft,Cara bermain,How to play
+ft.touch,ft,Sentuh layar,Touch the screen
+ft.touchDesc,ft,"Tekan, geser, lepas dengan jari tangan yang dilatih.","Press, drag and release with a finger of the trained hand."
+ft.hand,ft,Kamera (cubit di udara),Camera (pinch in the air)
+ft.handDesc,ft,"Satukan ibu jari dan telunjuk untuk mengambil, buka untuk melepas.","Bring thumb and index together to pick up, open to let go."
+ft.proxyTitle,ft,Tes versi aplikasi,App-based test
+ft.proxy,ft,"Ini versi layar yang terinspirasi Box and Block dan Nine-Hole Peg, untuk melihat perubahan Anda sendiri. Hasilnya tidak sama dan tidak dapat dibandingkan dengan tes klinis.","This is an on-screen version inspired by the Box and Block and Nine-Hole Peg tests, to follow your own change. The results are not the same as, and cannot be compared with, the clinical tests."
+ft.start,ft,Mulai tes,Start the test
+ft.finish,ft,Selesai,Finish
+ft.blocksHow,ft,"Tekan balok, angkat melewati sekat, lalu lepaskan di sisi lain.","Press a block, lift it over the divider, then let go on the other side."
+ft.pegsHow,ft,"Tekan pasak, bawa ke lubang kosong, lalu lepaskan.","Press a peg, bring it to an empty hole, then let go."
+ft.handHow,ft,"Cubit untuk mengambil, buka untuk melepas.","Pinch to pick up, open to let go."
+ft.touchNote,ft,"Mode kamera juga tersedia: pilih ""Kamera"" di awal.","A camera mode is also available: choose ""Camera"" at the start."
+ft.blocksAria,ft,Papan tes balok,Blocks test board
+ft.pegsAria,ft,Papan tes pasak,Pegs test board
+ft.leftS,ft,sisa {s} dtk,{s} s left
+ft.elapsedS,ft,{s} dtk,{s} s
+ft.countBlocks,ft,{n} balok,{n} blocks
+ft.countPegs,ft,{n} pasak,{n} pegs
+ft.doneTitle,ft,Tes selesai,Test finished
+ft.blocksMoved,ft,Balok dipindahkan,Blocks moved
+ft.inSeconds,ft,dalam {s} detik,in {s} seconds
+ft.pegsPlaced,ft,Pasak terpasang,Pegs placed
+ft.time,ft,Waktu,Time
+ft.compareSelf,ft,"Bandingkan dengan hasil Anda sendiri minggu lalu, bukan dengan orang lain.","Compare with your own result from last week, not with other people."
+ft.trendTitle,ft,Tes fungsi mingguan (versi aplikasi),Weekly function tests (app-based)
+ft.trendNone,ft,Belum ada tes.,No tests yet.
+ft.trendAria,ft,Hasil dari waktu ke waktu: {values},Results over time: {values}
+sensor.title,sensor,Ponsel sebagai sensor,Phone as a sensor
+sensor.lead,sensor,Ikat ponsel di lengan; ponsel menghitung gerakan saat kamera tidak bisa dipakai.,Strap the phone to your arm; it counts movements when the camera cannot be used.
+sensor.move,sensor,Gerakan,Movement
+sensor.move.elbow_flex,sensor,Menekuk siku,Bending the elbow
+sensor.move.shoulder_raise,sensor,Mengangkat lengan,Raising the arm
+sensor.move.forearm_rotation,sensor,Memutar lengan bawah,Turning the forearm
+sensor.onForearm,sensor,"Ponsel di lengan bawah, layar menghadap ke atas","Phone on the forearm, screen facing up"
+sensor.onUpperArm,sensor,"Ponsel di lengan atas, menempel di sisi luar","Phone on the upper arm, on the outer side"
+sensor.howTitle,sensor,Cara memasang,How to attach it
+sensor.how,sensor,Gunakan sarung lengan atau pita elastis yang tidak terlalu ketat. Ponsel tidak boleh jatuh: duduk dan latih di atas kasur atau sofa.,"Use an arm sleeve or a soft elastic band that is not too tight. The phone must not fall: sit, and practise over a bed or sofa."
+sensor.start,sensor,Mulai,Start
+sensor.finish,sensor,Selesai,Finish
+sensor.rest,sensor,Biarkan lengan rileks sebentar…,Let your arm relax for a moment…
+sensor.go,sensor,Siap. Mulai gerakan pelan-pelan.,Ready. Start moving slowly.
+sensor.reps,sensor,Gerakan,Movements
+sensor.angle,sensor,Sudut sekarang,Angle now
+sensor.rom,sensor,Jangkauan terbesar,Largest range
+sensor.romHint,sensor,Perkiraan dari sensor ponsel,Estimated from the phone's sensor
+sensor.unsupported,sensor,"Perangkat ini tidak memiliki sensor gerak (umumnya laptop). Gunakan ponsel, atau latihan dengan kamera.","This device has no motion sensor (laptops usually do not). Use a phone, or practise with the camera."
+sensor.denied,sensor,"Izin sensor gerak ditolak. Di iPhone: Pengaturan › Safari › Gerakan & Orientasi, lalu coba lagi.","Motion permission was refused. On iPhone: Settings › Safari › Motion & Orientation, then try again."
+sensor.safety,sensor,Hentikan bila nyeri. Ponsel hanya membantu menghitung; terapis Anda yang menentukan latihannya.,Stop if it hurts. The phone only helps to count; your therapist decides the exercises.
+emg.title,emg,Permainan sensor otot,Muscle-sensor game
+emg.lead,emg,"Aktivitas otot sekecil apa pun menggerakkan balon. Perlu sensor EMG, atau coba simulatornya.","Even small muscle activity moves the balloon. Needs an EMG sensor, or try the simulator."
+emg.source,emg,Sumber sinyal,Signal source
+emg.sim,emg,Simulator (tanpa alat),Simulator (no hardware)
+emg.simDesc,emg,Memutar rekaman otot pasien stroke dari data penelitian.,Plays back a stroke patient's muscle recording from research data.
+emg.serial,emg,Sensor lewat kabel USB,Sensor over USB
+emg.serialDesc,emg,Mikrokontroler yang mengirim satu angka per baris (115200 baud).,A microcontroller sending one number per line (115200 baud).
+emg.ble,emg,Sensor Bluetooth,Bluetooth sensor
+emg.bleDesc,emg,Perangkat BLE dengan layanan Nordic UART.,A BLE device with the Nordic UART service.
+emg.noHardwareApi,emg,Browser ini tidak dapat terhubung ke sensor (perlu Chrome atau Edge di komputer atau Android). Simulator tetap bisa dipakai.,This browser cannot connect to sensors (needs Chrome or Edge on a computer or Android). The simulator still works.
+emg.simTitle,emg,Simulasi,Simulation
+emg.simNote,emg,"Sinyal dari rekaman, bukan otot Anda. Sumber: {source}.","The signal comes from a recording, not your muscles. Source: {source}."
+emg.safety,emg,"Gunakan hanya sensor permukaan kulit dengan baterai, bukan alat yang tersambung ke listrik rumah.","Use only battery-powered skin-surface sensors, never a device plugged into the mains."
+emg.start,emg,Hubungkan dan mulai,Connect and start
+emg.stop,emg,Berhenti,Stop
+emg.error,emg,"Sensor tidak dapat dihubungkan ({e}). Periksa kabel atau Bluetooth, lalu coba lagi, atau gunakan simulator.","The sensor could not be connected ({e}). Check the cable or Bluetooth and try again, or use the simulator."
+emg.calRest,emg,Lemaskan otot…,Relax the muscle…
+emg.calMax,emg,Kencangkan otot sekuat yang nyaman…,Tighten the muscle as much as is comfortable…
+emg.playTitle,emg,Jaga balon di area hijau,Keep the balloon in the green band
+emg.stars,emg,Bintang,Stars
+emg.activity,emg,Aktivitas otot,Muscle activity
+emg.aria,emg,"Balon pada {pct}% aktivitas, {stars} bintang","Balloon at {pct}% activity, {stars} stars"
+emg.howPlay,emg,"Kencangkan otot untuk menaikkan balon, lemaskan untuk menurunkan. Tahan di area hijau 1 detik untuk bintang.","Tighten to raise the balloon, relax to lower it. Hold it in the green band for 1 second to earn a star."
+emg.note,emg,Fitur tambahan yang membutuhkan alat. Ukuran dibandingkan dengan usaha terbaik Anda sendiri.,An optional feature that needs hardware. Measured against your own best effort.
+learn.title,learn,Menelan & berjalan,Swallowing & walking
+learn.lead,learn,Tips aman dan pengingat dari terapis Anda.,Safety tips and reminders from your therapist.
+learn.noScoringTitle,learn,Tanpa penilaian otomatis,No automatic scoring
+learn.noScoring,learn,"Aplikasi sengaja tidak menilai menelan atau berjalan, karena risiko tersedak dan jatuh. Latihan ini harus dinilai langsung oleh tenaga kesehatan.","The app deliberately does not score swallowing or walking, because of the risk of choking and falls. These need a health worker's direct assessment."
+learn.swallowTitle,learn,Menelan dengan aman,Swallowing safely
+learn.swallow.0,learn,"Duduk tegak saat makan dan minum, dan 30 menit sesudahnya.","Sit upright when eating and drinking, and for 30 minutes afterwards."
+learn.swallow.1,learn,Suapan kecil dan pelan; telan sampai habis sebelum suapan berikutnya.,"Small, slow mouthfuls; swallow fully before the next one."
+learn.swallow.2,learn,Jangan berbicara atau tertawa sambil mengunyah.,Do not talk or laugh while chewing.
+learn.swallow.3,learn,Ikuti kekentalan makanan dan minuman yang dianjurkan terapis.,Follow the food and drink textures your therapist recommends.
+learn.swallow.4,learn,Periksa mulut setelah makan: sisa makanan di sisi yang lemah?,Check the mouth after eating: any food left on the weak side?
+learn.swallow.5,learn,Jaga kebersihan mulut dan gigi setiap hari.,Keep the mouth and teeth clean every day.
+learn.swallowDangerTitle,learn,Segera minta bantuan bila,Get help straight away if
+learn.swallowDanger,learn,"batuk atau tersedak saat makan, suara jadi basah/berkumur, sesak napas, atau demam setelah makan.","there is coughing or choking when eating, a wet or gurgly voice, breathlessness, or fever after meals."
+learn.walkTitle,learn,Berjalan dengan aman,Walking safely
+learn.walk.0,learn,"Berjalan hanya bila terapis sudah mengizinkan, dengan alat bantu yang dianjurkan.","Walk only when your therapist has said so, with the walking aid they recommend."
+learn.walk.1,learn,Pada awalnya selalu ditemani; pendamping berdiri di sisi yang lemah.,At first always with someone; they stand on your weak side.
+learn.walk.2,learn,"Lantai kering dan bebas barang; pencahayaan cukup, juga malam hari.","Dry, clear floors; good lighting, also at night."
+learn.walk.3,learn,Pakai alas kaki yang menutup tumit dan tidak licin.,"Wear closed-heel, non-slip shoes."
+learn.walk.4,learn,"Berdiri pelan-pelan: duduk di tepi kasur dulu, lalu berdiri.","Stand up slowly: sit on the edge of the bed first, then stand."
+learn.walk.5,learn,"Berhenti dan duduk bila pusing, lemas, atau nyeri dada.","Stop and sit down if dizzy, weak, or with chest pain."
+learn.walkDangerTitle,learn,Segera minta bantuan bila,Get help straight away if
+learn.walkDanger,learn,"terjatuh dan kepala terbentur, tiba-tiba lebih lemah, bicara pelo, atau wajah mencong: hubungi 119 (gejala stroke baru).","there is a fall with a head bump, sudden new weakness, slurred speech or a drooping face: call 119 (new stroke signs)."
+learn.remindersTitle,learn,Pengingat dari terapis,Reminders from your therapist
+learn.noReminders,learn,Terapis belum menyetel pengingat.,Your therapist has not set any reminders yet.
+learn.reminderBody,learn,Pengingat dari terapis Anda.,A reminder from your therapist.
+learn.kind.swallow,learn,Latihan menelan,Swallowing exercise
+learn.kind.walk,learn,Berjalan (didampingi),Walking (with someone)
+learn.kind.exercise,learn,Latihan,Exercise
+learn.kind.weak_hand,learn,Pakai tangan yang lemah,Use your weak hand
+learn.kind.journal,learn,Isi jurnal,Fill in the journal
+learn.source,learn,Isi disusun dari panduan umum rehabilitasi stroke dan perlu ditinjau terapis setempat.,Content based on general stroke-rehabilitation guidance; to be reviewed by a local therapist.
+learn.therapistTitle,learn,Pengingat untuk pasien,Reminders for the patient
+learn.therapistLead,learn,"Atur pengingat menelan, berjalan, atau latihan. Muncul di halaman ""Menelan & berjalan"" pasien.","Set swallowing, walking or exercise reminders. They appear on the patient's ""Swallowing & walking"" page."
+learn.kindLabel,learn,Jenis,Kind
+learn.time,learn,Waktu,Time
+learn.text,learn,Pesan (boleh kosong),Message (optional)
+learn.add,learn,Tambah pengingat,Add reminder
+learn.remove,learn,Hapus,Remove
+learn.saved,learn,Pengingat tersimpan.,Reminders saved.
+weak.save,weak,Simpan,Save
+feat.blocks,feat,Balok dipindahkan,Blocks moved
+feat.per_minute,feat,Balok per menit,Blocks per minute
+feat.placed,feat,Pasak terpasang,Pegs placed
+feat.time_ms,feat,Waktu (ms),Time (ms)
+feat.complete,feat,Semua terpasang,All placed
+feat.reps,feat,Gerakan,Movements
+feat.rom_deg,feat,Jangkauan (derajat),Range (degrees)
+pm.notAllowed,pm,"Label belum bisa disimpan: akun terapis perlu diverifikasi admin, dan pasien perlu mengizinkan sinkronisasi. Gerakan tetap tersimpan di sesi.","Labels could not be saved: the therapist account needs admin verification, and the patient must allow sync. The movements are still in the session."
+pm.saveTrain,pm,Simpan dan latih model,Save and train the model
+vc.start.0,vc,"Kita mulai. Pelan-pelan saja, ikuti kemampuan Anda.","Let's begin. Take it slowly, at your own pace."
+vc.start.1,vc,Siap? Ayo mulai gerakan pertama.,Ready? Let's start the first movement.
+vc.good.0,vc,Bagus!,Good!
+vc.good.1,vc,"Mantap, seperti itu!","That's it, well done!"
+vc.good.2,vc,"Hebat, terus!","Great, keep going!"
+vc.good.3,vc,Gerakan yang baik!,Nice movement!
+vc.good.4,vc,"Ya, pertahankan!","Yes, keep it up!"
+vc.good.5,vc,Luar biasa!,Excellent!
+vc.halfway.0,vc,Sudah separuh jalan. Teruskan!,Halfway there. Keep going!
+vc.halfway.1,vc,"Setengahnya sudah selesai, hebat!","Half done, great work!"
+vc.two_left.0,vc,Tinggal dua lagi.,Two more to go.
+vc.two_left.1,vc,"Dua lagi, Anda pasti bisa.","Just two more, you can do it."
+vc.last.0,vc,"Satu lagi, yang terakhir!","One more, the last one!"
+vc.last.1,vc,"Terakhir, lakukan yang terbaik!","Last one, make it your best!"
+vc.partial.0,vc,Hampir! Coba sedikit lebih jauh.,Almost! Try a little further.
+vc.partial.1,vc,"Tidak apa-apa. Tarik napas, lalu coba lagi.","That's fine. Take a breath, then try again."
+vc.partial.2,vc,"Pelan-pelan saja, Anda bisa.","Nice and slow, you can do it."
+vc.partial.3,vc,Usaha yang bagus. Sekali lagi?,Good effort. Once more?
+vc.idle.0,vc,Siap kapan pun Anda siap. Mulai gerakan pelan-pelan.,Whenever you are ready. Start the movement slowly.
+vc.idle.1,vc,"Butuh istirahat? Katakan ""berhenti"" kapan saja.","Need a rest? Say ""stop"" any time."
+vc.done.0,vc,Selesai! Terima kasih sudah berlatih hari ini.,Done! Thank you for practising today.
+vc.done.1,vc,"Hebat, latihan hari ini selesai.","Great, today's practice is done."
+vc.done.2,vc,Selesai. Setiap gerakan membawa kemajuan.,Finished. Every movement counts.
+coach.reason.pain_high,coach,"Hari ini istirahat dulu karena nyeri {pain} dari 10. Bila nyeri tidak membaik, hubungi tenaga kesehatan.","Rest today because pain is {pain} out of 10. If it does not ease, contact a health worker."
+coach.reason.fatigue_high,coach,Lebih ringan hari ini ({reps} repetisi) karena Anda sangat lelah.,Lighter today ({reps} repetitions) because you are very tired.
+coach.reason.struggled,coach,"Turun sedikit ({reps} repetisi, level {level}) karena 2 latihan terakhir baru selesai {pct}%.","A little easier ({reps} repetitions, level {level}) because the last 2 sessions reached only {pct}%."
+coach.reason.pain_rising,coach,Turun sedikit karena nyeri setelah latihan rata-rata {pain} dari 10.,A little easier because pain after practice averaged {pain} out of 10.
+coach.reason.progress_reps,coach,Naik ke {to_reps} repetisi karena {days} hari berturut-turut {reps} repetisi tercapai.,Up to {to_reps} repetitions because you reached {reps} repetitions {days} days in a row.
+coach.reason.progress_sets,coach,Naik ke {sets} set karena {days} hari berturut-turut target tercapai.,Up to {sets} sets because you reached the target {days} days in a row.
+coach.reason.progress_level,coach,Naik ke level {level} karena {days} hari berturut-turut target tercapai.,Up to level {level} because you reached the target {days} days in a row.
+coach.reason.at_prescription,coach,Sudah sesuai target terapis. Terapis Anda dapat menaikkan targetnya.,You are at your therapist's target. Your therapist can raise it.
+coach.reason.low_adherence,coach,Jumlah tetap. Minggu ini berlatih {done} dari {planned} hari; sesi pendek setiap hari lebih baik.,Same amount. You practised {done} of {planned} days this week; a short daily session works best.
+coach.reason.start,coach,Mulai sedikit di bawah target terapis ({reps} repetisi) supaya terasa nyaman.,Starting a little below your therapist's target ({reps} repetitions) so it feels comfortable.
+coach.reason.steady,coach,Sama seperti sebelumnya.,Same as before.
+coach.reason.not_adapted,coach,Sesuai resep terapis.,As your therapist prescribed.
+coach.action.start,coach,Mulai,Start
+coach.action.progress,coach,Naik,Up
+coach.action.hold,coach,Tetap,Same
+coach.action.regress,coach,Lebih ringan,Lighter
+coach.action.rest,coach,Istirahat,Rest
+coach.dose,coach,{sets} × {reps} repetisi · level {level},{sets} × {reps} repetitions · level {level}
+coach.restToday,coach,Istirahat hari ini,Rest today
+coach.title,coach,Pelatih,Coach
+coach.askOpen,coach,Tanya pelatih,Ask the coach
+coach.offlineMotivation,coach,Setiap gerakan kecil hari ini berarti. Ayo mulai pelan-pelan.,Every small movement today counts. Let's start gently.
+coach.aiBadge,coach,Ditulis dengan bantuan AI,Written with AI help
+ask.title,ask,Tanya pelatih,Ask the coach
+ask.lead,ask,"Tanyakan seputar latihan, rasa lelah atau nyeri, menelan, berjalan, perasaan, dan cara memakai aplikasi.","Ask about practice, tiredness or pain, swallowing, walking, feelings and using the app."
+ask.emergencyTitle,ask,Gejala mendadak? Jangan menunggu jawaban.,Sudden symptoms? Do not wait for an answer.
+ask.emergencyBody,ask,"Wajah mencong, lengan lemah, bicara pelo, sesak, nyeri dada, tersedak, atau tidak sadar: telepon 119 sekarang.","A drooping face, a weak arm, slurred speech, breathlessness, chest pain, choking or not responding: call 119 now."
+ask.call119,ask,Telepon 119,Call 119
+ask.befast,ask,Tanda stroke (BE-FAST),Stroke signs (BE-FAST)
+ask.question,ask,Pertanyaan Anda,Your question
+ask.send,ask,Tanyakan,Ask
+ask.speak,ask,Ucapkan pertanyaan,Say your question
+ask.listening,ask,Mendengarkan…,Listening…
+ask.thinking,ask,Mencari jawaban…,Finding an answer…
+ask.examples,ask,Contoh pertanyaan,Example questions
+ask.ex.0,ask,Kenapa saya harus mengulang latihan setiap hari?,Why should I repeat the exercises every day?
+ask.ex.1,ask,"Saya sangat capek setelah latihan, bagaimana?","I'm very tired after practice, what should I do?"
+ask.ex.2,ask,Bagaimana keluarga bisa membantu?,How can my family help?
+ask.ex.3,ask,Tips makan supaya tidak tersedak?,Tips for eating safely?
+ask.sources,ask,Sumber di aplikasi,Source in the app
+ask.routeClinician,ask,"Untuk pertanyaan ini, tanyakan dokter atau terapis Anda.","For this question, ask your doctor or therapist."
+ask.offline,ask,Pelatih butuh internet. Panduan di aplikasi tetap bisa dibaca tanpa internet.,The coach needs the internet. The app's guides can still be read offline.
+ask.error,ask,Jawaban belum bisa dimuat. Coba lagi sebentar lagi.,The answer could not be loaded. Please try again shortly.
+ask.note,ask,Pelatih bukan dokter dan tidak memberi diagnosis atau saran obat.,The coach is not a doctor and does not diagnose or advise on medicines.
+coach.weeklyTitle,coach,Ringkasan minggu ini,This week's summary
+coach.digestTitle,coach,Ringkasan sesi,Session digest
+coach.planLogTitle,coach,Penyesuaian latihan (14 hari),Practice adjustments (14 days)
+coach.planLogNone,coach,Belum ada penyesuaian.,No adjustments yet.
+coach.rule,coach,aturan {rule},rule {rule}
+voice.next,voice,Lanjut ke latihan berikutnya.,On to the next exercise.
+errors.report_not_ready,errors,"Laporan belum selesai dibuat. Tunggu sebentar, lalu coba lagi.","The report is not ready yet. Wait a moment, then try again."
+chart.period,chart,Periode,Period
+chart.showTable,chart,Tampilkan sebagai tabel,Show as a table
+chart.showChart,chart,Tampilkan sebagai grafik,Show as a chart
+cal.practised,cal,"berlatih, {reps} gerakan","practised, {reps} movements"
+cal.notPractised,cal,tidak berlatih,no practice
+cal.legendDone,cal,berlatih,practised
+cal.legendNot,cal,tidak berlatih,no practice
+prog2.streakTitle,prog2,Semangat berlatih,Keep it going
+prog2.streak,prog2,Hari berturut-turut,Days in a row
+prog2.days,prog2,{n} hari,{n} days
+prog2.streakHint,prog2,Berlatih hari ini menambah satu hari.,Practising today adds one more day.
+prog2.streakStart,prog2,Mulai hari ini; sedikit pun berarti.,Start today; a little counts.
+prog2.activeDays,prog2,Hari berlatih (total),Days practised (total)
+prog2.newest,prog2,Pencapaian terbaru,Newest achievement
+prog2.totalReps,prog2,Gerakan selesai (total),Movements completed (total)
+prog2.weeksTitle,prog2,Gerakan per minggu,Movements per week
+prog2.weeksSummary,prog2,Minggu ini {now} gerakan; minggu lalu {before}.,This week {now} movements; last week {before}.
+prog2.calendarTitle,prog2,Kalender latihan (35 hari),Practice calendar (35 days)
+prog2.calendarSummary,prog2,Berlatih pada {n} dari 35 hari terakhir.,Practised on {n} of the last 35 days.
+prog2.compareTitle,prog2,Minggu pertama dan minggu ini,First week and this week
+prog2.compareSummary,prog2,Rata-rata gerakan per latihan pada minggu pertama dibanding 7 hari terakhir.,Average movements per exercise in the first week compared with the last 7 days.
+prog2.compareNote,prog2,"Dibandingkan dengan diri sendiri, bukan dengan orang lain.","Compared with yourself, not with others."
+prog2.firstWeek,prog2,Minggu pertama,First week
+prog2.thisWeek,prog2,7 hari terakhir,Last 7 days
+prog2.exercise,prog2,Latihan,Exercise
+prog2.achievements,prog2,Pencapaian,Achievements
+prog2.earnedOn,prog2,didapat {date},earned {date}
+prog2.effortNote,prog2,"Pencapaian menghargai usaha dan kebiasaan berlatih, bukan nilai.","Achievements reward effort and the habit of practising, not scores."
+prog2.adherenceTitle,prog2,Kepatuhan berlatih,Practice adherence
+prog2.adherenceLine,prog2,Minggu ini berlatih {done} dari {planned} hari yang direncanakan. Berturut-turut: {streak} hari.,This week: {done} of {planned} planned days. In a row: {streak} days.
+prog2.trendsTitle,prog2,Tren per modul,Trends by module
+prog2.vsLastWeek,prog2,minggu lalu {n},last week {n}
+prog2.modulesSummary,prog2,"Gerakan per minggu menurut modul; minggu ini {now}, minggu lalu {before}.","Movements per week by module; this week {now}, last week {before}."
+module.hand,module,Tangan,Hand
+module.upper_limb,module,Lengan,Arm
+module.speech,module,Bicara,Speech
+module.cognition,module,Otak,Brain
+module.face,module,Wajah,Face
+module.mirror,module,Cermin & amati,Mirror & observe
+module.adl,module,Kegiatan sehari-hari,Daily activities
+ach.first_session,ach,Latihan pertama,First practice
+ach.first_session.how,ach,Selesaikan satu latihan.,Finish one practice.
+ach.streak_3,ach,3 hari berturut-turut,3 days in a row
+ach.streak_3.how,ach,Berlatih 3 hari berturut-turut.,Practise 3 days in a row.
+ach.streak_7,ach,Seminggu penuh,A full week
+ach.streak_7.how,ach,Berlatih 7 hari berturut-turut.,Practise 7 days in a row.
+ach.streak_14,ach,Dua minggu konsisten,Two steady weeks
+ach.streak_14.how,ach,Berlatih 14 hari berturut-turut.,Practise 14 days in a row.
+ach.reps_100,ach,100 gerakan,100 movements
+ach.reps_100.how,ach,Kumpulkan 100 gerakan selesai.,Complete 100 movements.
+ach.reps_500,ach,500 gerakan,500 movements
+ach.reps_500.how,ach,Kumpulkan 500 gerakan selesai.,Complete 500 movements.
+ach.reps_1000,ach,1.000 gerakan,"1,000 movements"
+ach.reps_1000.how,ach,Kumpulkan 1.000 gerakan selesai.,"Complete 1,000 movements."
+ach.modules_3,ach,Mencoba 3 jenis latihan,Tried 3 kinds of practice
+ach.modules_3.how,ach,"Berlatih di 3 modul berbeda (mis. tangan, bicara, otak).","Practise in 3 different modules (e.g. hand, speech, brain)."
+ach.week_complete,ach,Rencana seminggu tuntas,A week's plan completed
+ach.week_complete.how,ach,Berlatih sebanyak hari yang direncanakan dalam seminggu.,Practise on all the planned days of a week.
+ach.comeback,ach,Kembali berlatih,Back to practice
+ach.comeback.how,ach,Mulai lagi setelah jeda beberapa hari. Itu juga pencapaian!,Start again after a break of a few days. That counts too!
+notes.title,notes,Catatan terapis,Therapist notes
+notes.add,notes,Catatan baru,New note
+notes.save,notes,Simpan catatan,Save note
+notes.none,notes,Belum ada catatan.,No notes yet.
+exports.title,exports,Laporan dan ekspor,Reports and exports
+exports.lead,exports,"Laporan 4 minggu terakhir (PDF, dua bahasa) dan data mentah (CSV).","A report of the last 4 weeks (PDF, two languages) and raw data (CSV)."
+exports.makeReport,exports,Buat laporan PDF,Make a PDF report
+exports.making,exports,Membuat laporan…,Making the report…
+exports.csv.sessions,exports,sesi,sessions
+exports.csv.reps,exports,gerakan,repetitions
+exports.csv.symptoms,exports,keluhan,symptoms
+exports.note,exports,Laporan bukan diagnosis. Kolom CSV dijelaskan di docs/api/CSV_SCHEMA.md.,Reports are not a diagnosis. CSV columns are described in docs/api/CSV_SCHEMA.md.
+aprefs.title,aprefs,Aturan pemberitahuan,Notice rules
+aprefs.inactivity,aprefs,Beri tahu bila tidak berlatih selama,Notify after no practice for
+aprefs.drop,aprefs,Beri tahu bila gerakan turun lebih dari,Notify when movements drop by more than
+aprefs.quietStart,aprefs,Jam tenang mulai (WIB),Quiet hours start (WIB)
+aprefs.quietEnd,aprefs,Jam tenang selesai (WIB),Quiet hours end (WIB)
+aprefs.note,aprefs,"Selama jam tenang, notifikasi biasa ditunda sampai pagi. Tanda bahaya tetap dikirim segera.",During quiet hours ordinary notifications wait until morning. Danger signs are always sent at once.
+aprefs.save,aprefs,Simpan aturan,Save rules
+aprefs.saved,aprefs,Aturan tersimpan.,Rules saved.
+push.title,push,Notifikasi di perangkat ini,Notifications on this device
+push.toggle,push,Terima notifikasi REGAIN,Receive REGAIN notifications
+push.desc,push,Pemberitahuan penting muncul walau aplikasi tertutup. Isinya umum; detail ada di aplikasi.,Important notices appear even when the app is closed. They are generic; details are in the app.
+push.unsupported,push,"Perangkat atau browser ini belum mendukung notifikasi. Di iPhone, pasang aplikasi ke Layar Utama dulu. Pemberitahuan tetap terlihat di aplikasi.","This device or browser does not support notifications. On iPhone, add the app to the Home Screen first. Notices still show in the app."
+push.denied,push,Notifikasi diblokir. Izinkan di pengaturan browser.,Notifications are blocked. Allow them in the browser settings.
+push.error,push,Notifikasi belum bisa diaktifkan. Coba lagi.,Notifications could not be turned on. Please try again.
+triage.red,triage,Perlu perhatian,Needs attention
+triage.amber,triage,Pantau,Keep an eye
+triage.green,triage,Baik,On track
+triage.r.urgent_alert,triage,tanda bahaya terbuka,open danger sign
+triage.r.pain_high,triage,nyeri tinggi,high pain
+triage.r.warning_alert,triage,pemberitahuan terbuka,open notice
+triage.r.inactive,triage,lama tidak berlatih,not practising lately
+triage.r.never_practised,triage,belum pernah berlatih,never practised
+triage.r.low_adherence,triage,jarang berlatih minggu ini,few days this week
+triage.r.drop,triage,gerakan turun,movements dropped

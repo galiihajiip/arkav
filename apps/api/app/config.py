@@ -42,6 +42,8 @@ class Settings(BaseSettings):
     db_pool_size: int = 10
     db_max_overflow: int = 20
     seed_demo: bool = False
+    # Demo mode (Block 17): one-tap sign-in to synthetic accounts for the pitch. Never on for real users.
+    demo_mode: bool = False
     inactivity_days: int = 3
 
     # M7 coach LLM (Block 13, ADR-0017). "off" (default): templates only. "anthropic": needs ANTHROPIC_API_KEY (or an

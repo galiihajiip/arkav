@@ -35,6 +35,7 @@ const GamesScreen = lazy(() => import("./screens/Games").then((m) => ({ default:
 const SessionDetailScreen = lazy(() => import("./screens/SessionDetail").then((m) => ({ default: m.SessionDetailScreen })));
 const BeFastScreen = lazy(() => import("./screens/BeFast").then((m) => ({ default: m.BeFastScreen })));
 const PrivacyScreen = lazy(() => import("./screens/Privacy").then((m) => ({ default: m.PrivacyScreen })));
+const DemoScreen = lazy(() => import("./screens/Demo").then((m) => ({ default: m.DemoScreen })));
 const OnboardingScreen = lazy(() => import("./screens/Onboarding").then((m) => ({ default: m.OnboardingScreen })));
 
 function Screens() {
@@ -86,6 +87,7 @@ function Screens() {
     case "session": return <SessionDetailScreen id={route.params.id!} />;
     case "patient": return <PatientDetailScreen id={route.params.id!} />;
     case "gallery": return <GalleryScreen />;
+    case "demo": return <DemoScreen />;
     default:
       return <Page title={t("notFound.title")} lead={t("notFound.body")} primary={<LinkButton variant="primary" block href="#/">{t("common.toHome")}</LinkButton>} />;
   }

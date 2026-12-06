@@ -20,7 +20,7 @@ from sqlalchemy import select
 
 from app import db as dbmod
 from app.core.security import hash_password
-from app.models import CareLink, Consent, PatientProfile, Programme, User
+from app.models import CareLink, ClinicalNote, Consent, PatientProfile, Programme, User
 from app.models.enums import AffectedSide, ConsentKind, LinkRelation, LinkStatus, Role
 from app.schemas.training import AttemptIn, CalibrationIn, RepIn, SessionIn, SymptomCheckIn, SyncIn
 from app.services import sync
@@ -193,6 +193,111 @@ def _sessions(patient_key: str, side: str, today: date, rng: random.Random) -> S
     return SyncIn(sessions=sessions, calibrations=cals, symptom_checks=symptoms)
 
 
+MULTI_MODULE = [  # Budi's current programme (version 2): one plan across the modules, as in the pitch story
+    ("open_hand", 2, 10, {}),
+    ("lift_wrist", 2, 10, {}),
+    ("extend_elbow", 2, 8, {"amplify": 1.5}),
+    ("face_smile", 1, 8, {}),
+    ("speech_phrase", 1, 3, {}),
+    ("cog_visual_search", 1, 4, {}),
+    ("mirror_open_hand", 1, 8, {}),
+]
+
+
+async def _demo_story(db, key: str, p: User, therapist: User, today: date) -> None:
+    """Pitch story on top of the practice history (idempotent, synthetic, relative to today):
+    Budi has a multi-module programme, emergency details, a therapist note and a mood journal; Wati reported strong
+    pain yesterday, so she is at the top of the therapist's triage list."""
+    from app.models import SymptomCheck
+
+    prof = await db.get(PatientProfile, p.id)
+    if key == "patient1":
+        if await db.get(Programme, did("programme", key, 2)) is None:
+            side = prof.affected_side.value if prof else "right"
+            db.add(
+                Programme(
+                    id=did("programme", key, 2),
+                    patient_id=p.id,
+                    version=2,
+                    created_by=therapist.id,
+                    notes="Program contoh (sintetis): tangan, lengan, wajah, bicara, otak, cermin.",
+                    items=[
+                        {
+                            "exercise_slug": ex,
+                            "side": "none" if ex.startswith(("speech_", "cog_")) else side,
+                            "level": 2,
+                            "sets": sets,
+                            "reps": reps,
+                            "rest_sec": 30,
+                            "days_per_week": 5,
+                            "note": None,
+                            **extra,
+                        }
+                        for ex, sets, reps, extra in MULTI_MODULE
+                    ],
+                )
+            )
+        if prof is not None and "emergency" not in (prof.extra or {}):
+            prof.extra = {
+                **(prof.extra or {}),
+                "emergency": {
+                    "family_name": "Sari (anak)",
+                    "family_phone": "0812 0000 0000",
+                    "address": "Jl. Contoh No. 1, Bandung",
+                    "blood_thinner": "yes",
+                    "notes": "Data contoh (sintetis).",
+                },
+            }
+        if prof is not None and not prof.birth_year:
+            prof.birth_year = 1961
+        if await db.get(ClinicalNote, did("note", key, 1)) is None:
+            db.add(
+                ClinicalNote(
+                    id=did("note", key, 1),
+                    patient_id=p.id,
+                    author_id=therapist.id,
+                    body="Jangkauan siku membaik. Lanjutkan bantuan gerakan 1,5× minggu ini, lalu dikurangi.",
+                )
+            )
+        await db.commit()
+        journal = []
+        for day, (mood, fatigue, pain) in enumerate(
+            [(3, 3, 2), (2, 5, 3), (3, 3, 2), (4, 3, 1), (3, 5, 2), (3, 3, 2), (4, 0, 1)]
+        ):
+            when = datetime.combine(today - timedelta(days=7 - day), datetime.min.time(), UTC) + timedelta(
+                hours=12
+            )
+            journal.append(
+                SymptomCheckIn(
+                    id=did(key, "journal", when.date()),
+                    context="daily",
+                    mood=mood,
+                    fatigue=fatigue,
+                    pain=pain,
+                    recorded_at=when,
+                )
+            )
+        await sync.run(db, p.id, p.id, SyncIn(symptom_checks=journal))
+    else:
+        yesterday = datetime.combine(today - timedelta(days=1), datetime.min.time(), UTC) + timedelta(
+            hours=10
+        )
+        sid = did(key, "pain", yesterday.date())
+        if await db.get(SymptomCheck, sid) is None:
+            await sync.run(
+                db,
+                p.id,
+                p.id,
+                SyncIn(
+                    symptom_checks=[
+                        SymptomCheckIn(
+                            id=sid, context="post_session", pain=8, fatigue=6, recorded_at=yesterday
+                        )
+                    ]
+                ),
+            )
+
+
 async def seed_demo(db) -> None:
     pw = await hash_password(DEMO_PASSWORD)
     users = {s["key"]: await _user(db, s, pw) for s in DEMO}
@@ -247,6 +352,7 @@ async def seed_demo(db) -> None:
             )
         await db.commit()
         await sync.run(db, p.id, p.id, _sessions(key, spec["side"].value, today, random.Random(idx + 7)))
+        await _demo_story(db, key, p, therapist, today)
 
 
 async def main(demo: bool) -> None:

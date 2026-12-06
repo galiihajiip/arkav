@@ -19,10 +19,12 @@
 | M7 Voice coach | P0 | 13 | `apps/web/tests/tools.test.ts` (milestones, no repeated variant, idle prompt, every key in ID/EN); camera E2E specs speak through it |
 | M7 LLM coach & summaries | P1 | 13 | `docs/benchmark/LLM_EVAL.md` (dev 56/56, safety 37/37; held-out v1 20/20 after broadening; held-out v2 8/24, safety 3/16 rules-only, 10/10 missed emergencies still told "call 119"); `test_coach.py` (output filter, fallbacks, budget, number guard, consent gate, endpoints, provider with a fake client); `e2e/coach.spec.ts` (Ask: emergency/education/clinician; weekly summary). Live LLM evaluation not run (no credentials) |
 | M8 Progress, caregiver, therapist, reports, alerts | P0 | 05, 14 | `e2e/roles.spec.ts` (patient session with the fake camera and strong pain → caregiver sees session, calendar, trend, alert → therapist triage red, note, PDF + CSV, programme change → patient sees new plan, streak, note, achievement); `e2e/progress.spec.ts` (charts with table view, calendar labels, achievements, axe dark/contrast at the largest text, caregiver trends); API `test_progress.py`, `test_triage.py`, `test_care_m8.py` (notes authz, alert prefs → inactivity rule, quiet hours, push recipients/consent/held/urgent/expired, PDF text in ID/EN, CSV schema); authz matrix incl. `notes.*` |
-| M9 Safety, BE-FAST, consent, privacy | P0 | 15 | Safety E2E (Journey 4), threat model |
-| M10 PWA, offline, a11y, i18n, themes, fullscreen camera | P0 | 06, 16 | Lighthouse/axe, device matrix, Journey 3 |
+| M9 Safety, BE-FAST, consent, privacy | P0 | 15 | `e2e/safety.spec.ts` (red flag → stop → alert → day lock; pain → rest; stage Emergency; Emergency on every route; offline operator card; self-check escalation and no reassurance); golden journey 4; `apps/web/tests/safety.test.ts`; `packages/vision/test/befast.test.ts`; API `test_safety.py`; `docs/security/THREAT_MODEL.md`, `SECURITY_CHECKLIST.md`, `make security` |
+| M10 PWA, offline, a11y, i18n, themes, fullscreen camera | P0 | 06, 16 | `a11y.spec.ts`, `layout.spec.ts`, golden journeys 1–6 in ID-light-smallest and EN-dark-largest (3 green runs in a row), `chaos.spec.ts`, `engines.spec.ts` (Firefox, WebKit), bundle budget; real devices: `docs/qa/DEVICE_MATRIX.md` (not filled yet) |
 | M10 Docker one-command stack | P0 | 04 | Fresh-clone `make up` check |
 | Model choice by evidence | P0 | 01, 02, 03 | BENCHMARK_REPORT, ADRs, model cards |
 | Licence compliance | P0 | 02 | LICENSES.md, CREDITS.md |
-| Competition: preliminary material | P0 | 01, 03, 17 | `docs/preliminary/` |
-| Competition: Hacking Day rebuild | P0 | 17 | HACKING_DAY_PLAYBOOK.md |
+| Competition: preliminary material | P0 | 01, 03, 17 | `docs/preliminary/` (PROPOSAL_DRAFT, LEAN_CANVAS + brief .docx, WIREFRAMES, AI_IMPLEMENTATION, PROBLEM_FACTS) |
+| Demo mode, presenter path, sample camera | P0 | 17 | `e2e/demo.spec.ts` (against `make demo`), API `test_demo.py`, `docs/demo/DEMO_SCRIPT.md` |
+| UI/UX hand-off | P0 | 17 | `docs/ui/HANDOFF.md`, `docs/ui/tokens.studio.json`, `docs/ui/uiux_brief/` |
+| Competition: Hacking Day rebuild | P0 | 17 | `docs/final/HACKING_DAY_PLAYBOOK.md`, `docs/final/PITCH_OUTLINE.md` |

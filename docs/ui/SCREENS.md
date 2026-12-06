@@ -250,3 +250,10 @@ Block 16 additions:
 - **Storage full banner** (shell): "Storage is full · Practice results cannot be saved on this device yet…" + OK.
   Keys `storage.*`.
 - Module screens now load on first use (a short "Loading…" the first time, offline from the precache afterwards).
+
+Block 17 additions:
+- **Presenter page** (`#/demo`, demo mode only): synthetic-data warning, "Use the sample camera" switch, seven steps
+  (title, what to say, which account, ~seconds, Open). When demo mode is off: a plain "demo mode is off" page.
+  Keys `demo.*`.
+- **Top bar**: "DEMO · sample data" badge while demo mode is on (links to the presenter page).
+- **Camera stage**: "Sample camera" badge while the sample camera is used.

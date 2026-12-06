@@ -70,6 +70,9 @@ presentational components so they can restyle without touching logic. See `docs/
   flows in `e2e/flows.ts`, extra fake devices via `deviceWith`), resilience `e2e/chaos.spec.ts`; client errors →
   `POST /api/v1/client-errors` (`client.error` in API logs); bundle budget `apps/web/scripts/check-bundle.mjs` runs in
   `pnpm build`; real-device checklist `docs/qa/DEVICE_MATRIX.md`.
+- Demo & hand-off (Block 17): `make demo` (demo mode + synthetic story → `https://localhost/#/demo`, presenter path,
+  sample camera; `make up` turns it off); design tokens for Figma `pnpm --filter @regain/ui-tokens export` →
+  `docs/ui/tokens.studio.json`; `docs/ui/HANDOFF.md`, `docs/demo/DEMO_SCRIPT.md`, `docs/final/HACKING_DAY_PLAYBOOK.md`.
 - `make certs` / `make lan-ip` — test on phones over Wi-Fi (see README)
 - ML harness: `cd ml && .venv/bin/python bench/<script>.py`; speech ASR benchmark (same code as the app): `pnpm --filter @regain/speech exec tsx ../../ml/bench/bm_asr1.ts`
 - pnpm 11 blocks dependency install scripts; allow-list lives in `pnpm-workspace.yaml` (`allowBuilds`).

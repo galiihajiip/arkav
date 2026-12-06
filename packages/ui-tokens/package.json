@@ -12,6 +12,7 @@
   },
   "scripts": {
     "build": "node scripts/build-css.ts",
+    "export": "node scripts/export-tokens.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

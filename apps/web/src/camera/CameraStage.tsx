@@ -11,6 +11,7 @@ import { useT } from "../app/context";
 import { href } from "../app/router";
 import { Button } from "../components/ui";
 import { RestPrompt } from "../safety/SafetyUi";
+import { demoCameraOn } from "./demoCamera";
 import { exitFullscreen } from "./fullscreen";
 import { permissionFixKey } from "./recovery";
 import type { useCamera } from "./useCamera";
@@ -41,6 +42,7 @@ export function CameraStage({ stageRef, videoRef, canvasRef, camera, title, badg
       {canvasRef && <canvas ref={canvasRef} className="stage-overlay" aria-hidden="true" />}
       <div className="stage-top">
         {badge && <span className="stage-badge">{badge}</span>}
+        {demoCameraOn() && <span className="stage-badge" data-testid="demo-camera-badge">{t("demo.cameraBadge")}</span>}
         <span className="stage-title">{title}</span>
         <a className="stage-chip stage-sos" href={href("emergency")} onClick={() => { camera.stop(); void exitFullscreen(); }} data-testid="stage-emergency">
           <Phone aria-hidden="true" /> {t("stage.emergency")}

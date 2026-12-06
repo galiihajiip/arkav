@@ -23,5 +23,7 @@ test("every main screen renders with Emergency in reach and no page errors", asy
     await page.goto(`/#/${r}`);
     await expect(page.locator("main h1"), r || "home").toBeVisible();
   }
-  expect(errors.filter((e) => !e.includes("Failed to load resource"))).toEqual([]);
+  // WebKit logs its own media-control icon loading ("Button failed to load, iconName = …-placard") for <video> elements;
+  // that is the browser's UI, not REGAIN's code.
+  expect(errors.filter((e) => !e.includes("Failed to load resource") && !/Button failed to load, iconName/.test(e))).toEqual([]);
 });

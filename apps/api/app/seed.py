@@ -68,6 +68,12 @@ DEMO = [
 async def _user(db, spec, pw_hash) -> User:
     u = await db.get(User, did("user", spec["key"]))
     if u:
+        if spec["role"] == Role.patient:
+            # Demo patients have finished onboarding (older seeds forgot this, so every demo login started at step 1).
+            prof = await db.get(PatientProfile, u.id)
+            if prof is not None and not (prof.extra or {}).get("onboarded"):
+                prof.extra = {**(prof.extra or {}), "onboarded": True}
+                await db.flush()
         return u
     u = User(
         id=did("user", spec["key"]),
@@ -89,6 +95,7 @@ async def _user(db, spec, pw_hash) -> User:
                 impairments=spec["impairments"],
                 birth_year=spec["birth_year"],
                 stroke_date=date(2026, 8, 20),
+                extra={"onboarded": True},
             )
         )
     await db.flush()

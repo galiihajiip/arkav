@@ -1774,4 +1774,13 @@ export const en: Record<keyof typeof id, string> = {
   "audit.alert_prefs.update": "changed notice rules",
   "audit.generic": "opened data",
   "audit.you": "You",
+  // Block 16: error boundary, storage full
+  "boundary.title": "This part cannot be shown yet",
+  "boundary.body": "Something went wrong in the app. Try again, or go back home. The Emergency button still works.",
+  "boundary.chunk": "This part of the app has not downloaded yet, perhaps because the internet dropped or there is a new version. Reload the page.",
+  "boundary.retry": "Try again",
+  "boundary.reload": "Reload",
+  "storage.fullTitle": "Storage is full",
+  "storage.full": "Practice results cannot be saved on this device yet. Delete some photos or videos, then try again.",
+  "storage.dismiss": "OK",
 };

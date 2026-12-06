@@ -64,6 +64,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/client-errors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Client Error
+         * @description Report a client-side error (anonymous allowed; rate limited per IP).
+         */
+        post: operations["client_error_api_v1_client_errors_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/register": {
         parameters: {
             query?: never;
@@ -1477,6 +1497,30 @@ export interface components {
              * Format: date-time
              */
             recorded_at: string;
+        };
+        /**
+         * ClientErrorIn
+         * @description A crash or unhandled error in the web app. Sanitised on the device (no query strings, ids replaced); no
+         *     personal or health data. Logged as `client.error` so crashes show up next to the API's own logs.
+         */
+        ClientErrorIn: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "error" | "unhandledrejection" | "boundary" | "chunk";
+            /** Message */
+            message: string;
+            /** Stack */
+            stack?: string | null;
+            /** Route */
+            route?: string | null;
+            /** App Version */
+            app_version?: string | null;
+            /** User Agent */
+            user_agent?: string | null;
+            /** Online */
+            online?: boolean | null;
         };
         /** CoachReplyOut */
         CoachReplyOut: {
@@ -2934,6 +2978,37 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HelloOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    client_error_api_v1_client_errors_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClientErrorIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

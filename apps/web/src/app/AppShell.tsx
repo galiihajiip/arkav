@@ -4,7 +4,8 @@
  * update available). Camera exercises cover all of it with their own fullscreen stage.
  */
 import { BarChart3, HelpCircle, Home, Languages, Phone, Settings, Users } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { STORAGE_FULL_EVENT } from "../offline/storage";
 import { useOutbox } from "../offline/useOutbox";
 import { useOnline, usePwa } from "../pwa/pwa";
 import { Banner, Button } from "../components/ui";
@@ -21,6 +22,12 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
   const pwa = usePwa();
   const outbox = useOutbox(user?.role === "patient");
   const inExercise = route.name === "exercise";
+  const [storageFull, setStorageFull] = useState(false);
+  useEffect(() => {
+    const on = () => setStorageFull(true);
+    window.addEventListener(STORAGE_FULL_EVENT, on);
+    return () => window.removeEventListener(STORAGE_FULL_EVENT, on);
+  }, []);
 
   const member = user?.role === "caregiver" || user?.role === "therapist";
   const nav: NavItem[] = status === "authed"
@@ -72,6 +79,8 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
       <main id="main" className="main">
         <div className="banners" aria-live="polite">
           {!online && <Banner tone="warning" title={t("offline.title")}>{t("offline.body")}</Banner>}
+          {storageFull && <Banner tone="error" title={t("storage.fullTitle")}
+            action={<Button onClick={() => setStorageFull(false)}>{t("storage.dismiss")}</Button>}>{t("storage.full")}</Banner>}
           {!inExercise && pwa.needRefresh && (
             <Banner tone="info" title={t("pwa.updateTitle")} action={
               <div className="actions-inline">

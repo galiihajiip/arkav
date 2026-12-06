@@ -243,3 +243,10 @@ Block 15 additions (safety, BE-FAST self-check, consent centre; ADR-0019):
   history; consent history; rights, download, delete. Keys `pc.*`, `audit.*`.
 - **Settings**: privacy summary + "Manage privacy and consent"; "Emergency details" form (family name and phone, address,
   blood thinner, notes) reachable from Emergency via `#/pengaturan?section=emergency`. Keys `emg2.*`.
+
+Block 16 additions:
+- **Error boundary card** (any screen that crashes): "This part cannot be shown yet" + Try again / Reload (failed
+  download of a screen) + Go to home + Emergency; the shell and navigation stay. Keys `boundary.*`.
+- **Storage full banner** (shell): "Storage is full · Practice results cannot be saved on this device yet…" + OK.
+  Keys `storage.*`.
+- Module screens now load on first use (a short "Loading…" the first time, offline from the precache afterwards).

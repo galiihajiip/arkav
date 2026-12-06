@@ -1772,4 +1772,13 @@ export const id = {
   "audit.alert_prefs.update": "mengubah aturan pemberitahuan",
   "audit.generic": "membuka data",
   "audit.you": "Anda",
+  // Block 16: error boundary, storage full
+  "boundary.title": "Bagian ini belum bisa ditampilkan",
+  "boundary.body": "Ada masalah di aplikasi. Coba lagi, atau kembali ke beranda. Tombol Darurat tetap bisa dipakai.",
+  "boundary.chunk": "Bagian aplikasi ini belum terunduh, mungkin karena internet putus atau ada versi baru. Muat ulang halaman.",
+  "boundary.retry": "Coba lagi",
+  "boundary.reload": "Muat ulang",
+  "storage.fullTitle": "Ruang penyimpanan penuh",
+  "storage.full": "Hasil latihan belum bisa disimpan di perangkat ini. Hapus beberapa foto atau video, lalu coba lagi.",
+  "storage.dismiss": "Mengerti",
 } as const;

@@ -83,6 +83,41 @@
     }
    }
   },
+  "/api/v1/client-errors": {
+   "post": {
+    "tags": [
+     "system"
+    ],
+    "summary": "Client Error",
+    "description": "Report a client-side error (anonymous allowed; rate limited per IP).",
+    "operationId": "client_error_api_v1_client_errors_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ClientErrorIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/auth/register": {
    "post": {
     "tags": [
@@ -9386,6 +9421,92 @@
      "recorded_at"
     ],
     "title": "CalibrationOut"
+   },
+   "ClientErrorIn": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "error",
+       "unhandledrejection",
+       "boundary",
+       "chunk"
+      ],
+      "title": "Kind"
+     },
+     "message": {
+      "type": "string",
+      "maxLength": 300,
+      "title": "Message"
+     },
+     "stack": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 4000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stack"
+     },
+     "route": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 120
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Route"
+     },
+     "app_version": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 40
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "App Version"
+     },
+     "user_agent": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 300
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "User Agent"
+     },
+     "online": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Online"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "kind",
+     "message"
+    ],
+    "title": "ClientErrorIn",
+    "description": "A crash or unhandled error in the web app. Sanitised on the device (no query strings, ids replaced); no\npersonal or health data. Logged as `client.error` so crashes show up next to the API's own logs."
    },
    "CoachReplyOut": {
     "properties": {

@@ -66,6 +66,10 @@ presentational components so they can restyle without touching logic. See `docs/
 - Safety/security (Block 15): rules `apps/web/src/safety/safety.ts`, BE-FAST triggers `packages/vision/src/befast.ts`
   (BM-BEFAST-FACE: `ml/bench/bm_befast_face.py`); `make security` (gitleaks, npm/Python audits, live headers),
   `make backup` / `make restore FILE=…`. Non-safety E2E specs import `./test` (marks today's symptom check done).
+- E2E hardening (Block 16): golden journeys `e2e/golden.spec.ts` (6 journeys × ID-light-smallest / EN-dark-largest; shared
+  flows in `e2e/flows.ts`, extra fake devices via `deviceWith`), resilience `e2e/chaos.spec.ts`; client errors →
+  `POST /api/v1/client-errors` (`client.error` in API logs); bundle budget `apps/web/scripts/check-bundle.mjs` runs in
+  `pnpm build`; real-device checklist `docs/qa/DEVICE_MATRIX.md`.
 - `make certs` / `make lan-ip` — test on phones over Wi-Fi (see README)
 - ML harness: `cd ml && .venv/bin/python bench/<script>.py`; speech ASR benchmark (same code as the app): `pnpm --filter @regain/speech exec tsx ../../ml/bench/bm_asr1.ts`
 - pnpm 11 blocks dependency install scripts; allow-list lives in `pnpm-workspace.yaml` (`allowBuilds`).

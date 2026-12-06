@@ -5,6 +5,7 @@
  */
 import type { Schemas } from "@regain/api-client";
 import { all, count, del, put, STORES } from "./db";
+import { isQuotaError, STORAGE_FULL_EVENT } from "./storage";
 
 export type SyncBody = Schemas["SyncIn"];
 export interface OutboxItem {
@@ -27,7 +28,13 @@ function notify(type: string = OUTBOX_EVENT) {
 }
 
 export async function enqueue(patientId: string, body: SyncBody, id: string = crypto.randomUUID()): Promise<void> {
-  await put<OutboxItem>(STORES.outbox, { id, patientId, body, createdAt: new Date().toISOString(), attempts: 0, lastError: null });
+  try {
+    await put<OutboxItem>(STORES.outbox, { id, patientId, body, createdAt: new Date().toISOString(), attempts: 0, lastError: null });
+  } catch (e) {
+    // Device storage full: tell the person in plain words (the shell shows a banner), and let the caller know.
+    if (isQuotaError(e)) (globalThis as unknown as EventTarget).dispatchEvent?.(new Event(STORAGE_FULL_EVENT));
+    throw e;
+  }
   notify();
   notify(OUTBOX_ADDED_EVENT);
   // Ask the browser to deliver it even if the app is closed (Background Sync API; no-op elsewhere).

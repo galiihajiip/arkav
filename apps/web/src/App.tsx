@@ -1,37 +1,41 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { AppShell } from "./app/AppShell";
 import { AuthProvider, PrefsProvider, useAuth, useT } from "./app/context";
 import { navigate, useRoute } from "./app/router";
 import { Loading, LinkButton, Page } from "./components/ui";
 import { PwaProvider } from "./pwa/pwa";
 import { LoginScreen, RegisterScreen, WelcomeScreen } from "./screens/Auth";
-import { ExerciseScreen } from "./screens/Exercise";
-import { GalleryScreen } from "./screens/Gallery";
-import { FaceScreen } from "./screens/Face";
-import { SpeechScreen } from "./screens/Speech";
-import { CognitionScreen } from "./screens/Cognition";
-import { MirrorScreen } from "./screens/Mirror";
-import { ObserveScreen } from "./screens/Observe";
-import { ReviewScreen } from "./screens/Personal";
-import { AdlScreen } from "./screens/Adl";
-import { AacScreen } from "./screens/Aac";
-import { WeakHandScreen } from "./screens/WeakHand";
-import { FunctionTestScreen } from "./screens/FTest";
-import { SensorScreen } from "./screens/Sensor";
-import { EmgScreen } from "./screens/Emg";
-import { JournalScreen } from "./screens/Journal";
-import { LearnScreen } from "./screens/Learn";
-import { AskScreen } from "./screens/Coach";
-import { GamesScreen } from "./screens/Games";
-import { SessionDetailScreen } from "./screens/SessionDetail";
 import { HelpScreen } from "./screens/Help";
 import { EmergencyScreen } from "./screens/Emergency";
-import { BeFastScreen } from "./screens/BeFast";
-import { PrivacyScreen } from "./screens/Privacy";
 import { SafetyGate } from "./safety/SafetyUi";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { LinkCodeScreen, MemberHome, PatientDetailScreen, PatientHome, ProgressScreen } from "./screens/Home";
-import { OnboardingScreen } from "./screens/Onboarding";
 import { SettingsScreen } from "./screens/Settings";
+
+// Module screens load on first use (code splitting, Block 16); the service worker precaches every chunk, so they
+// still open offline. Home, Auth, Help, Emergency and Settings stay in the main bundle (first screens, emergencies).
+const ExerciseScreen = lazy(() => import("./screens/Exercise").then((m) => ({ default: m.ExerciseScreen })));
+const GalleryScreen = lazy(() => import("./screens/Gallery").then((m) => ({ default: m.GalleryScreen })));
+const FaceScreen = lazy(() => import("./screens/Face").then((m) => ({ default: m.FaceScreen })));
+const SpeechScreen = lazy(() => import("./screens/Speech").then((m) => ({ default: m.SpeechScreen })));
+const CognitionScreen = lazy(() => import("./screens/Cognition").then((m) => ({ default: m.CognitionScreen })));
+const MirrorScreen = lazy(() => import("./screens/Mirror").then((m) => ({ default: m.MirrorScreen })));
+const ObserveScreen = lazy(() => import("./screens/Observe").then((m) => ({ default: m.ObserveScreen })));
+const ReviewScreen = lazy(() => import("./screens/Personal").then((m) => ({ default: m.ReviewScreen })));
+const AdlScreen = lazy(() => import("./screens/Adl").then((m) => ({ default: m.AdlScreen })));
+const AacScreen = lazy(() => import("./screens/Aac").then((m) => ({ default: m.AacScreen })));
+const WeakHandScreen = lazy(() => import("./screens/WeakHand").then((m) => ({ default: m.WeakHandScreen })));
+const FunctionTestScreen = lazy(() => import("./screens/FTest").then((m) => ({ default: m.FunctionTestScreen })));
+const SensorScreen = lazy(() => import("./screens/Sensor").then((m) => ({ default: m.SensorScreen })));
+const EmgScreen = lazy(() => import("./screens/Emg").then((m) => ({ default: m.EmgScreen })));
+const JournalScreen = lazy(() => import("./screens/Journal").then((m) => ({ default: m.JournalScreen })));
+const LearnScreen = lazy(() => import("./screens/Learn").then((m) => ({ default: m.LearnScreen })));
+const AskScreen = lazy(() => import("./screens/Coach").then((m) => ({ default: m.AskScreen })));
+const GamesScreen = lazy(() => import("./screens/Games").then((m) => ({ default: m.GamesScreen })));
+const SessionDetailScreen = lazy(() => import("./screens/SessionDetail").then((m) => ({ default: m.SessionDetailScreen })));
+const BeFastScreen = lazy(() => import("./screens/BeFast").then((m) => ({ default: m.BeFastScreen })));
+const PrivacyScreen = lazy(() => import("./screens/Privacy").then((m) => ({ default: m.PrivacyScreen })));
+const OnboardingScreen = lazy(() => import("./screens/Onboarding").then((m) => ({ default: m.OnboardingScreen })));
 
 function Screens() {
   const route = useRoute();
@@ -89,7 +93,15 @@ function Screens() {
 
 function Shell() {
   const route = useRoute();
-  return <AppShell route={route}><Screens /></AppShell>;
+  const { t } = useT();
+  return (
+    <AppShell route={route}>
+      {/* A new boundary per route: a crash in one screen never blocks navigating to another. */}
+      <ErrorBoundary key={route.path}>
+        <Suspense fallback={<Loading label={t("common.loading")} />}><Screens /></Suspense>
+      </ErrorBoundary>
+    </AppShell>
+  );
 }
 
 export function App() {

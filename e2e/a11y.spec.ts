@@ -6,8 +6,8 @@ import { expect, test, type Page } from "./test";
 import { applyPrefs, clippedControls, expectNoSeriousA11y, horizontalOverflow, markOnboarded, registerViaApi, TEXT, THEMES } from "./helpers";
 
 const ANON = ["selamat-datang", "masuk", "daftar", "bantuan", "darurat", "pengaturan", "galeri", "latihan", "permainan", "wajah", "bicara", "otak", "cermin", "amati",
-  "sehari-hari", "papan", "tangan-lemah", "tes-fungsi", "sensor", "otot", "jurnal", "belajar"];
-const PATIENT = ["", "progres", "pengaturan", "latihan", "tanya"];
+  "sehari-hari", "papan", "tangan-lemah", "tes-fungsi", "sensor", "otot", "jurnal", "belajar", "cek-befast"];
+const PATIENT = ["", "progres", "pengaturan", "latihan", "tanya", "persetujuan", "darurat?stop=1&from=check&flags=chest_pain"];
 const MEMBER = ["", "tautkan"];
 
 async function check(page: Page, routes: string[], label: string) {

@@ -33,6 +33,7 @@ class Settings(BaseSettings):
     rl_export_per_user: int = 10  # full JSON export per hour
     rl_csv_per_user: int = 60  # CSV downloads per hour
     rl_report_per_user: int = 20  # PDF report requests per hour
+    rl_client_errors_per_ip: int = 30  # client error reports per minute (Block 16)
     rl_sync_per_user: int = (
         240  # sync / symptom uploads per minute (the outbox retries; bulk replays are batched)
     )

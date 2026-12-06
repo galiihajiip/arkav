@@ -8,7 +8,7 @@ export default defineConfig({
   timeout: 30_000,
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"], ["html", { open: "never" }]],
-  use: { baseURL: process.env.REGAIN_BASE_URL ?? "https://localhost", ignoreHTTPSErrors: true, trace: "retain-on-failure" },
+  use: { baseURL: process.env.REGAIN_BASE_URL ?? "https://localhost", ignoreHTTPSErrors: true, trace: "retain-on-failure", actionTimeout: 60_000 },
   projects: [
     {
       // Same as camera-chromium but with the real GPU (Metal/ANGLE) instead of headless software rendering.
@@ -21,7 +21,7 @@ export default defineConfig({
     },
     {
       name: "camera-chromium",
-      testMatch: /(exercise|perf|journey|hand|face|personal|roles|safety)\.spec\.ts/,
+      testMatch: /(exercise|perf|journey|hand|face|personal|roles|safety|golden|chaos)\.spec\.ts/,
       use: {
         ...devices["Desktop Chrome"], locale: "id-ID",
         launchOptions: { args: ["--ignore-certificate-errors", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${FAKE_CAMERA}`, "--autoplay-policy=no-user-gesture-required"] },
@@ -66,8 +66,11 @@ export default defineConfig({
         launchOptions: { args: ["--ignore-certificate-errors", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-audio-capture=${FAKE_MIC}`, "--autoplay-policy=no-user-gesture-required"] },
       },
     },
-    { name: "desktop-chromium", testIgnore: /(exercise|perf|journey|hand|arm|face|speech|mirror|observe|personal|adl|roles|safety)\.spec\.ts/, use: { ...devices["Desktop Chrome"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
-    { name: "phone-webkit", testIgnore: /(exercise|perf|journey|layout|camera-denied|hand|arm|face|speech|mirror|observe|personal|adl|roles|safety)\.spec\.ts/, use: { ...devices["iPhone 15"], locale: "en-US" } },
-    { name: "tablet-chromium", testIgnore: /(exercise|perf|journey|layout|camera-denied|hand|arm|face|speech|mirror|observe|personal|adl|roles|safety)\.spec\.ts/, use: { ...devices["Galaxy Tab S9"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
+    { name: "desktop-chromium", testIgnore: /(exercise|perf|journey|hand|arm|face|speech|mirror|observe|personal|adl|roles|safety|golden|chaos)\.spec\.ts/, use: { ...devices["Desktop Chrome"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
+    // Other engines on the desktop (Block 16 device matrix): the shell, accessibility and the non-camera screens.
+    { name: "desktop-firefox", testMatch: /(smoke|engines)\.spec\.ts/, use: { ...devices["Desktop Firefox"], locale: "id-ID" } },
+    { name: "desktop-webkit", testMatch: /(smoke|engines)\.spec\.ts/, use: { ...devices["Desktop Safari"], locale: "en-US" } },
+    { name: "phone-webkit", testIgnore: /(exercise|perf|journey|layout|camera-denied|hand|arm|face|speech|mirror|observe|personal|adl|roles|safety|golden|chaos)\.spec\.ts/, use: { ...devices["iPhone 15"], locale: "en-US" } },
+    { name: "tablet-chromium", testIgnore: /(exercise|perf|journey|layout|camera-denied|hand|arm|face|speech|mirror|observe|personal|adl|roles|safety|golden|chaos)\.spec\.ts/, use: { ...devices["Galaxy Tab S9"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
   ],
 });

@@ -9,7 +9,7 @@ import {
   midlineX, MIRROR_MOVES, mirrorLayout, mirrorMove, mirrorSignal, MirrorSession, otherSide, SeamTracker,
   type Frame, type MirrorMove, type MirrorResult, type MirrorTick, type Side,
 } from "@regain/vision";
-import { ChevronLeft, ChevronRight, FlipHorizontal2, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, FlipHorizontal2, Play, Volume2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { PostSessionCheck } from "../safety/SafetyUi";
@@ -27,6 +27,54 @@ import { SETTLED_RESULTS, useVision } from "../vision/useVision";
 
 type Comfort = "fine" | "sore" | "painful";
 const SEAM_STEP = 0.03;
+
+/**
+ * "Show, then do": an animated side-by-side of what the person does (healthy side moves, weaker side as much as it can)
+ * and what the screen shows (both sides move: the weaker one is the reflection). Hands for close-up moves, a seated
+ * figure for arm moves. Pure CSS animation; static with arrows when the person prefers reduced motion.
+ */
+function MirrorDemo({ framing, affected }: { framing: "close_up" | "upper_body"; affected: Side }) {
+  const { t } = useT();
+  const healthy = otherSide(affected);
+  const limb = t(framing === "close_up" ? "mirror.limb.hand" : "mirror.limb.arm");
+  const side = (s: Side) => t(`mirror.sideWord.${s}` as "mirror.sideWord.left");
+  // Selfie view: the person's left side is on the left of the screen.
+  const order: Side[] = ["left", "right"];
+  const Limb = ({ moving, faded, reflect }: { moving: boolean; faded?: boolean; reflect?: boolean }) => framing === "close_up"
+    ? <span className={`md-hand ${moving ? "md-move" : ""} ${faded ? "md-faded" : ""} ${reflect ? "md-reflect" : ""}`} aria-hidden="true"><span className="md-open">🖐️</span><span className="md-closed">✊</span></span>
+    : <span className={`md-arm ${moving ? "md-move" : ""} ${faded ? "md-faded" : ""}`} aria-hidden="true"><span className="md-armline" /></span>;
+  const panel = (title: string, mode: "do" | "see") => (
+    <figure className="md-panel" data-mode={mode}>
+      <figcaption className="md-title">{title}</figcaption>
+      <div className={`md-stage md-${framing}`}>
+        {framing === "upper_body" && <span className="md-body" aria-hidden="true" />}
+        {order.map((s) => {
+          const isHealthy = s === healthy;
+          const moving = isHealthy || mode === "see";
+          return (
+            <div key={s} className={`md-side md-${s}`}>
+              <Limb moving={moving} faded={mode === "do" && !isHealthy} reflect={mode === "see" && !isHealthy} />
+              <span className={`md-tag ${mode === "see" && !isHealthy ? "md-tag-reflect" : ""}`}>
+                {mode === "do"
+                  ? t(isHealthy ? "mirror.demo.moves" : "mirror.demo.still", { limb, side: side(s) })
+                  : isHealthy ? t("mirror.demo.moves", { limb, side: side(s) }) : t("mirror.demo.reflection", { limb, side: side(s) })}
+              </span>
+            </div>
+          );
+        })}
+        {mode === "see" && <span className="md-seam" aria-hidden="true" />}
+      </div>
+    </figure>
+  );
+  return (
+    <div className="mirror-demo" data-testid="mirror-demo">
+      {panel(t("mirror.demo.do"), "do")}
+      <span className="md-arrow" aria-hidden="true">→</span>
+      {panel(t("mirror.demo.see"), "see")}
+      <p className="md-caption">{t("mirror.demoCaption", { limb, affected: side(affected), healthy: side(healthy) })}</p>
+    </div>
+  );
+}
 
 export function MirrorScreen() {
   const { t, lang, fmt } = useT();
@@ -56,6 +104,8 @@ export function MirrorScreen() {
   const startedAt = useRef(new Date());
   const lastAffectedSeen = useRef(0);
   const [affectedSeen, setAffectedSeen] = useState(false);
+  const [seamInfo, setSeamInfo] = useState<{ x: number; keep: "left" | "right" } | null>(null);
+  const lastHalf = useRef("");
 
   // The session clock starts once tracking results flow and the GPU/CPU choice has settled (a slow GPU is swapped for
   // the CPU, which can take several seconds on some laptops), so no set goes unmeasured.
@@ -64,6 +114,8 @@ export function MirrorScreen() {
   const camera = useCamera(videoRef, { preferredId: prefs.cameraId, onDeviceChosen: (id) => id !== prefs.cameraId && update({ cameraId: id }) });
   const say = useCallback((s: string) => tts.speak(s, lang), [lang]);
   const healthy = otherSide(affected);
+  const limb = t(move.framing === "close_up" ? "mirror.limb.hand" : "mirror.limb.arm");
+  const sideWord = (x: Side) => t(`mirror.sideWord.${x}` as "mirror.sideWord.left");
 
   const onFrame = useCallback((f: Frame) => {
     // The session clock starts once tracking has settled (after the GPU/CPU choice), so no set goes unmeasured.
@@ -105,6 +157,14 @@ export function MirrorScreen() {
       const L = mirrorLayout({ vw: v.videoWidth, vh: v.videoHeight, W, H, seamImageX: seam.current.value, affected });
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
       c.dataset.seam = L.seam.toFixed(1); // for tests: where the reflection line is, in CSS px
+      // Speak the action word at the start of each half of a beat ("Buka" … "Tutup"), so the person can follow by ear.
+      if (k.phase === "mirror" || k.phase === "own") {
+        const half = `${k.phase}:${k.set}:${k.rep}:${k.beat < 0.5 ? "out" : "back"}`;
+        if (half !== lastHalf.current) {
+          lastHalf.current = half;
+          if (!k.cues.includes("go") && !k.cues.includes("own_start")) say(t(`mirror.${k.beat < 0.5 ? "out" : "back"}.${effMove.id}` as never));
+        }
+      }
       // Selfie view (as everywhere else in the app).
       g.save(); g.translate(W, 0); g.scale(-1, 1); g.drawImage(v, L.dx, L.dy, L.dw, L.dh); g.restore();
       const mirroring = k.phase === "mirror" || (k.phase === "rest" && k.set < effMove.sets - 1);
@@ -123,6 +183,7 @@ export function MirrorScreen() {
       const fr = frames.current, now = performance.now();
       fr.n++; fr.total++;
       if (!fr.t0) fr.t0 = now;
+      if (!seamInfo || now - fr.since >= 1000) setSeamInfo((p) => (p && Math.abs(p.x - L.seam) < 4 && p.keep === L.keep ? p : { x: L.seam, keep: L.keep }));
       if (now - fr.since >= 1000) { setFps(Math.round((fr.n * 1000) / (now - fr.since || 1))); fr.n = 0; fr.since = now; setAffectedSeen(now - lastAffectedSeen.current < 1500); }
     };
     raf = requestAnimationFrame(draw);
@@ -138,7 +199,7 @@ export function MirrorScreen() {
     results.current = 0;
     frames.current = { n: 0, since: performance.now(), total: 0, t0: 0 };
     startedAt.current = new Date();
-    setResult(null); setComfort(null); setSaved(null);
+    setResult(null); setComfort(null); setSaved(null); setSeamInfo(null); lastHalf.current = "";
     flushSync(() => setPhase("live")); // the stage must exist before fullscreen is requested (within the tap)
     void enterFullscreen(stageRef.current, effMove.framing === "upper_body" ? undefined : "landscape");
     say(t("mirror.intro", { side: t(`mirror.sideWord.${healthy}` as never) }));
@@ -192,17 +253,24 @@ export function MirrorScreen() {
 
   // ----- Setup -----
   if (phase === "setup") {
+    const steps = [
+      t(`mirror.s1.${move.framing}` as "mirror.s1.close_up", { healthy: sideWord(healthy), affected: sideWord(affected) }),
+      t("mirror.s2", { out: t(`mirror.out.${move.id}` as never), back: t(`mirror.back.${move.id}` as never), limb, healthy: sideWord(healthy) }),
+      t("mirror.s3", { limb, affected: sideWord(affected) }),
+      t("mirror.s4", { limb, affected: sideWord(affected) }),
+    ];
     const opts = (framing: "close_up" | "upper_body") => MIRROR_MOVES.filter((m) => m.framing === framing).map((m) => ({ value: m.id, label: t(`mirror.move.${m.id}` as never) }));
     return (
       <Page title={t("mirror.title")} lead={t("mirror.lead")}
         primary={<Button variant="primary" block icon={Play} onClick={() => void start()}>{t("mirror.start")}</Button>}>
+        <ChoiceGroup legend={t("mirror.affected")} options={[{ value: "left", label: t("side.left") }, { value: "right", label: t("side.right") }]} value={affected} onChange={(v) => setAffected(v as Side)} columns={2} />
+        <MirrorDemo framing={move.framing} affected={affected} />
         <Card title={t("mirror.howTitle")}>
-          <ol className="steps"><li>{t("mirror.how1")}</li><li>{t("mirror.how2")}</li><li>{t("mirror.how3")}</li></ol>
+          <ol className="steps mirror-steps" data-testid="mirror-steps">{steps.map((x, i) => <li key={i}>{x}</li>)}</ol>
+          <Button icon={Volume2} onClick={() => tts.speak(steps.join(" "), lang)}>{t("mirror.listen")}</Button>
         </Card>
         <ChoiceGroup legend={t("mirror.chooseHand")} options={opts("close_up")} value={moveId} onChange={setMoveId} />
         <ChoiceGroup legend={t("mirror.chooseArm")} options={opts("upper_body")} value={moveId} onChange={setMoveId} />
-        <ChoiceGroup legend={t("mirror.affected")} options={[{ value: "left", label: t("side.left") }, { value: "right", label: t("side.right") }]} value={affected} onChange={(v) => setAffected(v as Side)} columns={2} />
-        <p className="muted">{t(move.framing === "close_up" ? "mirror.framing.close_up" : "mirror.framing.upper_body")}</p>
         <Banner tone="info">{t("mirror.safety")}</Banner>
       </Page>
     );
@@ -232,27 +300,61 @@ export function MirrorScreen() {
 
   // ----- Live (fullscreen) -----
   const k = tick;
-  const ringScale = k && (k.phase === "mirror" || k.phase === "own") ? 0.55 + 0.45 * Math.sin(Math.PI * k.beat) : 0.55;
+  const moving = k && (k.phase === "mirror" || k.phase === "own");
+  const out = k ? k.beat < 0.5 : true;
+  const halfProgress = k ? (k.beat % 0.5) / 0.5 : 0;
+  const total = k?.phase === "own" ? effMove.ownReps : effMove.reps;
+  const showLabels = k?.phase === "mirror" && seamInfo;
   return (
     <CameraStage stageRef={stageRef} videoRef={videoRef} camera={camera} title={t(`mirror.move.${move.id}` as never)}
       badge={k?.phase === "own" ? t("mirror.badgeOwn") : t("mirror.badge")} onExit={() => void end(true)} exitLabel={t("mirror.stop")}
       extraError={vision.error === "model_load_failed" ? t("cam.model_load_failed") : null}>
       <canvas ref={canvasRef} className="mirror-canvas" data-testid="mirror-canvas" data-phase={k?.phase ?? "starting"} aria-hidden="true" />
+      {showLabels && (
+        <>
+          <span className="mirror-seamline" style={{ left: `${seamInfo.x}px` }} aria-hidden="true" />
+          {(["real", "reflection"] as const).map((kind) => {
+            const onLeft = kind === "real" ? seamInfo.keep === "left" : seamInfo.keep !== "left";
+            return (
+              <div key={kind} className={`mirror-label mirror-label-${kind}`} data-testid={`mirror-label-${kind}`}
+                style={onLeft ? { right: `calc(100% - ${seamInfo.x}px + 12px)` } : { left: `${seamInfo.x + 12}px` }}>
+                <strong>{t(kind === "real" ? "mirror.label.real" : "mirror.label.reflection")}</strong>
+                <span>{kind === "real" ? t("mirror.label.realSub", { limb, side: sideWord(healthy) }) : t("mirror.label.reflectionSub", { limb, side: sideWord(affected) })}</span>
+              </div>
+            );
+          })}
+        </>
+      )}
       <div className="mirror-hud" data-testid="mirror-hud">
-        {!k && <p className="stage-big" role="status">{t("ex.loading")}</p>}
-        {k?.phase === "mirror" && <p className="stage-big" role="status">{t("mirror.setRep", { set: k.set + 1, sets: effMove.sets, rep: Math.min(k.rep + 1, effMove.reps), reps: effMove.reps })}</p>}
-        {k?.phase === "rest" && <p className="stage-big" role="status">{t("mirror.restLeft", { s: k.restLeftSec })}</p>}
-        {k?.phase === "own" && <p className="stage-big" role="status">{t("mirror.own", { side: t(`mirror.sideWord.${affected}` as never), rep: Math.min(k.rep + 1, effMove.ownReps), reps: effMove.ownReps })}</p>}
-        {(k?.phase === "mirror" || k?.phase === "own") && (
-          <div className="mirror-pacer" aria-hidden="true"><span style={{ transform: `scale(${ringScale})` }}>{k.beat < 0.5 ? t(`mirror.out.${move.id}` as never) : t(`mirror.back.${move.id}` as never)}</span></div>
+        {k && (
+          <p className="mirror-part" role="status" data-testid="mirror-part">
+            {k.phase === "mirror" && t("mirror.part.mirror", { set: k.set + 1, sets: effMove.sets })}
+            {k.phase === "rest" && t("mirror.part.rest", { s: k.restLeftSec })}
+            {k.phase === "own" && t("mirror.part.own")}
+          </p>
         )}
-        {k?.phase === "own" && !affectedSeen && <p className="stage-chip-note">{t("mirror.showAffected", { side: t(`mirror.sideWord.${affected}` as never) })}</p>}
-        <p className="mirror-fps" data-testid="mirror-fps" data-fps={fps}>{fps} fps</p>
+        {!k && <p className="stage-big" role="status">{t(`mirror.prepare.${effMove.framing}` as "mirror.prepare.close_up")}</p>}
+        {k?.phase === "own" && !affectedSeen && <p className="stage-chip-note">{t("mirror.showAffected", { side: sideWord(affected) })}</p>}
       </div>
-      {k?.phase !== "own" && (
+      {moving && (
+        <div className="mirror-instruction" aria-live="off" data-testid="mirror-instruction" data-dir={out ? "out" : "back"}>
+          <p className="mi-word">{t(`mirror.${out ? "out" : "back"}.${move.id}` as never)}</p>
+          <div className="mi-bar" aria-hidden="true"><span style={{ width: `${Math.round(halfProgress * 100)}%` }} /></div>
+          <p className="mi-sub">{k.phase === "own" ? t("mirror.doOwn", { limb, side: sideWord(affected) }) : t("mirror.doHealthy", { limb, side: sideWord(healthy) })}
+            {" · "}{t("mirror.count", { n: Math.min(k.rep + 1, total), total })}</p>
+        </div>
+      )}
+      {k?.phase === "rest" && (
+        <div className="mirror-instruction" data-testid="mirror-instruction" data-dir="rest">
+          <p className="mi-word">{k.restLeftSec}</p>
+          <p className="mi-sub">{t("mirror.restDo", { limb })}</p>
+        </div>
+      )}
+      <p className="mirror-fps sr-only" data-testid="mirror-fps" data-fps={fps}>{fps} fps</p>
+      {k?.phase === "mirror" && (
         <div className="mirror-nudge">
           <button type="button" className="stage-chip" onClick={() => seam.current.nudge(SEAM_STEP)} aria-label={t("mirror.seamLeft")}><ChevronLeft aria-hidden="true" /></button>
-          <span>{t("mirror.seam")}</span>
+          <span>{t("mirror.seamHint")}</span>
           <button type="button" className="stage-chip" onClick={() => seam.current.nudge(-SEAM_STEP)} aria-label={t("mirror.seamRight")}><ChevronRight aria-hidden="true" /></button>
         </div>
       )}

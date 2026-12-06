@@ -257,3 +257,21 @@ Block 17 additions:
   Keys `demo.*`.
 - **Top bar**: "DEMO · sample data" badge while demo mode is on (links to the presenter page).
 - **Camera stage**: "Sample camera" badge while the sample camera is used.
+
+Mirror therapy, clarity rework (after user feedback: "even healthy testers did not understand it"):
+- **Setup:** weaker side first; an animated "What you do → What you see on screen" pair (healthy hand/arm moves, the
+  weaker one as much as it can → both move, the weaker one is the reflection, flipped, with a dashed mirror line); a
+  one-line caption; four numbered steps that name the side and the action word ("When you hear 'Open', move your left
+  hand…"); "Listen to the explanation" reads them aloud. Static picture with reduced motion.
+- **Live:**
+  - a part banner ("Part 1 · With the mirror · set 1 of 2" / "Rest · continuing in 10 seconds" / "Part 2 · Without the
+    mirror");
+  - before tracking starts, a placement line;
+  - a dashed mirror line;
+  - **REAL** and **REFLECTION** labels on the two halves;
+  - one big action word (OPEN / CLOSE, RAISE / LOWER…) with a time bar and "Move your left hand · Movement 3 of 8",
+    the word also spoken at every half-beat;
+  - mirror-line arrows with "The dashed line should be in the middle of your body".
+
+  The abstract pulsing ring is gone, and the fps readout is hidden (kept for tests). Keys `mirror.demo.*`, `mirror.s*`,
+  `mirror.part.*`, `mirror.label.*`.

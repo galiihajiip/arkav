@@ -27,6 +27,8 @@ export interface Palette {
   warning: string;       // warning text/icons
   error: string;         // error text/icons
   focus: string;         // focus ring
+  // Charts (Block 14): Okabe-Ito-based, distinguishable with colour-vision deficiency; each ≥ 3:1 vs surface.
+  chart1: string; chart2: string; chart3: string; chart4: string;
 }
 
 export const palettes: Record<ThemeName, Palette> = {
@@ -35,18 +37,21 @@ export const palettes: Record<ThemeName, Palette> = {
     border: "#d9dcd8", borderStrong: "#6b7470",
     primary: "#0f5c4d", onPrimary: "#ffffff", primarySoft: "#d6efe7", onPrimarySoft: "#0b3d33",
     danger: "#b3261e", onDanger: "#ffffff", ok: "#1f6f3a", warning: "#8a4b00", error: "#a3241b", focus: "#b35c00",
+    chart1: "#0072b2", chart2: "#b35900", chart3: "#00795a", chart4: "#8e4585",
   },
   dark: {
     bg: "#121614", surface: "#1c221f", surface2: "#26302b", text: "#eef1ef", muted: "#b9c2bd",
     border: "#36403b", borderStrong: "#8b9690",
     primary: "#6fd1b5", onPrimary: "#08261f", primarySoft: "#1f4a3f", onPrimarySoft: "#d6f5ea",
     danger: "#ff8a80", onDanger: "#3b0906", ok: "#7fd49a", warning: "#ffc46b", error: "#ff8a80", focus: "#ffb35c",
+    chart1: "#56b4e9", chart2: "#e69f00", chart3: "#2bd19c", chart4: "#d68cbc",
   },
   contrast: {
     bg: "#000000", surface: "#000000", surface2: "#1a1a1a", text: "#ffffff", muted: "#ffffff",
     border: "#ffffff", borderStrong: "#ffffff",
     primary: "#ffff00", onPrimary: "#000000", primarySoft: "#333300", onPrimarySoft: "#ffff00",
     danger: "#ff6b6b", onDanger: "#000000", ok: "#00ff66", warning: "#ffd400", error: "#ff8080", focus: "#00ffff",
+    chart1: "#00bfff", chart2: "#ffb000", chart3: "#00ff99", chart4: "#ff77ff",
   },
 };
 

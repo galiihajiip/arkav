@@ -2,6 +2,7 @@ import { api, ApiError, unwrap, type Schemas } from "@regain/api-client";
 import { adlTaskById, exerciseById, testDue } from "@regain/vision";
 import { PersonalModelsCard } from "./Personal";
 import { CoachCard, PlanLogCard, useReason, WeeklySummaryCard } from "./Coach";
+import { AlertPrefsCard, ExportsCard, MemberProgress, NotesCard, ProgressBody, StreakCard, TriageBadge, useProgress } from "./ProgressViews";
 import { FunctionTrendCard } from "./FTest";
 import { remindersOf, TherapistRemindersCard } from "./Learn";
 import { adviceFor, loadEntries, MOODS } from "../tools/journal";
@@ -55,6 +56,7 @@ export function PatientHome() {
   // Today's adaptive plan (dose + reason per exercise); offline it falls back to the prescription as stored.
   const plan = useAsync(() => api.GET("/api/v1/patients/{patient_id}/plan/today", { params: { path: { patient_id: user!.id } } }).then(unwrap), [user?.id]);
   const reason = useReason();
+  const progress = useProgress(user?.id);
   const planBy = new Map((plan.data?.items ?? []).map((i) => [i.exercise_slug, i]));
   const [history, setHistory] = useState<LocalSession[]>([]);
   useEffect(() => { recentHistory().then(setHistory).catch(() => setHistory([])); }, []);
@@ -127,6 +129,7 @@ export function PatientHome() {
           })}
         </ol>
       </Card>
+      {progress.data && <StreakCard progress={progress.data} />}
       {user && <CoachCard patientId={user.id} />}
       <Card title={t("home.thisWeek")}>
         <div className="stats">
@@ -174,8 +177,18 @@ export function PatientHome() {
 
 export function ProgressScreen() {
   const { t, fmt, lang } = useT();
+  const { user } = useAuth();
+  const server = useProgress(user?.role === "patient" ? user.id : null);
   const [history, setHistory] = useState<LocalSession[] | null>(null);
   useEffect(() => { recentHistory(100).then(setHistory).catch(() => setHistory([])); }, []);
+  if (server.data && server.data.active_days > 0) {
+    return (
+      <Page title={t("progress.title")} lead={t("progress.lead")}>
+        <ProgressBody progress={server.data} />
+        {user && <NotesCard patientId={user.id} canWrite={false} />}
+      </Page>
+    );
+  }
   if (!history) return <Loading label={t("common.loading")} />;
   const ws = weekStart();
   const firstWeek = history.length ? weekStart(new Date(history[history.length - 1]!.startedAt)) : null;
@@ -227,6 +240,7 @@ export function MemberHome() {
           {list.data.map((p) => (
             <li key={p.id} className="list-item">
               <a className="list-main" href={href("patient", { id: p.id })}>{p.display_name}</a>
+              <TriageBadge level={p.triage ?? "green"} reasons={p.triage_reasons ?? []} />
               <span className="muted">{p.last_session_at ? t("member.lastSession", { when: fmt.relative(p.last_session_at) }) : t("member.noSession")}</span>
               {p.open_alerts > 0 && <span className="pill pill-warning"><AlertTriangle aria-hidden="true" /> {t("member.alerts", { count: p.open_alerts })}</span>}
             </li>
@@ -284,12 +298,16 @@ export function PatientDetailScreen({ id }: { id: string }) {
         )}
       </Card>
       <WeeklySummaryCard patientId={id} />
+      <MemberProgress patientId={id} />
       <LinkButton icon={MessageCircleQuestion} href={href("ask", {}, { patient: id })}>{t("coach.askOpen")}</LinkButton>
       <JournalCard patientId={id} />
       <FunctionTrendCard patientId={id} />
       {user?.role === "therapist" && <PlanLogCard patientId={id} />}
       {user?.role === "therapist" && <PersonalModelsCard patientId={id} />}
       {user?.role === "therapist" && <TherapistRemindersCard patientId={id} extra={p.profile.extra} />}
+      {user?.role === "therapist" && <NotesCard patientId={id} canWrite />}
+      <ExportsCard patientId={id} />
+      <AlertPrefsCard patientId={id} canEdit={user?.role === "therapist"} />
       {user?.role === "therapist" && <ProgrammeEditor patientId={id} />}
       <p className="muted">{t("common.notMedical")}</p>
     </Page>

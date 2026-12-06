@@ -199,4 +199,19 @@ Block 12 additions:
     "Practice adjustments (14 days)" with the reason and rule of each change. **Session page:** "Session digest".
   - **During exercise:** the voice coach speaks milestones (halfway, two left, last), varied praise, gentle lines after a
     partial attempt, a prompt after 20 s without movement; "lanjut / next" moves on.
+- **Progress & roles** (Block 14):
+  - **Patient Home:** "Keep it going" card (days in a row, total days, newest achievement) above the coach card.
+  - **Progress** (`#/progres`, online with history): days in a row, total movements, days practised; "Movements per
+    week" bar chart (summary sentence, values on bars, "Show as a table"); 35-day practice calendar (ticks, every day
+    labelled); "First week and this week" per exercise (grouped bars); Achievements (earned with date, others with how
+    to earn them; "rewards effort, not scores"); the therapist's notes (read-only). Offline: the device's own history as
+    before.
+  - **Patient list (family/therapist):** most urgent first, a triage line ("Needs attention: high pain", "Keep an eye:
+    not practising lately", "On track").
+  - **Patient page:** "Practice adherence" (this week's planned vs practised days, streak, calendar); "Trends by module"
+    (cards with this week vs last week and a stacked weekly chart); "First week and this week" table (reps, ROM);
+    therapist: "Therapist notes" (write and list), "Reports and exports" (make a 4-week PDF → download in ID or EN; CSV
+    for sessions, repetitions, symptoms), "Notice rules" (days without practice, drop %, quiet hours; read-only for
+    family).
+  - **Settings:** "Notifications on this device" (on/off; unsupported/blocked explained); patients: "Notice rules".
 

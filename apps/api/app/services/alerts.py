@@ -39,7 +39,13 @@ async def create_alert(
         .on_conflict_do_nothing(index_elements=["dedupe_key"])
         .returning(Alert.id)
     )
-    return res.scalar_one_or_none() is not None
+    new_id = res.scalar_one_or_none()
+    if new_id is not None:
+        # Push notifications run in the worker a moment later (after this transaction has committed).
+        from app.services.queue import enqueue
+
+        await enqueue("notify_alert", str(new_id), job_id=f"notify:{new_id}", defer_s=3)
+    return new_id is not None
 
 
 async def for_symptom_check(

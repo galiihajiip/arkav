@@ -17,9 +17,9 @@ from sqlalchemy.dialects.postgresql import distinct_on
 from app import db as dbmod
 from app.config import get_settings
 from app.logging import configure
-from app.models import Consent, ExerciseAttempt, Report, TrainingSession, User
+from app.models import Consent, ExerciseAttempt, PatientProfile, Report, TrainingSession, User
 from app.models.enums import AlertKind, ConsentKind, ReportStatus, Role, Severity
-from app.services import alerts, reports
+from app.services import alert_prefs, alerts, reports
 
 log = structlog.get_logger()
 
@@ -78,7 +78,9 @@ async def evaluate_patient(ctx: dict, patient_id: str, today: str | None = None)
         recent = [float(r[1]) for r in rows[:3]]
         before = [float(r[1]) for r in rows[3:]]
         r_mean, b_mean = sum(recent) / len(recent), sum(before) / len(before)
-        if b_mean <= 0 or r_mean > 0.6 * b_mean:
+        prof = await db.get(PatientProfile, pid)
+        drop = alert_prefs.prefs_of(prof.extra if prof else None).drop_pct / 100
+        if b_mean <= 0 or r_mean > (1 - drop) * b_mean:
             return 0
         d = date.fromisoformat(today) if today else datetime.now(UTC).date()
         week = f"{d.isocalendar().year}-W{d.isocalendar().week:02d}"
@@ -99,9 +101,7 @@ async def evaluate_patient(ctx: dict, patient_id: str, today: str | None = None)
 
 async def inactivity_scan(ctx: dict, today: str | None = None) -> int:
     """Daily: patients who consented to cloud sync and have not practised for N days get one info alert per day."""
-    s = get_settings()
     d = date.fromisoformat(today) if today else datetime.now(UTC).date()
-    cutoff = datetime.combine(d, datetime.min.time(), UTC) - timedelta(days=s.inactivity_days)
     created = 0
     async for db in dbmod.get_session():
         latest_consent = (
@@ -127,7 +127,11 @@ async def inactivity_scan(ctx: dict, today: str | None = None) -> int:
             )
         ).all()
         for pid, last_at in rows:
-            if last_at is not None and last_at >= cutoff:
+            prof = await db.get(PatientProfile, pid)
+            days = alert_prefs.prefs_of(prof.extra if prof else None).inactivity_days
+            if last_at is not None and last_at >= datetime.combine(d, datetime.min.time(), UTC) - timedelta(
+                days=days
+            ):
                 continue
             created += await alerts.create_alert(
                 db,
@@ -135,15 +139,33 @@ async def inactivity_scan(ctx: dict, today: str | None = None) -> int:
                 AlertKind.inactivity,
                 Severity.info,
                 f"inactivity:{pid}:{d.isoformat()}",
-                {"days": s.inactivity_days, "last_session_at": last_at.isoformat() if last_at else None},
+                {"days": days, "last_session_at": last_at.isoformat() if last_at else None},
             )
         await db.commit()
     log.info("inactivity_scan.done", created=created)
     return created
 
 
+async def notify_alert(ctx: dict, alert_id: str) -> str:
+    """Web Push for one alert; held during the patient's quiet hours and re-queued for when they end."""
+    from app.services import push
+    from app.services.queue import enqueue
+
+    async for db in dbmod.get_session():
+        r = await push.notify_alert(db, uuid.UUID(alert_id))
+        if r["status"] == "held":
+            await enqueue(
+                "notify_alert",
+                alert_id,
+                job_id=f"notify:{alert_id}:held",
+                at=datetime.fromisoformat(r["held_until"]),
+            )
+        return r["status"]
+    return "no-session"
+
+
 class WorkerSettings:
-    functions = [heartbeat, build_report, evaluate_patient, inactivity_scan]
+    functions = [heartbeat, build_report, evaluate_patient, inactivity_scan, notify_alert]
     cron_jobs = [cron(inactivity_scan, hour={2}, minute={0})]  # 09:00 WIB
     on_startup = startup
     on_shutdown = shutdown

@@ -7,7 +7,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import db
-from app.api import admin, auth, care, catalog, coach, patients, system, training
+from app.api import admin, auth, care, catalog, coach, patients, progress, system, training
 from app.config import get_settings
 from app.core import errors, ratelimit
 from app.core.errors import ErrorCode, error_response
@@ -95,6 +95,7 @@ def create_app() -> FastAPI:
         care.router,
         admin.router,
         coach.router,
+        progress.router,
     ):
         app.include_router(r)
     return app

@@ -218,7 +218,12 @@ class _Block:
 
 class _Msg:
     def __init__(self, stop, text="Halo [fatigue]"):
-        self.stop_reason, self.model, self.usage, self.content = stop, "claude-opus-5-5", _Usage(), [_Block(text)]
+        self.stop_reason, self.model, self.usage, self.content = (
+            stop,
+            "claude-opus-5-5",
+            _Usage(),
+            [_Block(text)],
+        )
 
 
 class _FakeMessages:

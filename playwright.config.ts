@@ -21,7 +21,7 @@ export default defineConfig({
     },
     {
       name: "camera-chromium",
-      testMatch: /(exercise|perf|journey|hand|face|personal)\.spec\.ts/,
+      testMatch: /(exercise|perf|journey|hand|face|personal|roles)\.spec\.ts/,
       use: {
         ...devices["Desktop Chrome"], locale: "id-ID",
         launchOptions: { args: ["--ignore-certificate-errors", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${FAKE_CAMERA}`, "--autoplay-policy=no-user-gesture-required"] },
@@ -66,8 +66,8 @@ export default defineConfig({
         launchOptions: { args: ["--ignore-certificate-errors", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-audio-capture=${FAKE_MIC}`, "--autoplay-policy=no-user-gesture-required"] },
       },
     },
-    { name: "desktop-chromium", testIgnore: /(exercise|perf|journey|hand|arm|face|speech|mirror|observe|personal|adl)\.spec\.ts/, use: { ...devices["Desktop Chrome"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
-    { name: "phone-webkit", testIgnore: /(exercise|perf|journey|layout|camera-denied|hand|arm|face|speech|mirror|observe|personal|adl)\.spec\.ts/, use: { ...devices["iPhone 15"], locale: "en-US" } },
-    { name: "tablet-chromium", testIgnore: /(exercise|perf|journey|layout|camera-denied|hand|arm|face|speech|mirror|observe|personal|adl)\.spec\.ts/, use: { ...devices["Galaxy Tab S9"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
+    { name: "desktop-chromium", testIgnore: /(exercise|perf|journey|hand|arm|face|speech|mirror|observe|personal|adl|roles)\.spec\.ts/, use: { ...devices["Desktop Chrome"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
+    { name: "phone-webkit", testIgnore: /(exercise|perf|journey|layout|camera-denied|hand|arm|face|speech|mirror|observe|personal|adl|roles)\.spec\.ts/, use: { ...devices["iPhone 15"], locale: "en-US" } },
+    { name: "tablet-chromium", testIgnore: /(exercise|perf|journey|layout|camera-denied|hand|arm|face|speech|mirror|observe|personal|adl|roles)\.spec\.ts/, use: { ...devices["Galaxy Tab S9"], locale: "id-ID", launchOptions: { args: ["--ignore-certificate-errors"] } } },
   ],
 });

@@ -1,3 +1,4 @@
+from app.models.care import AppSecret, ClinicalNote, PushSubscription
 from app.models.catalog import ExerciseDefinition, Programme
 from app.models.clinical import Alert, Assessment, AuditLog, Report, SymptomCheck
 from app.models.coach import LlmCall, PlanDecision
@@ -8,6 +9,9 @@ from app.models.users import AuthSession, User
 
 __all__ = [
     "Alert",
+    "AppSecret",
+    "ClinicalNote",
+    "PushSubscription",
     "Assessment",
     "AuditLog",
     "AuthSession",

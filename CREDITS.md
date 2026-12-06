@@ -53,4 +53,7 @@ and develop their work (evidence: `docs/permissions/`). Third-party datasets and
 | axe-core (@axe-core/playwright), Lighthouse | Deque Systems; Google | MPL-2.0; Apache-2.0 | Accessibility testing only (not shipped) |
 | Anthropic Python SDK (`anthropic`) | Anthropic | MIT | Licence | Optional LLM provider for the M7 coach (`apps/api/app/services/llm/provider.py`, Block 13) |
 | HTV (voice-led coach flow), neuros-rehab (adaptive next session), Stroke_Rehab_System (recommender and trajectory rules) | repository owners | Owner permission | Concepts only | Voice-coach phases and confirmations; rule-based progression/regression; the RF recommender was evaluated and **not** used (no outcome data; ADR-0017) |
+| ReportLab | ReportLab Inc. | BSD | Licence | Bilingual PDF practice reports (`apps/api/app/services/pdf.py`, Block 14) |
+| pywebpush, py-vapid | Mozilla Services contributors | MPL-2.0 (used unmodified) | Licence | Web Push delivery with VAPID (`apps/api/app/services/push.py`) |
+| Okabe & Ito colour-universal-design palette | Okabe & Ito (2008) | Free to use | Citation | Basis of the colour-blind-safe chart tokens `chart1…4` |
 

@@ -18,8 +18,19 @@ from app.core.authz import Perm, Rel
 from app.core.deps import Access, CurrentUser, SessionDep, relation, require
 from app.core.errors import ERROR_RESPONSES, AppError, ErrorCode
 from app.core.security import new_invite_code, normalise_invite_code, token_hash
-from app.models import Alert, AuditLog, CareLink, Consent, PatientProfile, TrainingSession, User
-from app.models.enums import ConsentKind, LinkRelation, LinkStatus, Role
+from app.models import (
+    Alert,
+    AuditLog,
+    CareLink,
+    Consent,
+    ExerciseAttempt,
+    PatientProfile,
+    Programme,
+    SymptomCheck,
+    TrainingSession,
+    User,
+)
+from app.models.enums import ConsentKind, LinkRelation, LinkStatus, Role, Severity
 from app.schemas.patients import (
     AcceptIn,
     AuditOut,
@@ -33,6 +44,7 @@ from app.schemas.patients import (
     ProfileOut,
     ProfilePatch,
 )
+from app.services import triage
 
 router = APIRouter(prefix="/api/v1", tags=["patients"], responses=ERROR_RESPONSES)
 INVITE_TTL = timedelta(days=7)
@@ -87,18 +99,89 @@ async def list_patients(user: CurrentUser, db: SessionDep) -> list[PatientSummar
         ).all()
     )
     users = {u.id: u for u in (await db.execute(select(User).where(User.id.in_(ids)))).scalars()}
-    return [
-        PatientSummary(
-            id=i,
-            display_name=users[i].display_name,
-            relation=r,
-            last_session_at=last.get(i),
-            open_alerts=open_alerts.get(i, 0),
-            is_synthetic=users[i].is_synthetic,
+    signals = await _triage_signals(db, ids, last)
+    out = []
+    for i, r in ids_rel:
+        if i not in users:
+            continue
+        sig = signals[i]
+        level, reasons = triage.triage(sig)
+        out.append(
+            PatientSummary(
+                id=i,
+                display_name=users[i].display_name,
+                relation=r,
+                last_session_at=last.get(i),
+                open_alerts=open_alerts.get(i, 0),
+                is_synthetic=users[i].is_synthetic,
+                triage=level,
+                triage_reasons=reasons,
+                practised_days_7=sig.practised_days_7,
+                planned_days_7=sig.planned_days_7,
+                reps_7=sig.reps_7,
+                reps_prev_7=sig.reps_prev_7,
+            )
         )
-        for i, r in ids_rel
-        if i in users
-    ]
+    # Most urgent first (stable within a level).
+    order = {"red": 0, "amber": 1, "green": 2}
+    return sorted(out, key=lambda p: order[p.triage])
+
+
+async def _triage_signals(
+    db: SessionDep, ids: list[uuid.UUID], last: dict
+) -> dict[uuid.UUID, triage.Signals]:
+    now = datetime.now(UTC)
+    wib = timedelta(hours=7)
+    today = (now + wib).date()
+    since = now - timedelta(days=14)
+    sev = (
+        await db.execute(
+            select(Alert.patient_id, Alert.severity, func.count())
+            .where(Alert.patient_id.in_(ids), Alert.acknowledged_at.is_(None))
+            .group_by(Alert.patient_id, Alert.severity)
+        )
+    ).all()
+    att = (
+        await db.execute(
+            select(TrainingSession.patient_id, TrainingSession.started_at, ExerciseAttempt.reps_completed)
+            .join(ExerciseAttempt, ExerciseAttempt.session_id == TrainingSession.id)
+            .where(TrainingSession.patient_id.in_(ids), TrainingSession.started_at >= since)
+        )
+    ).all()
+    pains = (
+        await db.execute(
+            select(SymptomCheck.patient_id, func.max(SymptomCheck.pain))
+            .where(SymptomCheck.patient_id.in_(ids), SymptomCheck.recorded_at >= now - timedelta(days=2))
+            .group_by(SymptomCheck.patient_id)
+        )
+    ).all()
+    progs = (
+        await db.execute(
+            select(Programme.patient_id, Programme.items)
+            .where(Programme.patient_id.in_(ids))
+            .order_by(Programme.patient_id, Programme.version.desc())
+            .ext(distinct_on(Programme.patient_id))
+        )
+    ).all()
+    out: dict[uuid.UUID, triage.Signals] = {}
+    for i in ids:
+        days7 = {(t + wib).date() for p, t, _ in att if p == i and (today - (t + wib).date()).days < 7}
+        reps7 = sum(n for p, t, n in att if p == i and (today - (t + wib).date()).days < 7)
+        reps_prev = sum(n for p, t, n in att if p == i and 7 <= (today - (t + wib).date()).days < 14)
+        items = next((it for p, it in progs if p == i), None)
+        planned = max((int(x.get("days_per_week", 5)) for x in items), default=5) if items else 5
+        lt = last.get(i)
+        out[i] = triage.Signals(
+            urgent_alerts=sum(n for p, s, n in sev if p == i and s == Severity.urgent),
+            warning_alerts=sum(n for p, s, n in sev if p == i and s == Severity.warning),
+            days_since_last=(today - (lt + wib).date()).days if lt else None,
+            practised_days_7=len(days7),
+            planned_days_7=planned,
+            reps_7=reps7,
+            reps_prev_7=reps_prev,
+            max_pain_2d=next((m for p, m in pains if p == i), None),
+        )
+    return out
 
 
 async def _patient_out(db: SessionDep, acc: Access) -> PatientOut:

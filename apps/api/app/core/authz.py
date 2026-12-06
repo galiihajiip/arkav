@@ -47,6 +47,8 @@ class Perm(StrEnum):
     reports_read = "reports.read"
     reports_create = "reports.create"
     access_log_read = "access_log.read"
+    notes_read = "notes.read"  # therapist's clinical notes (Block 14)
+    notes_write = "notes.write"
     export = "export"
 
 
@@ -74,6 +76,8 @@ MATRIX: dict[Perm, set[Rel]] = {
     Perm.reports_read: READERS,
     Perm.reports_create: {S, C, T},
     Perm.access_log_read: {S},
+    Perm.notes_read: {S, T},
+    Perm.notes_write: {T},
     Perm.export: {S},
 }
 

@@ -58,6 +58,11 @@ the result and device here (a photo or screen recording in the team drive is ide
 | Phone strapped to the forearm (Android Chrome, iPhone Safari with motion permission): 10 elbow bends counted, range within ±15° of a goniometer | ☐ | ☐ | ☐ | ☐ |
 | Function test by pinch in the air on a laptop camera: picking up and dropping blocks is reliable | ☐ | ☐ | ☐ | ☐ |
 | EMG over Web Serial / Bluetooth with a battery hobby sensor (if the team has one) | ☐ | ☐ | ☐ | ☐ |
+| Web Push on Android Chrome: allow → a caregiver receives "Ada pemberitahuan baru" for a high-pain report; tapping opens REGAIN | ☐ (server path tested with a fake sender) | ☐ | ☐ | ☐ |
+| Web Push on iPhone (installed to Home Screen, iOS 16.4+): permission prompt from the toggle, notice arrives | ☐ | ☐ | ☐ | ☐ |
+| Quiet hours: a non-urgent notice reported at 22:00 WIB arrives after 07:00; a red-flag answer arrives at once | ☐ (unit-tested) | ☐ | ☐ | ☐ |
+| PDF report opens in the phone's PDF viewer and prints on A4; Indonesian and English | ☐ (parsed in tests) | ☐ | ☐ | ☐ |
+| CSV opens in Excel / Google Sheets with correct columns (UTF-8, no garbled Indonesian text) | ☐ | ☐ | ☐ | ☐ |
 
 Known platform limits:
 - iPhone Safari has no element fullscreen, so the stage is edge to edge; it is fully clean only when installed to the

@@ -37,6 +37,13 @@ class PatientSummary(Strict):
     last_session_at: datetime | None
     open_alerts: int
     is_synthetic: bool
+    # Therapist triage (Block 14): red / amber / green, with reason keys (triage.<reason>) and the numbers behind them.
+    triage: str = "green"
+    triage_reasons: list[str] = []
+    practised_days_7: int = 0
+    planned_days_7: int = 5
+    reps_7: int = 0
+    reps_prev_7: int = 0
 
 
 class PatientOut(Strict):

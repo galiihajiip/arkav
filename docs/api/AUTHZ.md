@@ -29,6 +29,8 @@ Rows are permissions on one patient's data; columns are the caller's relation to
 | `reports.read` | ✅ | ✅ | ✅ | ✅ | 🚫 | 🚫 |
 | `reports.create` | ✅ | ✅ | ✅ | ❌ | 🚫 | 🚫 |
 | `access_log.read` | ✅ | ❌ | ❌ | ❌ | 🚫 | 🚫 |
+| `notes.read` | ✅ | ❌ | ✅ | ❌ | 🚫 | 🚫 |
+| `notes.write` | ❌ | ❌ | ✅ | ❌ | 🚫 | 🚫 |
 | `export` | ✅ | ❌ | ❌ | ❌ | 🚫 | 🚫 |
 
 Relations: **self** = the patient; **caregiver** / **therapist** = an *active* link the patient granted with an

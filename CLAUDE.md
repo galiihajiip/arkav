@@ -59,6 +59,9 @@ presentational components so they can restyle without touching logic. See `docs/
   `REGAIN_LLM_PROVIDER=off|mock|anthropic`); evaluation `docker compose run --rm -v $PWD:/repo -w /repo/apps/api api python -m
   app.services.llm.eval --all --out /repo/docs/benchmark/LLM_EVAL.md` (`--live` spends money: ask first). Never tune rules
   on `tests/llm_eval/heldout_v2.json`; add a new held-out set instead.
+- Progress/reports (Block 14): `app/services/progress.py` (pure `compute()`), triage `services/triage.py`, PDF
+  `services/pdf.py`, CSV schema `docs/api/CSV_SCHEMA.md` (update it with any column change), Web Push `services/push.py`
+  (VAPID keys from settings or generated into `app_secrets`). Chart colours are tokens `chart1…4` (contrast-tested).
 - `make lint` — ruff + TypeScript typecheck · `make bench` — ML benchmark in a container · `make reset` — wipe volumes
 - `make certs` / `make lan-ip` — test on phones over Wi-Fi (see README)
 - ML harness: `cd ml && .venv/bin/python bench/<script>.py`; speech ASR benchmark (same code as the app): `pnpm --filter @regain/speech exec tsx ../../ml/bench/bm_asr1.ts`

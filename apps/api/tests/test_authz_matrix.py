@@ -108,6 +108,8 @@ def request_for(perm: Perm, w) -> tuple[str, str, dict | None]:
         ),
         Perm.access_log_read: ("GET", f"{base}/access-log", None),
         Perm.export: ("GET", f"{base}/export", None),
+        Perm.notes_read: ("GET", f"{base}/notes", None),
+        Perm.notes_write: ("POST", f"{base}/notes", {"body": "Latihan baik, lanjutkan."}),
     }[perm]
 
 

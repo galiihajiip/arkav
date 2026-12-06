@@ -16,6 +16,16 @@ import {
 } from "../tools/aac";
 
 let saving: Promise<void> = Promise.resolve();
+const DIRTY = (owner: string) => `regain.aac.dirty.${owner}`;
+
+/** Copy the board to the patient's profile: one save at a time, in order; marked "not yet sent" until it succeeds,
+ * and sent with keepalive so closing or reloading the app right after an edit does not lose it. */
+function pushBoard(patientId: string, cfg: AacConfig) {
+  localStorage.setItem(DIRTY(patientId), "1");
+  const body = { extra: { aac: { custom: cfg.custom.slice(0, 20), hidden: cfg.hidden } } };
+  saving = saving.then(() => api.PATCH("/api/v1/patients/{patient_id}/profile", { params: { path: { patient_id: patientId } }, body, keepalive: true })
+    .then(unwrap).then(() => localStorage.removeItem(DIRTY(patientId))).catch(() => undefined));
+}
 
 export function AacScreen() {
   const { t, lang } = useT();
@@ -36,7 +46,9 @@ export function AacScreen() {
     const local = loadConfig(owner);
     if (remote && local.custom.length === 0 && local.hidden.length === 0) setCfg({ ...EMPTY_CONFIG, ...remote });
     else setCfg(local);
-  }, [owner, patient?.profile.extra]);
+    // A change made just before the app was closed may not have reached the server: send it now.
+    if (user?.role === "patient" && localStorage.getItem(DIRTY(owner))) pushBoard(user.id, local);
+  }, [owner, patient?.profile.extra, user?.role, user?.id]);
 
   function update(next: AacConfig) {
     setCfg(next);
@@ -44,9 +56,7 @@ export function AacScreen() {
     if (user?.role === "patient") {
       // Best effort: the board works from the device; the copy in the profile only helps on a new device.
       // One save at a time, in order, so a slower earlier save never overwrites a later change.
-      const body = { extra: { aac: { custom: next.custom.slice(0, 20), hidden: next.hidden } } };
-      saving = saving.then(() => api.PATCH("/api/v1/patients/{patient_id}/profile", { params: { path: { patient_id: user.id } }, body })
-        .then(unwrap).then(() => undefined).catch(() => undefined));
+      pushBoard(user.id, next);
     }
   }
 

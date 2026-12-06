@@ -54,3 +54,21 @@ self.addEventListener("sync", ((e: SyncEvent) => {
     if (r.left > 0 && r.error && !e.lastChance) throw new Error(`outbox: ${r.left} left (${r.error})`); // browser retries
   }));
 }) as EventListener);
+
+// Web Push (Block 14): a generic notice (no health details on the lock screen); tapping it opens the app.
+self.addEventListener("push", (e: PushEvent) => {
+  let d: { title?: string; body?: string; url?: string; tag?: string } = {};
+  try { d = e.data?.json() ?? {}; } catch { d = { body: e.data?.text() }; }
+  e.waitUntil(self.registration.showNotification(d.title ?? "REGAIN", {
+    body: d.body ?? "", icon: "/icons/icon-192.png", badge: "/icons/icon-192.png", tag: d.tag, data: { url: d.url ?? "/#/" },
+  }));
+});
+self.addEventListener("notificationclick", (e: NotificationEvent) => {
+  e.notification.close();
+  const url = (e.notification.data as { url?: string } | undefined)?.url ?? "/#/";
+  e.waitUntil((async () => {
+    const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    const w = wins[0] as WindowClient | undefined;
+    if (w) { await w.focus(); await w.navigate(url).catch(() => undefined); } else await self.clients.openWindow(url);
+  })());
+});

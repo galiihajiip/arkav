@@ -26,11 +26,11 @@ async def close() -> None:
     _pool = None
 
 
-async def enqueue(fn: str, *args, job_id: str | None = None) -> bool:
-    """Enqueue; returns False (and logs) if Redis is unreachable."""
+async def enqueue(fn: str, *args, job_id: str | None = None, defer_s: float | None = None, at=None) -> bool:
+    """Enqueue (optionally after `defer_s` seconds or at a time); returns False (and logs) if Redis is unreachable."""
     global _pool
     try:
-        await (await pool()).enqueue_job(fn, *args, _job_id=job_id)
+        await (await pool()).enqueue_job(fn, *args, _job_id=job_id, _defer_by=defer_s, _defer_until=at)
         return True
     except Exception:
         log.warning("queue.enqueue_failed", fn=fn)

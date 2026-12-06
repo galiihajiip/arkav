@@ -43,7 +43,14 @@ class Settings(BaseSettings):
     llm_effort: str = "low"
     llm_timeout_s: float = 20.0
     llm_daily_budget_usd: float = 2.0  # all users together; over it, templates answer until the next UTC day
-    llm_user_per_hour: int = 20  # LLM-worded replies per user per hour; more are answered by templates
+    llm_user_per_hour: int = 20
+
+    # Web Push (Block 14). Empty: the server generates a VAPID key pair once and keeps it in the database.
+    vapid_public_key: str = ""
+    vapid_private_key: str = ""
+    vapid_contact: str = (
+        "mailto:admin@regain.example"  # LLM-worded replies per user per hour; more are answered by templates
+    )
 
 
 @lru_cache

@@ -39,6 +39,7 @@ class ErrorCode(StrEnum):
     rate_limited = "rate_limited"
     payload_too_large = "payload_too_large"
     queue_unavailable = "queue_unavailable"
+    report_not_ready = "report_not_ready"
     internal_error = "internal_error"
 
 

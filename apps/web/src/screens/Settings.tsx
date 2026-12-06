@@ -1,6 +1,6 @@
 import { api, ApiError, unwrap } from "@regain/api-client";
 import { Download, LogOut, Share2, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth, useT } from "../app/context";
 import { href, navigate } from "../app/router";
 import { CameraCheck, MicCheck } from "../components/DeviceCheck";
@@ -9,6 +9,28 @@ import { clear, STORES } from "../offline/db";
 import { platform, usePwa } from "../pwa/pwa";
 import { DisplaySettings } from "./DisplaySettings";
 import { InviteCode } from "./Onboarding";
+import { AlertPrefsCard } from "./ProgressViews";
+import { currentSubscription, pushSupported, subscribe, unsubscribe } from "../pwa/push";
+
+/** Web Push on this device (Block 14). */
+function NotificationsCard() {
+  const { t, lang } = useT();
+  const [on, setOn] = useState<boolean | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  useEffect(() => { void currentSubscription().then((s) => setOn(Boolean(s))); }, []);
+  if (!pushSupported()) return <Card title={t("push.title")}><p className="muted">{t("push.unsupported")}</p></Card>;
+  return (
+    <Card title={t("push.title")}>
+      <Toggle label={t("push.toggle")} description={t("push.desc")} checked={on ?? false} onChange={(v) => {
+        setMsg(null);
+        if (v) void subscribe(lang).then((r) => { setOn(r === "ok"); if (r !== "ok") setMsg(r); }).catch(() => setMsg("error"));
+        else void unsubscribe().then(() => setOn(false));
+      }} />
+      {msg === "denied" && <Banner tone="info">{t("push.denied")}</Banner>}
+      {msg === "error" && <Banner tone="error">{t("push.error")}</Banner>}
+    </Card>
+  );
+}
 
 export function SettingsScreen() {
   const { t, tAny } = useT();
@@ -45,6 +67,7 @@ export function SettingsScreen() {
       {err && <Banner tone="error">{tAny(err, "errors.unexpected_response")}</Banner>}
       <Card title={t("settings.display")}><DisplaySettings /></Card>
       <Card title={t("settings.devices")}><CameraCheck /><MicCheck /></Card>
+      {user && <NotificationsCard />}
       {isPatient && (
         <Card title={t("settings.privacy")}>
           <Toggle label={t("consent.cloud_sync")} description={t("consent.cloud_sync.desc")} checked={consents.cloud_sync ?? false}
@@ -57,6 +80,7 @@ export function SettingsScreen() {
             onChange={(v) => void setConsent("research", v).catch(fail)} />
         </Card>
       )}
+      {isPatient && user && <AlertPrefsCard patientId={user.id} canEdit />}
       {isPatient && (
         <Card title={t("settings.family")}>
           <p>{t("settings.familyBody")}</p>

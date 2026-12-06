@@ -60,3 +60,11 @@ With owner permission, all of the above may be reused in REGAIN. Credit every re
 | `anthropic` Python SDK 2.17 | Optional LLM calls from the API server | MIT | Locked in `apps/api/requirements.lock` |
 | Claude API (Anthropic) | Optional wording of coach replies and summaries | Anthropic commercial terms / usage policies | Off by default. Only aggregated metrics and redacted questions are sent, only for patients who granted `ai_summary`; check data-processing terms and Indonesian PDP law obligations (cross-border transfer) before enabling in production |
 
+## Block 14 (M8 reports and notifications)
+| Item | Use | Terms | Notes |
+|---|---|---|---|
+| reportlab 5.1 | PDF reports | BSD | Core PDF fonts only (no font files shipped) |
+| pywebpush 2.5, py-vapid 1.9 | Web Push | MPL-2.0 | Used as unmodified libraries (file-level copyleft applies only if their files are modified) |
+| pypdf 7 | Tests only (parse generated PDFs) | BSD | Not deployed |
+| Browser push services (Google FCM, Mozilla autopush, Apple) | Delivery of generic notices | Each vendor's terms | Payload is generic text; no health data leaves in a notification |
+

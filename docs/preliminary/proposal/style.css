@@ -1,45 +1,120 @@
-@page { size: A4; margin: 1in; }
-@page { @bottom-center { content: counter(page); font: 10pt 'Times New Roman', serif; } }
-@page cover { margin: 0; @bottom-center { content: none; } }
+@page { size: A4; margin: 1.05in 1in 0.85in 1in; }
+@page { @bottom-right { content: counter(page); font: 9.5pt 'Times New Roman', serif; color: #1f2937; margin-bottom: 4mm; } }
+@page cover { margin: 0; @bottom-right { content: none; } }
+
 * { box-sizing: border-box; }
 html { font-family: "Times New Roman", Times, serif; font-size: 12pt; }
 body { margin: 0; line-height: 1.5; color: #000; text-align: justify; hyphens: auto; }
-p { margin: 0 0 6pt; }
-h1 { font-size: 12pt; font-weight: bold; margin: 8pt 0 3pt; line-height: 1.5; text-align: left; text-transform: uppercase; break-after: avoid; }
-h2 { font-size: 12pt; font-weight: bold; margin: 4pt 0 2pt; line-height: 1.5; text-align: left; break-after: avoid; }
+
+.cover {
+  page: cover;
+  height: 297mm;
+  width: 210mm;
+  break-after: page;
+  position: relative;
+  background: #fff;
+  z-index: 1;
+}
+.cover img.cover-img {
+  width: 210mm;
+  height: 297mm;
+  object-fit: cover;
+  display: block;
+}
+
+p { margin: 0 0 3pt; text-indent: 0.32in; }
+p.no-indent { text-indent: 0; }
+h1 {
+  font-size: 12pt;
+  font-weight: bold;
+  margin: 5.5pt 0 2.5pt;
+  line-height: 1.3;
+  text-align: left;
+  text-transform: uppercase;
+  break-after: avoid;
+  color: #1c3b2e;
+}
+h2 {
+  font-size: 12pt;
+  font-weight: bold;
+  margin: 4.5pt 0 2pt;
+  line-height: 1.3;
+  text-align: left;
+  break-after: avoid;
+  color: #1f2937;
+}
 cite, .ref i { font-style: normal; }
-.cover { page: cover; height: 297mm; width: 210mm; break-after: page; position: relative; text-align: center; background: #fff; }
-.cover .band { position: absolute; left: 0; right: 0; top: 0; height: 22mm; background: #366452; }
-.cover .band2 { position: absolute; left: 0; right: 0; bottom: 0; height: 14mm; background: #366452; }
-.cover .inner { position: absolute; left: 25mm; right: 25mm; top: 42mm; line-height: 1.35; }
-.cover img.logo { width: 120mm; margin-bottom: 14mm; }
-.cover h1 { font-size: 18pt; text-transform: none; text-align: center; line-height: 1.3; margin: 0 0 8mm; }
-.cover .meta { font-size: 12pt; margin: 3mm 0; }
-.cover .box { margin: 14mm auto 0; width: 125mm; border: 1px solid #366452; padding: 6mm; font-size: 11pt; text-align: left; }
-.cover .note { position: absolute; bottom: 20mm; left: 25mm; right: 25mm; font-size: 9pt; color: #555; }
-figure { margin: 4pt 0 6pt; padding: 0; text-align: center; break-inside: avoid; }
-figure img { display: block; margin: 0 auto; }
-figcaption, .tcap, .small { font-size: 10pt; line-height: 1.15; }
+
+figure { margin: 3.5pt 0 5pt; padding: 0; text-align: center; break-inside: avoid; }
+figure img { display: block; margin: 0 auto; max-width: 100%; }
+figcaption, .tcap, .small { font-size: 9.2pt; line-height: 1.15; }
 figcaption { margin-top: 2pt; text-align: center; }
-.tcap { margin: 4pt 0 2pt; font-weight: bold; text-align: left; break-after: avoid; }
+.tcap { margin: 4pt 0 2pt; font-weight: bold; text-align: center; break-after: avoid; }
 .tcap span { font-weight: normal; }
-table { width: 100%; border-collapse: collapse; font-size: 10pt; line-height: 1.12; margin: 0 0 6pt; text-align: left; hyphens: manual; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9pt;
+  line-height: 1.1;
+  margin: 0 0 4pt;
+  text-align: left;
+  hyphens: manual;
+  background: rgba(255, 255, 255, 0.92);
+}
 tr { break-inside: avoid; }
-th, td { border: 0.6pt solid #444; padding: 1.5pt 3pt; vertical-align: top; }
+th, td { border: 0.6pt solid #444; padding: 1.5pt 3.5pt; vertical-align: top; }
 th { background: #dfe9e3; font-weight: bold; }
 td.n, th.n { text-align: right; white-space: nowrap; }
 tr.tot td { font-weight: bold; background: #f2f2f2; }
-.src { font-size: 9pt; line-height: 1.1; margin: -3pt 0 6pt; text-align: left; }
-.refs { font-size: 10pt; line-height: 1.12; text-align: left; hyphens: manual; }
-.refs p { margin: 0 0 2.2pt; padding-left: 14pt; text-indent: -14pt; }
+
+.qr-row {
+  display: flex;
+  justify-content: center;
+  gap: 14pt;
+  margin: 5pt 0 6pt;
+  break-inside: avoid;
+}
+.qr-card {
+  width: 1.32in;
+  text-align: center;
+  border: 0.7pt solid #366452;
+  border-radius: 6pt;
+  padding: 3pt;
+  background: rgba(255, 255, 255, 0.95);
+}
+.qr-card img { width: 1.0in; height: 1.0in; display: block; margin: 0 auto 2pt; }
+.qr-card div { font-size: 8pt; line-height: 1.1; font-weight: bold; color: #1c3b2e; }
+
+.preview-row {
+  display: flex;
+  justify-content: center;
+  gap: 8pt;
+  margin: 3pt 0 4pt;
+  break-inside: avoid;
+}
+.preview-box {
+  text-align: center;
+  border: 0.6pt solid #555;
+  border-radius: 4pt;
+  padding: 3pt;
+  background: rgba(255, 255, 255, 0.95);
+}
+.preview-box img { display: block; margin: 0 auto; max-height: 1.48in; width: auto; }
+.preview-box span { display: block; font-size: 8pt; line-height: 1.1; margin-top: 2pt; }
+
+.refs { font-size: 9.2pt; line-height: 1.15; text-align: left; hyphens: manual; }
+.refs p { margin: 0 0 2pt; padding-left: 14pt; text-indent: -14pt; }
+
 .pb { break-before: page; }
 .app h1 { margin-top: 0; }
-.shots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6pt 7pt; }
-.shot { width: 1.16in; text-align: center; font-size: 8.5pt; line-height: 1.1; break-inside: avoid; }
-.shot img { width: 100%; border: 1.2pt solid #222; border-radius: 10pt; display: block; }
-.shotd { width: 2.95in; text-align: center; font-size: 8.5pt; line-height: 1.1; break-inside: avoid; }
-.shotd img { width: 100%; border: 1pt solid #222; display: block; }
-.fmt { line-height: 1.3; }
+.fmt { line-height: 1.35; }
 
-.two { display: flex; gap: 10pt; align-items: flex-start; } .two > div { flex: 1; } .two table { margin-bottom: 4pt; }
-.shotd { width: 2.0in; }
+.shots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6pt 8pt; margin-bottom: 6pt; }
+.shot { width: 1.45in; text-align: center; font-size: 8pt; line-height: 1.15; break-inside: avoid; }
+.shot img { width: 100%; border: 0.8pt solid #333; border-radius: 5pt; display: block; margin-bottom: 2pt; }
+.shotd { width: 2.0in; text-align: center; font-size: 8pt; line-height: 1.15; break-inside: avoid; }
+.shotd img { max-height: 2.2in; width: auto; max-width: 100%; border: 0.8pt solid #333; border-radius: 4pt; display: block; margin: 0 auto 2pt; }
+.two { display: flex; gap: 10pt; align-items: flex-start; }
+.two > div { flex: 1; }
+.two table { margin-bottom: 4pt; }

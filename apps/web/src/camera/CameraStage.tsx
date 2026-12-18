@@ -6,7 +6,7 @@
  * every 15 minutes of camera practice (session time cap).
  */
 import { Camera, Phone, RefreshCw, X } from "lucide-react";
-import type { ReactNode, RefObject } from "react";
+import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import { useT } from "../app/context";
 import { href } from "../app/router";
 import { Button } from "../components/ui";
@@ -35,12 +35,24 @@ export function CameraStage({ stageRef, videoRef, canvasRef, camera, title, badg
 }) {
   const { t } = useT();
   const { status, error, devices, deviceId } = camera;
+  // The top block (badges, Emergency, title) wraps to 1–3 rows depending on the screen. Overlays (counter, heard text, mirror
+  // banner) start below it: its measured height is published as --stage-top-h on the stage.
+  const topRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const top = topRef.current, stage = stageRef.current;
+    if (!top || !stage || typeof ResizeObserver === "undefined") return;
+    const set = () => stage.style.setProperty("--stage-top-h", `${Math.ceil(top.getBoundingClientRect().bottom - stage.getBoundingClientRect().top)}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(top);
+    return () => ro.disconnect();
+  }, [stageRef]);
   return (
     <div ref={stageRef} className={`stage ${hidden ? "hidden" : ""} ${mirrored ? "mirrored" : ""}`} data-testid="stage"
       role="region" aria-label={title} data-camera={status}>
       <video ref={videoRef} className="stage-video" playsInline muted aria-hidden="true" />
       {canvasRef && <canvas ref={canvasRef} className="stage-overlay" aria-hidden="true" />}
-      <div className="stage-top">
+      <div className="stage-top" ref={topRef}>
         {badge && <span className="stage-badge">{badge}</span>}
         {demoCameraOn() && <span className="stage-badge" data-testid="demo-camera-badge">{t("demo.cameraBadge")}</span>}
         <span className="stage-title">{title}</span>

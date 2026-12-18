@@ -6,11 +6,11 @@ from xml.sax.saxutils import escape
 
 OUT = Path(__file__).parent / "figs"
 OUT.mkdir(exist_ok=True)
-GREEN, GREEN_L = "#366452", "#e4efe9"
-BLUE, BLUE_L = "#2f5d8a", "#e6eef7"
-AMBER, AMBER_L = "#8a5a00", "#fbf0d9"
-RED, RED_L = "#b3261e", "#fae4e2"
-GREY, GREY_L, INK = "#555555", "#f2f2ee", "#1d1f1e"
+GREEN, GREEN_L = "#000000", "#ffffff"
+BLUE, BLUE_L = "#000000", "#ffffff"
+AMBER, AMBER_L = "#000000", "#ffffff"
+RED, RED_L = "#000000", "#ffffff"
+GREY, GREY_L, INK = "#000000", "#ffffff", "#000000"
 FONT = "Arial, Helvetica, sans-serif"
 
 
@@ -145,7 +145,7 @@ s.save("fig3_journey.svg")
 
 # ---- Figure 4: the architecture ---------------------------------------------------------------------------------------
 s = Svg(720, 486)
-s.parts.append(f'<rect x="1" y="1" width="470" height="262" rx="12" fill="#fbfdfc" stroke="{GREEN}" stroke-width="1.6"/>')
+s.parts.append(f'<rect x="1" y="1" width="470" height="262" rx="12" fill="#ffffff" stroke="{GREEN}" stroke-width="1.6"/>')
 s.text(12, 21, "Patient / family device: progressive web app, offline-first", 13, "bold", GREEN)
 s.box(10, 30, 224, 62, "UI: React 19 + TypeScript", ["3 role views, ID/EN, design tokens"], tsize=13.5, lsize=12, lh=16)
 s.box(244, 30, 218, 62, "Exercise engine (TypeScript)", ["signals, reps, metrics, plan"], tsize=13.5, lsize=12, lh=16)
@@ -154,7 +154,7 @@ s.box(160, 102, 152, 74, "Speech worker", ["Whisper-base (ONNX,", "WASM) + acous
 s.box(322, 102, 140, 74, "Personal model", ["train and score in", "the browser"], fill=BLUE_L, stroke=BLUE, tsize=13.5, lsize=12, lh=16)
 s.box(10, 186, 224, 66, "Service worker + IndexedDB", ["outbox: idempotent sync"], fill=GREY_L, stroke=GREY, tsize=13.5, lsize=12, lh=16)
 s.box(244, 186, 218, 66, "Browser APIs", ["Web Audio, Web Speech", "(voice), Web Push"], fill=GREY_L, stroke=GREY, tsize=13.5, lsize=12, lh=16)
-s.parts.append(f'<rect x="486" y="1" width="233" height="262" rx="12" fill="#fbfdfc" stroke="{GREEN}" stroke-width="1.6"/>')
+s.parts.append(f'<rect x="486" y="1" width="233" height="262" rx="12" fill="#ffffff" stroke="{GREEN}" stroke-width="1.6"/>')
 s.text(498, 21, "Therapist / family device", 13, "bold", GREEN)
 s.box(496, 30, 213, 62, "Same PWA, other views", ["dashboards, triage"], tsize=13.5, lsize=12, lh=16)
 s.box(496, 102, 213, 74, "Therapist tools", ["programme editor, labelling,", "review queue, PDF/CSV"], tsize=13.5, lsize=12, lh=16)
@@ -162,7 +162,7 @@ s.box(496, 186, 213, 66, "Family tools", ["alerts, weekly summary,", "invite by 
 s.line(0, 282, 720, 282, RED, 1.6, dash=True)
 s.text(360, 276, "HTTPS: only derived numbers cross this line, never video or audio", 12.5, "bold", RED, "middle")
 s.box(10, 296, 700, 34, "", ["Caddy 2 reverse proxy: automatic TLS, HSTS, CSP, request limits"], fill=GREY_L, stroke=GREY, lsize=13, center=True, lh=22)
-s.parts.append(f'<rect x="1" y="342" width="718" height="142" rx="12" fill="#fafcff" stroke="{BLUE}" stroke-width="1.6"/>')
+s.parts.append(f'<rect x="1" y="342" width="718" height="142" rx="12" fill="#ffffff" stroke="{BLUE}" stroke-width="1.6"/>')
 s.text(12, 362, "Server: Docker containers on an Indonesian cloud region", 13, "bold", BLUE)
 s.box(10, 372, 214, 100, "API: FastAPI (Python 3.12)", ["REST + OpenAPI, SQLAlchemy 2", "argon2id, role-based access", "audit log, consent events"], fill=BLUE_L, stroke=BLUE, tsize=13.5, lsize=12, lh=16.5)
 s.box(234, 372, 160, 100, "Worker: ARQ", ["alerts, Web Push", "PDF reports,", "optional jobs"], fill=BLUE_L, stroke=BLUE, tsize=13.5, lsize=12, lh=16.5)
@@ -190,8 +190,7 @@ rows = [
 ]
 for r, (name, a, b, col, tag) in enumerate(rows):
     y = top + 34 + r * rh
-    if r % 2 == 0:
-        s.parts.append(f'<rect x="0" y="{y-3}" width="720" height="{rh}" fill="{GREY_L}"/>')
+    s.line(0, y + rh - 3, 720, y + rh - 3, INK, 0.4)
     s.text(8, y + 15, name, 13, "normal", INK)
     s.parts.append(f'<rect x="{lx + a*cw}" y="{y}" width="{(b-a)*cw-2}" height="19" rx="5" fill="{col}"/>')
     if tag:
